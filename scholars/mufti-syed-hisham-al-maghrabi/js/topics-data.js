@@ -32,7 +32,10 @@ const scholarTopicsConfig = {
             partName: "Part 2-12 Dimensions of Quranic Inimitability",
             pages: [
               { partPrefix: "Part 2", title: "12 Dimensions", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer__The_12_Dimensions_of_Quranic_Inimitabilit.html" },
-              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer__Rhetorical_Eloquence___Unique_Phrasing_—_.html" }
+              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer__Rhetorical_Eloquence___Unique_Phrasing_—_.html" },
+              { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_The_12_Dimensions_of_Quranic%20Simention%202.html" },
+              { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_3__Historical_Acco.html" },
+              { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_4__Fulfilled_Proph.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Part1Image.jpg"
@@ -57,7 +60,10 @@ const scholarTopicsConfig = {
             partName: "Part 2-12 Dimensions of Quranic Inimitability",
             pages: [
               { partPrefix: "Part 2", title: "12 Dimensions", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_فصاحت_و_بلاغت_اور_اسلوبِ_قرآن_—.html" },
-              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_کے_12_ابواب_—_اردو_.html" }
+              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_کے_12_ابواب_—_اردو_.html" },
+              { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_کے_12_ابواب_—_اردو_%20DImention%202.html" },
+              { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(تیسرا_باب__تاریخی_.html" },
+              { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(چوتھا_باب__اخبار_ا.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Urdu-Book1.jpg"
@@ -82,7 +88,10 @@ const scholarTopicsConfig = {
             partName: "Part 2-12 Dimensions of Quranic Inimitability",
             pages: [
               { partPrefix: "Part 2", title: "12 Dimensions", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_(12_بعدًا)_—_تطبيق.html" },
-              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير__البلاغة_والفصاحة_والإعجاز_البياني_—_تطبيق_تف.html" }
+              { partPrefix: "Part 2", title: "1st Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير__البلاغة_والفصاحة_والإعجاز_البياني_—_تطبيق_تف.html" },
+              { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا%202.html" },
+              { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا%20(1)%203.html" },
+              { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الرا%204.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"
