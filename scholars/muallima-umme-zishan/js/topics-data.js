@@ -46,7 +46,7 @@ const scholarTopicsConfig = {
           {
             partName: "Part 1-First 10 Lecture",
             pages: [
-              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/" },
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20First%2010%20lecture.html" },
               { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%201.html" },
               { partPrefix: "Part 1", title: "Secrets of Ta'awwuz, Tasmiyah &amp; Exegesis", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%202.html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas (Part I)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Third%20lecture.html" },
@@ -75,7 +75,7 @@ const scholarTopicsConfig = {
           {
             partName: "Part 1-First 10 Lecture",
             pages: [
-              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/" },
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20FIrst%2010%20lecture.html" },
               { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained.html" },
               { partPrefix: "Part 1", title: "Secrets of Ta'awwuz, Tasmiyah &amp; Exegesis", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%202.html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas (Part I)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20lecture%203.html" },
