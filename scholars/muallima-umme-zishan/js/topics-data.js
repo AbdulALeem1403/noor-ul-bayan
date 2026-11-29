@@ -1,0 +1,223 @@
+/**
+ * Topics, Languages & Per-Language Parts Configuration
+ * Self-contained renderer in topics-data.js so index.html and scholar-theme.css
+ * do not require any edits.
+ */
+const scholarTopicsConfig = {
+  layer1: [
+    {
+      topic: "HeartModel",
+      languages: [
+        { label: "English", href: "archive.html?topic=HeartModel&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=HeartModel&lang=Arabic" },
+        { label: "Malayalam", href: "archive.html?topic=HeartModel&lang=Malayalam" }
+      ],
+      partsByLanguage: {
+        English: [
+          {
+            partName: "Part 1-First 10 Lecture",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20first%2010%20Intro.html" },
+              { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained.html" },
+              { partPrefix: "Part 1", title: "Secrets of Ta'awwuz, Tasmiyah &amp; Exegesis", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20CLass%202.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part I)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%203.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part II)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%204.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part III)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%205.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part IV)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%206%20Dossier.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%207%20·%20Surah%20Qaf.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%208.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%209.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%2010th%20Lecture.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/EngliashBook1.png"
+          },
+          {
+            partName: "Part 2-Next 10 Lecture",
+            pages: [
+              { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/EngliashBook1.png"
+          }
+        ],
+        Arabic: [
+          {
+            partName: "Part 1-First 10 Lecture",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/" },
+              { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%201.html" },
+              { partPrefix: "Part 1", title: "Secrets of Ta'awwuz, Tasmiyah &amp; Exegesis", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%202.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part I)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Third%20lecture.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part II)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%204.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part III)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%205.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part IV)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%206.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%207.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%20Eight.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%20Nine.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Arabic/وحدة_القلب_للمعلّمة_-_موقع_تفاعلي%20tenth%20lecture.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Book1.png"
+          },
+          {
+            partName: "Part 2-Next 10 Lecture",
+            pages: [
+              { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Book1.png"
+          }
+        ],
+        Malayalam: [
+          {
+            partName: "Part 1-First 10 Lecture",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/" },
+              { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained.html" },
+              { partPrefix: "Part 1", title: "Secrets of Ta'awwuz, Tasmiyah &amp; Exegesis", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%202.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part I)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20lecture%203.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part II)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%204.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part III)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%205.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qasas (Part IV)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%206.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%207.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20lecture%208.html" },
+              { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%209.html" },
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2010.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Malayalam-Book1.png"
+          },
+          {
+            partName: "Part 2-Next 10 Lecture",
+            pages: [
+              { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Malayalam-Book1.png"
+          }
+        ]
+      }
+    }
+  ],
+  layer2: []
+};
+
+function resolveTopicsContainer() {
+  return (
+    document.getElementById("topicsLayer") ||
+    document.querySelector(".topics-layer") ||
+    document.getElementById("hubStage") ||
+    document.querySelector(".hub-stage") ||
+    document.querySelector(".circular-workspace") ||
+    null
+  );
+}
+
+function resolveConnectorGroup() {
+  const group = document.getElementById("connectorLines");
+  if (group) return group;
+
+  const svg =
+    document.getElementById("hubSvg") ||
+    document.querySelector(".hub-svg") ||
+    document.querySelector("svg");
+  if (!svg) return null;
+
+  const created = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  created.setAttribute("id", "connectorLines");
+  svg.appendChild(created);
+  return created;
+}
+
+function createTopicCircle(item, angleDeg, radiusPct, svgRadius, isOuterLayer, connectorLines) {
+  const center = 430;
+  const angleRad = (angleDeg * Math.PI) / 180;
+
+  if (connectorLines) {
+    const x2 = center + svgRadius * Math.cos(angleRad);
+    const y2 = center + svgRadius * Math.sin(angleRad);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", center);
+    line.setAttribute("y1", center);
+    line.setAttribute("x2", x2.toFixed(1));
+    line.setAttribute("y2", y2.toFixed(1));
+    line.setAttribute("class", "connector-line");
+    connectorLines.appendChild(line);
+  }
+
+  const circleEl = document.createElement("div");
+  circleEl.className = isOuterLayer
+    ? "topic-circle outer-layer-node"
+    : "topic-circle";
+  circleEl.tabIndex = 0;
+
+  const leftPct = 50 + radiusPct * Math.cos(angleRad);
+  const topPct = 50 + radiusPct * Math.sin(angleRad);
+
+  circleEl.style.position = "absolute";
+  circleEl.style.left = `${leftPct}%`;
+  circleEl.style.top = `${topPct}%`;
+  circleEl.style.transform = "translate(-50%, -50%)";
+  circleEl.style.zIndex = isOuterLayer ? "12" : "11";
+
+  const linksHtml = item.languages
+    .map((lang) => `<li><a href="${lang.href}">${lang.label}</a></li>`)
+    .join("");
+
+  circleEl.innerHTML = `
+    <span class="topic-label">${item.topic}</span>
+    <span class="topic-layer-tag">${item.languages.length} Lang</span>
+    <div class="language-popover" role="region" aria-label="${item.topic} languages">
+      <div class="popover-title">${item.topic}</div>
+      <ul class="language-links">${linksHtml}</ul>
+    </div>
+  `;
+
+  return circleEl;
+}
+
+function renderScholarTopicLayers() {
+  const topicsLayer = resolveTopicsContainer();
+  if (!topicsLayer) return false;
+
+  const connectorLines = resolveConnectorGroup();
+
+  topicsLayer.querySelectorAll(".topic-circle").forEach((el) => el.remove());
+  if (connectorLines) connectorLines.innerHTML = "";
+
+  const countPerLayer = 7;
+  const stepDeg = 360 / countPerLayer;
+  const staggerOffsetDeg = 360 / (countPerLayer * 2);
+
+  scholarTopicsConfig.layer1.slice(0, countPerLayer).forEach((item, idx) => {
+    const angle = -90 + idx * stepDeg;
+    const node = createTopicCircle(item, angle, 28.5, 245, false, connectorLines);
+    topicsLayer.appendChild(node);
+  });
+
+  scholarTopicsConfig.layer2.slice(0, countPerLayer).forEach((item, idx) => {
+    const angle = -90 + staggerOffsetDeg + idx * stepDeg;
+    const node = createTopicCircle(item, angle, 42.4, 365, true, connectorLines);
+    topicsLayer.appendChild(node);
+  });
+
+  return true;
+}
+
+(function bootScholarTopics() {
+  if (renderScholarTopicLayers()) return;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      renderScholarTopicLayers();
+    });
+  }
+
+  window.addEventListener("load", () => {
+    renderScholarTopicLayers();
+  });
+})();

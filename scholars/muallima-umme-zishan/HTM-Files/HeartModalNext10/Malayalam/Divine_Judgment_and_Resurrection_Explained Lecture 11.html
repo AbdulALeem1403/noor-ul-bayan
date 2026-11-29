@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>ഹാർട്ട് മോഡ്യൂൾ: സൂറത്ത് ഖാഫ് — ലക്ചർ 11 | മുഅല്ലിമ ഉമ്മേ സിഷാൻ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Base Palette — User-Requested Aubergine-Plum, Dark Teal-Slate, Antique Gold & Parchment-Ivory */
+      --background: #F5F2EB;               /* warm parchment-ivory */
+      --surface-container-low: #FAF8F4;    /* off-white ivory nested callouts */
+      --surface-container: #EFE5CE;        /* soft warm gold-ivory inner cards */
+      --surface-container-high: #E4DCE8;   /* muted plum-slate inner cards */
+
+      /* Ink */
+      --on-surface: #2D1936;               /* deep aubergine-plum primary ink */
+      --on-surface-variant: #153B3E;       /* dark teal-slate secondary ink */
+      --muted-ink: #4A3B52;                /* soft plum-slate readable body secondary */
+
+      /* Borders & Gold Foil */
+      --outline: #2D1936;
+      --outline-variant: #C8BFA8;          /* subtle parchment hairline */
+      --gold-foil: #C8A24A;                /* antique gold foil (rules, borders, text on dark only) */
+      --gold-burnished: #B88E2D;           /* burnished gold motif accent */
+      --gold-text: #7A5B14;                /* high-contrast dark antique gold text on ivory (>5.3:1) */
+
+      /* Accents */
+      --primary: #2D1936;                  /* deep aubergine-plum */
+      --on-primary: #FAF8F4;
+      --primary-container: #E4DCE8;        /* muted plum-slate */
+      --on-primary-container: #2D1936;
+      --secondary: #153B3E;                /* dark teal-slate */
+      --on-secondary: #FAF8F4;
+      --secondary-container: #DCE7E7;      /* pale teal-slate wash */
+      --on-secondary-container: #153B3E;
+      --tertiary: #B88E2D;                 /* burnished gold */
+      --error: #8F1D32;
+      --on-error: #FAF8F4;
+      --error-bg: #F6E6E9;
+
+      /* Semantic */
+      --positive: #153B3E;
+      --positive-bg: #E2ECEC;
+      --warning: #7A5B14;
+      --warning-bg: #F4ECD6;
+      --focus: #B88E2D;
+
+      /* Data series */
+      --data-1: #2D1936;
+      --data-2: #153B3E;
+      --data-3: #B88E2D;
+      --data-4: #6B447A;
+      --data-context: #9E9484;
+
+      /* Fonts — Malayalam & Arabic first */
+      --font-headline: 'Noto Serif Malayalam', 'Noto Sans Malayalam', serif;
+      --font-body: 'Noto Sans Malayalam', sans-serif;
+      --font-label: 'Noto Sans Malayalam', 'IBM Plex Mono', monospace;
+      --font-arabic: 'Amiri', serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Malayalam', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.78rem;
+
+      /* Shape — Diagonally opposite rounded corners & two 90-degree corners */
+      --rounded: 9999px;
+      --leaf-radius: 1.5rem 0 1.5rem 0;
+      --leaf-mirror: 0 1.5rem 0 1.5rem;
+      --leaf-sm: 0.875rem 0 0.875rem 0;
+      --rounded-full: 9999px;
+
+      /* Flat vector borders (zero drop shadows) */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-plum: 1px solid var(--primary);
+      --hairline-teal: 1px solid var(--secondary);
+      --hairline-gold: 1px solid var(--gold-foil);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Flat Vector Leaf Containers (2 diagonally rounded, 2 90-degree corners, zero shadows) */
+    .leaf-card {
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-radius);
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      box-shadow: none;
+      position: relative;
+    }
+    .leaf-card-plum {
+      border: var(--hairline-plum);
+      border-radius: var(--leaf-mirror);
+      background-color: var(--surface-container-high);
+      padding: var(--space-lg);
+      box-shadow: none;
+    }
+    .leaf-card-ivory {
+      border: var(--hairline);
+      border-radius: var(--leaf-radius);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: none;
+    }
+    .nested-callout {
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      box-shadow: none;
+    }
+
+    /* Hero Title Band */
+    .hero-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-radius);
+      padding: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+      padding-bottom: var(--space-sm);
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-foil);
+      letter-spacing: 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      background-color: var(--secondary);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+    }
+    .hero-title span.gold-accent {
+      color: var(--gold-foil);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--surface-container);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 70ch;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .hero-stat {
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-mirror);
+      background-color: var(--secondary);
+      padding: var(--space-md);
+    }
+    .hero-stat-label {
+      font-size: var(--label-size);
+      color: var(--gold-foil);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .hero-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-primary);
+    }
+
+    /* Geometric Border Motif Divider */
+    .geo-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .geo-divider-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--gold-foil);
+    }
+    .geo-divider svg {
+      flex-shrink: 0;
+      color: var(--gold-burnished);
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      border-top: 1px solid var(--gold-foil);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--primary);
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--muted-ink);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+
+    /* Capsule Pill Navigation & Tabs */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-mirror);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .pill-btn.active,
+    .pill-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--gold-foil);
+    }
+    .pill-btn-teal {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .pill-btn-teal:hover {
+      background-color: var(--secondary-container);
+    }
+    .pill-btn-teal.active,
+    .pill-btn-teal[aria-selected="true"] {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--gold-foil);
+    }
+
+    /* Progress Bar & Slider */
+    .tracker-bar {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-radius);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tracker-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Typography helpers */
+    .prose-col {
+      max-width: 72ch;
+    }
+    .arabic-block {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+      line-height: 2.05;
+      direction: rtl;
+      text-align: right;
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-right: 4px solid var(--gold-burnished);
+      border-radius: var(--leaf-sm);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: var(--primary);
+      padding: 0 2px;
+    }
+    .ref-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--gold-foil);
+      background-color: var(--surface-container);
+      color: var(--gold-text);
+    }
+    .teal-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .plum-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+
+    /* Adaptive 2-col and Card Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    @container (min-width: 440px) {
+      .card-inner-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-radius);
+      background-color: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Accordions */
+    .acc-item {
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .acc-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border: none;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .acc-trigger[aria-expanded="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 1px solid var(--gold-foil);
+    }
+    .acc-body {
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+    }
+    .acc-body.open {
+      display: block;
+    }
+
+    /* Flipcards */
+    .flip-card {
+      border: var(--hairline-plum);
+      border-radius: var(--leaf-radius);
+      background-color: var(--surface-container-high);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 220px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flip-card.flipped {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--gold-foil);
+      border-radius: var(--leaf-mirror);
+    }
+    .flip-card.flipped .flip-kicker {
+      color: var(--gold-foil);
+    }
+    .flip-card.flipped .flip-hint {
+      color: var(--surface-container);
+      border-color: var(--gold-foil);
+    }
+    .flip-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flip-hint {
+      align-self: flex-start;
+      font-size: var(--label-size);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-full);
+      padding: 2px 10px;
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Word-by-Word Interactive Tokens */
+    .wbw-token-row {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row-reverse;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .wbw-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+    .wbw-btn.selected {
+      background-color: var(--primary);
+      color: var(--gold-foil);
+    }
+
+    /* Interactive Checklist & Tasbeeh Counter */
+    .habit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .habit-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .tasbeeh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tasbeeh-box {
+      border: var(--hairline-teal);
+      border-radius: var(--leaf-mirror);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Self-Audit Form */
+    .audit-label {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .audit-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: var(--space-md);
+      border: 1px solid var(--primary);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .btn-action {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--gold-foil);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-action-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-action:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Horizontal 5-Question Quiz */
+    .quiz-shell {
+      border: var(--hairline-plum);
+      border-radius: var(--leaf-radius);
+      background-color: var(--surface-container);
+      padding: var(--space-xl);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-opt-btn {
+      min-height: 88px;
+      padding: var(--space-md);
+      border: 1px solid var(--primary);
+      border-radius: var(--leaf-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.opt-partial {
+      background-color: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .quiz-feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .quiz-fb-box {
+      padding: var(--space-md);
+      border-radius: var(--leaf-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .quiz-fb-box.fb-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+    .quiz-fb-box.fb-partial {
+      border-color: var(--gold-foil);
+      background-color: var(--warning-bg);
+    }
+
+    /* Section Completion Toggle */
+    .sec-complete-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .sec-complete-btn.done {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--gold-foil);
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      margin: var(--space-sm) 0;
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-band, .leaf-card, .leaf-card-plum, .leaf-card-ivory, .quiz-shell {
+        padding: var(--space-md);
+      }
+      .split-grid,
+      .quiz-options-row,
+      .quiz-feedback-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HERO HEADER -->
+    <header class="hero-band" id="top">
+      <div class="hero-top-meta">
+        <span class="hero-kicker">ജാമിഅ ആമിന പ്രിൻസിപ്പൽ | ഹാർട്ട് മോഡ്യൂൾ (ہارٹ موڈیول) — ലക്ചർ 11</span>
+        <span class="hero-badge">മുഅല്ലിമ ഉമ്മേ സിഷാൻ • പ്രഭാഷണ ആസ്പദം: മുഅല്ലിമ സുബൈദ ബാജി</span>
+      </div>
+
+      <!-- Subtle Flat Vector Geometric Border Motif -->
+      <svg aria-hidden="true" width="100%" height="18" viewBox="0 0 800 18" preserveAspectRatio="none" style="color: var(--gold-foil); display:block; margin-bottom: var(--space-md);">
+        <line x1="0" y1="9" x2="365" y2="9" stroke="currentColor" stroke-width="1"/>
+        <polygon points="380,2 387,9 380,16 373,9" fill="none" stroke="currentColor" stroke-width="1"/>
+        <polygon points="400,1 408,9 400,17 392,9" fill="currentColor"/>
+        <polygon points="420,2 427,9 420,16 413,9" fill="none" stroke="currentColor" stroke-width="1"/>
+        <line x1="435" y1="9" x2="800" y2="9" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <h1 class="hero-title">
+        ഹാർട്ട് മോഡ്യൂൾ: <span class="gold-accent">സൂറത്ത് ഖാഫ് (سورة ق)</span> — അന്ത്യപ്രഭാഷണവും ഹൃദയ വിചാരണയും
+      </h1>
+      <p class="hero-lede">
+        അറിവിൽ നിന്ന് ആചരണത്തിലേക്ക് (Ma'loomaat to Ma'moolaat): സൂറത്ത് ഖാഫിന്റെ സമാപന ആയത്തുകളുടെ (40–45) തഫ്സീർ, മക്കയും മദീനയും തമ്മിലുള്ള നിഫാഖ് വ്യത്യാസം, സബ്ർ-തസ്ബീഹ് ചികിത്സ, ഇസ്റാഅ്-മിഅ്റാജ് താരതമ്യം, അന്ത്യനാളിലെ വിചാരണാ രംഗങ്ങൾ, ജീവിതകാല ആത്മപരിശോധന, തൗബ-ഇ നസൂഹ് ചോദ്യോത്തരങ്ങൾ എന്നിവ ഉൾക്കൊള്ളുന്ന സമ്പൂർണ്ണ പഠനപീഠം.
+      </p>
+
+      <div class="hero-meta-grid">
+        <div class="hero-stat">
+          <span class="hero-stat-label">പ്രധാന ഭാഗം</span>
+          <span class="hero-stat-val">സൂറത്ത് ഖാഫ് (45 ആയത്തുകൾ) — സമാപനം</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">കേന്ദ്ര പ്രമേയം</span>
+          <span class="hero-stat-val">തസല്ലി, സബ്ർ, ഖുറൂജ്, തൗബ-ഇ നസൂഹ്</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">പരീക്ഷാ തയ്യാറെടുപ്പ്</span>
+          <span class="hero-stat-val">10 ദിവസത്തെ ആവർത്തനം (2 മണിക്കൂർ പരീക്ഷ)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROGRESS TRACKER & QUICK NAV -->
+    <section class="tracker-bar" aria-label="പഠന പുരോഗതിയും നാവിഗേഷനും">
+      <div class="tracker-head">
+        <div>
+          <strong style="color: var(--primary);">പഠന പുരോഗതി ട്രാക്കർ (Study Mastery Progress)</strong>
+          <div style="font-size: 0.88rem; color: var(--muted-ink);">
+            പൂർത്തിയാക്കിയ അധ്യായങ്ങൾ: <strong id="completed-count-label">0 / 8</strong> (<span id="completed-pct-label">0%</span>)
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <label for="reading-goal-slider" style="font-size:0.85rem; font-weight:600; color:var(--secondary);">
+            10-ദിവസ ആവർത്തന ലക്ഷ്യം (<span id="revision-day-val">ദിവസം 1</span>/10):
+          </label>
+          <input type="range" id="reading-goal-slider" class="range-slider" min="1" max="10" value="1" oninput="updateRevisionDay(this.value)" style="width:180px;">
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progressbar">
+        <div class="progress-fill" id="mastery-progress-fill"></div>
+      </div>
+
+      <nav class="nav-strip" aria-label="വിഭാഗങ്ങളിലേക്കുള്ള ദ്രുത ലിങ്കുകൾ">
+        <a class="pill-btn" href="#sec-context">I–II. പശ്ചാത്തലവും നിഫാഖും</a>
+        <a class="pill-btn" href="#sec-sabr-miraj">III–IV. സബ്റും മിഅ്റാജും</a>
+        <a class="pill-btn" href="#sec-resurrection">V–VI. ഖുറൂജും ദഅ്‌വത്തും</a>
+        <a class="pill-btn" href="#sec-heart-practice">VII. ഹൃദയ വിചാരണ &amp; ദിനചര്യ</a>
+        <a class="pill-btn" href="#sec-qa">VIII. ചോദ്യോത്തരങ്ങൾ &amp; പരീക്ഷ</a>
+        <a class="pill-btn pill-btn-teal" href="#sec-ayah-pure">1. ശുദ്ധ ആയത്ത് ശേഖരം</a>
+        <a class="pill-btn pill-btn-teal" href="#sec-ayah-grammar">2. വ്യാകരണ വിശകലനം</a>
+        <a class="pill-btn pill-btn-teal" href="#sec-hadith">3. ഹദീസ് ശേഖരം</a>
+        <a class="pill-btn pill-btn-teal" href="#sec-stories">4. ചരിത്ര സംഭവങ്ങൾ</a>
+        <a class="pill-btn" href="#sec-quiz">മൂല്യനിർണ്ണയ ക്വിസ് (5 MCQ)</a>
+      </nav>
+    </section>
+
+    <!-- SECTION 1: PARTS I & II -->
+    <section class="section-block" id="sec-context">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ഭാഗം I &amp; II • അവതരണ പശ്ചാത്തലവും നിഫാഖിന്റെ സാമൂഹിക നിയമവും</span>
+          <h2 class="section-title">സൂറത്ത് ഖാഫിന്റെ സമാപന സാന്ത്വനവും മക്ക-മദീന ജനസംഖ്യാ വേർതിരിവും</h2>
+          <p class="section-sub">പാരായണം ചെയ്ത സമാപന ആയത്തുകളുടെ സംഗ്രഹവും എന്തുകൊണ്ട് മക്കയിൽ മുനാഫിഖുകൾ ഇല്ലായിരുന്നുവെന്നും മദീനയിൽ പ്രത്യക്ഷപ്പെട്ടുവെന്നുമുള്ള ചരിത്ര വിശകലനം.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec1" onclick="toggleSectionComplete('sec1', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <!-- Interactive Element 1: Capsule Pill Tabs -->
+      <div class="pill-row" role="tablist" aria-label="ഭാഗം I-II വിഷയ ടാബുകൾ">
+        <button type="button" class="pill-btn active" role="tab" aria-selected="true" onclick="switchTabGroup('sec1-tabs', 'sec1-p1', this)">1. സമാപന ആയത്തുകളുടെ പശ്ചാത്തലം</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" onclick="switchTabGroup('sec1-tabs', 'sec1-p2', this)">2. മക്ക vs മദീന ജനവിഭാഗം (നിഫാഖ്)</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" onclick="switchTabGroup('sec1-tabs', 'sec1-p3', this)">3. അബ്ദുല്ലാഹിബ്നു ഉബയ്യിന്റെ കിരീടം</button>
+      </div>
+
+      <div id="sec1-tabs">
+        <!-- Tab 1 -->
+        <div id="sec1-p1" class="tab-panel active">
+          <div class="split-grid">
+            <div class="leaf-card">
+              <h3 style="margin-top:0; color:var(--primary);">പാരായണവും മുൻ ആയത്തുകളുടെ സംഗ്രഹവും</h3>
+              <p>പ്രഭാഷണം ആരംഭിച്ചത് സൂറത്ത് ഖാഫിലെ സമാപന ആയത്തുകളുടെ പാരായണത്തോടെയാണ്:</p>
+              <div class="arabic-block" lang="ar" dir="rtl">
+                وَمِنَ اللَّيْلِ فَسَبِّحْهُ وَأَدْبَارَ السُّجُودِ ۝ وَاسْتَمِعْ يَوْمَ يُنَادِ الْمُنَادِ مِن مَّكَانٍ قَرِيبٍ ۝ يَوْمَ يَسْمَعُونَ الصَّيْحَةَ بِالْحَقِّ ذَٰلِكَ يَوْمُ الْخُرُوجِ ۝ إِنَّا نَحْنُ نُحْيِي وَنُمِيتُ وَإِلَيْنَا الْمَصِيرُ ۝ يَوْمَ تَشَقَّقُ الْأَرْضُ عَنْهُمْ سِرَاعًا ذَٰلِكَ حَشْرٌ عَلَيْنَا يَسِيرٌ ۝ نَّحْنُ أَعْلَمُ بِمَا يَقُولُونَ وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ ۝
+              </div>
+              <ul class="clean-list">
+                <li><strong>മുൻ ആയത്തുകളുടെ സംഗ്രഹം:</strong> ഖിയാമത്ത് നാളിന്റെ പ്രമാണങ്ങൾ സ്ഥാപിച്ചു, നിഷേധികൾക്ക് മറുപടി നൽകി, അന്ത്യനാളിലെ വിവിധ അവസ്ഥകളും കുറ്റവാളികളുടെ (മുജ്‌രിമീൻ) പര്യവസാനവും വിവരിച്ചു.</li>
+                <li><strong>ചരിത്രപരമായ താക്കീത്:</strong> അനുസരണക്കേട് കാണിച്ച എട്ട് പുരാതന സമൂഹങ്ങളുടെ നാശം ഉദാഹരിച്ചു.</li>
+                <li><strong>സൃഷ്ടിപ്പും മഹത്വവും:</strong> ആകാശഭൂമികളുടെ സൃഷ്ടിപ്പിലൂടെ അല്ലാഹുവിന്റെ സമ്പൂർണ്ണ ശക്തിയും (<span class="arabic-inline" lang="ar">قدرة كاملة</span>) അവന്റെ പരാശ്രയമുക്തിയും (<span class="arabic-inline" lang="ar">بے نیازی</span>) വ്യക്തമാക്കി.</li>
+              </ul>
+            </div>
+            <div class="leaf-card-plum">
+              <h3 style="margin-top:0; color:var(--primary);">സമാപന പ്രമേയം: തസല്ലി (ആശ്വാസം)</h3>
+              <p>സൂറത്തിന്റെ അവസാനത്തിൽ അല്ലാഹു നബി(ﷺ)ക്കും അവിടുത്തെ അനുയായികൾക്കും ആത്മീയ സാന്ത്വനം (<span class="arabic-inline" lang="ar">تسلی</span>) നൽകുന്നു:</p>
+              <div class="nested-callout">
+                <ul class="clean-list">
+                  <li><strong>ബഹുദൈവവിശ്വാസികളുടെ പീഡനം:</strong> കാഫിറുകളും മുശ്‌രിക്കുകളും സത്യവിശ്വാസികൾക്കെതിരെ പലതരം ആരോപണങ്ങൾ ഉന്നയിക്കുകയും, അപമാനകരമായ വാക്കുകൾ ഉപയോഗിക്കുകയും, മാനസികവും ശാരീരികവുമായ ഉപദ്രവങ്ങൾ ഏൽപ്പിക്കുകയും ചെയ്തിരുന്നു.</li>
+                  <li><strong>അവതരണ കാലഘട്ടം:</strong> മക്കാ ജീവിതത്തിൽ പ്രവാചകത്വത്തിന്റെ അഞ്ചോ ഏഴോ വർഷങ്ങൾ പിന്നിട്ട ഘട്ടത്തിലാണ് സൂറത്ത് ഖാഫ് അവതരിച്ചത്. കഠിനമായ അതിക്രമങ്ങൾ നേരിട്ടിരുന്ന വിശ്വാസികളുടെ ഹൃദയം തളർന്നുപോകുന്നത് സ്വാഭാവികമായിരുന്നെങ്കിലും അല്ലാഹു ക്ഷമ കൈക്കൊള്ളാൻ ഉപദേശിച്ചു.</li>
+                  <li><strong>മദീനയിലെ അധിക സമ്മർദ്ദം:</strong> പിന്നീട് മദീനയിൽ യഹൂദർ, ക്രൈസ്തവർ, മുനാഫിഖുകൾ എന്നിവരുടെ ഗൂഢാലോചനകളും ഉച്ചസ്ഥായിയിലായിരുന്നു.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div id="sec1-p2" class="tab-panel">
+          <div class="leaf-card-ivory">
+            <h3 style="margin-top:0; color:var(--primary);">ചരിത്രപരമായ അടിസ്ഥാന ചോദ്യം: എന്തുകൊണ്ട് മക്കയിൽ നിഫാഖ് ഇല്ലായിരുന്നു?</h3>
+            <p>മുഅല്ലിമ സുബൈദ ബാജി ഒരു സീറത്ത് പ്രഭാഷണത്തിൽ കേട്ട സുപ്രധാന ചോദ്യം ഉന്നയിക്കുന്നു: <strong>നബി(ﷺ)യും മുസ്‌ലിംകളും മക്കയിൽ 13 വർഷം താമസിച്ചപ്പോൾ അവിടെ മുനാഫിഖുകൾ ഇല്ലായിരുന്നു; എന്നാൽ മദീനയിൽ എത്തിയ ഉടൻ നിഫാഖ് ഉടലെടുത്തു. എന്തുകൊണ്ട്?</strong></p>
+
+            <!-- Interactive Element 2: Side-by-side comparison table -->
+            <div class="data-table-wrap" style="margin-top: var(--space-md);">
+              <table>
+                <thead>
+                  <tr>
+                    <th>മാനദണ്ഡം</th>
+                    <th>മക്ക (13 വർഷം)</th>
+                    <th>മദീന മുനവ്വറ (ഹിജ്റയ്ക്ക് ശേഷം)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ജനവിഭാഗങ്ങളുടെ ഘടന</strong></td>
+                    <td>
+                      <ol class="clean-list">
+                        <li>ഉറച്ച സത്യവിശ്വാസികൾ (പക്കേ മുസൽമാൻ)</li>
+                        <li>തുറന്ന സത്യനിഷേധികൾ (പക്കേ കാഫിർ / മുശ്‌രിക്കുകൾ)</li>
+                      </ol>
+                    </td>
+                    <td>
+                      <ol class="clean-list">
+                        <li>ഉറച്ച സത്യവിശ്വാസികൾ — മുഹാജിറുകളും അൻസാറുകളും</li>
+                        <li>വേദക്കാർ (<span class="arabic-inline" lang="ar">أهل الكتاب</span>) — യഹൂദരും ക്രൈസ്തവരും</li>
+                        <li>മുശ്‌രിക്കുകൾ — ഔസ്, ഖസ്‌റജ് ഗോത്രങ്ങളിലെ ബഹുദൈവവിശ്വാസികൾ</li>
+                        <li>കപടവിശ്വാസികൾ (<span class="arabic-inline" lang="ar">منافقين</span>)</li>
+                      </ol>
+                      <span class="teal-tag" style="margin-top:6px;">അഹ്‌ലുൽ കിതാബും മുശ്‌രിക്കുകളും ഒന്നായി കണ്ടാൽ 3 വിഭാഗങ്ങൾ: വിശ്വാസികൾ, കാഫിറുകൾ, മുനാഫിഖുകൾ</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>രാഷ്ട്രീയ-സാമൂഹിക അവസ്ഥ</strong></td>
+                    <td>മുസ്‌ലിംകൾ മർദ്ദിതരും ന്യൂനപക്ഷവുമായിരുന്നു. ഇസ്‌ലാം നടിച്ച് ഭൗതിക ലാഭമോ പദവിയോ നേടാൻ സാധ്യമല്ലായിരുന്നു.</td>
+                    <td>അൻസാറുകളുടെ ക്ഷണപ്രകാരം നബി(ﷺ) മദീനയുടെ മത-രാഷ്ട്രീയ പരമോന്നത നേതാവായി ഇസ്‌ലാമിക രാഷ്ട്രത്തിന് അടിത്തറ പാകി.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>നിഫാഖിന്റെ നിയമം (Rule of Nifaq)</strong></td>
+                    <td>അധികാരമില്ലാതിരുന്നതിനാൽ നിഫാഖ് ഉണ്ടായിരുന്നില്ല.</td>
+                    <td><strong>മുസ്‌ലിംകൾക്ക് അധികാരവും മേൽക്കോയ്മയും (<span class="arabic-inline" lang="ar">غلبہ</span>) ലഭിക്കുന്നിടത്ത് മാത്രമേ നിഫാഖ് ഉടലെടുക്കുകയുള്ളൂ.</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div id="sec1-p3" class="tab-panel">
+          <div class="leaf-card-plum">
+            <h3 style="margin-top:0; color:var(--primary);">അബ്ദുല്ലാഹിബ്നു ഉബയ്യിന്റെ നഷ്ടപ്പെട്ട കിരീടവും നിഫാഖിന്റെ വേരുകളും</h3>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="nested-callout">
+                <span class="ref-tag">ഘട്ടം 1: ആഭ്യന്തര കലഹവും തിരഞ്ഞെടുപ്പും</span>
+                <p>നബി(ﷺ) മദീനയിൽ എത്തുന്നതിന് ഏതാനും ദിവസങ്ങൾക്ക് മുൻപ്, പരസ്പരം പോരടിച്ച് മടുത്ത മദീനയിലെ ഔസ്-ഖസ്‌റജ് ഗോത്രക്കാർ മികച്ച വാഗ്മിയും (<span class="arabic-inline" lang="ar">خطیب</span>) വിവേകിയുമായി കരുതപ്പെട്ടിരുന്ന <strong>അബ്ദുല്ലാഹിബ്നു ഉബയ്യിനെ</strong> മദീനയുടെ രാജാവായി (ബാദ്ഷാഹ്/സർദാർ) ഏകകണ്ഠമായി നിശ്ചയിച്ചു.</p>
+              </div>
+              <div class="nested-callout">
+                <span class="ref-tag">ഘട്ടം 2: ഒരുങ്ങിയ കിരീടവും പ്രവാചകന്റെ ആഗമനവും</span>
+                <p>അയാളുടെ കിരീടധാരണ ചടങ്ങുകൾ നടക്കാനിരിക്കുകയും രാജകിരീടം നിർമ്മിക്കപ്പെടുകയും ചെയ്തുവരികയായിരുന്നു. അപ്പോഴാണ് മുഹമ്മദ് നബി(ﷺ) മദീനയിൽ ആഗതനായത്. ജനങ്ങൾ ഇസ്‌ലാം സ്വീകരിച്ചതോടെ അയാളുടെ കിരീടവും അധികാരവും അപ്രത്യക്ഷമായി.</p>
+              </div>
+              <div class="nested-callout">
+                <span class="ref-tag">ഘട്ടം 3: ഹൃദയത്തിലെ മുള്ളും കപടവിശ്വാസവും</span>
+                <p>ഈ നഷ്ടം അയാളുടെ ഹൃദയത്തിൽ കടുത്ത അസൂയയും പകയും (<span class="arabic-inline" lang="ar">چبھن / خنس</span>) സൃഷ്ടിച്ചു. പുറമേ വിശ്വാസം നടിച്ച് ഉള്ളിൽ വിദ്വേഷം സൂക്ഷിച്ച് അയാൾ <strong>റഈസുൽ മുനാഫിഖീൻ</strong> ആയി ഇസ്‌ലാമിനെതിരെ നിഫാഖ് പ്രചരിപ്പിച്ചു.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- SECTION 2: PARTS III & IV -->
+    <section class="section-block" id="sec-sabr-miraj">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ഭാഗം III &amp; IV • ദൈവിക ഔഷധവും അത്യത്ഭുത ആകാശാരോഹണവും</span>
+          <h2 class="section-title">സബ്ർ, തസ്ബീഹ്, ഇസ്റാഅ്-മിഅ്റാജ് യാത്രയും 50 നമസ്കാരങ്ങളുടെ പ്രതിഫലവും</h2>
+          <p class="section-sub">പരിഹാസങ്ങൾക്കുള്ള അല്ലാഹുവിന്റെ മരുന്ന് (സബ്റും ഫജ്ർ-അസർ തസ്ബീഹും), നാസയുടെ ചന്ദ്രദൗത്യവും മിഅ്റാജും തമ്മിലുള്ള താരതമ്യം, മൂസാ(അ)യുടെ ഉപദേശവും.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec2" onclick="toggleSectionComplete('sec2', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Part III Sabr & Tasbeeh -->
+        <div class="leaf-card">
+          <h3 style="margin-top:0; color:var(--primary);">ഭാഗം III: പീഡനങ്ങൾക്കുള്ള ദൈവിക ഔഷധം (نسخہ الہٰی)</h3>
+          <p><strong>മനുഷ്യന്റെ പ്രതികരണവും പ്രവാചകനുള്ള കൽപ്പനയും:</strong> ഇന്ന് നമുക്ക് പ്രയാസങ്ങളോ വഴക്കുകളോ ഉണ്ടാകുമ്പോൾ ആരെങ്കിലും "ക്ഷമിക്കൂ" എന്ന് പറഞ്ഞാൽ നാം അസ്വസ്ഥരാകുന്നു: "എന്തിന് ഞങ്ങൾ മാത്രം സഹിക്കണം? എന്തിന് ഞങ്ങൾ മാത്രം മാപ്പുനൽകുകയും വിട്ടുവീഴ്ച ചെയ്യുകയും വേണം?" എന്നാൽ അല്ലാഹു തന്റെ പ്രിയപ്പെട്ട ദൂതനോട്(ﷺ) കൽപ്പിച്ചു:</p>
+          <div class="arabic-block" lang="ar" dir="rtl">فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ</div>
+          <p>തൗഹീദ്, രിസാലത്ത്, മരണാനന്തര ഉയിർത്തെഴുന്നേൽപ്പ് എന്നിവയെ നിഷേധിക്കുകയും പരിഹസിക്കുകയും ചെയ്തതിനോട് മനംമടുക്കാതെ ക്ഷമിക്കുവാനുള്ള കൽപ്പന. പ്രയാസങ്ങൾ നീങ്ങുകയും വിജയം ലഭിക്കുകയും ചെയ്യുമെന്ന ദൈവിക വാഗ്ദാനമാണിത്.</p>
+
+          <div class="nested-callout">
+            <strong style="color:var(--secondary);">ഇബ്രാഹീമീ ദീനിലെ ക്ഷമയും കണക്കില്ലാത്ത പ്രതിഫലവും:</strong>
+            <p style="margin:6px 0;">തൗഹീദ്, ദിക്ർ, ശുക്ർ, നമസ്കാരം എന്നിവയോടൊപ്പം ഇബ്രാഹീമീ മില്ലത്തിന്റെയും ഇസ്‌ലാമിന്റെയും അടിസ്ഥാന സ്തംഭമാണ് സബ്ർ.</p>
+            <div class="arabic-block" lang="ar" dir="rtl">إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ</div>
+            <p style="margin:0;">10 ഇരട്ടിയോ 100 ഇരട്ടിയോ 700 ഇരട്ടിയോ അല്ല; യാതൊരു കണക്കും പരിധിയുമില്ലാതെയാണ് ക്ഷമാശീലർക്ക് പ്രതിഫലം നൽകപ്പെടുക.</p>
+          </div>
+
+          <div class="nested-callout">
+            <strong style="color:var(--primary);">രണ്ട് പ്രധാന നമസ്കാരങ്ങളും (ഫജ്ർ &amp; അസർ) തഹജ്ജുദും:</strong>
+            <ul class="clean-list">
+              <li><span class="arabic-inline" lang="ar">وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ</span> — സൂര്യോദയത്തിന് മുൻപ് (<strong>ഫജ്ർ</strong>), അസ്തമയത്തിന് മുൻപ് (<strong>അസർ</strong>). തുടക്കത്തിൽ ഈ രണ്ട് നമസ്കാരങ്ങളാണ് ഉണ്ടായിരുന്നത്; മിഅ്റാജിൽ അഞ്ചായി.</li>
+              <li><span class="arabic-inline" lang="ar">وَمِنَ اللَّيْلِ فَسَبِّحْهُ وَأَدْبَارَ السُّجُودِ</span> — രാത്രിയിലെ <strong>തഹജ്ജുദ്</strong> നമസ്കാരവും, സുജൂദുകൾക്ക് ശേഷമുള്ള തസ്ബീഹുകളും (സുന്നത്ത്/നവാഫിൽ നമസ്കാരങ്ങളോ ഫർളിന് ശേഷമുള്ള <span class="arabic-inline" lang="ar">سبحان الله، الحمد لله، الله أكبر</span> എന്നീ ദിക്റുകളോ ആകാം).</li>
+              <li><strong>പ്രയാസങ്ങൾക്കുള്ള പ്രാർത്ഥന:</strong> സബ്റിനും തസ്ബീഹിനുമൊപ്പം പ്രഭാഷണത്തിൽ ഓർമ്മിപ്പിച്ച ദുആ: <span class="arabic-inline" lang="ar">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مَصَائِبَ الدُّنْيَا</span> (ദുൻയാവിലെ പ്രയാസങ്ങൾ ലഘൂകരിച്ചു തരുന്ന ദൃഢവിശ്വാസം നൽകേണമേ).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Element 1 (Mi'raj Stage Stepper & Prayer Multiplier) -->
+        <div class="leaf-card-plum">
+          <h3 style="margin-top:0; color:var(--primary);">ഭാഗം IV: മിഅ്റാജ് പ്രയാണവും നമസ്കാര ഇളവ് സ്റ്റെപ്പറും</h3>
+          <p style="font-size:0.93rem;">മിഅ്റാജിന്റെ ആറ് ഘട്ടങ്ങളിലൂടെയും 50 നമസ്കാരങ്ങൾ അഞ്ചായി കുറഞ്ഞതിന്റെ ദൈവിക യുക്തിയിലൂടെയും സഞ്ചരിക്കാൻ ഘട്ടങ്ങൾ തിരഞ്ഞെടുക്കുക:</p>
+
+          <div class="pill-row" style="margin-bottom: var(--space-md);" id="miraj-step-pills">
+            <button type="button" class="pill-btn active" onclick="selectMirajStep(0, this)">1. നാസ vs ബുറാഖ്</button>
+            <button type="button" class="pill-btn" onclick="selectMirajStep(1, this)">2. അഖ്സ &amp; 7 ആകാശങ്ങൾ</button>
+            <button type="button" class="pill-btn" onclick="selectMirajStep(2, this)">3. സിദ്റത്തുൽ മുൻതഹാ</button>
+            <button type="button" class="pill-btn" onclick="selectMirajStep(3, this)">4. മൂസാ(അ)യുടെ ഉപദേശം</button>
+            <button type="button" class="pill-btn" onclick="selectMirajStep(4, this)">5. 5 = 50 കാരുണ്യം</button>
+          </div>
+
+          <div class="nested-callout" id="miraj-step-display" style="min-height: 210px;">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="nested-callout" style="background-color: var(--surface-container);">
+            <label for="prayer-reduction-slider" style="display:block; font-weight:700; color:var(--primary); margin-bottom:6px;">
+              നമസ്കാര ഇളവ് ഘട്ടം കാണുക (50-ൽ നിന്ന് 5-ലേക്ക്): <span id="prayer-slider-count">50 വഖ്ത്</span>
+            </label>
+            <input type="range" id="prayer-reduction-slider" class="range-slider" min="0" max="9" value="0" oninput="updatePrayerReduction(this.value)">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:var(--secondary); font-weight:600; margin-top:4px;">
+              <span id="prayer-stage-desc">ആരംഭ നിർദ്ദേശം: 50 നമസ്കാരങ്ങൾ</span>
+              <span id="prayer-reward-desc">അന്തിമ പ്രതിഫലം: 50 നമസ്കാരങ്ങൾ</span>
+            </div>
+          </div>
+
+          <div class="nested-callout">
+            <strong style="color:var(--primary);">നമസ്കാരത്തോടുള്ള മനോഭാവവും ദീദാറെ ഇലാഹിയും:</strong>
+            <p style="margin:6px 0 0 0; font-size:0.93rem;">ഫജ്ർ, അസർ നമസ്കാരങ്ങൾ മുറപ്രകാരം നിർവ്വഹിക്കുന്നവർക്ക് <strong>ദീദാറെ ഇലാഹി (അല്ലാഹുവിനെ ദർശിക്കൽ)</strong> ലഭിക്കുമെന്ന വലിയ പ്രതീക്ഷയുണ്ട്. നാം നിത്യവും ചൊല്ലുന്ന <span class="arabic-inline" lang="ar">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي</span> എന്ന പ്രാർത്ഥന വെറുതെ ഉരുവിടാതെ, നമ്മെയും സന്താനങ്ങളെയും നമസ്കാരം നിലനിർത്തുന്നവരാക്കണമേ എന്ന വലിയ ആവശ്യബോധത്തോടെ ചോദിക്കണമെന്ന് പ്രഭാഷണം ഉണർത്തുന്നു.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Element 2: Flipcards -->
+      <div style="margin-top: var(--space-md);">
+        <h3 style="color:var(--primary); margin-bottom: var(--space-sm);">താരതമ്യ ഫ്ലിപ്പ്-കാർഡുകൾ (വിശദാംശങ്ങൾ കാണാൻ കാർഡിൽ ക്ലിക്ക് ചെയ്യുക)</h3>
+        <div class="card-grid">
+          <div class="flip-card" role="button" tabindex="0" onclick="toggleFlip(this)" onkeydown="handleFlipKey(event, this)">
+            <div>
+              <span class="flip-kicker">സാങ്കേതികവിദ്യ vs പ്രവാചക പ്രയാണം</span>
+              <h4 style="margin:6px 0; font-size:1.1rem;">"We were in hell!" — ആധുനിക റോക്കറ്റും മിഅ്റാജും</h4>
+            </div>
+            <div class="flip-front-text">ചന്ദ്രദൗത്യത്തിന്റെ തിരിച്ചുവരവിൽ സംഭവിച്ചത് എന്താണ്?</div>
+            <div class="flip-back-text" style="display:none;">എയറോനോട്ടിക്കൽ എഞ്ചിനീയറിംഗ്, പ്രത്യേക വസ്ത്രങ്ങൾ, ഭക്ഷണ ക്രമീകരണം എന്നിവയെല്ലാമുണ്ടായിട്ടും മനുഷ്യന്റെ എത്തിച്ചേരൽ ഏറ്റവും അടുത്തുള്ള ചന്ദ്രൻ വരെ മാത്രമാണ്. തിരിച്ചുവരവിൽ താപവും വേഗതയും ഗുരുത്വാകർഷണവും കാരണം പേടകം കരിഞ്ഞപ്പോൾ ഒരു വനിതാ യാത്രിക പറഞ്ഞു: "We were in hell!" എന്നാൽ 1400 വർഷം മുൻപ് പ്രത്യേക വസ്ത്രങ്ങളില്ലാതെ, ഉണർച്ചയിൽ ശരീരത്തോടെ ബുറാഖിൽ 7 ആകാശങ്ങളും കടന്ന് നബി(ﷺ) സിദ്റത്തുൽ മുൻതഹായിലെത്തി.</div>
+            <span class="flip-hint">തിരിക്കുക / വിശദീകരണം കാണുക</span>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="toggleFlip(this)" onkeydown="handleFlipKey(event, this)">
+            <div>
+              <span class="flip-kicker">സിദ്റത്തുൽ മുൻതഹായും ജിബ്‌രീൽ(അ)യുടെ പരിധിയും</span>
+              <h4 style="margin:6px 0; font-size:1.1rem;">വാക്കുകൾക്കതീതമായ സ്ഥാനം</h4>
+            </div>
+            <div class="flip-front-text">സിദ്റത്തുൽ മുൻതഹായിൽ എത്തിയപ്പോൾ എന്ത് സംഭവിച്ചു?</div>
+            <div class="flip-back-text" style="display:none;">മക്കയിൽ നിന്ന് മസ്ജിദുൽ അഖ്സ, ഏഴ് ആകാശങ്ങൾ, സ്വർഗ്ഗം, നരകം എന്നിവയുടെ ദർശനത്തിന് ശേഷം സിദ്റത്തുൽ മുൻതഹായിലെത്തി — അതിനെ വാക്കുകൾ കൊണ്ട് വിവരിക്കാനാവില്ല. ഒരു ഘട്ടമെത്തിയപ്പോൾ ജിബ്‌രീൽ(അ)യുടെ മുന്നോട്ടുള്ള യാത്രയും അവസാനിച്ചു: "യാ റസൂലല്ലാഹ്, ഇനി മുന്നോട്ടുള്ള യാത്ര അങ്ങയുടെ മാത്രം ഭാഗ്യമാണ്." മറ്റൊരു മലക്കിനും ലഭിക്കാത്ത സാന്നിധ്യവും അല്ലാഹുവിന്റെ ഹജാബുകൾ നീക്കപ്പെടലും അവിടെ നടന്നു.</div>
+            <span class="flip-hint">തിരിക്കുക / വിശദീകരണം കാണുക</span>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="toggleFlip(this)" onkeydown="handleFlipKey(event, this)">
+            <div>
+              <span class="flip-kicker">പ്രവാചക സാഹോദര്യവും ഉമ്മത്തിനോടുള്ള കാരുണ്യവും</span>
+              <h4 style="margin:6px 0; font-size:1.1rem;">മൂസാ(അ)യുടെ സ്നേഹോപദേശവും ലജ്ജയും</h4>
+            </div>
+            <div class="flip-front-text">5 നമസ്കാരങ്ങൾക്ക് ശേഷം നബി(ﷺ) എന്തുകൊണ്ട് വീണ്ടും പോയില്ല?</div>
+            <div class="flip-back-text" style="display:none;">അഞ്ചഞ്ചായി കുറച്ച് അഞ്ചിൽ എത്തിയപ്പോഴും മൂസാ(അ) സ്നേഹത്തോടെ പറഞ്ഞു: "യാ റസൂലല്ലാഹ്, ഇതും അങ്ങയുടെ ഉമ്മത്തിന് നിർവ്വഹിക്കാനാവില്ല." എന്നാൽ നബി(ﷺ) പറഞ്ഞു: "എനിക്ക് എന്റെ റബ്ബിനോട് ലജ്ജ തോന്നുന്നു" (ഇനിയും പോയാൽ ഈ ആരാധനാ സമ്മാനം പൂർണ്ണമായി റദ്ദാക്കപ്പെട്ടാലോ എന്ന്). അപ്പോൾ അല്ലാഹു പ്രഖ്യാപിച്ചു: നമ്മുടെ അടുക്കൽ തീരുമാനം മാറില്ല; ഈ അഞ്ച് നിർവ്വഹിക്കുന്നവർക്ക് 50-ന്റെ പ്രതിഫലമുണ്ട്!</div>
+            <span class="flip-hint">തിരിക്കുക / വിശദീകരണം കാണുക</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- SECTION 3: PARTS V & VI -->
+    <section class="section-block" id="sec-resurrection">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ഭാഗം V &amp; VI • അന്ത്യകാഹളം, ഖുറൂജ്, പ്രവാചക ദൗത്യത്തിന്റെ പരിധി</span>
+          <h2 class="section-title">ഉയിർത്തെഴുന്നേൽപ്പിന്റെ ഘട്ടങ്ങളും ദഅ്‌വത്തിന്റെ പ്രവാചക രീതിയും</h2>
+          <p class="section-sub">രണ്ട് കാഹളമൂത്തുകൾ, ഖബറുകളിൽ നിന്ന് അമ്പുകൾ പോലെയുള്ള പുറപ്പാട്, ആദ്യ വസ്ത്രധാരണം, നിർബന്ധിതത്വമില്ലാത്ത പ്രബോധന ദൗത്യം.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec3" onclick="toggleSectionComplete('sec3', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <!-- Interactive Element 1: 5-Stage Resurrection Stepper -->
+      <div class="leaf-card-ivory">
+        <h3 style="margin-top:0; color:var(--primary);">ഭാഗം V: അന്ത്യനാൾ വിചാരണയുടെ 5 ക്രമാനുഗത ഘട്ടങ്ങൾ</h3>
+        <div class="pill-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="pill-btn pill-btn-teal active" onclick="selectResStage(0, this)">1. നഫ്ഖ-ഇ ഊലാ (ആദ്യ കാഹളം)</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="selectResStage(1, this)">2. നഫ്ഖ-ഇ സാനിയ (വിളി)</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="selectResStage(2, this)">3. ഖുറൂജും ഹശ്റും</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="selectResStage(3, this)">4. ആദ്യ എഴുന്നേൽപ്പും വസ്ത്രവും</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="selectResStage(4, this)">5. അർശിന്റെ തണലും മിമ്പറുകളും</button>
+        </div>
+        <div id="res-stage-panel" class="nested-callout">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Element 2: Part VI Boundary of Da'wah Accordions -->
+      <div class="leaf-card-plum">
+        <h3 style="margin-top:0; color:var(--primary);">ഭാഗം VI: പ്രവാചക ദൗത്യത്തിന്റെ പരിധിയും ദഅ്‌വത്തിന്റെ യഥാർത്ഥ മാർഗ്ഗവും</h3>
+        <p><span class="arabic-inline" lang="ar">نَّحْنُ أَعْلَمُ بِمَا يَقُولُونَ وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ</span> — വിശ്വാസത്തിൽ സ്വേച്ഛാധിപത്യമില്ല; എത്തിച്ചുകൊടുക്കലും ഖുർആനിലൂടെ ഉദ്ബോധനം നൽകലുമാണ് പ്രബോധകന്റെ ബാധ്യത.</p>
+
+        <div style="display:flex; flex-direction:column; gap: var(--space-sm); margin-top: var(--space-md);">
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="true" onclick="toggleAcc(this)">
+              <span>1. വിശ്വാസത്തിൽ നിർബന്ധമില്ല — 'ജബ്ബാർ' അഥവാ ദാരോഗ അല്ല</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body open">
+              <p>അവിശ്വാസികളുടെയും മുശ്‌രിക്കുകളുടെയും വാക്കുകളും പ്രവൃത്തികളും ഉള്ളിലെ ഉദ്ദേശ്യങ്ങളും അല്ലാഹു നന്നായി അറിയുന്നു. അവർ വിശ്വസിക്കണമെന്ന് നബി(ﷺ)ക്ക് എപ്പോഴും ആഗ്രഹമുണ്ടായിരുന്നു. എന്നാൽ അല്ലാഹു വ്യക്തമാക്കുന്നു: <strong>നബി(ﷺ) ആളുകളെ നിർബന്ധിച്ച് സത്യവിശ്വാസം സ്വീകരിപ്പിക്കുന്ന ഒരു സ്വേച്ഛാധിപതിയോ (ജബ്ബാർ) പോലീസുകാരനോ (ദാരോഗ) അല്ല.</strong></p>
+              <div class="arabic-block" lang="ar" dir="rtl">فَإِنَّمَا عَلَيْكَ الْبَلَاغُ وَعَلَيْنَا الْحِسَابُ</div>
+              <p>അന്തിമ വിചാരണ അല്ലാഹുവിന്റെ പക്കലാണ്; പ്രവാചകനോട് "ഇവർ എന്തുകൊണ്ട് വിശ്വസിച്ചില്ല?" എന്നല്ല, അവിശ്വാസികളോടാണ് "നിങ്ങൾ എന്തുകൊണ്ട് വിശ്വാസം സ്വീകരിച്ചില്ല?" എന്ന് ചോദിക്കപ്പെടുക.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>2. സൂറത്ത് യൂനുസിലെ ഖുർആനിക തെളിവ്</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <div class="arabic-block" lang="ar" dir="rtl">أَفَأَنتَ تُكْرِهُ النَّاسَ حَتَّىٰ يَكُونُوا مُؤْمِنِينَ</div>
+              <p>ജനങ്ങൾ വിശ്വാസികളാകുന്നതുവരെ നിങ്ങൾ അവരെ നിർബന്ധിക്കുമോ? ഇല്ല, സത്യമതത്തിന്റെ യാഥാർത്ഥ്യം മനസ്സിലായാൽ സ്വന്തം ഇഷ്ടപ്രകാരം ഇസ്‌ലാം സ്വീകരിക്കുക എന്നതാണ് രീതി. ഗുണവും ദോഷവും സ്വയം തിരഞ്ഞെടുക്കുന്നവരാണവർ.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>3. ആർക്കാണ് ഖുർആൻ ഉദ്ബോധനം പ്രയോജനപ്പെടുക?</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <div class="arabic-block" lang="ar" dir="rtl">فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ</div>
+              <p>അവിശ്വാസത്തെയും ശിർക്കിനെയും അല്ലാഹു പൊറുക്കില്ലെന്ന താക്കീതിനെ ഭയപ്പെടുന്നവർക്ക് (<strong>ഖൗഫെ ഖുദാ</strong> ഉള്ളവർക്ക്) മാത്രമേ ഖുർആനിലൂടെയുള്ള ഉപദേശം ഹൃദയത്തിൽ തട്ടുകയുള്ളൂ. പ്രവാചകന്റെ പ്രബോധന ദൗത്യം പിന്തുടരുന്ന ഏതൊരു ഉപദേശകന്റെയും (<span class="arabic-inline" lang="ar">واعظ و مبلغ</span>) കടമ ഖുർആനിലൂടെ ഉണർത്തുക എന്നത് മാത്രമാണ്; സ്വീകരിക്കലും നിരാകരിക്കലും ശ്രോതാക്കളുടെ ഉത്തരവാദിത്തമാണ്.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- SECTION 4: PART VII HEART MODULE PRACTICAL SYNTHESIS -->
+    <section class="section-block" id="sec-heart-practice">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ഭാഗം VII • അറിവിൽ നിന്ന് ആചരണത്തിലേക്ക് (معلومات سے معمولات)</span>
+          <h2 class="section-title">ഹാർട്ട് മോഡ്യൂൾ പ്രായോഗിക സംഗ്രഹം: ജീവിതകാല ആത്മവിചാരണയും 5 ദിനചര്യകളും</h2>
+          <p class="section-sub">സൂറത്ത് ഖാഫ് ഒരു ചാപ്റ്റർ മാത്രമല്ല, സമ്പൂർണ്ണ ലൈഫ്‌സ്റ്റൈൽ റീസെറ്റാണ് — ആത്മപരിശോധനാ ചോദ്യം, 3 അടിസ്ഥാന തത്ത്വങ്ങൾ, 5 പ്രായോഗിക ദിനചര്യകൾ.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec4" onclick="toggleSectionComplete('sec4', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Lifetime Audit Question & Interactive Self-Audit Pad -->
+        <div class="leaf-card">
+          <h3 style="margin-top:0; color:var(--primary);">1. ആജീവനാന്ത റിയാലിറ്റി ചെക്കും ആത്മപരിശോധനാ ബോർഡും</h3>
+          <p><strong>സൂറത്ത് ഖാഫ് (45 ആയത്തുകൾ) ഒരു അലാം ക്ലോക്കാണ്:</strong> നബി(ﷺ) പെരുന്നാളുകളിലും ജുമുഅ ഖുത്ബകളിലും ഇത് പതിവായി പാരായണം ചെയ്തിരുന്നു. 'ഖാഫ്' (ق) എന്നത് <strong>ഖിയാമത്ത് (قیامت)</strong>, <strong>ഖൽബ് (قلب)</strong>, <strong>ഗുനാഹ്/പാപബോധം</strong> എന്നിവയുടെ ഓർമ്മപ്പെടുത്തലാണ്. ആദ്യ അക്ഷരം 'ق' കൊണ്ട് തന്നെ അല്ലാഹു ഗൗരവമായി ശ്രദ്ധ ക്ഷണിക്കുന്നു (<span class="arabic-inline" lang="ar">ق ۚ وَالْقُرْآنِ الْمَجِيدِ</span>).</p>
+
+          <div class="nested-callout" style="border-left: 4px solid var(--primary);">
+            <strong style="color:var(--primary);">ആത്മപരിശോധനാ ചോദ്യം:</strong>
+            <p style="margin:6px 0 0 0;"><em>"ജനനം മുതൽ ഇന്നുവരെ തയ്യാറാക്കപ്പെട്ട നിങ്ങളുടെ കർമ്മപുസ്തകം (<span class="arabic-inline" lang="ar">نامۂ اعمال</span>) ഇന്ന് ഉറക്കെ വായിക്കപ്പെടുകയോ, ഖിയാമത്ത് നാളിൽ ആദിമുതലന്തം വരെയുള്ള സൃഷ്ടികളുടെയും അല്ലാഹുവിന്റെയും മുന്നിൽ തുറക്കപ്പെടുകയോ ചെയ്താൽ... നിങ്ങൾ ആഴത്തിൽ ലജ്ജിക്കുകയും, ആ പേജ് മായ്ച്ചുകളയാനോ കീറിയെറിയാനോ ആഗ്രഹിക്കുകയും ചെയ്യുന്ന ആ ഒരു ദിവസം, ഒരു പേജ്, ഒരു വാക്ക്, അല്ലെങ്കിൽ ഒരു പ്രവൃത്തി ഏതാണ്?"</em></p>
+          </div>
+
+          <div class="nested-callout">
+            <strong style="color:var(--secondary);">പ്രായോഗിക 4-ഘട്ട ടാസ്ക് (പേനയും പേപ്പറും തൗബയും):</strong>
+            <ol class="clean-list">
+              <li>പൂർണ്ണ ഏകാന്തതയിൽ പേപ്പറും പെൻസിലുമായി ഇരിക്കുക; ഇന്നത്തെ തീയതിയും കുറിച്ചുവെക്കുക.</li>
+              <li>തുറക്കപ്പെടാൻ ആഗ്രഹിക്കാത്ത ആ വാക്കുകളോ പ്രവൃത്തികളോ ദിവസങ്ങളോ എഴുതുക.</li>
+              <li>ഓരോന്നിനും വേണ്ടി ഹൃദയം നൊന്ത് കണ്ണീരോടെ പശ്ചാത്തപിക്കുക (<strong>തൗബ-ഇ നസൂഹ്</strong>).</li>
+              <li>അല്ലാഹുവിന്റെ കാരുണ്യത്താൽ അത് എന്റെ കർമ്മപുസ്തകത്തിൽ നിന്ന് മായ്ക്കപ്പെട്ടു എന്ന ഉറപ്പോടെ അത് മായ്ക്കുക / കീറിക്കളയുക.</li>
+            </ol>
+            <p style="margin:8px 0 0 0; font-size:0.92rem; color:var(--secondary);"><strong>ദൈവിക വാഗ്ദാനം:</strong> ആത്മാർത്ഥമായ തൗബ-ഇ നസൂഹ് ചെയ്താൽ, അല്ലാഹു നമ്മുടെ മേലുള്ള സാക്ഷികളായ മലക്കുകളെ അത് മറപ്പിക്കും, നാമ-ഇ അഅ്മാലിൽ നിന്ന് മായ്ക്കും, നാം പാപം ചെയ്ത ഭൂമിയിലെ ആ സ്ഥലത്തുനിന്ന് പോലും സാക്ഷ്യം നീക്കം ചെയ്യും!</p>
+          </div>
+
+          <!-- Interactive Element 1: Private Taubah Reflection & Erasure Pad -->
+          <div class="nested-callout" style="background-color: var(--surface-container-high);">
+            <label for="audit-note-input" class="audit-label">സ്വകാര്യ ആത്മവിചാരണാ കുറിപ്പ് (ഈ സെഷനിൽ മാത്രം — തൗബയോടെ മായ്ച്ചുകളയാൻ):</label>
+            <textarea id="audit-note-input" class="audit-textarea" placeholder="ഏകാന്തതയിൽ തിരുത്താൻ ആഗ്രഹിക്കുന്ന ഒരു കാര്യം, വാക്ക്, അല്ലെങ്കിൽ ശീലം ഇവിടെ മനസ്സിൽ കണ്ട് കുറിക്കുക..."></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <button type="button" class="btn-action" onclick="eraseAuditWithTaubah()">അസ്തഗ്ഫിറുല്ലാഹ് — തൗബയോടെ മായ്ച്ചുകളയുക</button>
+              <span id="audit-status-msg" style="font-size:0.88rem; font-weight:600; color:var(--secondary); align-self:center;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Core Principles + 5 Daily Habits + Tasbeeh Counter -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div class="leaf-card-plum">
+            <h3 style="margin-top:0; color:var(--primary);">2. നിത്യജീവിതത്തിലെ 3 അടിസ്ഥാന തത്ത്വങ്ങളും ഖുർആനിക ഉൾക്കാഴ്ചകളും</h3>
+            <ul class="clean-list">
+              <li><strong>ദൈവിക സാമീപ്യം (ആയത്ത് 16):</strong> അല്ലാഹു നമ്മുടെ കണ്ഠനാഡിയേക്കാൾ (<span class="arabic-inline" lang="ar">حبل الوريد</span>) അടുത്താണ്. നാം പ്രയാസത്തിലോ ദുഃഖത്തിലോ ആയിരിക്കുമ്പോൾ ആരും കാണുന്നില്ലെന്ന് കരുതേണ്ടതില്ല; അല്ലാഹു നമ്മുടെ ഓരോ ശ്രമവും വേദനയും കാണുന്നു.</li>
+              <li><strong>നിരന്തര ആത്മവിചാരണ (<span class="arabic-inline" lang="ar">محاسبہ</span>):</strong> <span class="arabic-inline" lang="ar">مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</span> — ഖിയാമത്ത് നാളിൽ വായിക്കപ്പെടാൻ ആഗ്രഹിക്കാത്ത വാചകങ്ങൾ പറയാതിരിക്കാൻ ശ്രദ്ധിക്കുക.</li>
+              <li><strong>സബ്റും തസ്ബീഹും (ആയത്ത് 39–40):</strong> വാക്കുകളാൽ വേദനിപ്പിക്കപ്പെടുമ്പോൾ ക്ഷമിക്കുക, പ്രാർത്ഥനയിലും തസ്ബീഹിലും അഭയം തേടുക.</li>
+              <li><strong>കൂടുതൽ ഉൾക്കാഴ്ചകൾ:</strong> അല്ലാഹുവിലേക്ക് വീണ്ടും വീണ്ടും മടങ്ങുന്ന <strong>മുനീബ് / അവ്വാബ്</strong> ആയ ഹൃദയത്തിന് സ്വർഗ്ഗമുണ്ട്; നരകത്തോട് ചോദിക്കപ്പെടും (<span class="arabic-inline" lang="ar">هَلِ امْتَلَأْتِ وَتَقُولُ هَلْ مِن مَّزِيدٍ</span>); അന്ന് കണ്ണുകൾ തുറക്കപ്പെടും (<span class="arabic-inline" lang="ar">فَكَشَفْنَا عَنكَ غِطَاءَكَ فَبَصَرُكَ الْيَوْمَ حَدِيدٌ</span>) — അതിനാൽ ഇന്ന് തന്നെ കണ്ണ് തുറക്കുക; മനസ്സ് ഭാരപ്പെടുമ്പോൾ ഖുത്ബയിലെന്നപോലെ മരണത്തെയും ആഖിറത്തിനെയും ഓർക്കുക.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Element 2: 5 Daily Habits Checklist & Live Tasbeeh Counter -->
+          <div class="leaf-card-ivory">
+            <h3 style="margin-top:0; color:var(--primary);">3. അഞ്ച് പ്രായോഗിക ദിനചര്യകൾ (Daily Lifestyle Reset)</h3>
+            <p style="font-size:0.9rem; color:var(--muted-ink);">നിങ്ങളുടെ ദിനചര്യയിൽ ഉൾപ്പെടുത്താൻ താഴെ കൊടുത്തവ ചെക്ക് ചെയ്യുക (<span id="habits-done-count">0 / 5</span>):</p>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <label class="habit-row">
+                <input type="checkbox" id="hab-1" onchange="toggleHabit('hab-1', this.checked)">
+                <div>
+                  <strong>1. നമസ്കാരാനന്തര തസ്ബീഹ്:</strong> അഞ്ച് ഫർള് നമസ്കാരങ്ങൾക്ക് ശേഷവും 33× <span class="arabic-inline" lang="ar">سُبْحَانَ اللَّهِ</span>, 33× <span class="arabic-inline" lang="ar">الْحَمْدُ لِلَّهِ</span>, 33× <span class="arabic-inline" lang="ar">اللَّهُ أَكْبَرُ</span>, 1× നാലാം കലിമ.
+                </div>
+              </label>
+              <label class="habit-row">
+                <input type="checkbox" id="hab-2" onchange="toggleHabit('hab-2', this.checked)">
+                <div>
+                  <strong>2. "പെഹ്ലേ തോലോ, ഫിർ ബോലോ" (ഏഞ്ചൽ ഓഡിറ്റ്):</strong> സംസാരിക്കും മുൻപ് തൂക്കിനോക്കുക — വലതു തോളിന്മേലുള്ള മലക്കാണോ അതോ ഇടതു തോളിന്മേലുള്ള മലക്കാണോ (<span class="arabic-inline" lang="ar">عتید</span>) ഇത് രേഖപ്പെടുത്തുക?
+                </div>
+              </label>
+              <label class="habit-row">
+                <input type="checkbox" id="hab-3" onchange="toggleHabit('hab-3', this.checked)">
+                <div>
+                  <strong>3. സ്വർഗ്ഗത്തെ സങ്കൽപ്പിക്കൽ (<span class="arabic-inline" lang="ar">لِلْمُتَّقِينَ غَيْرَ بَعِيدٍ</span>):</strong> സ്വർഗ്ഗം അടുപ്പിക്കപ്പെടും; ദിവസവും <span class="arabic-inline" lang="ar">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ</span> ചൊല്ലുക.
+                </div>
+              </label>
+              <label class="habit-row">
+                <input type="checkbox" id="hab-4" onchange="toggleHabit('hab-4', this.checked)">
+                <div>
+                  <strong>4. വുഖൂഫെ ഖൽബി (<span class="arabic-inline" lang="ar">دل بہ یار، دست بہ کار</span>):</strong> കൈകൾ ലൗകിക ജോലികൾ ചെയ്യുമ്പോഴും ഹൃദയം സദാ അല്ലാഹുവിന്റെ സ്മരണയിൽ (<span class="arabic-inline" lang="ar">كَانَ يَذْكُرُ اللَّهَ عَلَىٰ كُلِّ أَحْيَانِهِ</span>).
+                </div>
+              </label>
+              <label class="habit-row">
+                <input type="checkbox" id="hab-5" onchange="toggleHabit('hab-5', this.checked)">
+                <div>
+                  <strong>5. ബേദാർ, ഹോഷിയാർ, ഖബർദാർ:</strong> സദാ ജാഗ്രതയോടെ ജീവിക്കുക — "അല്ലാഹ് മഈ, അല്ലാഹ് നാസിരീ, അല്ലാഹ് ശാഹിദീ" (അല്ലാഹു എന്റെ കൂടെയുണ്ട്, എന്നെ കാണുന്നുണ്ട്, എനിക്ക് സാക്ഷിയാണ്).
+                </div>
+              </label>
+            </div>
+
+            <div class="nested-callout">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <strong style="color:var(--secondary);">ഡിജിറ്റൽ ഫാത്തിമ തസ്ബീഹ് കൗണ്ടർ</strong>
+                <button type="button" class="btn-action-secondary" style="min-height:36px; padding:4px 12px; font-size:0.8rem;" onclick="resetTasbeeh()">കൗണ്ടർ റീസെറ്റ്</button>
+              </div>
+              <div class="tasbeeh-grid">
+                <div class="tasbeeh-box">
+                  <span class="arabic-inline" lang="ar">سُبْحَانَ اللَّهِ</span>
+                  <strong id="t-subhan" style="font-size:1.4rem; color:var(--primary);">0 / 33</strong>
+                  <button type="button" class="pill-btn" onclick="incTasbeeh('subhan', 33)">+1 ചൊല്ലുക</button>
+                </div>
+                <div class="tasbeeh-box">
+                  <span class="arabic-inline" lang="ar">الْحَمْدُ لِلَّهِ</span>
+                  <strong id="t-hamd" style="font-size:1.4rem; color:var(--primary);">0 / 33</strong>
+                  <button type="button" class="pill-btn" onclick="incTasbeeh('hamd', 33)">+1 ചൊല്ലുക</button>
+                </div>
+                <div class="tasbeeh-box">
+                  <span class="arabic-inline" lang="ar">اللَّهُ أَكْبَرُ</span>
+                  <strong id="t-akbar" style="font-size:1.4rem; color:var(--primary);">0 / 33</strong>
+                  <button type="button" class="pill-btn" onclick="incTasbeeh('akbar', 33)">+1 ചൊല്ലുക</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- SECTION 5: PART VIII STUDENT Q&A & COURSE LOGISTICS -->
+    <section class="section-block" id="sec-qa">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ഭാഗം VIII • വിദ്യാർത്ഥികളുടെ ചോദ്യോത്തരങ്ങളും കോഴ്സ് ക്രമീകരണങ്ങളും</span>
+          <h2 class="section-title">തൗബ-ഇ നസൂഹ്, മലക്കുകൾ, ഓൺലൈൻ അദബ്, സൂറത്ത് ഖാഫ് പരീക്ഷാ വിവരങ്ങൾ</h2>
+          <p class="section-sub">ക്ലാസിന്റെ അവസാനം വിദ്യാർത്ഥികൾ ഉന്നയിച്ച സംശയങ്ങൾക്കുള്ള മറുപടികളും വരാനിരിക്കുന്ന ഓൺലൈൻ പരീക്ഷയുടെ സമയക്രമവും.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec5" onclick="toggleSectionComplete('sec5', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="split-grid">
+        <!-- Interactive Element 1: Q&A Accordions -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="true" onclick="toggleAcc(this)">
+              <span>1. എന്താണ് തൗബ-ഇ നസൂഹ് (توبة نصوح)? അതിന്റെ 4 നിബന്ധനകൾ എന്തെല്ലാം?</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body open">
+              <p><strong>അർത്ഥം:</strong> 'തൗബ' എന്നാൽ മടങ്ങുക എന്നാണ്. 'നസൂഹ്' (<span class="arabic-inline" lang="ar">نصوح</span>) എന്ന വാക്ക് 'നസീഹ്' എന്നതിൽ നിന്നാണ് വരുന്നത് — കലർപ്പില്ലാത്ത ശുദ്ധമായ തേൻ (<span class="arabic-inline" lang="ar">خالص شہد</span>) എന്നാണ് അർത്ഥം. യാതൊരു കലർപ്പുമില്ലാത്ത ശുദ്ധമായ പശ്ചാത്താപം.</p>
+              <ol class="clean-list">
+                <li>കഴിഞ്ഞ പാപത്തിൽ അഗാധമായ ഖേദവും ദുഃഖവും.</li>
+                <li>പാപം ഉടനടി ഉപേക്ഷിക്കൽ.</li>
+                <li>ഇനി ഒരിക്കലും ആ പാപത്തിലേക്ക് മടങ്ങില്ലെന്ന ഉറച്ച ദൃഢനിശ്ചയം (<span class="arabic-inline" lang="ar">عزم</span>).</li>
+                <li>പാപചിന്തകൾ വീണ്ടും മനസ്സിൽ വരുമ്പോൾ അതിനെ ചെറുക്കുകയും പ്രവൃത്തിയിൽ കൊണ്ടുവരാതിരിക്കുകയും ചെയ്യൽ.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>2. പശ്ചാത്തപിച്ച പാപങ്ങളുടെ ഓർമ്മ വീണ്ടും മനസ്സിൽ വരുമ്പോൾ എന്ത് ചെയ്യണം? വീണ്ടും വീണ്ടും പാപം സംഭവിച്ചാലോ?</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <p>ഒരിക്കൽ ആത്മാർത്ഥമായി ഇസ്തിഗ്ഫാർ ചെയ്ത പാപത്തിന്റെ ഓർമ്മ വീണ്ടും മനസ്സിൽ വന്നാൽ ലളിതമായി <span class="arabic-inline" lang="ar">أَسْتَغْفِرُ اللَّهَ</span> ചൊല്ലി മാപ്പുതേടുക; അപ്പോൾ നഫ്സ് നിങ്ങളെ പഴയ പാപം ഓർമ്മിപ്പിച്ച് സൽകർമ്മങ്ങളിൽ നിന്ന് പിന്തിരിപ്പിക്കുന്നത് നിർത്തും.</p>
+              <p><strong>നിരാശ (<span class="arabic-inline" lang="ar">مایوسی</span>) പാടില്ല:</strong> ഓരോ തവണ പാപം സംഭവിച്ചാലും ഓരോ തവണയും തൗബ ചെയ്യുക; മരണസമയം രണ്ട് അവസ്ഥകളിൽ ഒന്നിലായിരിക്കാൻ പ്രാർത്ഥിക്കുക — <strong>തൗബയുടെ അവസ്ഥയിൽ, അല്ലെങ്കിൽ തഖ്‌വയുടെ അവസ്ഥയിൽ</strong> (മൂന്നാമതൊരു അവസ്ഥയിൽ മരണം വരാതിരിക്കട്ടെ).</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>3. ഓൺലൈൻ സൂം ക്ലാസുകളിൽ പങ്കെടുക്കുന്നത് വിജ്ഞാന സദസ്സുകളിൽ (مجالسِ علم) ഉൾപ്പെടുമോ?</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <p>തീർച്ചയായും ഉൾപ്പെടും! വുളൂ എടുത്ത്, അദബോടെ ഇരുന്ന്, പഠിച്ച കാര്യങ്ങൾ കുറിച്ചെടുത്ത്, പ്രാവർത്തികമാക്കാനുള്ള നിയ്യത്തോടെ സൂം ക്ലാസിൽ പങ്കെടുക്കുമ്പോൾ അല്ലാഹു അനുഗ്രഹവും പ്രതിഫലവും നൽകും. ഇതിനുദാഹരണമായി, തടവറയിൽ കിടന്ന ഒരു പണ്ഡിതൻ വുളൂവിനും മറ്റും പരിമിത സൗകര്യങ്ങൾ മാത്രമുണ്ടായിരുന്നിട്ടും ബാരക്കിന്റെ വാതിൽക്കൽ പോയി ളുഹർ നമസ്കരിച്ച് "അല്ലാഹുവേ, എന്റെ കഴിവിൽ പെട്ടത് ഞാൻ ചെയ്തു, സ്വീകരിക്കേണമേ" എന്ന് പ്രാർത്ഥിച്ച സംഭവം മുഅല്ലിമ ഉദ്ധരിച്ചു.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>4. ഖിയാമത്തിലെ അർശിന്റെ തണലും 7 വിഭാഗങ്ങളും &amp; നൂറിന്റെ മിമ്പറുകളും</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <p>ഖബറിൽ നിന്ന് എഴുന്നേൽക്കുമ്പോൾ എല്ലാവരും ഒരുമിച്ചുകൂടുമെങ്കിലും അർശിന്റെ തണലിൽ സ്ഥാനം ലഭിക്കുന്ന 7 വിഭാഗം ആളുകൾക്ക് ആ കഠിനമായ ചൂടും പ്രയാസവും അനുഭവപ്പെടില്ല; അവർ തണലിലായിരിക്കും. മറ്റു ചില സത്യവിശ്വാസികൾ പ്രകാശത്തിന്റെ മിമ്പറുകളിൽ (<span class="arabic-inline" lang="ar">منابر من نور</span>) ഇരുത്തപ്പെടും; അല്ലാഹുവിന്റെ ആദരവ് കണ്ട് ജനങ്ങൾ അവരെ പ്രവാചകന്മാരെന്നോ രക്തസാക്ഷികളെന്നോ കരുതും.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAcc(this)">
+              <span>5. രണ്ട് മലക്കുകൾ (سائق و شهید vs رقیب و عتید), ദറൂദ് ശരീഫ്, ജബലു ഖാഫ് എന്നിവ</span>
+              <span>+ / −</span>
+            </button>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>രണ്ട് മലക്കുകൾ:</strong> വലതും ഇടതും ഇരിക്കുന്ന <span class="arabic-inline" lang="ar">رقيب و عتيد</span> നമ്മുടെ നന്മയും തിന്മയും രേഖപ്പെടുത്തുന്നു; അന്ത്യനാളിൽ <span class="arabic-inline" lang="ar">سائق و شهيد</span> എന്ന നിലയിൽ ഒരാൾ ആനയിക്കുകയും മറ്റൊരാൾ സാക്ഷ്യം വഹിക്കുകയും ചെയ്യും.</li>
+                <li><strong>ദറൂദ് ശരീഫ്:</strong> ദറൂദ് ശരീഫ് പാപങ്ങൾ മായ്ക്കുമെന്നത് ചെറിയ പാപങ്ങളെ (<span class="arabic-inline" lang="ar">صغیرہ</span>) കുറിച്ചാണ്; വൻപാപങ്ങൾ (<span class="arabic-inline" lang="ar">کبیرہ</span>) തൗബയിലൂടെ മാത്രമേ പൊറുക്കപ്പെടുകയുള്ളൂ.</li>
+                <li><strong>ജബലു ഖാഫ് (<span class="arabic-inline" lang="ar">جبل ق</span>):</strong> സൂറത്തിന്റെ തുടക്കത്തിൽ പരാമർശിക്കപ്പെട്ട ജബലു ഖാഫ് (ഭൂമിയുടെ ഒരു കോണിലുണ്ടെന്നോ കഥകളിൽ പറയുന്നതോ ആയ പർവ്വതം) എന്നത് കേവലം ഒരു ഖൗൽ (അഭിപ്രായം/റിപ്പോർട്ട്) മാത്രമാണ്.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Element 2: Course Exam Logistics & Schedule -->
+        <div class="leaf-card">
+          <h3 style="margin-top:0; color:var(--primary);">സൂറത്ത് ഖാഫ് പരീക്ഷാ ക്രമീകരണങ്ങൾ (Course Logistics)</h3>
+          <ul class="clean-list">
+            <li><strong>തഫ്സീർ പൂർത്തീകരണം:</strong> സൂറത്ത് ഖാഫിന്റെ തഫ്സീർ ഔദ്യോഗികമായി പൂർത്തിയായി.</li>
+            <li><strong>ആവർത്തന സമയം:</strong> വിദ്യാർത്ഥികൾക്ക് തയ്യാറെടുപ്പിനായി <strong>10 ദിവസത്തെ</strong> സമയം അനുവദിച്ചു (പ്രഭാഷണ ദിനമായ 18-ാം തീയതി മുതൽ 28-ാം തീയതി വരെ).</li>
+            <li><strong>മറ്റു ക്ലാസ് ക്രമീകരണം:</strong> ജുമുഅ ദിനത്തിൽ മഫറ ബാജിയുടെ സീറത്ത് ക്ലാസും, ശനിയാഴ്ച ഇറം ബാജിയുടെ ഹിഫ്സ് ക്ലാസും, തിങ്കളാഴ്ച ക്ലാസും നടക്കുന്നതിനാൽ മറ്റൊരു ദിവസം അല്ലെങ്കിൽ ജുമുഅ ദിനത്തിൽ പേപ്പർ അയക്കും.</li>
+            <li><strong>പരീക്ഷാ സമയപരിധി:</strong> പകൽ മുഴുവൻ പേപ്പർ ലഭ്യമാകുമെങ്കിലും, എഴുതിത്തുടങ്ങിയാൽ <strong>2 മണിക്കൂർ</strong> സമയപരിധിക്കുള്ളിൽ പൂർത്തിയാക്കി സമർപ്പിക്കണം (നേരത്തെ ഹുറൂഫുകളെക്കുറിച്ച് നൽകിയ പാറ്റേൺ പോലെ വിജ്ഞാനപ്രദമായ ചോദ്യങ്ങളാകും).</li>
+          </ul>
+          <div class="nested-callout">
+            <strong style="color:var(--secondary);">സമാപന പ്രാർത്ഥനകൾ (المختتم):</strong>
+            <div class="arabic-block" lang="ar" dir="rtl" style="font-size:1.25rem;">
+              سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+            </div>
+            <div class="arabic-block" lang="ar" dir="rtl" style="font-size:1.25rem;">
+              سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- DEDICATED SECTION 1: QURANI AYAH WITHOUT CLARIFICATION -->
+    <section class="section-block" id="sec-ayah-pure">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">പ്രത്യേക വിഭാഗം 1 • ശുദ്ധ ഖുർആൻ മൂലം (വിശദീകരണങ്ങളില്ലാതെ)</span>
+          <h2 class="section-title">വിശദീകരണമില്ലാത്ത ഖുർആൻ ആയത്തുകൾ (Qurani Ayah Without Clarification)</h2>
+          <p class="section-sub">ലക്ചർ 11-ൽ പരാമർശിച്ച എല്ലാ ഖുർആൻ ആയത്തുകളും യാതൊരു തഫ്സീറും വ്യാഖ്യാനവുമില്ലാതെ മൂല അറബി ലിപിയിൽ മാത്രം പാരായണത്തിനും മനഃപാഠത്തിനുമായി.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec6" onclick="toggleSectionComplete('sec6', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="leaf-card-ivory">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div class="pill-row" id="pure-ayah-filters">
+            <button type="button" class="pill-btn active" onclick="filterPureAyat('all', this)">എല്ലാം (11)</button>
+            <button type="button" class="pill-btn" onclick="filterPureAyat('sabr', this)">സബ്റും തസ്ബീഹും</button>
+            <button type="button" class="pill-btn" onclick="filterPureAyat('qiyamah', this)">ഖിയാമത്തും ഖുറൂജും</button>
+            <button type="button" class="pill-btn" onclick="filterPureAyat('dawah', this)">ദഅ്‌വത്തും ആത്മവിചാരണയും</button>
+          </div>
+          <span class="teal-tag" id="pure-memorized-status">അവലോകനം ചെയ്തത്: 0 / 11</span>
+        </div>
+
+        <div class="card-grid" id="pure-ayah-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- DEDICATED SECTION 2: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+    <section class="section-block" id="sec-ayah-grammar">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">പ്രത്യേക വിഭാഗം 2 • പദാനുപദ ഘടന, സർഫ്, നഹ്‌വ്, ബലാഗത്ത്</span>
+          <h2 class="section-title">ഖുർആൻ ആയത്തുകൾ: അർത്ഥവും വ്യാകരണ വിശകലനവും</h2>
+          <p class="section-sub">സൂറത്ത് ഖാഫ് സമാപന ആയത്തുകളുടെയും (50:39–45) പിന്തുണ ആയത്തുകളുടെയും പദാനുപദ അർത്ഥം, പദോത്പത്തി (സർഫ്), വാക്യഘടന (നഹ്‌വ്), അലങ്കാരശാസ്ത്രം (ബലാഗത്ത്).</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec7" onclick="toggleSectionComplete('sec7', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="leaf-card">
+        <div class="pill-row" id="grammar-ayah-selector" style="margin-bottom: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="grammar-detail-view" class="nested-callout">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- DEDICATED SECTION 3: HADITH WITH MEANING -->
+    <section class="section-block" id="sec-hadith">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">പ്രത്യേക വിഭാഗം 3 • പ്രവാചക വചനങ്ങളും പ്രാർത്ഥനകളും</span>
+          <h2 class="section-title">ഹദീസുകളും അർത്ഥങ്ങളും (Hadith with Meaning)</h2>
+          <p class="section-sub">ലക്ചർ 11-ൽ പരാമർശിച്ച പ്രവാചക ഹദീസുകൾ, നബിചര്യകൾ, പഠിപ്പിച്ച ദിക്ർ-ദുആകൾ എന്നിവയുടെ അറബി മൂലവും മലയാളം വിവർത്തനവും.</p>
+        </div>
+        <button type="button" class="sec-complete-btn" data-sec="sec8" onclick="toggleSectionComplete('sec8', this)">പൂർത്തിയായി അടയാളപ്പെടുത്തുക</button>
+      </div>
+
+      <div class="leaf-card-plum">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div class="pill-row" id="hadith-filters">
+            <button type="button" class="pill-btn active" onclick="filterHadith('all', this)">എല്ലാം (7)</button>
+            <button type="button" class="pill-btn" onclick="filterHadith('hashr', this)">ഹശ്റും ഖിയാമത്തും</button>
+            <button type="button" class="pill-btn" onclick="filterHadith('salah', this)">നമസ്കാരവും മിഅ്റാജും</button>
+            <button type="button" class="pill-btn" onclick="filterHadith('adhkar', this)">ദിക്റുകളും പ്രാർത്ഥനകളും</button>
+          </div>
+          <button type="button" class="btn-action-secondary" onclick="toggleAllHadithMeanings()">എല്ലാ അർത്ഥങ്ങളും കാണിക്കുക / മറയ്ക്കുക</button>
+        </div>
+
+        <div class="card-grid" id="hadith-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- DEDICATED SECTION 4: STORIES & HISTORICAL ANECDOTES -->
+    <section class="section-block" id="sec-stories">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">പ്രത്യേക വിഭാഗം 4 • ചരിത്ര വിവരണങ്ങളും പ്രബോധന ഉദാഹരണങ്ങളും</span>
+          <h2 class="section-title">ചരിത്ര സംഭവങ്ങളും ഉദാഹരണ കഥകളും (Stories &amp; Historical Anecdotes)</h2>
+          <p class="section-sub">സീറത്തിൽ നിന്നും ചരിത്രത്തിൽ നിന്നും സമകാലിക ശാസ്ത്രരംഗത്തു നിന്നും പ്രഭാഷണത്തിൽ ഉദ്ധരിച്ച 6 പ്രധാന സംഭവങ്ങൾ.</p>
+        </div>
+      </div>
+
+      <div class="leaf-card-ivory">
+        <div class="pill-row" id="story-filters" style="margin-bottom: var(--space-md);">
+          <button type="button" class="pill-btn pill-btn-teal active" onclick="filterStories('all', this)">എല്ലാം (6)</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="filterStories('seerah', this)">സീറത്തും ചരിത്രവും</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="filterStories('cosmic', this)">മിഅ്റാജും പ്രപഞ്ചവും</button>
+          <button type="button" class="pill-btn pill-btn-teal" onclick="filterStories('moral', this)">ജീവിത പാഠങ്ങൾ</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);" id="stories-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="geo-divider" aria-hidden="true">
+      <div class="geo-divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      <div class="geo-divider-line"></div>
+    </div>
+
+    <!-- END SECTION: HORIZONTAL 5-QUESTION MCQ QUIZ -->
+    <section class="section-block" id="sec-quiz">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">അന്തിമ മൂല്യനിർണ്ണയം • സൂറത്ത് ഖാഫ് ലക്ചർ 11</span>
+          <h2 class="section-title">5 ചോദ്യങ്ങളുള്ള തിരശ്ചീന (Horizontal) MCQ ക്വിസ്</h2>
+          <p class="section-sub">ഓരോ ചോദ്യത്തിനും 3 ഓപ്ഷനുകൾ വീതമുണ്ട് (1 പൂർണ്ണ ശരിയുത്തരവും 2 ഭാഗിക ശരിയായ ഡിസ്ട്രാക്ടറുകളും). ഉത്തരം തിരഞ്ഞെടുക്കുമ്പോൾ ഓരോ ഓപ്ഷനുമുള്ള പ്രത്യേക വിശദീകരണം ദൃശ്യമാകും.</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-topbar">
+          <div>
+            <span class="plum-tag" id="quiz-progress-label">ചോദ്യം 1 / 5</span>
+            <span class="teal-tag" id="quiz-score-label" style="margin-left:6px;">തത്സമയ സ്കോർ: 0 / 5</span>
+          </div>
+          <div style="flex:1; max-width:260px;">
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-bar-fill" style="width:20%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-stage">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCE ATTRIBUTION -->
+    <footer class="leaf-card-ivory" style="margin-top: var(--space-lg); border-color: var(--gold-foil);">
+      <p style="margin:0; font-size:0.9rem; color:var(--muted-ink);">
+        <strong>ഉറവിടം:</strong> ഹാർട്ട് മോഡ്യൂൾ (ہارٹ موڈیول) — ലക്ചർ 11: സൂറത്ത് ഖാഫ് (سورة ق) സമാപന ക്ലാസ് കുറിപ്പുകളും പ്രഭാഷണ രേഖകളും (മുഅല്ലിമ സുബൈദ ബാജി; ജാമിഅ ആമിന പ്രിൻസിപ്പൽ മുഅല്ലിമ ഉമ്മേ സിഷാൻ അവതരണ സമാഹാരം).
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========= DATA ARRAYS (Backtick template literals for defensive safety) ========= */
+
+    const mirajStages = [
+      {
+        title: `1. ആധുനിക റോക്കറ്റ് പരിമിതി vs ബുറാഖിലെ പ്രയാണം`,
+        body: `ഇന്ന് എയറോനോട്ടിക്കൽ എഞ്ചിനീയറിംഗും റോക്കറ്റുകളും പ്രത്യേക വസ്ത്രങ്ങളും ഭക്ഷണ ക്രമീകരണങ്ങളുമുണ്ടായിട്ടും നാസയുടെ മനുഷ്യദൗത്യം ഏറ്റവും അടുത്തുള്ള ചന്ദ്രനിൽ മാത്രമാണ് എത്തിയിട്ടുള്ളത്. തിരിച്ചുവരവിൽ ചൂടും ഗുരുത്വാകർഷണവും കാരണം പേടകം കരിഞ്ഞപ്പോൾ ഒരു വനിതാ യാത്രിക പറഞ്ഞു: "We were in hell!" എന്നാൽ 1400 വർഷങ്ങൾക്ക് മുൻപ് പ്രത്യേക വസ്ത്രങ്ങളില്ലാതെ, ഉണർന്നിരിക്കുന്ന അവസ്ഥയിൽ ശരീരത്തോടു കൂടി (بیداری کی حالت میں جسم کے ساتھ) ബുറാഖിൽ നബി(ﷺ) പ്രയാണം നടത്തി.`
+      },
+      {
+        title: `2. മസ്ജിദുൽ അഖ്സയും ഏഴ് ആകാശങ്ങളും സ്വർഗ്ഗ-നരകവും`,
+        body: `ജിബ്‌രീൽ(അ), മീഖാഈൽ(അ) എന്നിവരുടെ അകമ്പടിയോടെ മക്കയിൽ നിന്ന് മസ്ജിദുൽ അഖ്സയിലേക്ക് (ചെറിയ ദൂരമായിരുന്നില്ല), അവിടെ നിന്ന് ഏഴ് ആകാശങ്ങളിലൂടെ മുകളിലേക്ക് ഉയർന്നു. സ്വർഗ്ഗവും നരകവും നേരിൽ കാണിക്കപ്പെട്ടു.`
+      },
+      {
+        title: `3. സിദ്റത്തുൽ മുൻതഹായും ജിബ്‌രീൽ(അ)യുടെ പരിധിയും`,
+        body: `സിദ്റത്തുൽ മുൻതഹായിലെത്തിയപ്പോൾ അത് വാക്കുകൾ കൊണ്ട് വിവരിക്കാനാവാത്ത അവസ്ഥയാണെന്ന് നബി(ﷺ) അരുളി (إذ يغشى السدرة ما يغشى). പിന്നീട് ജിബ്‌രീൽ(അ)ന് പോലും കടക്കാനാവാത്ത ഒരു പരിധിയിലെത്തിയപ്പോൾ ജിബ്‌രീൽ(അ) പറഞ്ഞു: "യാ റസൂലല്ലാഹ്, ഇനി മുന്നോട്ടുള്ള യാത്ര അങ്ങയുടെ മാത്രം ഭാഗ്യമാണ്." മറ്റൊരു മലക്കിനും ലഭിക്കാത്ത വിധം അല്ലാഹുവിന്റെ സാമീപ്യവും ഹജാബുകൾ നീക്കപ്പെടലും അവിടെ ഉണ്ടായി.`
+      },
+      {
+        title: `4. മൂസാ നബി(അ)യുടെ ഉപദേശവും പ്രവാചക സാഹോദര്യവും`,
+        body: `50 നമസ്കാരങ്ങളെന്ന സമ്മാനവുമായി മടങ്ങുമ്പോൾ മൂസാ(അ) ചോദിച്ചു: "എന്ത് ലഭിച്ചു?" 50 എന്ന് കേട്ടപ്പോൾ പ്രവാചക സ്നേഹത്താലും ഉമ്മത്തിനോടുള്ള കാരുണ്യത്താലും മുൻകാല അനുഭവം മുൻനിർത്തി മൂസാ(അ) പറഞ്ഞു: "അങ്ങയുടെ ഉമ്മത്തിന് 50 നമസ്കാരങ്ങൾ സാധിക്കില്ല; തിരികെ പോയി കുറച്ചു വാങ്ങുക." അഞ്ചഞ്ചായി കുറച്ച് അഞ്ചിൽ എത്തിയപ്പോഴും മൂസാ(അ) പറഞ്ഞു: "ഇതും ചെയ്യാനാവില്ല" — ഇന്നത്തെ ഉമ്മത്തിന്റെ അവസ്ഥ അതാണല്ലോ!`
+      },
+      {
+        title: `5. ലജ്ജയും 5 നമസ്കാരങ്ങൾക്ക് 50-ന്റെ പ്രതിഫലവും`,
+        body: `വീണ്ടും കുറയ്ക്കാൻ പോകുന്നതിനെക്കുറിച്ച് നബി(ﷺ) പറഞ്ഞു: "എനിക്ക് എന്റെ റബ്ബിനോട് ലജ്ജ തോന്നുന്നു" (ഇനിയും പോയാൽ ഈ നമസ്കാരമെന്ന സമ്മാനം തന്നെ ഇല്ലാതായാലോ എന്ന്). അപ്പോൾ അല്ലാഹു പ്രഖ്യാപിച്ചു: നമ്മുടെ പക്കൽ നിശ്ചയിച്ചത് മാറ്റപ്പെടില്ല; എന്നാൽ ആരെങ്കിലും ഈ 5 നമസ്കാരങ്ങൾ നിർവ്വഹിച്ചാൽ അവൻ 50 നമസ്കാരങ്ങൾ നിർവ്വഹിച്ചതിന് തുല്യമാണ്!`
+      }
+    ];
+
+    const prayerSteps = [
+      { count: `50 വഖ്ത്`, desc: `ആരംഭ നിർദ്ദേശം: 50 നമസ്കാരങ്ങൾ`, reward: `പ്രതിഫലം: 50 നമസ്കാരങ്ങൾ` },
+      { count: `45 വഖ്ത്`, desc: `1-ാം ഇളവ് (മൂസാ(അ)യുടെ ഉപദേശം)`, reward: `കുറവ്: 5 നമസ്കാരങ്ങൾ` },
+      { count: `40 വഖ്ത്`, desc: `2-ാം ഇളവ്`, reward: `കുറവ്: 10 നമസ്കാരങ്ങൾ` },
+      { count: `35 വഖ്ത്`, desc: `3-ാം ഇളവ്`, reward: `കുറവ്: 15 നമസ്കാരങ്ങൾ` },
+      { count: `30 വഖ്ത്`, desc: `4-ാം ഇളവ്`, reward: `കുറവ്: 20 നമസ്കാരങ്ങൾ` },
+      { count: `25 വഖ്ത്`, desc: `5-ാം ഇളവ്`, reward: `കുറവ്: 25 നമസ്കാരങ്ങൾ` },
+      { count: `20 വഖ്ത്`, desc: `6-ാം ഇളവ്`, reward: `കുറവ്: 30 നമസ്കാരങ്ങൾ` },
+      { count: `15 വഖ്ത്`, desc: `7-ാം ഇളവ്`, reward: `കുറവ്: 35 നമസ്കാരങ്ങൾ` },
+      { count: `10 വഖ്ത്`, desc: `8-ാം ഇളവ്`, reward: `കുറവ്: 40 നമസ്കാരങ്ങൾ` },
+      { count: `5 വഖ്ത് (അന്തിമ വിധി)`, desc: `നബി(ﷺ)ക്ക് ലജ്ജ തോന്നി നിർത്തിയ ഘട്ടം`, reward: `5 നിർവ്വഹിച്ചാൽ 50-ന്റെ പ്രതിഫലം!` }
+    ];
+
+    const resurrectionStages = [
+      {
+        title: `ഘട്ടം 1: നഫ്ഖ-ഇ ഊലാ (പ്രഥമ കാഹളമൂത്ത്)`,
+        arabic: `كُلُّ مَنْ عَلَيْهَا فَانٍ ۝ وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ`,
+        text: `ഖിയാമത്തിന്റെ ആരംഭം നഫ്ഖ-ഇ ഊലയിലൂടെയാണ്. ഭൂമിയിലുള്ള സർവ്വതും നശിക്കുകയും, പ്രതാപവും ഔദാര്യവുമുള്ള അല്ലാഹുവിന്റെ സത്ത മാത്രം അവശേഷിക്കുകയും ചെയ്യും.`
+      },
+      {
+        title: `ഘട്ടം 2: നഫ്ഖ-ഇ സാനിയയും അടുത്ത സ്ഥലത്തുനിന്നുള്ള വിളിയും`,
+        arabic: `وَاسْتَمِعْ يَوْمَ يُنَادِ الْمُنَادِ مِن مَّكَانٍ قَرِيبٍ`,
+        text: `ആദ്യ കാഹളത്തിന് ശേഷമുള്ള ഇടവേള കഴിഞ്ഞ് രണ്ടാമത്തെ കാഹളം (നഫ്ഖ-ഇ സാനിയ) ഊതപ്പെടും. വിളിക്കുന്നയാൾ (ഇസ്റാഫീൽ(അ)) വിളിക്കും: "ഒരുമിച്ചുകൂടുക! പുറത്തുവരിക! ഇത് നിങ്ങളുടെ റബ്ബിന്റെ കൽപ്പനയാണ്." ഓരോ വ്യക്തിക്കും അത് തന്റെ ഏറ്റവും അടുത്തുനിന്ന് വരുന്ന ശബ്ദമായി അനുഭവപ്പെടും.`
+      },
+      {
+        title: `ഘട്ടം 3: ഖുറൂജും ലക്ഷ്യത്തിലേക്ക് പായുന്ന അമ്പുകളും (حشر)`,
+        arabic: `يَوْمَ تَشَقَّقُ الْأَرْضُ عَنْهُمْ سِرَاعًا ذَٰلِكَ حَشْرٌ عَلَيْنَا يَسِيرٌ`,
+        text: `ആദം(അ) മുതൽ അവസാന മനുഷ്യൻ വരെയുള്ളവർ, ലക്ഷ്യസ്ഥാനത്തേക്ക് വേഗത്തിൽ കുതിക്കുന്ന അമ്പുകൾ പോലെ (كَأَنَّهُمْ إِلَىٰ نُصُبٍ يُوفِضُونَ) ഖബറുകൾ പിളർന്ന് ഓടി ഹശ്ർ മൈതാനിയിൽ ഒത്തുചേരും. ഭൂമിയുടെ ഏത് ഭാഗത്തുള്ള മനുഷ്യശരീര കണികകളെയും പുനഃസൃഷ്ടിച്ച് ഒരുമിച്ചുകൂട്ടുന്നത് അല്ലാഹുവിന് തീർത്തും എളുപ്പമാണ്. ഹൃദയങ്ങൾ തൊണ്ടക്കുഴിയിലെത്തുന്ന കൊടും പരിഭ്രാന്തിയുടെ ദിനമാണത് (يوم الفزع الأكبر / إِذِ الْقُلُوبُ لَدَى الْحَنَاجِرِ).`
+      },
+      {
+        title: `ഘട്ടം 4: ആദ്യം എഴുന്നേൽക്കുന്നവരും ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നവരും`,
+        arabic: `أَنَا أَوَّلُ مَنْ تَنْشَقُّ عَنْهُ الْأَرْضُ ... وَأُكْسَى حُلَّةً مِنَ الْجَنَّةِ`,
+        text: `മുഹമ്മദ് നബി(ﷺ) അരുളി: "ഖിയാമത്ത് നാളിൽ ഭൂമി പിളർന്ന് ആദ്യം പുറത്തുവരുന്നത് എനിക്കു വേണ്ടിയായിരിക്കും; അപ്പോൾ തന്നെ എനിക്ക് സ്വർഗ്ഗീയ വസ്ത്രം ധരിപ്പിക്കപ്പെടും." തുടർന്ന് മഹ്ശർ മൈതാനത്ത് മറ്റെല്ലാവരും വസ്ത്രമില്ലാതെ നിൽക്കുമ്പോൾ ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നത് ഇബ്രാഹീം നബി(അ)യ്ക്കായിരിക്കും.`
+      },
+      {
+        title: `ഘട്ടം 5: അർശിന്റെ തണലും നൂറിന്റെ മിമ്പറുകളും`,
+        arabic: `مَنَابِرُ مِن نُّورٍ`,
+        text: `വിചാരണയിൽ കഷ്ടപ്പാടില്ലാതെ 7 വിഭാഗം ആളുകൾ അല്ലാഹുവിന്റെ അർശിന്റെ തണലിലായിരിക്കും. കൂടാതെ പ്രത്യേക സദ്‌വൃത്തരായ ദാസന്മാരും രക്തസാക്ഷികളും പ്രകാശത്തിന്റെ മിമ്പറുകളിൽ (منابر من نور) ഇരിക്കും — അല്ലാഹുവിന്റെ ആദരവ് കണ്ട് ജനങ്ങൾ അവരെ പ്രവാചകന്മാരെന്നോ രക്തസാക്ഷികളെന്നോ കരുതുന്ന നിലയിലായിരിക്കും അവർ.`
+      }
+    ];
+
+    /* Archive 1: Qurani Ayah Without Clarification */
+    const pureAyatData = [
+      { id: `qa1`, ref: `سورة ق 50:39`, cat: `sabr`, arabic: `فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ` },
+      { id: `qa2`, ref: `سورة ق 50:40`, cat: `sabr`, arabic: `وَمِنَ اللَّيْلِ فَسَبِّحْهُ وَأَدْبَارَ السُّجُودِ` },
+      { id: `qa3`, ref: `سورة ق 50:41`, cat: `qiyamah`, arabic: `وَاسْتَمِعْ يَوْمَ يُنَادِ الْمُنَادِ مِن مَّكَانٍ قَرِيبٍ` },
+      { id: `qa4`, ref: `سورة ق 50:42`, cat: `qiyamah`, arabic: `يَوْمَ يَسْمَعُونَ الصَّيْحَةَ بِالْحَقِّ ۚ ذَٰلِكَ يَوْمُ الْخُرُوجِ` },
+      { id: `qa5`, ref: `سورة ق 50:43`, cat: `qiyamah`, arabic: `إِنَّا نَحْنُ نُحْيِي وَنُمِيتُ وَإِلَيْنَا الْمَصِيرُ` },
+      { id: `qa6`, ref: `سورة ق 50:44`, cat: `qiyamah`, arabic: `يَوْمَ تَشَقَّقُ الْأَرْضُ عَنْهُمْ سِرَاعًا ۚ ذَٰلِكَ حَشْرٌ عَلَيْنَا يَسِيرٌ` },
+      { id: `qa7`, ref: `سورة ق 50:45`, cat: `dawah`, arabic: `نَّحْنُ أَعْلَمُ بِمَا يَقُولُونَ ۖ وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ ۖ فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ` },
+      { id: `qa8`, ref: `سورة الزمر 39:10`, cat: `sabr`, arabic: `إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ` },
+      { id: `qa9`, ref: `سورة ق 50:18`, cat: `dawah`, arabic: `مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ` },
+      { id: `qa10`, ref: `سورة ق 50:22`, cat: `dawah`, arabic: `فَكَشَفْنَا عَنكَ غِطَاءَكَ فَبَصَرُكَ الْيَوْمَ حَدِيدٌ` },
+      { id: `qa11`, ref: `سورة يونس 10:99`, cat: `dawah`, arabic: `أَفَأَنتَ تُكْرِهُ النَّاسَ حَتَّىٰ يَكُونُوا مُؤْمِنِينَ` }
+    ];
+
+    /* Archive 2: Qurani Ayah with Meaning & Grammatical Breakdown */
+    const grammarAyatData = [
+      {
+        id: `g1`,
+        ref: `സൂറ 50:39`,
+        arabic: `فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ`,
+        meaning: `ആകയാൽ അവർ പറയുന്നതിന്മേൽ നിങ്ങൾ ക്ഷമിക്കുക; സൂര്യോദയത്തിന് മുൻപും (ഫജ്ർ) അസ്തമയത്തിന് മുൻപും (അസർ) നിങ്ങളുടെ രക്ഷിതാവിനെ സ്തുതിക്കുന്നതോടൊപ്പം തസ്ബീഹ് ചൊല്ലുകയും ചെയ്യുക.`,
+        words: [
+          { ar: `فَاصْبِرْ`, tr: `ആകയാൽ ക്ഷമിക്കുക`, role: `فـ (ഫാഉൽ ഫസീഹ) + ഫിഅ്‌ലു അംർ (ആജ്ഞാക്രിയ)` },
+          { ar: `عَلَىٰ مَا`, tr: `യാതൊന്നിന്മേൽ`, role: `ഹർഫു ജർ + ഇസ്മുൽ മൗസൂൽ` },
+          { ar: `يَقُولُونَ`, tr: `അവർ പറയുന്നു`, role: `ഫിഅ്‌ലു മുളാരിഅ് (ബഹുവചനം)` },
+          { ar: `وَسَبِّحْ`, tr: `തസ്ബീഹ് ചൊല്ലുക`, role: `അത്‌ഫ് + ബാബു തഫ്ഈൽ ഫിഅ്‌ലു അംർ` },
+          { ar: `بِحَمْدِ رَبِّكَ`, tr: `നിന്റെ റബ്ബിന്റെ സ്തുതിയോടെ`, role: `ജാർ മജ്റൂർ + മുളാഫ് ഇലൈഹി` },
+          { ar: `قَبْلَ طُلُوعِ الشَّمْسِ`, tr: `സൂര്യോദയത്തിന് മുൻപ്`, role: `ളർഫു സമാൻ + ഇളാഫ` },
+          { ar: `وَقَبْلَ الْغُرُوبِ`, tr: `അസ്തമയത്തിന് മുൻപും`, role: `ളർഫു സമാൻ + മസ്ദർ` }
+        ],
+        sarf: `اصْبِرْ (ധാതു: ص-ب-ر, ബാബു ضَرَبَ, ഫിഅ്‌ലു അംർ ഏകവചനം). سَبِّحْ (ധാതു: س-ب-ح, ബാബു تَفْعِيل — പ്രവർത്തിയിലെ ആവർത്തനവും പൂർണ്ണതയും). طُلُوع (ഉദയം) ഉം غُرُوب (അസ്തമയം) ഉം മസ്ദറുകളാണ്.`,
+        nahw: `മുൻ ആയത്തുകളിലെ കാരണങ്ങളുമായി ബന്ധിപ്പിക്കുന്ന 'ഫാ' കൊണ്ട് ആജ്ഞാവാക്യം (ജുംല ഇൻശാഇയ്യ) തുടങ്ങുന്നു. عَلَىٰ مَا يَقُولُونَ എന്നത് اصْبِرْ എന്നതിനോട് ബന്ധപ്പെട്ടതാണ് (مَا മസ്ദരിയ്യയോ മൗസൂലയോ ആകാം). قَبْلَ എന്നത് സമയസൂചകമായ ളർഫു സമാൻ (ظرف زمان) മൻസൂബാണ്.`,
+        balaghah: `طُلُوعِ الشَّمْسِ (സൂര്യോദയം), الْغُرُوبِ (അസ്തമയം) എന്നിവ തമ്മിൽ 'ത്വബാഖ്' (طباق — വിപരീതപദ സമാഗമം) വരുന്നു. പ്രയാസകരമായ സഹനത്തോടൊപ്പം (صبر) സജീവമായ സ്തുതികീർത്തനം (تسبيح بحمد) ചേർത്തത് ഹൃദയത്തിന് ആത്മീയ ബലം നൽകുന്ന അലങ്കാരമാണ്.`
+      },
+      {
+        id: `g2`,
+        ref: `സൂറ 50:40`,
+        arabic: `وَمِنَ اللَّيْلِ فَسَبِّحْهُ وَأَدْبَارَ السُّجُودِ`,
+        meaning: `രാത്രിയിലും അവനെ പ്രകീർത്തിക്കുക (തഹജ്ജുദ് നമസ്കരിക്കുക); സുജൂദുകൾക്ക് ശേഷവും (തസ്ബീഹും സുന്നത്ത് നമസ്കാരങ്ങളും നിർവ്വഹിക്കുക).`,
+        words: [
+          { ar: `وَمِنَ اللَّيْلِ`, tr: `രാത്രിയിൽ നിന്നും`, role: `ഹർഫു ജർ (തബ്ഈള് — ഒരു ഭാഗം) + മജ്റൂർ` },
+          { ar: `فَسَبِّحْهُ`, tr: `അവനെ തസ്ബീഹ് ചെയ്യുക`, role: `അംർ + ളമീർ മുത്തസിൽ (മഫ്ഊലു ബിഹി)` },
+          { ar: `وَأَدْبَارَ`, tr: `പിൻഭാഗങ്ങളിലും (ശേഷവും)`, role: `അത്‌ഫ് (ളർഫു സമാൻ മൻസൂബ്)` },
+          { ar: `السُّجُودِ`, tr: `സുജൂദുകളുടെ (നമസ്കാരങ്ങളുടെ)`, role: `മുളാഫ് ഇലൈഹി (മസ്ദർ)` }
+        ],
+        sarf: `أَدْبَار എന്നത് دُبُر എന്നതിന്റെ ബഹുവചനമാണ് (അവസാനം / പിൻഭാഗം; ധാതു: د-ب-ر). السُّجُود എന്നത് سَجَدَ എന്നതിന്റെ മസ്ദറാണ് (നമസ്കാരത്തെ പൂർണ്ണമായി സൂചിപ്പിക്കാൻ പ്രഥമ ഘടകമായ സുജൂദ് ഉപയോഗിച്ചു).`,
+        nahw: `مِنَ اللَّيْلِ എന്നതിലെ مِنْ 'തബ്ഈളിയ്യ' (تبعيضية — രാത്രിയുടെ ഒരു ഭാഗത്ത്) ആണ്. ഫഅ് (فَسَبِّحْهُ) പ്രാധാന്യത്തിന് വേണ്ടി ളർഫിന് ശേഷം വന്നു. أَدْبَارَ മൻസൂബായത് ളർഫിയ്യത്ത് (ظرفية) കാരണം.`,
+        balaghah: `السُّجُودِ എന്നത് മുഴുവൻ നമസ്കാരത്തെയും സൂചിപ്പിക്കുന്ന 'മജാസ് മുർസൽ' (مجاز مرسل — ഭാഗം കൊണ്ട് മുഴുവൻ ഉദ്ദേശിക്കൽ) ആണ്; കാരണം അടിമ അല്ലാഹുവിലേക്ക് ഏറ്റവും അടുക്കുന്നത് സുജൂദിലാണ്.`
+      },
+      {
+        id: `g3`,
+        ref: `സൂറ 50:41`,
+        arabic: `وَاسْتَمِعْ يَوْمَ يُنَادِ الْمُنَادِ مِن مَّكَانٍ قَرِيبٍ`,
+        meaning: `വിളിക്കുന്നയാൾ (ഇസ്റാഫീൽ) അടുത്ത ഒരു സ്ഥലത്തുനിന്ന് വിളിക്കുന്ന ദിവസത്തെക്കുറിച്ച് ശ്രദ്ധിച്ചു കേൾക്കുക.`,
+        words: [
+          { ar: `وَاسْتَمِعْ`, tr: `ശ്രദ്ധിച്ചു കേൾക്കുക`, role: `ബാബു ഇഫ്തിആൽ — ഫിഅ്‌ലു അംർ` },
+          { ar: `يَوْمَ`, tr: `ദിവസം`, role: `ളർഫു സമാൻ / മഫ്ഊലു ബിഹി` },
+          { ar: `يُنَادِ`, tr: `വിളിക്കുന്നു`, role: `ഫിഅ്‌ലു മുളാരിഅ് (ബാബു മുഫാഅല; യാഅ് ലോപിച്ചത്)` },
+          { ar: `الْمُنَادِ`, tr: `വിളിക്കുന്നയാൾ`, role: `ഇസ്മുൽ ഫാഇൽ (ഫാഇൽ)` },
+          { ar: `مِن مَّكَانٍ قَرِيبٍ`, tr: `അടുത്ത സ്ഥലത്തുനിന്ന്`, role: `ജാർ-മജ്റൂർ + സിഫത്ത്` }
+        ],
+        sarf: `اسْتَمِعْ (ധാതു: س-م-ع, ബാബു افْتِعَال — കേവലം കേൾക്കുകയല്ല, പൂർണ്ണ ശ്രദ്ധയോടെ കാതോർക്കുക). الْمُنَادِ (അടിസ്ഥാനം: الْمُنَادِي, ഇസ്മുൽ ഫാഇൽ; ഉച്ചാരണ ലാളിത്യത്തിന് യാഅ് ഒഴിവാക്കി).`,
+        nahw: `يُنَادِ എന്നതിൽ നിന്ന് യാഅ് ലോപിച്ചത് ഖുർആനിക രചനാരീതിയും തഖ്ഫീഫും (تخفيف) കാരണമാണ്. യഥാർത്ഥ മഫ്ഊലായ 'നിദാഅ്' ഒഴിവാക്കപ്പെട്ടത് വിളിയുടെ ഭീകരതയും സാർവ്വത്രികതയും കുറിക്കാനാണ്.`,
+        balaghah: `مَّكَانٍ قَرِيبٍ എന്നതിലെ നകിറ (അനിശ്ചിതത്വം) ആ സ്ഥലത്തിന്റെ രഹസ്യാത്മകതയും എല്ലാവരും ഒരുപോലെ സമീപത്ത് നിന്ന് കേൾക്കുന്നതുമായ മഹാശക്തിയെ (തെഹ്‌വീൽ) പ്രകാശിപ്പിക്കുന്നു.`
+      },
+      {
+        id: `g4`,
+        ref: `സൂറ 50:42`,
+        arabic: `يَوْمَ يَسْمَعُونَ الصَّيْحَةَ بِالْحَقِّ ۚ ذَٰلِكَ يَوْمُ الْخُرُوجِ`,
+        meaning: `സത്യമായ ആ ഘോരശബ്ദം അവർ കേൾക്കുന്ന ദിവസം; അതത്രേ (ഖബറുകളിൽ നിന്നുള്ള) പുറപ്പാടിന്റെ ദിവസം.`,
+        words: [
+          { ar: `يَوْمَ`, tr: `ആ ദിവസം`, role: `മുൻ يَوْمَ-ന് ബദൽ (بدل)` },
+          { ar: `يَسْمَعُونَ`, tr: `അവർ കേൾക്കും`, role: `ഫിഅ്‌ലു മുളാരിഅ്` },
+          { ar: `الصَّيْحَةَ`, tr: `ഘോരശബ്ദം (കാഹളം)`, role: `മഫ്ഊലു ബിഹി` },
+          { ar: `بِالْحَقِّ`, tr: `സത്യസമേതം`, role: `ഹാൽ / മുതഅല്ലിഖ്` },
+          { ar: `ذَٰلِكَ`, tr: `അത്`, role: `ഇസ്മുൽ ഇശാറ (മുബ്തദ)` },
+          { ar: `يَوْمُ الْخُرُوجِ`, tr: `പുറപ്പാടിന്റെ ദിനം`, role: `മുളാഫ്-ഇലൈഹി (ഖബർ)` }
+        ],
+        sarf: `الصَّيْحَة (മസ്ദർ മർറ: ഒരൊറ്റ കഠിന ശബ്ദം; ധാതു: ص-ي-ح). الْخُرُوج (ധാതു: خ-ر-ج, മസ്ദർ — പുറത്തുവരവ്).`,
+        nahw: `ഈ വാക്യത്തിലെ ആദ്യ يَوْمَ മുൻ ആയത്തിലെ يَوْمَ-ന്റെ ബദലാണ്. ذَٰلِكَ മുബ്തദയും يَوْمُ الْخُرُوجِ ഖബറും ചേർന്ന് ജുംല ഇസ്‌മിയ്യ (നാമവാക്യം) ദൃഢത കാണിക്കുന്നു.`,
+        balaghah: `ദൂരദേശത്തുള്ളതിനെ സൂചിപ്പിക്കുന്ന ذَٰلِكَ (അത്) ഉപയോഗിച്ചത് ആ ദിനത്തിന്റെ ഗാംഭീര്യവും മഹത്വവും (تعظيم) വ്യക്തമാക്കാനാണ്.`
+      },
+      {
+        id: `g5`,
+        ref: `സൂറ 50:43`,
+        arabic: `إِنَّا نَحْنُ نُحْيِي وَنُمِيتُ وَإِلَيْنَا الْمَصِيرُ`,
+        meaning: `തീർച്ചയായും നാം തന്നെയാണ് ജീവിപ്പിക്കുന്നതും മരിപ്പിക്കുന്നതും; നമ്മുടെ അടുക്കലേക്കാണ് അന്ത്യമടക്കവും.`,
+        words: [
+          { ar: `إِنَّا`, tr: `തീർച്ചയായും നാം`, role: `ഹർഫു തൗകീദ് + ഇസ്മു ഇന്ന (نَا)` },
+          { ar: `نَحْنُ`, tr: `നാം തന്നെ`, role: `ളമീറുൽ ഫസ്‌ൽ / തൗകീദ്` },
+          { ar: `نُحْيِي`, tr: `നാം ജീവിപ്പിക്കുന്നു`, role: `ബാബു ഇഫ്ആൽ — മുളാരിഅ്` },
+          { ar: `وَنُمِيتُ`, tr: `നാം മരിപ്പിക്കുന്നു`, role: `ബാബു ഇഫ്ആൽ — മുളാരിഅ്` },
+          { ar: `وَإِلَيْنَا`, tr: `നമ്മിലേക്ക് തന്നെ`, role: `ഖബർ മുഖദ്ദം (മുന്നിലാക്കിയത്)` },
+          { ar: `الْمَصِيرُ`, tr: `തിരിച്ചുവരവ്`, role: `മുബ്തദ മുഅഖ്ഖർ (മസ്ദർ മീമി)` }
+        ],
+        sarf: `نُحْيِي (ധാതു: ح-ي-ي, ബാബു إِفْعَال). نُمِيتُ (ധാതു: م-و-ت, ബാബു إِفْعَال). الْمَصِير (ധാതു: ص-ي-ر, മസ്ദർ മീമി — തിരിച്ചെത്തുന്ന ഇടം/പ്രക്രിയ).`,
+        nahw: `إِنَّ + نَا + نَحْنُ എന്നിങ്ങനെ മൂന്ന് ഉറപ്പിക്കലുകൾ. രണ്ടാം ഭാഗത്ത് إِلَيْنَا എന്ന ജാർ-മജ്റൂർ الْمَصِيرُ-ന് മുൻപിൽ വന്നിരിക്കുന്നു (تقديم الخبر).`,
+        balaghah: `ഖബറായ إِلَيْنَا മുന്നിലാക്കിയത് 'ഖസ്ർ' (قصر — പരിമിതപ്പെടുത്തൽ: നമ്മിലേക്ക് മാത്രമാണ് മടക്കം) എന്ന അലങ്കാരം സൃഷ്ടിക്കുന്നു. نُحْيِي - نُمِيتُ എന്നിവ തമ്മിൽ ത്വബാഖുമുണ്ട്.`
+      },
+      {
+        id: `g6`,
+        ref: `സൂറ 50:44`,
+        arabic: `يَوْمَ تَشَقَّقُ الْأَرْضُ عَنْهُمْ سِرَاعًا ۚ ذَٰلِكَ حَشْرٌ عَلَيْنَا يَسِيرٌ`,
+        meaning: `അവരെ വിട്ട് ഭൂമി പിളർന്ന് അവർ വേഗത്തിൽ പുറത്തുവരുന്ന ദിവസം! അത് നമ്മുടെ പക്കൽ വളരെ എളുപ്പമുള്ള ഒരുമിച്ചുകൂട്ടലാണ്.`,
+        words: [
+          { ar: `يَوْمَ`, tr: `ദിവസം`, role: `ളർഫു സമാൻ` },
+          { ar: `تَشَقَّقُ`, tr: `പിളരുന്നു`, role: `മുളാരിഅ് (അടിസ്ഥാനം: تَتَشَقَّقُ — ബാബു തഫഉൽ)` },
+          { ar: `الْأَرْضُ`, tr: `ഭൂമി`, role: `ഫാഇൽ` },
+          { ar: `عَنْهُمْ`, tr: `അവരെ വിട്ട്`, role: `ജാർ-മജ്റൂർ` },
+          { ar: `سِرَاعًا`, tr: `വേഗത്തിൽ ഓടുന്നവരായി`, role: `ഹാൽ (سَرِيع-ന്റെ ബഹുവചനം)` },
+          { ar: `ذَٰلِكَ حَشْرٌ`, tr: `അതൊരു ഒരുമിച്ചുകൂട്ടലാണ്`, role: `മുബ്തദ + ഖബർ` },
+          { ar: `عَلَيْنَا يَسِيرٌ`, tr: `നമുക്ക് എളുപ്പമുള്ളത്`, role: `സിഫത്ത് (مُتَعَلِّق + صفة مشبهة)` }
+        ],
+        sarf: `تَشَقَّقُ (രണ്ട് ത'കൾ ഒന്നിച്ചു വന്നപ്പോൾ ഒന്ന് ലോപിച്ചു: تَتَشَقَّقُ → تَشَقَّقُ; ആവർത്തനത്തോടെ വിണ്ടുകീറൽ). سِرَاع (سَرِيع എന്നതിന്റെ ബഹുവചനം). حَشْر (മസ്ദർ). يَسِير (സിഫത്ത് മുശബ്ബഹ — സ്വതവേ എളുപ്പമുള്ളത്).`,
+        nahw: `سِرَاعًا എന്നത് عَنْهُمْ-ലെ ഹും (هم) എന്നതിന്റെ ഹാൽ (حال) ആയതിനാൽ മൻസൂബാണ്. عَلَيْنَا എന്നത് يَسِيرٌ എന്നതിനോട് ബന്ധപ്പെട്ട് മുന്നിൽ വന്നു.`,
+        balaghah: `عَلَيْنَا മുന്നിലാക്കിയത് അല്ലാഹുവിന്റെ നിസ്സാരമായ കഴിവിനെ എടുത്തു കാണിക്കുന്നു: മനുഷ്യർക്ക് അസാധ്യമെന്ന് തോന്നുന്നത് അല്ലാഹുവിന് (عَلَيْنَا) തികച്ചും എളുപ്പമാണ്.`
+      },
+      {
+        id: `g7`,
+        ref: `സൂറ 50:45`,
+        arabic: `نَّحْنُ أَعْلَمُ بِمَا يَقُولُونَ ۖ وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ ۖ فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ`,
+        meaning: `അവർ പറയുന്നതിനെക്കുറിച്ച് നാം നന്നായി അറിയുന്നവനാണ്; നിങ്ങൾ അവരുടെ മേൽ നിർബന്ധിക്കുന്ന ഒരു സ്വേച്ഛാധിപതിയല്ല. അതിനാൽ എന്റെ താക്കീതിനെ ഭയപ്പെടുന്നവരെ ഖുർആൻ കൊണ്ട് ഉദ്ബോധനം ചെയ്യുക.`,
+        words: [
+          { ar: `نَّحْنُ أَعْلَمُ`, tr: `നാം കൂടുതൽ അറിയുന്നവനാണ്`, role: `മുബ്തദ + ഇസ്മു തഫ്ളീൽ` },
+          { ar: `بِمَا يَقُولُونَ`, tr: `അവർ പറയുന്നതിനെ`, role: `ജാർ-മജ്റൂർ` },
+          { ar: `وَمَا أَنتَ`, tr: `നിങ്ങളല്ല`, role: `മാ ഹിജാസിയ്യ + ഇസ്മ്` },
+          { ar: `عَلَيْهِم بِجَبَّارٍ`, tr: `അവരുടെ മേൽ അടിച്ചേൽപ്പിക്കുന്നവൻ`, role: `ബ-ഉ സാഇദ + ഖബർ മാ` },
+          { ar: `فَذَكِّرْ بِالْقُرْآنِ`, tr: `ഖുർആൻ കൊണ്ട് ഉദ്ബോധനം ചെയ്യുക`, role: `ഫിഅ്‌ലു അംർ (തഫ്ഈൽ)` },
+          { ar: `مَن يَخَافُ وَعِيدِ`, tr: `എന്റെ താക്കീതിനെ ഭയപ്പെടുന്നവനെ`, role: `മഫ്ഊലു ബിഹി (ഇളാഫ യാഅ് ലോപിച്ചു)` }
+        ],
+        sarf: `أَعْلَمُ (ഇസ്മു തഫ്ളീൽ: ഏറ്റവും നന്നായി അറിയുന്നവൻ). جَبَّار (صيغة المبالغة — അമിത ബലപ്രയോഗം നടത്തുന്നവൻ). ذَكِّرْ (ബാബു തഫ്ഈൽ: ആവർത്തിച്ച് ഓർമ്മിപ്പിക്കുക). وَعِيدِ (അടിസ്ഥാനം: وَعِيدِي — എന്റെ താക്കീത്).`,
+        nahw: `وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ — നിഷേധാർത്ഥകമായ مَا യുടെ ഖബറിനോട് ബലപ്പെടുത്താൻ 'ബാ' (بـ) ചേർത്തിരിക്കുന്നു. وَعِيدِ എന്നതിൽ നിന്ന് ഉത്തമപുരുഷ യാഅ് (ي) താളത്തിനും കസ്റത്തിനും വേണ്ടി ലോപിച്ചു.`,
+        balaghah: `സൂറത്തിന്റെ തുടക്കത്തിൽ وَالْقُرْآنِ الْمَجِيدِ എന്ന് ഖുർആനിനെ പരാമർശിച്ച അതേ താളത്തിൽ فَذَكِّرْ بِالْقُرْآنِ എന്ന് അവസാനിപ്പിക്കുന്നത് (رد العجز على الصدر — തുടക്കവും ഒടുക്കവും തമ്മിലുള്ള അലങ്കാര ഐക്യം) സൂറത്തിന് പരിപൂർണ്ണത നൽകുന്നു.`
+      },
+      {
+        id: `g8`,
+        ref: `സൂറ 39:10, 50:18, 50:22`,
+        arabic: `إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ`,
+        meaning: `നിശ്ചയമായും ക്ഷമാശീലർക്ക് അവരുടെ പ്രതിഫലം കണക്കില്ലാതെ തന്നെ പൂർണ്ണമായി നൽകപ്പെടുന്നതാണ്.`,
+        words: [
+          { ar: `إِنَّمَا`, tr: `നിശ്ചയമായും (മാത്രമാണ്)`, role: `അദാതു ഹസ്ർ` },
+          { ar: `يُوَفَّى`, tr: `പൂർണ്ണമായി നൽകപ്പെടും`, role: `മുളാരിഅ് മജ്ഹൂൽ (തഫ്ഈൽ)` },
+          { ar: `الصَّابِرُونَ`, tr: `ക്ഷമാശീലർക്ക്`, role: `നാഇബുൽ ഫാഇൽ (സാലിം ബഹുവചനം)` },
+          { ar: `أَجْرَهُم`, tr: `അവരുടെ പ്രതിഫലം`, role: `രണ്ടാം മഫ്ഊൽ` },
+          { ar: `بِغَيْرِ حِسَابٍ`, tr: `കണക്കില്ലാതെ`, role: `ഹാൽ (ഉപാധി)` }
+        ],
+        sarf: `الصَّابِرُونَ (ജംഉ മുദക്കർ സാലിം — صَابِر എന്നതിൽ നിന്ന് സ്ഥിരമായ ക്ഷമാഗുണമുള്ളവർ). يُوَفَّى (ധാതു: و-ف-ي — കുറവില്ലാതെ നിറവേറ്റപ്പെടുക).`,
+        nahw: `കർമ്മണിപ്രയോഗം (مجهول) ആയതിനാൽ الصَّابِرُونَ എന്നത് നാഇബുൽ ഫാഇലായി മർഫൂഅ് (رفع) ആയിരിക്കുന്നു. പ്രഭാഷണത്തിൽ ഒപ്പം ഉദ്ധരിച്ച مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ (50:18)-ൽ مِن എന്നത് استغراق (ഒരു വാക്ക് പോലും) കാണിക്കുന്നു; فَكَشَفْنَا عَنكَ غِطَاءَكَ فَبَصَرُكَ الْيَوْمَ حَدِيدٌ (50:22)-ൽ حَدِيدٌ എന്നാൽ മൂർച്ചയുള്ളത് എന്നാണ്.`,
+        balaghah: `إِنَّمَا എന്ന ഹസ്ർ (പരിമിതപ്പെടുത്തൽ) ഉപയോഗിച്ചതും بِغَيْرِ حِسَابٍ എന്ന് പറഞ്ഞതും 10, 100, 700 എന്നിങ്ങനെയുള്ള സാധാരണ ഇരട്ടികളെല്ലാം മറികടക്കുന്ന അളവറ്റ ദൈവിക പ്രതിഫലത്തെ വ്യഞ്ജിപ്പിക്കുന്നു.`
+      }
+    ];
+
+    /* Archive 3: Hadith with Meaning */
+    const hadithData = [
+      {
+        id: `h1`,
+        cat: `hashr`,
+        title: `ഖബറിൽ നിന്ന് ആദ്യം എഴുന്നേൽക്കുന്നവരും സ്വർഗ്ഗീയ വസ്ത്രവും`,
+        arabic: `أَنَا أَوَّلُ مَنْ تَنْشَقُّ عَنْهُ الْأَرْضُ ... وَأُكْسَى حُلَّةً مِنَ الْجَنَّةِ`,
+        meaning: `"ഖിയാമത്ത് നാളിൽ ഭൂമി പിളർന്ന് ആദ്യം പുറത്തുവരുന്നത് എനിക്കു വേണ്ടിയായിരിക്കും; ഞാൻ എന്റെ ഖബറിൽ നിന്ന് പുറത്തുവരികയും അപ്പോൾ തന്നെ എനിക്ക് സ്വർഗ്ഗത്തിൽ നിന്നുള്ള വസ്ത്രം (ഹുല്ല) ധരിപ്പിക്കപ്പെടുകയും ചെയ്യും."`,
+        context: `ബാക്കിയുള്ള മനുഷ്യരെല്ലാം നഗ്നപാദരും വസ്ത്രമില്ലാത്തവരുമായി ഹശ്ർ മൈതാനത്ത് ഒരുമിച്ചുകൂടുമ്പോൾ ആദ്യം വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നത് ഇബ്രാഹീം നബി(അ)യ്ക്കും തുടർന്ന് നബി(ﷺ)ക്കുമായിരിക്കും.`
+      },
+      {
+        id: `h2`,
+        cat: `hashr`,
+        title: `അർശിന്റെ തണലിലെ 7 വിഭാഗങ്ങളും നൂറിന്റെ മിമ്പറുകളും`,
+        arabic: `سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ ... وَمَنَابِرُ مِن نُّورٍ`,
+        meaning: `"അല്ലാഹുവിന്റെ അർശിന്റെ തണലിൽ ഏഴു വിഭാഗം ആളുകൾ ഉണ്ടായിരിക്കും; മറ്റു ചില സത്യസന്ധരായ ദാസന്മാർ പ്രകാശത്തിന്റെ മിമ്പറുകളിൽ (മനാബിർ മിൻ നൂർ) ഇരിക്കും — അല്ലാഹുവിന്റെ ആദരവ് കണ്ട് ജനങ്ങൾ അവരെ പ്രവാചകന്മാരെന്നോ രക്തസാക്ഷികളെന്നോ കരുതും."`,
+        context: `വിദ്യാർത്ഥികളുടെ ചോദ്യോത്തരത്തിൽ മഹ്ശറിലെ കഠിനതയിൽ നിന്ന് രക്ഷനേടുന്ന സദ്‌വൃത്തരെക്കുറിച്ച് വിശദീകരിച്ചപ്പോൾ ഉദ്ധരിച്ചത്.`
+      },
+      {
+        id: `h3`,
+        cat: `adhkar`,
+        title: `പ്രവാചകന്റെ സദാസമയ ദിക്ർ (വുഖൂഫെ ഖൽബി)`,
+        arabic: `كَانَ يَذْكُرُ اللَّهَ عَلَىٰ كُلِّ أَحْيَانِهِ`,
+        meaning: `"നബി(ﷺ) തന്റെ എല്ലാ അവസ്ഥകളിലും സദാസമയവും അല്ലാഹുവിനെ സ്മരിക്കുന്നവനായിരുന്നു."`,
+        context: `ഹൃദയം അല്ലാഹുവിനോടും കൈകൾ കർമ്മങ്ങളോടും കൂടെയിരിക്കുന്ന 'ദിൽ ബ-യാർ, ദസ്ത് ബ-കാർ' (വുഖൂഫെ ഖൽബി) എന്ന സൂഫി-ആത്മീയ പ്രയോഗത്തിന് പ്രമാണമായി ഉദ്ധരിച്ച പ്രവാചക ചര്യ.`
+      },
+      {
+        id: `h4`,
+        cat: `salah`,
+        title: `ഫജ്ർ-അസർ നമസ്കാരങ്ങളും അല്ലാഹുവിനെ ദർശിക്കാനുള്ള പ്രതീക്ഷയും`,
+        arabic: `صَلَاةُ الْفَجْرِ وَصَلَاةُ الْعَصْرِ — رُؤْيَةُ اللَّهِ (دِيدَارِ إِلٰهِي)`,
+        meaning: `"ഫജ്ർ, അസർ നമസ്കാരങ്ങൾ മുറപ്രകാരം നിർവ്വഹിക്കുക; ഈ രണ്ട് നമസ്കാരങ്ങളുടെയും കൃത്യനിഷ്ഠയിലൂടെ പരലോകത്ത് അല്ലാഹുവിനെ ദർശിക്കാനുള്ള (ദീദാറെ ഇലാഹി) വലിയ പ്രതീക്ഷയുണ്ട്."`,
+        context: `സൂറത്ത് ഖാഫ് 39-ാം ആയത്തിലെ സൂര്യോദയത്തിനും അസ്തമയത്തിനും മുൻപുള്ള തസ്ബീഹിന്റെ വ്യാഖ്യാനത്തിൽ ഉദ്ധരിച്ചത്.`
+      },
+      {
+        id: `h5`,
+        cat: `salah`,
+        title: `മിഅ്റാജിൽ 50 നമസ്കാരങ്ങൾ 5 ആയി ചുരുക്കലും 50-ന്റെ പ്രതിഫലവും`,
+        arabic: `هُنَّ خَمْسٌ وَهُنَّ خَمْسُونَ، لَا يُبَدَّلُ الْقَوْلُ لَدَيَّ`,
+        meaning: `"അവ അഞ്ചാണ്, എന്നാൽ പ്രതിഫലത്തിൽ അവ അമ്പതാണ്; എന്റെ അടുക്കൽ നിശ്ചയിക്കപ്പെട്ട വാക്കിന് മാറ്റമുണ്ടാവുകയില്ല."`,
+        context: `മൂസാ(അ)യുടെ ഉപദേശപ്രകാരം 50-ൽ നിന്ന് 5 ആക്കി കുറച്ച ശേഷം നബി(ﷺ)ക്ക് ലജ്ജ തോന്നിയപ്പോൾ അല്ലാഹു നൽകിയ മഹാ കാരുണ്യം.`
+      },
+      {
+        id: `h6`,
+        cat: `adhkar`,
+        title: `സ്വർഗ്ഗം ചോദിക്കാനും നരകത്തിൽ നിന്ന് രക്ഷ തേടാനുമുള്ള പ്രാർത്ഥന & തസ്ബീഹ്`,
+        arabic: `اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ ۝ اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مَصَائِبَ الدُّنْيَا`,
+        meaning: `"അല്ലാഹുവേ, നിന്നോട് ഞാൻ സ്വർഗ്ഗം ചോദിക്കുകയും നരകത്തിൽ നിന്ന് നിന്നോട് അഭയം തേടുകയും ചെയ്യുന്നു." / "അല്ലാഹുവേ, ദുൻയാവിലെ വിപത്തുകൾ ഞങ്ങൾക്ക് ലഘൂകരിച്ചു തരുന്ന ദൃഢവിശ്വാസം (യഖീൻ) നിന്നോട് ഞാൻ ചോദിക്കുന്നു."`,
+        context: `പ്രയാസങ്ങൾക്കുള്ള പരിഹാരമായും സ്വർഗ്ഗത്തെ സങ്കൽപ്പിക്കാനും ഫർള് നമസ്കാരങ്ങൾക്ക് ശേഷമുള്ള 33-33-33-1 തസ്ബീഹിനോടൊപ്പവും ശുപാർശ ചെയ്ത ദുആകൾ.`
+      },
+      {
+        id: `h7`,
+        cat: `adhkar`,
+        title: `ദറൂദ് ശരീഫിന്റെ മഹത്വവും ചെറിയ പാപങ്ങളും`,
+        arabic: `الصَّلَاةُ عَلَى النَّبِيِّ ﷺ تَمْحُو الذُّنُوبَ الصَّغَائِرَ`,
+        meaning: `"ദറൂദ് ശരീഫ് പാരായണം ചെയ്യുന്നത് പാപങ്ങളെ (മുട്ടയുടെ തോട് പൊളിക്കുന്നതുപോലെ / ആഴത്തിൽ) മായ്ച്ചുകളയുന്നു; എന്നാൽ ഇത് ചെറിയ പാപങ്ങൾക്ക് (സഗീറ) ബാധകമാണ് — വൻപാപങ്ങൾ (കബീറ) തൗബയിലൂടെ മാത്രമേ പൊറുക്കപ്പെടുകയുള്ളൂ."`,
+        context: `ചോദ്യോത്തര വേളയിൽ വലതു-ഇടതു മലക്കുകളുടെ രേഖപ്പെടുത്തലും ദറൂദ് ശരീഫിന്റെ ഫലവും സംബന്ധിച്ച് വ്യക്തമാക്കിയത്.`
+      }
+    ];
+
+    /* Archive 4: Stories & Historical Anecdotes */
+    const storiesData = [
+      {
+        id: `st1`,
+        cat: `seerah`,
+        title: `1. അബ്ദുല്ലാഹിബ്നു ഉബയ്യും മദീനയിലെ തയ്യാറാക്കിയ രാജകിരീടവും`,
+        summary: `മക്കയിൽ ഇല്ലാതിരുന്ന നിഫാഖ് മദീനയിൽ പ്രത്യക്ഷപ്പെട്ടതിന്റെ രാഷ്ട്രീയ-വ്യക്തിപരമായ കാരണം.`,
+        body: `നബി(ﷺ) മദീനയിലേക്ക് ഹിജ്റ വരുന്നതിന് തൊട്ടുമുൻപ്, മദീനയിലെ ഔസ്-ഖസ്‌റജ് ഗോത്രങ്ങൾ ദീർഘകാലത്തെ ആഭ്യന്തര യുദ്ധങ്ങളിൽ മടുത്ത് മികച്ച വാഗ്മിയും വിവേകിയുമായി കരുതപ്പെട്ടിരുന്ന അബ്ദുല്ലാഹിബ്നു ഉബയ്യിനെ തങ്ങളുടെ രാജാവായി (ബാദ്ഷാഹ്) തിരഞ്ഞെടുത്തു. അയാളുടെ കിരീടധാരണത്തിനായി രാജകീയ കിരീടം നിർമ്മിക്കപ്പെട്ടുകൊണ്ടിരിക്കുമ്പോഴാണ് നബി(ﷺ) മദീനയിൽ എത്തിയത്. ജനങ്ങൾ കൂട്ടത്തോടെ ഇസ്‌ലാം സ്വീകരിക്കുകയും നബി(ﷺ)യെ മത-രാഷ്ട്രീയ നേതാവായി അംഗീകരിക്കുകയും ചെയ്തതോടെ അയാളുടെ കിരീടധാരണം ഇല്ലാതായി. ഈ അധികാരനഷ്ടം അയാളുടെ ഹൃദയത്തിൽ കടുത്ത പകയും മുള്ളും സൃഷ്ടിച്ചു; അങ്ങനെ പുറമേ ഇസ്‌ലാം നടിച്ച് അയാൾ കപടവിശ്വാസികളുടെ നേതാവായി (റഈസുൽ മുനാഫിഖീൻ) നിഫാഖ് പ്രചരിപ്പിച്ചു.`,
+        lesson: `മുസ്‌ലിംകൾക്ക് അധികാരവും സാമൂഹിക മേൽക്കോയ്മയും (غلبہ) ലഭിക്കുമ്പോൾ മാത്രമേ കപടവിശ്വാസം (നിഫാഖ്) തലപൊക്കുകയുള്ളൂ.`
+      },
+      {
+        id: `st2`,
+        cat: `cosmic`,
+        title: `2. ആധുനിക ചന്ദ്രദൗത്യ പേടകവും വനിതാ യാത്രികയുടെ അനുഭവവും ("We were in hell!")`,
+        summary: `നാസയുടെ ബഹിരാകാശ യാത്രയുടെ പരിമിതികളും പ്രവാചകന്റെ മിഅ്റാജും തമ്മിലുള്ള താരതമ്യം.`,
+        body: `ആധുനിക എയറോനോട്ടിക്കൽ എഞ്ചിനീയറിംഗും കോടിക്കണക്കിന് രൂപയുടെ റോക്കറ്റുകളും പ്രത്യേക വസ്ത്രങ്ങളും ഭക്ഷണ ക്രമീകരണങ്ങളുമുണ്ടായിട്ടും മനുഷ്യൻ ഏറ്റവും അടുത്ത ആകാശഗോളമായ ചന്ദ്രൻ വരെയേ എത്തിയിട്ടുള്ളൂ (ചൊവ്വയ്ക്കായി ഇപ്പോൾ ശ്രമിക്കുന്നു). അടുത്തിടെ ഒരു ചന്ദ്രദൗത്യ പേടകം തിരികെ ഭൂമിയുടെ അന്തരീക്ഷത്തിലേക്ക് പ്രവേശിച്ചപ്പോൾ, വേഗതയും താപവും ഗുരുത്വാകർഷണബലവും കാരണം പേടകം മുഴുവൻ കരിഞ്ഞുപോയി. അതിലുണ്ടായിരുന്ന ഒരു വനിതാ യാത്രികയോട് അഭിമുഖത്തിൽ അനുഭവം ചോദിച്ചപ്പോൾ അവർ പറഞ്ഞു: "We were in hell!" കേട്ടവർ ചിരിച്ചപ്പോൾ അവർ ഗൗരവത്തോടെ പറഞ്ഞു: ഞങ്ങൾ എന്തൊരു ഭീകരാവസ്ഥയിലൂടെയാണ് കടന്നുവന്നതെന്ന് നിങ്ങൾക്ക് ഊഹിക്കാൻ പോലുമാവില്ല.`,
+        lesson: `ഭൂമിയുടെ അന്തരീക്ഷം പോലും മനുഷ്യന് ഇത്രമേൽ ഭീതിദമാണെങ്കിൽ, 1400 വർഷം മുൻപ് പ്രത്യേക ഉപകരണങ്ങളില്ലാതെ ഉണർച്ചയിൽ ശരീരത്തോടെ ഏഴ് ആകാശങ്ങളും കടന്ന നബി(ﷺ)യുടെ മിഅ്റാജ് അല്ലാഹുവിന്റെ സമ്പൂർണ്ണ ശക്തിയുടെ തെളിവാണ്.`
+      },
+      {
+        id: `st3`,
+        cat: `cosmic`,
+        title: `3. മിഅ്റാജ് പ്രയാണവും മൂസാ(അ)യുമായുള്ള 50-ൽ നിന്ന് 5-ലേക്കുള്ള സംഭാഷണവും`,
+        summary: `ഏഴാനാകാശങ്ങളും സിദ്റത്തുൽ മുൻതഹായും കടന്ന് നമസ്കാരങ്ങൾ ലഭിച്ച ചരിത്രം.`,
+        body: `ജിബ്‌രീൽ(അ), മീഖാഈൽ(അ) എന്നിവരുടെ സാന്നിധ്യത്തിൽ ബുറാഖിൽ മക്കയിൽ നിന്ന് മസ്ജിദുൽ അഖ്സയിലേക്കും, അവിടെ നിന്ന് ഏഴ് ആകാശങ്ങളിലൂടെയും സ്വർഗ്ഗ-നരകങ്ങളിലൂടെയും സിദ്റത്തുൽ മുൻതഹായിലേക്കും നബി(ﷺ) സഞ്ചരിച്ചു. ജിബ്‌രീൽ(അ)ന് പോലും കടക്കാനാവാത്ത ഇടം കടന്ന് അല്ലാഹുവുമായി അഭിമുഖീകരിക്കുകയും 50 നമസ്കാരങ്ങൾ സമ്മാനമായി ലഭിക്കുകയും ചെയ്തു. മടക്കയാത്രയിൽ മൂസാ(അ) തന്റെ ഉമ്മത്തിലെ അനുഭവം വെച്ച് "നിങ്ങളുടെ ഉമ്മത്തിന് 50 നമസ്കാരങ്ങൾ താങ്ങാനാവില്ല, പോയി കുറച്ചു വാങ്ങുക" എന്ന് വീണ്ടും വീണ്ടും ഉപദേശിച്ചു. അഞ്ചഞ്ചായി കുറച്ച് 5-ൽ എത്തിയപ്പോൾ നബി(ﷺ) അല്ലാഹുവിനോടുള്ള ലജ്ജ കാരണം നിർത്തി; അല്ലാഹു ഈ 5-ന് 50-ന്റെ പ്രതിഫലം നിശ്ചയിച്ചു.`,
+        lesson: `പ്രവാചകന്മാർ തമ്മിലുള്ള സ്നേഹസഹോദര്യവും, അഞ്ച് വഖ്ത് നമസ്കാരത്തിൽ അടങ്ങിയിരിക്കുന്ന അമ്പത് വഖ്തിന്റെ മഹാകാരുണ്യവും നാം വിലമതിക്കണം.`
+      },
+      {
+        id: `st4`,
+        cat: `seerah`,
+        title: `4. ഖിയാമത്ത് നാളിലെ ഉയിർത്തെഴുന്നേൽപ്പും പ്രഥമ വസ്ത്രധാരണവും`,
+        summary: `ആദ്യമായി ഭൂമി പിളർന്ന് എഴുന്നേൽക്കുന്നതും ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നതും.`,
+        body: `രണ്ടാമത്തെ കാഹളമൂത്തിന് ശേഷം ആദം(അ) മുതൽ അവസാന മനുഷ്യൻ വരെയുള്ളവരെല്ലാം ഖബറുകളിൽ നിന്ന് അമ്പുകൾ പോലെ കുതിച്ചെഴുന്നേറ്റ് ഹശ്ർ മൈതാനത്ത് ഒത്തുചേരും. അന്ന് എല്ലാവരും നഗ്നപാദരായും വസ്ത്രമില്ലാതെയുമാണ് നിൽക്കുക. എന്നാൽ നബി(ﷺ) അരുളി: "ഭൂമി പിളർന്ന് ആദ്യം പുറത്തുവരുന്നത് എനിക്കു വേണ്ടിയായിരിക്കും; അപ്പോൾ തന്നെ എനിക്ക് സ്വർഗ്ഗീയ വസ്ത്രം ധരിപ്പിക്കപ്പെടും." തുടർന്ന് മഹ്ശർ സദസ്സിൽ വെച്ച് ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്ന മനുഷ്യൻ ഇബ്രാഹീം നബി(അ) ആയിരിക്കും.`,
+        lesson: `അന്ത്യനാളിലെ ഭീകരതയ്ക്ക് മുൻപ് ഇന്ന് നാം സൽക്കർമ്മങ്ങളാലും തഖ്‌വയുടെ വസ്ത്രത്താലും ഒരുങ്ങേണ്ടതുണ്ട്.`
+      },
+      {
+        id: `st5`,
+        cat: `moral`,
+        title: `5. ജയിലിലെ തടവുകാരനായ മഹാന്റെ വുളൂവും ളുഹർ നമസ്കാരവും`,
+        summary: `അസൗകര്യങ്ങൾക്കിടയിലും ആരാധനയിലുള്ള ആത്മാർത്ഥത (ഓൺലൈൻ ക്ലാസ് അദബ് ചോദ്യോത്തരം).`,
+        body: `അധികാരികളുമായുള്ള പ്രശ്നം കാരണം ജയിലിൽ അടയ്ക്കപ്പെട്ട ഒരു മഹാനായ പണ്ഡിതന്റെ/നേതാവിന്റെ അനുഭവം: ജയിലിൽ വുളൂവിന് വേണ്ടത്ര വെള്ളമോ വൃത്തിയുള്ള തറയോ ഇല്ലാതിരുന്നിട്ടും, തനിക്കു ലഭ്യമായ പരിമിതമായ വെള്ളവും ശുദ്ധമായ വസ്ത്രത്തിന്റെ അംശവും ഉപയോഗിച്ച് വൃത്തിവരുത്തി, അയാൾ തന്റെ ബാരക്കിന്റെ (ജയിൽ മുറിയുടെ) വാതിൽക്കലേക്ക് നടന്ന് തിരിഞ്ഞുനിന്ന് ളുഹർ നമസ്കാരം നിർവ്വഹിച്ചു. എന്നിട്ട് കൈകളുയർത്തി പ്രാർത്ഥിച്ചു: "അല്ലാഹുവേ, ശുദ്ധീകരണത്തിനും നമസ്കാരത്തിനുമായി എന്റെ കഴിവിൽ പെട്ടതെല്ലാം ഞാൻ ചെയ്തു; ഇനി അങ്ങ് ഈ ളുഹർ നമസ്കാരം സ്വീകരിക്കേണമേ!"`,
+        lesson: `സാഹചര്യങ്ങൾ എത്ര പരിമിതമായാലും (സൂം ഓൺലൈൻ ക്ലാസ് ആണെങ്കിൽ പോലും), നാം നമ്മുടെ കഴിവിന്റെ പരമാവധി അദബും നിയ്യത്തും പുലർത്തുമ്പോൾ അല്ലാഹു അത് പൂർണ്ണമായി സ്വീകരിക്കും.`
+      },
+      {
+        id: `st6`,
+        cat: `seerah`,
+        title: `6. മക്കയിലെ 5–7 വർഷത്തെ പീഡനവും തൗബയുടെ ജന്മദിന ചരിത്രക്കുറിപ്പും`,
+        summary: `സൂറത്ത് ഖാഫിന്റെ അവതരണ പശ്ചാത്തലവും പാപം മായ്ക്കപ്പെടുന്ന വാഗ്ദാനവും.`,
+        body: `പ്രവാചകത്വത്തിന്റെ 5 മുതൽ 7 വരെയുള്ള വർഷങ്ങളിൽ മക്കയിലെ മുശ്‌രിക്കുകൾ നബി(ﷺ)യെയും സ്വഹാബികളെയും അതിക്രൂരമായി പീഡിപ്പിക്കുമ്പോൾ അവതരിച്ച സൂറത്ത് ഖാഫ്, കേവലം ചരിത്രമല്ല — ഇന്നത്തെ നമ്മുടെ ജീവിതത്തിന്റെ അലാം ക്ലോക്കാണ്. ഇന്നത്തെ തീയതി കുറിച്ചുവെച്ച്, പെൻസിൽ കൊണ്ട് നമ്മുടെ രഹസ്യ പാപങ്ങൾ പേപ്പറിൽ എഴുതി, കരഞ്ഞു തൗബ-ഇ നസൂഹ് ചെയ്ത ശേഷം ആ പേപ്പർ മായ്ച്ചാൽ, അല്ലാഹു ആ സാക്ഷ്യമായ മലക്കുകളെ തന്നെ അത് മറപ്പിക്കുകയും നാം നിന്ന മണ്ണിലെ സാക്ഷ്യം പോലും മായ്ക്കുകയും ചെയ്യും.`,
+        lesson: `കഴിഞ്ഞുപോയ പാപങ്ങളെച്ചൊല്ലി നിരാശപ്പെടാതെ, ഇന്ന് തന്നെ തീയതി കുറിച്ചൊരു പുതിയ ആത്മീയ അധ്യായം (തൗബ-ഇ നസൂഹ്) ആരംഭിക്കുക.`
+      }
+    ];
+
+    /* 5-Question Horizontal MCQ Quiz (3 options each: 1 correct, 2 partially correct distractors, separate per-option feedback) */
+    const quizData = [
+      {
+        q: `ചോദ്യം 1: സൂറത്ത് ഖാഫ് ലക്ചർ 11 പ്രകാരം, എന്തുകൊണ്ടാണ് മക്കയിലെ 13 വർഷക്കാലത്ത് മുനാഫിഖുകൾ ഇല്ലാതെ പോയതും മദീനയിൽ എത്തിയ ഉടൻ നിഫാഖ് പ്രത്യക്ഷപ്പെട്ടതും?`,
+        options: [
+          `മക്കയിൽ മുസ്‌ലിംകൾ മർദ്ദിതരായിരുന്നു; മദീനയിൽ ഇസ്‌ലാമിക രാഷ്ട്രത്തിന് അടിത്തറ വീണ് മുസ്‌ലിംകൾക്ക് അധികാരവും മേൽക്കോയ്മയും (غلبہ) ലഭിച്ചതുകൊണ്ടാണ് അബ്ദുല്ലാഹിബ്നു ഉബയ്യിന്റെ നേതൃത്വത്തിൽ നിഫാഖ് ഉടലെടുത്തത്.`,
+          `മക്കയിലെ അബൂജഹലിനെ പോലുള്ള നേതാക്കൾ മുസ്‌ലിംകളോട് തുറന്ന ശത്രുത കാണിച്ചതുകൊണ്ടും മദീനയിൽ അഹ്‌ലുൽ കിതാബ് താമസിച്ചിരുന്നതുകൊണ്ടുമാണ് നിഫാഖ് ഉണ്ടായത്.`,
+          `മദീനയിലെ ഔസ്-ഖസ്‌റജ് ഗോത്രങ്ങൾ ആഭ്യന്തര യുദ്ധം അവസാനിപ്പിക്കാൻ തീരുമാനിക്കുകയും നബി(ﷺ)യെ ആത്മീയ നേതാവായി മാത്രം കാണുകയും ചെയ്തതുകൊണ്ടാണ് നിഫാഖ് ഉണ്ടായത്.`
+        ],
+        correct: 0,
+        feedback: [
+          `പൂർണ്ണ ശരി: നിഫാഖിന്റെ സാമൂഹിക നിയമം അനുസരിച്ച് മുസ്‌ലിംകൾക്ക് അധികാരവും പ്രാമുഖ്യവും (غلبہ) ലഭിക്കുന്നിടത്ത് മാത്രമേ നിഫാഖ് ഉടലെടുക്കുകയുള്ളൂ. മദീനയിൽ നബി(ﷺ) മത-രാഷ്ട്രീയ നേതാവായതോടെ കിരീടം നഷ്ടപ്പെട്ട അബ്ദുല്ലാഹിബ്നു ഉബയ്യ് നിഫാഖിന് നേതൃത്വം നൽകി.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): മദീനയിൽ അഹ്‌ലുൽ കിതാബ് (യഹൂദരും ക്രൈസ്തവരും) ഉണ്ടായിരുന്നുവെന്നതും മക്കയിൽ തുറന്ന ശത്രുതയായിരുന്നുവെന്നതും വസ്തുതയാണ്; എന്നാൽ നിഫാഖ് ഉടലെടുക്കാനുള്ള അടിസ്ഥാന നിയമം മുസ്‌ലിംകൾക്ക് ലഭിച്ച അധികാരവും (غلبہ) അബ്ദുല്ലാഹിബ്നു ഉബയ്യിന്റെ കിരീട നഷ്ടവുമാണ്.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): ഔസ്-ഖസ്‌റജ് ഗോത്രങ്ങൾ ആഭ്യന്തര യുദ്ധത്തിൽ മടുത്തിരുന്നു എന്നത് ശരിയാണ്; എന്നാൽ അവർ നബി(ﷺ)യെ ആത്മീയ നേതാവായി മാത്രമല്ല, മതപരവും രാഷ്ട്രീയവുമായ പരമോന്നത ഭരണാധികാരിയായാണ് സ്വീകരിച്ചത് — അതാണ് നിഫാഖിന് കാരണമായത്.`
+        ]
+      },
+      {
+        q: `ചോദ്യം 2: സൂറത്ത് ഖാഫ് 39–40 ആയത്തുകളെയും മിഅ്റാജ് വിവരണത്തെയും ആസ്പദമാക്കി, ഫജ്ർ-അസർ നമസ്കാരങ്ങളെയും നമസ്കാര എണ്ണത്തിലെ ഇളവിനെയും കുറിച്ച് ശരിയായ പ്രസ്താവന ഏതാണ്?`,
+        options: [
+          `സൂര്യോദയത്തിന് മുൻപുള്ള ഫജ്റും അസ്തമയത്തിന് മുൻപുള്ള അസറും മാത്രമാണ് തുടക്കത്തിലുണ്ടായിരുന്നത്; മിഅ്റാജിൽ മൂസാ(അ)യുടെ ഉപദേശത്താൽ 50-ൽ നിന്ന് 5 ആക്കി കുറച്ചെങ്കിലും, 5 നിർവ്വഹിക്കുന്നവർക്ക് 50-ന്റെ പ്രതിഫലവും ഫജ്ർ-അസറിലൂടെ ദീദാറെ ഇലാഹിയുടെ പ്രതീക്ഷയും നൽകപ്പെട്ടു.`,
+          `മിഅ്റാജിൽ ആദ്യം 50 നമസ്കാരങ്ങൾ നൽകപ്പെടുകയും മൂസാ(അ)യുടെ ഉപദേശത്താൽ അത് 5 ആക്കി കുറയ്ക്കുകയും ചെയ്തു; എന്നാൽ ഫജ്റും അസറും തഹജ്ജുദും ഉൾപ്പെടെയുള്ള ആറ് നമസ്കാരങ്ങളാണ് ആയത്ത് 39-ൽ പറയുന്നത്.`,
+          `പ്രയാസങ്ങൾക്കുള്ള പ്രതിവിധിയായി സബ്റും തഹജ്ജുദും മാത്രം മതിയെന്നും, നബി(ﷺ) മൂസാ(അ)യുടെ ആവശ്യപ്രകാരം 5-ലും താഴെ കുറയ്ക്കാൻ വീണ്ടും അല്ലാഹുവിന്റെ അടുക്കൽ പോയിരുന്നുവെന്നുമാണ് പ്രഭാഷണം വിശദീകരിക്കുന്നത്.`
+        ],
+        correct: 0,
+        feedback: [
+          `പൂർണ്ണ ശരി: ആദ്യകാലത്ത് ഫജ്റും അസറും മാത്രമായിരുന്നു; മിഅ്റാജിൽ 50-ൽ നിന്ന് 5 ആക്കി കുറച്ചപ്പോൾ നബി(ﷺ) ലജ്ജ കാരണം വീണ്ടും ചോദിച്ചില്ല — തുടർന്ന് 5-ന് 50-ന്റെ പ്രതിഫലവും ഫജ്ർ-അസർ കൃത്യമായി നിർവ്വഹിക്കുന്നവർക്ക് അല്ലാഹുവിനെ കാണാനുള്ള (ദീദാറെ ഇലാഹി) പ്രതീക്ഷയും പ്രഖ്യാപിക്കപ്പെട്ടു.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): 50-ൽ നിന്ന് 5 ആക്കി കുറച്ചത് ശരിയാണ്; എന്നാൽ ആയത്ത് 39 (സൂര്യോദയത്തിനും അസ്തമയത്തിനും മുൻപ്) ഫജ്ർ, അസർ എന്നീ രണ്ട് നമസ്കാരങ്ങളെ മാത്രമാണ് സൂചിപ്പിക്കുന്നത് — തഹജ്ജുദ് വരുന്നത് ആയത്ത് 40-ലാണ്.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): സബ്റും തഹജ്ജുദും പ്രതിവിധിയാണെന്നത് ഭാഗികമായി ശരിയാണെങ്കിലും, 5 നമസ്കാരങ്ങൾക്ക് ശേഷം നബി(ﷺ) വീണ്ടും കുറയ്ക്കാൻ പോയില്ല; അല്ലാഹുവിനോടുള്ള ലജ്ജ (حیا) കാരണം അവിടുന്ന് മടങ്ങിയില്ല.`
+        ]
+      },
+      {
+        q: `ചോദ്യം 3: സൂറത്ത് ഖാഫ് 41–45 ആയത്തുകൾ പ്രകാരം അന്ത്യനാളിലെ 'ഖുറൂജ്' (പുറപ്പാട്), ആദ്യ വസ്ത്രധാരണം, പ്രവാചക ദൗത്യത്തിന്റെ പരിധി എന്നിവയെക്കുറിച്ച് കൃത്യമായ വസ്തുത ഏതാണ്?`,
+        options: [
+          `ആദ്യം ഭൂമി പിളർന്ന് എഴുന്നേൽക്കുന്നത് നബി(ﷺ)യാണെങ്കിലും, മഹ്ശറിൽ ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നത് ഇബ്രാഹീം നബി(അ)യ്ക്കാണ്; കൂടാതെ നബി(ﷺ) ആളുകളെ നിർബന്ധിക്കുന്ന 'ജബ്ബാർ' അല്ല, ഖുർആനിലൂടെ ഉദ്ബോധനം നൽകേണ്ടയാളാണ്.`,
+          `ആദ്യം ഭൂമി പിളർന്ന് എഴുന്നേൽക്കുന്നതും മഹ്ശറിൽ ആദ്യമായി സ്വർഗ്ഗീയ വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നതും ഇബ്രാഹീം നബി(അ) ആണെന്നും, അവിശ്വാസികളെ വിശ്വസിപ്പിക്കൽ പ്രവാചകന്റെ ഉത്തരവാദിത്തമാണെന്നും ആയത്ത് 45 വ്യക്തമാക്കുന്നു.`,
+          `രണ്ടാം കാഹളത്തിന് ശേഷം മനുഷ്യർ പതുക്കെ എഴുന്നേൽക്കുമെന്നും, നബി(ﷺ)ക്ക് ജനങ്ങളെ നിർബന്ധിച്ച് വിശ്വസിപ്പിക്കാൻ അധികാരമുണ്ടെങ്കിലും കരുണ കാരണം അത് ഉപയോഗിച്ചില്ലെന്നുമാണ് ആയത്തുകളുടെ ആശയം.`
+        ],
+        correct: 0,
+        feedback: [
+          `പൂർണ്ണ ശരി: ഖബറിൽ നിന്ന് ആദ്യം പുറത്തുവരുന്നത് നബി(ﷺ)യും (ഉടൻ ഹുല്ല ധരിപ്പിക്കപ്പെടും), ഹശ്ർ മൈതാനത്ത് മറ്റെല്ലാവരും വസ്ത്രമില്ലാതെ നിൽക്കുമ്പോൾ ആദ്യമായി വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നത് ഇബ്രാഹീം നബി(അ)യുമാണ്; وَمَا أَنتَ عَلَيْهِم بِجَبَّارٍ പ്രവാചകൻ നിർബന്ധിക്കുന്നവനല്ലെന്ന് വ്യക്തമാക്കുന്നു.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): ഇബ്രാഹീം നബി(അ) മഹ്ശറിൽ ആദ്യം വസ്ത്രം ധരിപ്പിക്കപ്പെടുന്നവനാണെന്നത് ശരിയാണ്; എന്നാൽ ഭൂമി പിളർന്ന് ആദ്യം പുറത്തുവരുന്നത് നബി(ﷺ)യാണ്, അവിശ്വാസികളെ നിർബന്ധിച്ച് വിശ്വസിപ്പിക്കൽ പ്രവാചകന്റെ ചുമതലയല്ല.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): രണ്ടാം കാഹളത്തിന് ശേഷം ആളുകൾ പതുക്കെയല്ല, ലക്ഷ്യത്തിലേക്ക് പായുന്ന അമ്പുകൾ പോലെ വേഗത്തിൽ (سِرَاعًا) ഓടിയാണ് വരുക; അതുപോലെ വിശ്വാസത്തിൽ നിർബന്ധിക്കാൻ അല്ലാഹു അധികാരം നൽകിയിട്ടില്ല.`
+        ]
+      },
+      {
+        q: `ചോദ്യം 4: ഹാർട്ട് മോഡ്യൂളിന്റെ പ്രായോഗിക ആത്മപരിശോധനയിലും (Ma'loomaat to Ma'moolaat) 5 ദിനചര്യകളിലും മുഅല്ലിമ നൽകിയ 'തൗബ-ഇ നസൂഹ്' ടാസ്കിന്റെ ഫലം എന്താണ്?`,
+        options: [
+          `ഏകാന്തതയിൽ പേനയും പേപ്പറും ഉപയോഗിച്ച് ലജ്ജാകരമായ പാപങ്ങൾ എഴുതി, കരഞ്ഞു തൗബ-ഇ നസൂഹ് ചെയ്ത് മായ്ച്ചാൽ — അല്ലാഹു മലക്കുകളെ അത് മറപ്പിക്കുകയും കർമ്മപുസ്തകത്തിൽ നിന്നും പാപം ചെയ്ത മണ്ണിലെ സാക്ഷ്യത്തിൽ നിന്നും അത് മായ്ച്ചുകളയുകയും ചെയ്യും.`,
+          `നമസ്കാരങ്ങൾക്ക് ശേഷം 33 തവണ തസ്ബീഹും 'പെഹ്ലേ തോലോ, ഫിർ ബോലോ'യും ശീലിച്ചാൽ, തൗബ കൂടാതെ തന്നെ നമ്മുടെ എല്ലാ ചെറുതും വലുതുമായ പാപങ്ങൾ കർമ്മപുസ്തകത്തിൽ നിന്ന് സ്വയം മായ്ക്കപ്പെടും.`,
+          `കണ്ണീരോടെ പാപങ്ങൾ എഴുതി സൂക്ഷിച്ചുവെച്ച് ദിവസവും വായിച്ച് സ്വയം നിരാശപ്പെടണമെന്നും, എന്നാൽ മാത്രമേ കിറാമൻ കാതിബീൻ അത് രേഖപ്പെടുത്താതിരിക്കുകയുള്ളൂ എന്നുമാണ് പ്രഭാഷണത്തിലെ നിർദ്ദേശം.`
+        ],
+        correct: 0,
+        feedback: [
+          `പൂർണ്ണ ശരി: ആത്മാർത്ഥമായ തൗബ-ഇ നസൂഹ് ചെയ്താൽ അല്ലാഹു നമ്മുടെ മേലുള്ള മലക്കുകളെ അത് മറപ്പിക്കും, നാമ-ഇ അഅ്മാലിൽ നിന്ന് മായ്ക്കും, ആ പാപം നടന്ന ഭൂമിയിലെ സാക്ഷ്യം പോലും ഇല്ലാതാക്കും എന്നാണ് പ്രഭാഷണത്തിലെ ആശ്വാസകരമായ വാഗ്ദാനം.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): 33 തവണ തസ്ബീഹും 'പെഹ്ലേ തോലോ, ഫിർ ബോലോ'യും 5 ദിനചര്യകളിൽ പെട്ടതാണെന്നത് ശരിയാണ്; എന്നാൽ വൻപാപങ്ങൾ (കബീറ) ആത്മാർത്ഥമായ തൗബ കൂടാതെ മായ്ക്കപ്പെടുകയില്ല.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): പാപങ്ങൾ എഴുതി തൗബ ചെയ്യണമെന്നത് ശരിയാണെങ്കിലും, അത് സൂക്ഷിച്ച് വെച്ച് നിരാശപ്പെടാനല്ല, മറിച്ച് തൗബ ചെയ്ത് അല്ലാഹുവിന്റെ കാരുണ്യത്തിൽ വിശ്വസിച്ച് അത് മായ്ക്കാനും കീറിക്കളയാനുമാണ് നിർദ്ദേശിച്ചത്.`
+        ]
+      },
+      {
+        q: `ചോദ്യം 5: വിദ്യാർത്ഥികളുടെ ചോദ്യോത്തര വേളയിൽ 'തൗബ-ഇ നസൂഹ്' (توبة نصوح) എന്നതിന്റെ ഭാഷാർത്ഥവും, പഴയ പാപങ്ങളുടെ ഓർമ്മകൾ വരുമ്പോഴുള്ള മറുമരുന്നും എന്തായിട്ടാണ് വിശദീകരിച്ചത്?`,
+        options: [
+          `'നസൂഹ്' എന്നാൽ കലർപ്പില്ലാത്ത ശുദ്ധമായ തേൻ (خالص شہد) പോലെ ശുദ്ധമായ തൗബ; പഴയ പാപചിന്തകൾ വരുമ്പോൾ ലളിതമായി അസ്തഗ്ഫിറുല്ലാഹ് ചൊല്ലുക, നിരാശ (مایوسی) എന്ന പിശാചിന്റെ കെണിയിൽ വീഴാതെ വീണ്ടും തൗബ ചെയ്യുക.`,
+          `'നസൂഹ്' എന്നാൽ ശുദ്ധമായ തേൻ പോലെയുള്ള തൗബയാണ്; എന്നാൽ ഒരിക്കൽ തൗബ ചെയ്ത പാപത്തിന്റെ ഓർമ്മ വീണ്ടും മനസ്സിൽ വന്നാൽ ആ തൗബ അസാധുവാകുമെന്നും വീണ്ടും പൂർണ്ണമായി ആദ്യം മുതൽ ചെയ്യണമെന്നും പ്രഭാഷണം പറയുന്നു.`,
+          `പഴയ പാപങ്ങളുടെ ഓർമ്മകൾ വരുമ്പോൾ ദറൂദ് ശരീഫ് ചൊല്ലിയാൽ എല്ലാ വൻപാപങ്ങളും തൗബ കൂടാതെ തന്നെ പൊറുക്കപ്പെടുമെന്നും, നിരാശ നല്ലൊരു ആത്മീയ ഗുണമാണെന്നുമാണ് ചോദ്യോത്തരത്തിൽ വ്യക്തമാക്കിയത്.`
+        ],
+        correct: 0,
+        feedback: [
+          `പൂർണ്ണ ശരി: 'നസീഹ്' (കലർപ്പില്ലാത്ത തേൻ) എന്നതിൽ നിന്ന് വന്ന തൗബ-ഇ നസൂഹിന് 4 നിബന്ധനകളുണ്ട്; പഴയ പാപം ഓർമ്മ വന്നാൽ 'അസ്തഗ്ഫിറുല്ലാഹ്' ചൊല്ലുകയും നിരാശപ്പെടാതെ (തൗബയുടെയോ തഖ്‌വയുടെയോ അവസ്ഥയിൽ മരണം തേടി) മുന്നോട്ട് പോകുകയുമാണ് വേണ്ടത്.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): 'നസൂഹ്' എന്നതിന്റെ അർത്ഥം കലർപ്പില്ലാത്ത തേൻ എന്നതാണെന്ന് ശരിയാണ്; എന്നാൽ പഴയ പാപം ഓർമ്മ വരുന്നത് തൗബയെ അസാധുവാക്കില്ല — അത് നഫ്സിന്റെ പ്രേരണയാണ്, അസ്തഗ്ഫിറുല്ലാഹ് ചൊല്ലിയാൽ മതിയാകും.`,
+          `ഭാഗിക ശരി (ഡിസ്ട്രാക്ടർ): ദറൂദ് ശരീഫ് പാപങ്ങൾ മായ്ക്കുമെന്നത് ചെറിയ പാപങ്ങൾക്ക് (സഗീറ) മാത്രമാണ് ബാധകം; വൻപാപങ്ങൾക്ക് (കബീറ) തൗബ അനിവാര്യമാണ്, നിരാശ (മയൂസി) പിശാചിന്റെ കെണിയാണ്.`
+        ]
+      }
+    ];
+
+    /* ========= APPLICATION STATE ========= */
+    const appState = {
+      completedSections: [],
+      revisionDay: 1,
+      habits: { 'hab-1': false, 'hab-2': false, 'hab-3': false, 'hab-4': false, 'hab-5': false },
+      tasbeeh: { subhan: 0, hamd: 0, akbar: 0 },
+      memorizedAyat: [],
+      allHadithMeaningsOpen: false,
+      quizIndex: 0,
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    let currentGrammarId = `g1`;
+    let currentGrammarTab = `wbw`;
+    let selectedWordIdx = 0;
+
+    /* ========= PERSISTENCE HELPERS ========= */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore */
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+            if (typeof saved.revisionDay === 'number') appState.revisionDay = saved.revisionDay;
+            if (saved.habits && typeof saved.habits === 'object') appState.habits = Object.assign(appState.habits, saved.habits);
+            if (saved.tasbeeh && typeof saved.tasbeeh === 'object') appState.tasbeeh = Object.assign(appState.tasbeeh, saved.tasbeeh);
+            if (Array.isArray(saved.memorizedAyat)) appState.memorizedAyat = saved.memorizedAyat;
+            if (typeof saved.allHadithMeaningsOpen === 'boolean') appState.allHadithMeaningsOpen = saved.allHadithMeaningsOpen;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+    }
+
+    /* ========= INTERACTION HANDLERS (Hoisted function declarations) ========= */
+    function switchTabGroup(containerId, targetPanelId, btn) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const panels = container.querySelectorAll('.tab-panel');
+      panels.forEach((p) => p.classList.remove('active'));
+      const target = document.getElementById(targetPanelId);
+      if (target) target.classList.add('active');
+
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll('.pill-btn');
+        siblings.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    function selectMirajStep(idx, btn) {
+      const box = document.getElementById('miraj-step-display');
+      const data = mirajStages[idx];
+      if (!box || !data) return;
+      box.innerHTML = `<h4 style="margin:0 0 8px 0; color:var(--primary);">${data.title}</h4><p style="margin:0;">${data.body}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function updatePrayerReduction(val) {
+      const idx = Math.max(0, Math.min(prayerSteps.length - 1, parseInt(val, 10) || 0));
+      const step = prayerSteps[idx];
+      const countEl = document.getElementById('prayer-slider-count');
+      const descEl = document.getElementById('prayer-stage-desc');
+      const rewEl = document.getElementById('prayer-reward-desc');
+      if (countEl) countEl.textContent = step.count;
+      if (descEl) descEl.textContent = step.desc;
+      if (rewEl) rewEl.textContent = step.reward;
+    }
+
+    function toggleFlip(card) {
+      if (!card) return;
+      const isFlipped = card.classList.toggle('flipped');
+      const front = card.querySelector('.flip-front-text');
+      const back = card.querySelector('.flip-back-text');
+      if (front) front.style.display = isFlipped ? 'none' : 'block';
+      if (back) back.style.display = isFlipped ? 'block' : 'none';
+    }
+
+    function handleFlipKey(ev, card) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        toggleFlip(card);
+      }
+    }
+
+    function selectResStage(idx, btn) {
+      const panel = document.getElementById('res-stage-panel');
+      const st = resurrectionStages[idx];
+      if (!panel || !st) return;
+      panel.innerHTML = `
+        <h4 style="margin:0 0 8px 0; color:var(--primary);">${st.title}</h4>
+        <div class="arabic-block" lang="ar" dir="rtl">${st.arabic}</div>
+        <p style="margin:8px 0 0 0;">${st.text}</p>
+      `;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function toggleAcc(trigger) {
+      if (!trigger) return;
+      const body = trigger.nextElementSibling;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (body) body.classList.toggle('open', !expanded);
+    }
+
+    function eraseAuditWithTaubah() {
+      const input = document.getElementById('audit-note-input');
+      const msg = document.getElementById('audit-status-msg');
+      if (!input || !msg) return;
+      if (!input.value.trim()) {
+        msg.textContent = `കുറിപ്പ് ശൂന്യമാണ് — ആദ്യം മനസ്സിൽ തൗബ ചെയ്യേണ്ട കാര്യം കുറിക്കുക, അല്ലെങ്കിൽ ഇസ്തിഗ്ഫാർ ചൊല്ലി മായ്ക്കുക.`;
+        return;
+      }
+      input.value = ``;
+      msg.textContent = `തൗബ-ഇ നസൂഹോടെ മായ്ക്കപ്പെട്ടു! അല്ലാഹു കർമ്മപുസ്തകത്തിൽ നിന്നും മണ്ണിലെ സാക്ഷ്യത്തിൽ നിന്നും പാപം മായ്ച്ചുതരുമെന്ന ഉറപ്പോടെ മുന്നോട്ട് പോവുക.`;
+    }
+
+    function toggleHabit(id, checked) {
+      appState.habits[id] = Boolean(checked);
+      renderHabitsUI();
+      saveAppState();
+    }
+
+    function renderHabitsUI() {
+      let done = 0;
+      Object.keys(appState.habits).forEach((k) => {
+        const el = document.getElementById(k);
+        if (el) el.checked = Boolean(appState.habits[k]);
+        if (appState.habits[k]) done += 1;
+      });
+      const label = document.getElementById('habits-done-count');
+      if (label) label.textContent = `${done} / 5`;
+    }
+
+    function incTasbeeh(key, maxVal) {
+      if (appState.tasbeeh[key] < maxVal) {
+        appState.tasbeeh[key] += 1;
+      }
+      renderTasbeehUI();
+      saveAppState();
+    }
+
+    function resetTasbeeh() {
+      appState.tasbeeh = { subhan: 0, hamd: 0, akbar: 0 };
+      renderTasbeehUI();
+      saveAppState();
+    }
+
+    function renderTasbeehUI() {
+      const s = document.getElementById('t-subhan');
+      const h = document.getElementById('t-hamd');
+      const a = document.getElementById('t-akbar');
+      if (s) s.textContent = `${appState.tasbeeh.subhan} / 33`;
+      if (h) h.textContent = `${appState.tasbeeh.hamd} / 33`;
+      if (a) a.textContent = `${appState.tasbeeh.akbar} / 33`;
+    }
+
+    function updateRevisionDay(val) {
+      const d = parseInt(val, 10) || 1;
+      appState.revisionDay = d;
+      const el = document.getElementById('revision-day-val');
+      if (el) el.textContent = `ദിവസം ${d}`;
+      saveAppState();
+    }
+
+    function toggleSectionComplete(secId, btn) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      renderMasteryProgress();
+      saveAppState();
+    }
+
+    function renderMasteryProgress() {
+      const total = 8;
+      const count = appState.completedSections.length;
+      const pct = Math.round((count / total) * 100);
+      const countEl = document.getElementById('completed-count-label');
+      const pctEl = document.getElementById('completed-pct-label');
+      const fillEl = document.getElementById('mastery-progress-fill');
+      const barEl = document.getElementById('mastery-progressbar');
+      if (countEl) countEl.textContent = `${count} / ${total}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+
+      document.querySelectorAll('.sec-complete-btn').forEach((b) => {
+        const sid = b.getAttribute('data-sec');
+        const isDone = appState.completedSections.indexOf(sid) !== -1;
+        b.classList.toggle('done', isDone);
+        b.textContent = isDone ? `പൂർത്തിയായി ✓` : `പൂർത്തിയായി അടയാളപ്പെടുത്തുക`;
+      });
+
+      const slider = document.getElementById('reading-goal-slider');
+      const dayLabel = document.getElementById('revision-day-val');
+      if (slider) slider.value = String(appState.revisionDay);
+      if (dayLabel) dayLabel.textContent = `ദിവസം ${appState.revisionDay}`;
+    }
+
+    /* ========= DEDICATED SECTION 1: PURE QURANI AYAT ========= */
+    let currentPureFilter = `all`;
+    function filterPureAyat(cat, btn) {
+      currentPureFilter = cat;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderPureAyat();
+    }
+
+    function toggleAyahMemorized(id) {
+      const idx = appState.memorizedAyat.indexOf(id);
+      if (idx === -1) appState.memorizedAyat.push(id);
+      else appState.memorizedAyat.splice(idx, 1);
+      renderPureAyat();
+      saveAppState();
+    }
+
+    function renderPureAyat() {
+      const grid = document.getElementById('pure-ayah-grid');
+      const status = document.getElementById('pure-memorized-status');
+      if (!grid) return;
+      const list = currentPureFilter === 'all' ? pureAyatData : pureAyatData.filter((a) => a.cat === currentPureFilter);
+      if (status) status.textContent = `അവലോകനം ചെയ്തത്: ${appState.memorizedAyat.length} / ${pureAyatData.length}`;
+
+      grid.innerHTML = list.map((item) => {
+        const done = appState.memorizedAyat.indexOf(item.id) !== -1;
+        return `
+          <div class="nested-callout" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+              <span class="ref-tag" lang="ar" dir="rtl">${item.ref}</span>
+              <button type="button" class="sec-complete-btn ${done ? 'done' : ''}" style="min-height:36px; padding:4px 12px; font-size:0.78rem;" onclick="toggleAyahMemorized('${item.id}')">
+                ${done ? 'അവലോകനം ചെയ്തു ✓' : 'അവലോകനം അടയാളപ്പെടുത്തുക'}
+              </button>
+            </div>
+            <div class="arabic-block" lang="ar" dir="rtl" style="margin:0;">${item.arabic}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ========= DEDICATED SECTION 2: GRAMMATICAL BREAKDOWN ========= */
+    function renderGrammarSelector() {
+      const wrap = document.getElementById('grammar-ayah-selector');
+      if (!wrap) return;
+      wrap.innerHTML = grammarAyatData.map((g) => `
+        <button type="button" class="pill-btn ${g.id === currentGrammarId ? 'active' : ''}" onclick="selectGrammarAyah('${g.id}')">${g.ref}</button>
+      `).join('');
+    }
+
+    function selectGrammarAyah(id) {
+      currentGrammarId = id;
+      selectedWordIdx = 0;
+      renderGrammarSelector();
+      renderGrammarDetail();
+    }
+
+    function selectGrammarTab(tab) {
+      currentGrammarTab = tab;
+      renderGrammarDetail();
+    }
+
+    function selectWordToken(idx) {
+      selectedWordIdx = idx;
+      renderGrammarDetail();
+    }
+
+    function renderGrammarDetail() {
+      const box = document.getElementById('grammar-detail-view');
+      const item = grammarAyatData.find((g) => g.id === currentGrammarId);
+      if (!box || !item) return;
+
+      const activeWord = item.words[selectedWordIdx] || item.words[0];
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="plum-tag">${item.ref}</span>
+          <div class="pill-row">
+            <button type="button" class="pill-btn pill-btn-teal ${currentGrammarTab === 'wbw' ? 'active' : ''}" onclick="selectGrammarTab('wbw')">പദാനുപദ അർത്ഥം</button>
+            <button type="button" class="pill-btn pill-btn-teal ${currentGrammarTab === 'sarf' ? 'active' : ''}" onclick="selectGrammarTab('sarf')">സർഫ് (Morphology)</button>
+            <button type="button" class="pill-btn pill-btn-teal ${currentGrammarTab === 'nahw' ? 'active' : ''}" onclick="selectGrammarTab('nahw')">നഹ്‌വ് (Syntax)</button>
+            <button type="button" class="pill-btn pill-btn-teal ${currentGrammarTab === 'balaghah' ? 'active' : ''}" onclick="selectGrammarTab('balaghah')">ബലാഗത്ത് (Rhetoric)</button>
+          </div>
+        </div>
+
+        <div class="arabic-block" lang="ar" dir="rtl">${item.arabic}</div>
+        <p style="margin:0 0 var(--space-md) 0;"><strong>മലയാളം ആശയം:</strong> ${item.meaning}</p>
+
+        ${currentGrammarTab === 'wbw' ? `
+          <div>
+            <p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-bottom:6px;">ഓരോ അറബി പദത്തിലും ക്ലിക്ക് ചെയ്ത് പദാനുപദ ഘടന പരിശോധിക്കുക:</p>
+            <div class="wbw-token-row">
+              ${item.words.map((w, i) => `
+                <button type="button" class="wbw-btn ${i === selectedWordIdx ? 'selected' : ''}" lang="ar" dir="rtl" onclick="selectWordToken(${i})">${w.ar}</button>
+              `).join('')}
+            </div>
+            <div class="leaf-card-plum" style="padding:var(--space-md); margin-bottom:var(--space-md);">
+              <span class="ref-tag">തിരഞ്ഞെടുത്ത പദം</span>
+              <div style="font-family:var(--font-arabic); font-size:1.5rem; color:var(--primary); margin:4px 0;" lang="ar" dir="rtl">${activeWord.ar}</div>
+              <div><strong>അർത്ഥം:</strong> ${activeWord.tr}</div>
+              <div><strong>വ്യാകരണ പദവി:</strong> ${activeWord.role}</div>
+            </div>
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>പദം</th>
+                    <th>മലയാളം അർത്ഥം</th>
+                    <th>വ്യാകരണ ഘടന</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.words.map((w) => `
+                    <tr>
+                      <td style="font-family:var(--font-arabic); font-size:1.25rem;" lang="ar" dir="rtl">${w.ar}</td>
+                      <td>${w.tr}</td>
+                      <td>${w.role}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${currentGrammarTab === 'sarf' ? `
+          <div class="leaf-card" style="padding:var(--space-md);">
+            <h4 style="margin:0 0 8px 0; color:var(--primary);">സർഫ് — പദോത്പത്തിയും രൂപഘടനയും (Morphology)</h4>
+            <p style="margin:0;">${item.sarf}</p>
+          </div>
+        ` : ''}
+
+        ${currentGrammarTab === 'nahw' ? `
+          <div class="leaf-card-plum" style="padding:var(--space-md);">
+            <h4 style="margin:0 0 8px 0; color:var(--primary);">നഹ്‌വ് — വാക്യഘടനാ വിശകലനം (Syntax)</h4>
+            <p style="margin:0;">${item.nahw}</p>
+          </div>
+        ` : ''}
+
+        ${currentGrammarTab === 'balaghah' ? `
+          <div class="leaf-card-ivory" style="padding:var(--space-md);">
+            <h4 style="margin:0 0 8px 0; color:var(--secondary);">ബലാഗത്ത് — അലങ്കാരശാസ്ത്ര സവിശേഷതകൾ (Rhetoric)</h4>
+            <p style="margin:0;">${item.balaghah}</p>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* ========= DEDICATED SECTION 3: HADITH WITH MEANING ========= */
+    let currentHadithFilter = `all`;
+    function filterHadith(cat, btn) {
+      currentHadithFilter = cat;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderHadith();
+    }
+
+    function toggleAllHadithMeanings() {
+      appState.allHadithMeaningsOpen = !appState.allHadithMeaningsOpen;
+      renderHadith();
+      saveAppState();
+    }
+
+    function renderHadith() {
+      const grid = document.getElementById('hadith-grid');
+      if (!grid) return;
+      const list = currentHadithFilter === 'all' ? hadithData : hadithData.filter((h) => h.cat === currentHadithFilter);
+      grid.innerHTML = list.map((h) => `
+        <div class="flip-card ${appState.allHadithMeaningsOpen ? 'flipped' : ''}" role="button" tabindex="0" onclick="toggleFlip(this)" onkeydown="handleFlipKey(event, this)">
+          <div>
+            <span class="flip-kicker">${h.title}</span>
+            <div class="arabic-block" lang="ar" dir="rtl" style="font-size:1.3rem; margin-top:8px;">${h.arabic}</div>
+          </div>
+          <div class="flip-front-text" style="display:${appState.allHadithMeaningsOpen ? 'none' : 'block'};">
+            അർത്ഥവും പ്രഭാഷണ പശ്ചാത്തലവും കാണാൻ കാർഡിൽ ക്ലിക്ക് ചെയ്യുക.
+          </div>
+          <div class="flip-back-text" style="display:${appState.allHadithMeaningsOpen ? 'block' : 'none'};">
+            <p style="margin:0 0 8px 0;"><strong>മലയാളം അർത്ഥം:</strong> ${h.meaning}</p>
+            <p style="margin:0; font-size:0.9rem;"><strong>പ്രഭാഷണ വിശദീകരണം:</strong> ${h.context}</p>
+          </div>
+          <span class="flip-hint">${appState.allHadithMeaningsOpen ? 'മൂലത്തിലേക്ക് മടങ്ങുക' : 'അർത്ഥം കാണുക'}</span>
+        </div>
+      `).join('');
+    }
+
+    /* ========= DEDICATED SECTION 4: STORIES & HISTORICAL ANECDOTES ========= */
+    let currentStoryFilter = `all`;
+    function filterStories(cat, btn) {
+      currentStoryFilter = cat;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderStories();
+    }
+
+    function renderStories() {
+      const box = document.getElementById('stories-container');
+      if (!box) return;
+      const list = currentStoryFilter === 'all' ? storiesData : storiesData.filter((s) => s.cat === currentStoryFilter);
+      box.innerHTML = list.map((s, idx) => `
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleAcc(this)">
+            <span>${s.title} — <small style="font-weight:400; opacity:0.85;">${s.summary}</small></span>
+            <span>+ / −</span>
+          </button>
+          <div class="acc-body ${idx === 0 ? 'open' : ''}">
+            <p style="margin-top:0;">${s.body}</p>
+            <div class="nested-callout">
+              <strong style="color:var(--secondary);">പ്രധാന പാഠം:</strong> ${s.lesson}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========= HORIZONTAL 5-QUESTION QUIZ ========= */
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const barFill = document.getElementById('quiz-bar-fill');
+      if (!stage) return;
+
+      const score = appState.quizAnswers.reduce((acc, ans, i) => acc + (ans === quizData[i].correct ? 1 : 0), 0);
+      if (scoreLabel) scoreLabel.textContent = `തത്സമയ സ്കോർ: ${score} / ${quizData.length}`;
+
+      if (appState.quizIndex >= quizData.length) {
+        if (progLabel) progLabel.textContent = `പൂർത്തിയായി (5 / 5)`;
+        if (barFill) barFill.style.width = `100%`;
+        stage.innerHTML = `
+          <div class="nested-callout" style="text-align:center;">
+            <span class="plum-tag">ക്വിസ് ഫലം</span>
+            <h3 style="color:var(--primary); margin:10px 0;">നിങ്ങളുടെ അന്തിമ സ്കോർ: ${score} / ${quizData.length}</h3>
+            <p style="max-width:60ch; margin:0 auto var(--space-md) auto;">
+              ${score === 5 ? 'മികച്ച വിജയം! സൂറത്ത് ഖാഫ് ലക്ചർ 11-ലെ മുഴുവൻ ആശയങ്ങളും നിങ്ങൾ പൂർണ്ണമായി ഉൾക്കൊണ്ടിരിക്കുന്നു.' : 'നല്ല ശ്രമം! ഓരോ ചോദ്യത്തിന്റേയും വിശദീകരണങ്ങൾ വീണ്ടും വായിച്ച് 10-ദിവസ ആവർത്തനം ശക്തിപ്പെടുത്തുക.'}
+            </p>
+            <button type="button" class="btn-action" onclick="restartQuiz()">ക്വിസ് വീണ്ടും എഴുതുക</button>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = quizData[appState.quizIndex];
+      const chosen = appState.quizAnswers[appState.quizIndex];
+      const pct = Math.round(((appState.quizIndex + 1) / quizData.length) * 100);
+      if (progLabel) progLabel.textContent = `ചോദ്യം ${appState.quizIndex + 1} / ${quizData.length}`;
+      if (barFill) barFill.style.width = `${pct}%`;
+
+      const labels = [`A`, `B`, `C`];
+      stage.innerHTML = `
+        <h3 style="margin:0 0 var(--space-sm) 0; color:var(--primary); line-height:1.45;">${qObj.q}</h3>
+        <div class="quiz-options-row">
+          ${qObj.options.map((opt, idx) => {
+            let cls = '';
+            if (chosen !== null) {
+              if (idx === qObj.correct) cls = 'opt-correct';
+              else if (idx === chosen) cls = 'opt-partial';
+            }
+            return `
+              <button type="button" class="quiz-opt-btn ${cls}" ${chosen !== null ? 'disabled' : ''} onclick="answerQuiz(${idx})">
+                <strong style="color:var(--secondary);">ഓപ്ഷൻ ${labels[idx]}</strong>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${chosen !== null ? `
+          <div class="quiz-feedback-grid">
+            ${qObj.feedback.map((fb, idx) => {
+              const isCorr = idx === qObj.correct;
+              return `
+                <div class="quiz-fb-box ${isCorr ? 'fb-correct' : 'fb-partial'}">
+                  <strong style="display:block; margin-bottom:4px; color:${isCorr ? 'var(--positive)' : 'var(--gold-text)'};">
+                    ഓപ്ഷൻ ${labels[idx]} വിലയിരുത്തൽ ${idx === chosen ? '(നിങ്ങൾ തിരഞ്ഞെടുത്തത്)' : ''}
+                  </strong>
+                  ${fb}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="display:flex; justify-content:flex-end; margin-top:var(--space-lg);">
+            <button type="button" class="btn-action" onclick="nextQuizQuestion()">
+              ${appState.quizIndex < quizData.length - 1 ? 'അടുത്ത ചോദ്യം (Next) →' : 'അന്തിമ ഫലം കാണുക →'}
+            </button>
+          </div>
+        ` : `
+          <p style="margin:0; font-size:0.88rem; color:var(--muted-ink);">ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുമ്പോൾ മൂന്ന് ഓപ്ഷനുകൾക്കുമുള്ള പ്രത്യേക വിശദീകരണം ഇവിടെ തെളിയും.</p>
+        `}
+      `;
+    }
+
+    function answerQuiz(optIdx) {
+      if (appState.quizAnswers[appState.quizIndex] !== null) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < quizData.length) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ========= INITIALIZATION ========= */
+    async function initApp() {
+      await loadAppState();
+
+      selectMirajStep(0, document.querySelector('#miraj-step-pills .pill-btn'));
+      updatePrayerReduction(0);
+      selectResStage(0, document.querySelector('#sec-resurrection .pill-btn'));
+      renderHabitsUI();
+      renderTasbeehUI();
+      renderMasteryProgress();
+      renderPureAyat();
+      renderGrammarSelector();
+      renderGrammarDetail();
+      renderHadith();
+      renderStories();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) { /* ignore */ }
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Daura-e-Tafseer: Principles, Proofs &amp; Exegesis of the Quran — Part V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Tokens (Charter base adapted to requested Deep Midnight Navy & Antique Gold) */
+      --background: #F4F6F9;
+      --surface-container-low: #FAFBFD;
+      --surface-container: #DCE5EE;
+      --surface-container-high: #EFE5CE;
+
+      --on-surface: #0E2238;
+      --on-surface-variant: #34495E;
+
+      --outline: #C8A24A;
+      --outline-variant: #B9C7D6;
+      --outline-gold-dark: #B88E2D;
+
+      --primary: #0E2238;
+      --on-primary: #FAFBFD;
+      --primary-container: #DCE5EE;
+      --on-primary-container: #0E2238;
+
+      --secondary: #1D4D4F;
+      --tertiary: #7A5A16;
+      --error: #8C2323;
+      --on-error: #FAFBFD;
+
+      --positive: #1F5C42;
+      --positive-bg: #E3F0EA;
+      --warning: #8C5E14;
+      --warning-bg: #F6EEDB;
+      --error-bg: #F7E4E4;
+
+      --data-1: #0E2238;
+      --data-2: #B88E2D;
+      --data-3: #1D4D4F;
+      --data-4: #4A6582;
+      --data-context: #DCE5EE;
+
+      --focus: #B88E2D;
+
+      /* Fonts */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shapes (Modular diagonally opposite rounded corners + capsule pills) */
+      --radius-modular: 16px 0 16px 0;
+      --radius-modular-sm: 10px 0 10px 0;
+      --radius-pill: 9999px;
+
+      /* Hairline Borders (Zero drop shadows) */
+      --hairline: 1px solid var(--outline-variant);
+      --gold-rule: 1px solid var(--outline);
+      --gold-rule-thick: 2px solid var(--outline);
+      --navy-rule: 1px solid var(--primary);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero / Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      position: relative;
+      overflow: hidden;
+    }
+    .geometric-motif {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      color: var(--outline);
+    }
+    .title-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      position: relative;
+      z-index: 1;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+      border: var(--gold-rule);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+    .title-band .subtitle {
+      font-size: var(--subhead-size);
+      color: var(--surface-container-high);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      font-weight: 400;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--gold-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .hero-stat {
+      border: var(--gold-rule);
+      border-radius: var(--radius-modular-sm);
+      padding: var(--space-md);
+      background-color: color-mix(in srgb, var(--on-primary) 5%, transparent);
+    }
+    .hero-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--outline);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .hero-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-primary);
+    }
+
+    /* Navigation & Study Progress Bar */
+    .study-nav-band {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .study-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Progress Slider Widget */
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 240px;
+    }
+    .progress-track-wrap {
+      flex: 1;
+      min-width: 120px;
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      height: 8px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--outline-gold-dark);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Architecture */
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      border-top: var(--gold-rule-thick);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--primary);
+    }
+    .section-arabic-tag {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      color: var(--tertiary);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.4;
+    }
+    .module-check-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--gold-rule);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .module-check-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .module-check-btn.completed {
+      background-color: var(--primary);
+      color: var(--outline);
+      border-color: var(--primary);
+    }
+
+    /* Modular Cards (Two diagonally opposite rounded corners, two 90-degree corners) */
+    .modular-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule-thick);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+    }
+    .modular-card-slate {
+      background-color: var(--surface-container);
+      border: var(--navy-rule);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+    }
+    .modular-card-gold {
+      background-color: var(--surface-container-high);
+      border: var(--gold-rule);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+    }
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline-gold-dark);
+      border-radius: var(--radius-modular-sm);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .prose-lead {
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Arabic Typography */
+    .ar-text {
+      font-family: var(--font-arabic);
+      font-size: 1.5rem;
+      line-height: 2.05;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--primary);
+      font-weight: 700;
+      display: block;
+    }
+    .ar-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.25em;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 0.15em;
+    }
+    .term-em {
+      font-style: italic;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Grid Layouts */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Pattern 1: Stepper / Discourse Sequence */
+    .discourse-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .discourse-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-modular-sm);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .discourse-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .discourse-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .discourse-btn .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .discourse-btn.active .step-num {
+      color: var(--outline);
+    }
+    .discourse-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    /* Capsule Pill Tabs */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .pill-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    /* Distortion Comparison Panel */
+    .comparison-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .panel-distortion {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error);
+      border-radius: var(--radius-modular-sm);
+      padding: var(--space-md);
+    }
+    .panel-correction {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+      border-radius: var(--radius-modular-sm);
+      padding: var(--space-md);
+    }
+    .panel-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .panel-distortion .panel-badge { color: var(--error); }
+    .panel-correction .panel-badge { color: var(--positive); }
+
+    /* Accordion */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--hairline);
+      border-radius: var(--radius-modular-sm);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      background-color: var(--surface-container-high);
+      border-bottom: var(--gold-rule);
+    }
+    .accordion-icon {
+      font-family: var(--font-label);
+      font-size: 1.1rem;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    .accordion-body {
+      padding: var(--space-lg);
+      display: none;
+    }
+    .accordion-body.open {
+      display: block;
+    }
+
+    /* Interactive Flipcards */
+    .flipcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flipcard-btn {
+      width: 100%;
+      min-height: 170px;
+      padding: var(--space-lg);
+      text-align: left;
+      background-color: var(--surface-container-high);
+      border: var(--gold-rule);
+      border-radius: var(--radius-modular);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flipcard-btn.flipped {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .flipcard-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .flipcard-btn.flipped .flipcard-kicker {
+      color: var(--outline);
+    }
+    .flipcard-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .flipcard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .flipcard-btn.flipped .flipcard-hint {
+      color: var(--surface-container);
+    }
+
+    /* Interactive Slider / Evaluator */
+    .slider-panel {
+      background-color: var(--surface-container);
+      border: var(--navy-rule);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+    }
+    .range-control {
+      width: 100%;
+      accent-color: var(--outline-gold-dark);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--radius-modular-sm);
+      background-color: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-md);
+      border-bottom: var(--gold-rule-thick);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Archive Filter Bar */
+    .archive-controls {
+      background-color: var(--surface-container);
+      border: var(--navy-rule);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .select-box {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      border: var(--navy-rule);
+      border-radius: var(--radius-modular-sm);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--navy-rule);
+      border-radius: var(--radius-modular-sm);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.9375rem;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    /* Grammar Breakdown Grid inside Archive */
+    .grammar-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .grammar-token {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-modular-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .grammar-word {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: block;
+    }
+    .grammar-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Horizontal 5-Question Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--navy-rule);
+      border-top: 3px solid var(--outline-gold-dark);
+      border-radius: var(--radius-modular);
+      padding: var(--space-xl);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+    }
+    .quiz-dot.current {
+      background-color: var(--outline-gold-dark);
+      border-color: var(--outline-gold-dark);
+    }
+    .quiz-dot.correct {
+      background-color: var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-dot.wrong {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-score-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container-high);
+      border: var(--gold-rule);
+      color: var(--primary);
+    }
+    .quiz-question-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-option-card {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 110px;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-modular-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-card:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-card:disabled {
+      cursor: default;
+    }
+    .quiz-option-card.selected-correct {
+      background-color: var(--positive-bg);
+      border: 2px solid var(--positive);
+    }
+    .quiz-option-card.selected-wrong {
+      background-color: var(--error-bg);
+      border: 2px solid var(--error);
+    }
+    .quiz-option-card.revealed-correct {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+    }
+    .quiz-feedback-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--radius-modular-sm);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      background-color: var(--surface-container);
+    }
+    .feedback-box.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+    }
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--outline-gold-dark);
+      border-color: var(--outline-gold-dark);
+      color: var(--primary);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: transparent;
+      color: var(--primary);
+      border: var(--navy-rule);
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    ul.clean-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+    }
+    ul.clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--gold-rule-thick);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 820px) {
+      .two-col-asymmetric,
+      .comparison-split,
+      .discourse-stepper,
+      .quiz-options-grid,
+      .quiz-feedback-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-inner {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <svg class="geometric-motif" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="islamic-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="40" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="0.8"/>
+          <path d="M0 0 L80 80 M80 0 L0 80" fill="none" stroke="currentColor" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="320" fill="url(#islamic-grid)"/>
+    </svg>
+    <div class="title-inner">
+      <div class="kicker-row">
+        <span class="kicker-pill">Daura-e-Tafseer · Part V</span>
+        <span class="kicker-pill">Sheikh Mufti Syed Hisham Maghrabi</span>
+        <span class="kicker-pill">Uṣūl-e-Tafseer</span>
+      </div>
+      <h1>Principles, Proofs &amp; Exegesis of the Quran</h1>
+      <p class="subtitle">
+        The fourth and final foundational discourse (<em>Chār Mabāhiṣ</em>) in the introductory curriculum of Quranic studies: establishing objective exegetical principles (<em>Al-Mīzān</em>) to safeguard divine revelation from subjective distortion.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="hero-stat">
+          <span class="hero-stat-label">Epistemological Scale</span>
+          <span class="hero-stat-value">Al-Mīzān / Paimānah</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Foundational Sources</span>
+          <span class="hero-stat-value">Al-Uṣūl-ul-Khamsah (5 Sources)</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Scriptural Archive</span>
+          <span class="hero-stat-value">4 Categorized Filterable Views</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">Mastery Check</span>
+          <span class="hero-stat-value">5-Question Diagnostic Quiz</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="study-nav-band" aria-label="Curriculum Modules">
+    <div class="study-nav-inner">
+      <div class="nav-links">
+        <a class="nav-pill" href="#sec-necessity">1. Necessity of Uṣūl</a>
+        <a class="nav-pill" href="#sec-sources">2. Five Sources</a>
+        <a class="nav-pill" href="#sec-ray">3. Radd-e-Ra'y</a>
+        <a class="nav-pill" href="#sec-sharait">4. Prerequisites</a>
+        <a class="nav-pill" href="#sec-tafasir">5. Works Critique</a>
+        <a class="nav-pill" href="#sec-archive">6. Scriptural Archive</a>
+        <a class="nav-pill" href="#sec-quiz">7. Quiz</a>
+      </div>
+      <div class="progress-widget" aria-label="Curriculum Completion">
+        <div class="progress-track-wrap">
+          <div class="progress-label-row">
+            <span>STUDY PROGRESS</span>
+            <span id="progress-pct">0 / 5 Modules</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- MODULE 1: MASTER OVERVIEW & NECESSITY OF EXEGETICAL PRINCIPLES -->
+    <section class="module-section" id="sec-necessity">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Section I &amp; II · Master Overview &amp; Core Framework</span>
+          <h2>The Critical Necessity of Objective Exegetical Principles</h2>
+          <span class="section-arabic-tag">ضَرُورَةُ أُصُولِ التَّفْسِيرِ وَالْمِيزَانِ</span>
+        </div>
+        <button type="button" class="module-check-btn" data-module="m1" onclick="toggleModuleComplete('m1')">Mark Module Studied</button>
+      </div>
+
+      <p class="prose-lead">
+        Part V establishes the fourth and final foundational discourse (<em>Chār Mabāhiṣ</em>) in the introductory curriculum of Quranic studies: what is the correct, objective methodology to reach the authentic meaning and divine intent of the Holy Quran (<span class="term-em">Qur'ān al-Karīm kī Ṣaḥīḥ Ma'nā wa Mafhūm tak Pahuñcne ka Tarīqah / Uṣūl-e-Tafseer</span>)? Reading or translating scripture without standardized rules leads to extracting false conclusions from true text (<span class="term-em">Ṣaḥīḥ bāt se ghalat natā'ij</span>).
+      </p>
+
+      <!-- Interactive 1A: Four Foundational Discourses Stepper -->
+      <div class="modular-card">
+        <span class="section-eyebrow">Interactive Sequence 1A · The Four Foundational Discourses (Chār Mabāhiṣ)</span>
+        <div class="discourse-stepper" id="discourse-stepper">
+          <button type="button" class="discourse-btn active" onclick="selectDiscourse(0)">
+            <span class="step-num">Discourse 01</span>
+            <strong>Wujūd-e-Bāri Ta'ālā wa Ḥaqīqat-e-Ilḥād</strong>
+          </button>
+          <button type="button" class="discourse-btn" onclick="selectDiscourse(1)">
+            <span class="step-num">Discourse 02</span>
+            <strong>Maẕhab kī Zarūrat wa 'Ilm-e-Waḥī</strong>
+          </button>
+          <button type="button" class="discourse-btn" onclick="selectDiscourse(2)">
+            <span class="step-num">Discourse 03</span>
+            <strong>Islām wa Qur'ān kī Ḥaqqāniyyat</strong>
+          </button>
+          <button type="button" class="discourse-btn" onclick="selectDiscourse(3)">
+            <span class="step-num">Discourse 04</span>
+            <strong>Uṣūl-e-Tafseer (Al-Mīzān)</strong>
+          </button>
+        </div>
+        <div class="nested-callout" id="discourse-detail"></div>
+      </div>
+
+      <!-- Problem of Universal Citation & Subjective Projection -->
+      <div class="two-col-asymmetric">
+        <div class="modular-card-slate">
+          <span class="section-eyebrow">The Problem of Universal Scriptural Citation</span>
+          <h3>Why Accepting the Quran Alone Cannot Guarantee Guidance</h3>
+          <ul class="clean-list">
+            <li><strong>Universal Quotation:</strong> Virtually every heterodox movement, deviant sect, and modern heretical group quotes Quranic verses to justify their claims.</li>
+            <li><strong>False Conclusions from True Premises:</strong> Without objective criteria (<em>Paimānah / Uṣūl</em>), reading or translating scripture produces false deductions from true text (<em>Ṣaḥīḥ bāt se ghalat natā'ij</em>).</li>
+            <li><strong>Projection of Bias:</strong> Individuals lacking standardized principles project personal prejudices, cultural biases, or political agendas onto the divine text.</li>
+            <li><strong>Divergent Outcomes on the Exact Same Verse:</strong> One reader extracts authentic divine guidance (<em>Hidāyah</em>), while another extracts explicit disbelief (<em>Kufr</em>) or misguidance (<em>Gumrāhī</em>)—proving <em>Uṣūl</em> is the indispensable scale (<em>Al-Mīzān</em>).</li>
+          </ul>
+        </div>
+        <div class="modular-card-gold">
+          <span class="section-eyebrow">Curriculum Scope Note</span>
+          <h3>Structure of Part V</h3>
+          <p style="margin:0 0 var(--space-sm) 0;">
+            Sheikh Mufti Syed Hisham Maghrabi outlines why standardized rules safeguard divine intent, followed by four comprehensive subparts covered in the sections below:
+          </p>
+          <ul class="clean-list">
+            <li><strong>17.</strong> The Five Foundational Sources (<em>Al-Uṣūl-ul-Khamsah</em>)</li>
+            <li><strong>18.</strong> Rejection of Opinion-Based Exegesis (<em>Radd-e-Tafseer bi-r-Ra'y</em>)</li>
+            <li><strong>19.</strong> Prerequisites &amp; Eligibility of an Exegete (<em>Sharā'iṭ-ul-Mufassir</em>)</li>
+            <li><strong>20.</strong> Critical Evaluation of Works (<em>Naqd wa Muqābalah-e-Tafāsīr</em>)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive 1B: Five Case Studies of Breakdown Without Usul -->
+      <div class="modular-card">
+        <span class="section-eyebrow">Interactive Explorer 1B · Five Case Studies of Exegetical Breakdown Without Uṣūl</span>
+        <div class="pill-tabs" id="case-tabs">
+          <button type="button" class="pill-tab active" onclick="selectCaseStudy(0)">A. Qadiani Heresy (33:40)</button>
+          <button type="button" class="pill-tab" onclick="selectCaseStudy(1)">B. Parwez &amp; Salah Denial</button>
+          <button type="button" class="pill-tab" onclick="selectCaseStudy(2)">C. Alcohol Prohibition (5:90)</button>
+          <button type="button" class="pill-tab" onclick="selectCaseStudy(3)">D. Adultery Penalties (24:2)</button>
+          <button type="button" class="pill-tab" onclick="selectCaseStudy(4)">E. Religious Pluralism (2:62)</button>
+        </div>
+        <div id="case-study-stage"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: SUBPART 17 - THE FIVE FOUNDATIONAL SOURCES -->
+    <section class="module-section" id="sec-sources">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Section 17 · Al-Uṣūl-ul-Khamsah</span>
+          <h2>The Five Foundational Sources of Quranic Interpretation</h2>
+          <span class="section-arabic-tag">الأُصُولُ الْخَمْسَةُ لِلتَّفْسِيرِ</span>
+        </div>
+        <button type="button" class="module-check-btn" data-module="m2" onclick="toggleModuleComplete('m2')">Mark Module Studied</button>
+      </div>
+
+      <p class="prose-lead">
+        Authentic Quranic exegesis operates strictly within a hierarchical five-source architecture. Any interpretation bypassing or contradicting these five authoritative channels is epistemologically void.
+      </p>
+
+      <!-- Interactive 2A: Hierarchical Source Inspector Accordion -->
+      <div class="modular-card">
+        <span class="section-eyebrow">Interactive Accordion 2A · Inspect All Five Foundational Sources</span>
+        <div class="accordion-list" id="sources-accordion"></div>
+      </div>
+
+      <!-- Interactive 2B: Source Verification Matrix / Flipcards -->
+      <div class="modular-card-slate">
+        <span class="section-eyebrow">Interactive Flipcards 2B · Classical Proofs &amp; Case Applications (Click to Reveal)</span>
+        <div class="flipcard-grid" id="sources-flipcards"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: SUBPART 18 - REJECTION OF OPINION-BASED INTERPRETATION -->
+    <section class="module-section" id="sec-ray">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Section 18 · Radd-e-Tafseer bi-r-Ra'y</span>
+          <h2>Absolute Rejection of Opinion-Based Interpretation</h2>
+          <span class="section-arabic-tag">رَدُّ التَّفْسِيرِ بِالرَّأْيِ الْمَذْمُومِ</span>
+        </div>
+        <button type="button" class="module-check-btn" data-module="m3" onclick="toggleModuleComplete('m3')">Mark Module Studied</button>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="modular-card">
+          <span class="section-eyebrow">Epistemological Danger &amp; Prophetic Prohibition</span>
+          <h3>Why Personal Speculation Is a Grave Transgression</h3>
+          <ul class="clean-list">
+            <li><strong>Definition of <em>Tafseer bi-r-Ra'y</em>:</strong> Attempting to interpret the Quran via raw personal intellect, subjective speculation, or modern secular worldviews without adherence to established methodologies.</li>
+            <li><strong>Parity with Fabricating Hadith:</strong> Projecting unguided personal opinions onto the uncreated Word of Allah is a major spiritual sin (<em>Gunāh-e-Kabīrah</em>), on par with fabricating Hadith (<em>Ḥadīth ghaḍnā</em>).</li>
+            <li><strong>Coincidentally Correct Speculation Remains Sinful (<span class="term-em">Fa-in aṣāba fa-qad akhṭa'a</span>):</strong> Even if an individual happens to land upon a factually true conclusion through an illegitimate, unguided process (ignoring grammar, Hadith, and consensus), they have still committed a severe methodological sin (<em>Akhṭa'a</em>).</li>
+            <li><strong>Direct Prophetic Warning:</strong> <span class="ar-inline">مَنْ قَالَ فِي الْقُرْآنِ بِرَأْيِهِ فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ</span> — &ldquo;Whoever speaks regarding the Quran based on his personal opinion, let him seat himself in the Hellfire.&rdquo;</li>
+          </ul>
+        </div>
+
+        <!-- Interactive 3A: Taxonomy Switcher (Madhmum vs Mahmud) -->
+        <div class="modular-card-gold">
+          <span class="section-eyebrow">Interactive Taxonomy 3A · Two Categories of Ra'y</span>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab active" id="tab-madhmum" onclick="selectRayType('madhmum')">Ar-Ra'y-ul-Madhmūm (Blameworthy)</button>
+            <button type="button" class="pill-tab" id="tab-mahmud" onclick="selectRayType('mahmud')">Ar-Ra'y-ul-Maḥmūd (Praiseworthy)</button>
+          </div>
+          <div id="ray-detail-panel"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 3B: Ibn Kathir vs Imam Razi Comparison + Methodology Diagnostic -->
+      <div class="modular-card">
+        <span class="section-eyebrow">Interactive Comparison 3B · Hafiz Ibn Kathir vs. Imam Fakhruddin al-Razi</span>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Analytical Dimension</th>
+                <th>Hafiz Imaduddin Ibn Kathir (<em>Tafseer Ibn Kathir</em>)</th>
+                <th>Imam Fakhruddin al-Razi (<em>Tafseer al-Kabīr</em>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Methodology</strong></td>
+                <td>Strict narration-grounded exegesis (<em>Tafseer bi-l-Ma'thūr</em>): Quran by Quran, authentic Hadith, and <em>Aqwāl-us-Ṣaḥābah</em>.</td>
+                <td>Rational and theological exegesis alongside guided deduction (<em>Ar-Ra'y-ul-Maḥmūd</em>) strictly bounded by Islamic jurisprudence and linguistics.</td>
+              </tr>
+              <tr>
+                <td><strong>Position on <em>Ra'y</em></strong></td>
+                <td>Transmitted all direct Prophetic warnings against <em>Tafseer bi-r-Ra'y</em> in his introduction and refused to inject personal speculative opinion.</td>
+                <td>Explicitly differentiated <em>Ar-Ra'y-ul-Madhmūm</em> from <em>Ar-Ra'y-ul-Maḥmūd</em>, proving deep reflection (<em>Tadabbur</em>, 47:24) requires authorized intellectual extraction.</td>
+              </tr>
+              <tr>
+                <td><strong>Shared Conclusion</strong></td>
+                <td colspan="2">Both classical giants concurred unconditionally that subjective speculation ignoring <em>Al-Uṣūl-ul-Khamsah</em> leads to spiritual destruction.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: SUBPART 19 - PREREQUISITES & ELIGIBILITY CRITERIA -->
+    <section class="module-section" id="sec-sharait">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Section 19 · Sharā'iṭ-ul-Mufassir</span>
+          <h2>Prerequisites &amp; Eligibility Criteria for an Exegete</h2>
+          <span class="section-arabic-tag">شَرَائِطُ الْمُفَسِّرِ وَعُلُومُ الآلَاتِ</span>
+        </div>
+        <button type="button" class="module-check-btn" data-module="m4" onclick="toggleModuleComplete('m4')">Mark Module Studied</button>
+      </div>
+
+      <!-- Interactive 4A: Epistemological Distinction Toggle + Auxiliary Sciences Selector -->
+      <div class="two-col-asymmetric">
+        <div class="modular-card">
+          <span class="section-eyebrow">Interactive Switch 4A · Two Levels of Engagement</span>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab active" id="lvl-understand" onclick="selectEngagementLevel('understand')">1. Understanding Exegesis (Samajhna)</button>
+            <button type="button" class="pill-tab" id="lvl-author" onclick="selectEngagementLevel('author')">2. Authoring / Deriving (Is-tinbāṭ)</button>
+          </div>
+          <div id="engagement-detail" class="nested-callout"></div>
+        </div>
+
+        <div class="slider-panel">
+          <span class="section-eyebrow">Interactive Meter 4B · Explore the Auxiliary Sciences ('Ulūm-ul-Ālāt)</span>
+          <label for="science-slider" style="display:block;font-weight:700;margin-bottom:var(--space-xs);">
+            Slide across the 7 Required Competencies (<span id="science-idx-label">1 of 7</span>)
+          </label>
+          <input type="range" min="0" max="6" value="0" id="science-slider" class="range-control" oninput="selectScience(this.value)">
+          <div id="science-detail" class="nested-callout"></div>
+        </div>
+      </div>
+
+      <!-- Spiritual Purification & Moral Integrity -->
+      <div class="modular-card-gold">
+        <span class="section-eyebrow">Spiritual Purification &amp; Moral Integrity (Tazkiyah-e-Nafs)</span>
+        <h3>Why Exegesis Is a Sacred Trust (Amānah), Not a Secular Exercise</h3>
+        <div class="card-grid" style="margin-top:var(--space-md);">
+          <div class="nested-callout">
+            <strong>Three Inner Spiritual Ailments to Eradicate</strong>
+            <ul class="clean-list">
+              <li><strong>Intellectual Arrogance (<em>Takabbur</em>):</strong> Viewing one's intellect as superior and treating others with contempt; places locks upon the heart (<span class="ar-inline">أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</span>).</li>
+              <li><strong>Self-Conceit / Vanity (<em>'Ujb</em>):</strong> Marveling at one's linguistic skill or brilliance; gateway to <em>Takabbur</em>, dismantled by attributing all knowledge to Allah (<span class="ar-inline">الْحَمْدُ لِلَّهِ</span>).</li>
+              <li><strong>Love of Status (<em>Ḥubb-e-Jāh</em>):</strong> Seeking public fame, corporate applause, or academic titles through novel interpretations.</li>
+            </ul>
+          </div>
+          <div class="nested-callout">
+            <strong>Rejection of Bias &amp; Adherence to Orthopraxy</strong>
+            <ul class="clean-list">
+              <li><strong>No Ideological Projection:</strong> Complete freedom from personal desires (<em>Khwāhish-e-Nafs</em>), political agendas, or forcing contemporary theories (secular democracy, socialism) onto Quranic terms.</li>
+              <li><strong>Personal Orthopraxy:</strong> Strict adherence to <em>Sharī'ah</em>, daily <em>Ṣalāh</em>, modesty (<em>Ḥayā'</em>), and avoidance of major sins (<em>Kabā'ir</em>); unrighteous behavior strips the intellect of divine light (<em>Nūr</em>).</li>
+              <li><strong>Reverence for <em>Ahl-us-Sunnah wa-l-Jamā'ah</em>:</strong> Deep respect for Companions, Successors (<em>Tābi'īn</em>), and Mujtahid consensus; isolated modern opinions (<em>Shādh</em>) breaking <em>Ijmā'</em> are void.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: SUBPART 20 - CRITICAL EVALUATION OF EXEGETICAL WORKS -->
+    <section class="module-section" id="sec-tafasir">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Section 20 · Naqd wa Muqābalah-e-Tafāsīr</span>
+          <h2>Critical Evaluation of Exegetical Methodologies &amp; Works</h2>
+          <span class="section-arabic-tag">نَقْدُ وَمُقَابَلَةُ التَّفَاسِيرِ</span>
+        </div>
+        <button type="button" class="module-check-btn" data-module="m5" onclick="toggleModuleComplete('m5')">Mark Module Studied</button>
+      </div>
+
+      <p class="prose-lead">
+        Sheikh Mufti Syed Hisham Maghrabi conducts a balanced scholarly evaluation across three categories of Quranic commentaries—Classical Arabic masters, authoritative Urdu works, and contemporary modernist/non-conformist trends.
+      </p>
+
+      <!-- Interactive 5A: Filterable Exegetical Works Explorer -->
+      <div class="modular-card">
+        <span class="section-eyebrow">Interactive Matrix 5A · Filter by Tradition &amp; Inspect Each Work</span>
+        <div class="pill-tabs" id="tafsir-cat-tabs">
+          <button type="button" class="pill-tab active" onclick="filterTafsirWorks('all')">All Works (13)</button>
+          <button type="button" class="pill-tab" onclick="filterTafsirWorks('classical')">Classical Arabic (5)</button>
+          <button type="button" class="pill-tab" onclick="filterTafsirWorks('urdu')">Classical &amp; Contemporary Urdu (4)</button>
+          <button type="button" class="pill-tab" onclick="filterTafsirWorks('modernist')">Modernist &amp; Non-Conformist Critique (4)</button>
+        </div>
+        <div class="card-grid" id="tafsir-works-grid"></div>
+      </div>
+
+      <!-- Interactive 5B: Ghamidi Critique Summary Table -->
+      <div class="modular-card-slate">
+        <span class="section-eyebrow">Interactive Checklist 5B · Five Specific Deviations Refuted in Modernist Trends</span>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Topic / Domain</th>
+                <th>Modernist / Non-Conformist Distortion</th>
+                <th>Classical Refutation Grounded in Uṣūl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Adultery Penalties (24:2)</strong></td>
+                <td>Javed Ahmad Ghamidi &amp; Ammar Khan Nasir claim 100 lashes applies to both married and unmarried adulterers, denying stoning (<em>Rajm</em>).</td>
+                <td><em>Sunnah Mutawātirah</em> narrated by 30–35+ Companions specifies (<em>Takhṣīṣ</em>) 100 lashes for unmarried offenders and <em>Rajm</em> for married offenders.</td>
+              </tr>
+              <tr>
+                <td><strong>Quranic Recitations (<em>Qirā'āt</em>)</strong></td>
+                <td>Ghamidi rejects the seven authentic recitations (<em>Sab'ah Qirā'āt</em>) in <em>Mīzān</em>, claiming only one reading is valid.</td>
+                <td>Violates mass transmission (<em>Tawātur</em>) and scholarly consensus; authentic variants enrich meaning (e.g. <span class="ar-inline">مَالِكِ / مَلِكِ</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Religious Pluralism (2:62)</strong></td>
+                <td>Distorted to promote <em>Waḥdat-e-Adyān</em>, claiming salvation does not require faith in Prophet Muhammad ﷺ.</td>
+                <td>Refuted by Surah Al-Imran (3:19, 3:85) and Surah An-Nisa (4:150–151); 2:62 refers to pre-Islamic believers prior to abrogation (<em>Naskh</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Commercial Bank Interest</strong></td>
+                <td>Claiming commercial bank interest and inflation adjustments do not constitute prohibited <em>Ribā</em>.</td>
+                <td>Absolute <em>Ijmā'</em> across international Islamic Fiqh academies confirms all commercial interest falls under <span class="ar-inline">وَحَرَّمَ الرِّبَا</span> (2:275).</td>
+              </tr>
+              <tr>
+                <td><strong>Arabic Linguistic Mastery</strong></td>
+                <td>Media portrayal of contemporary writers as authorities on pre-Islamic Arabic poetry despite lacking formal mastery.</td>
+                <td>Dr. Rizwan Nadwi audited Ghamidi's Arabic treatise and identified <strong>25 fundamental grammatical errors per page</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6: DEDICATED CATEGORIZED SCRIPTURAL & HISTORICAL ARCHIVE -->
+    <section class="module-section" id="sec-archive">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Dedicated Textual &amp; Scriptural Repository</span>
+          <h2>Categorized Scriptural &amp; Historical Archive</h2>
+          <span class="section-arabic-tag">الآيَاتُ وَالأَحَادِيثُ وَالْقِصَصُ التَّارِيخِيَّةُ</span>
+        </div>
+      </div>
+
+      <p class="prose-lead">
+        Filter all Quranic passages, word-by-word grammatical and syntactic breakdowns, Prophetic Hadiths, and historical anecdotes compiled across Part V. Every Arabic text is preserved verbatim.
+      </p>
+
+      <!-- Interactive 6A & 6B: Category Capsule Tabs + Subpart Filter + Search -->
+      <div class="archive-controls">
+        <div class="control-group">
+          <label>1. Select Dedicated Category</label>
+          <div class="pill-tabs" id="archive-cat-tabs" style="margin-bottom:0;">
+            <button type="button" class="pill-tab active" onclick="setArchiveCategory('ayah_plain')">1. Qurani Ayah Without Clarification</button>
+            <button type="button" class="pill-tab" onclick="setArchiveCategory('ayah_grammar')">2. Qurani Ayah with Meaning &amp; Grammar</button>
+            <button type="button" class="pill-tab" onclick="setArchiveCategory('hadith')">3. Hadith with Meaning</button>
+            <button type="button" class="pill-tab" onclick="setArchiveCategory('stories')">4. Stories &amp; Historical Anecdotes</button>
+            <button type="button" class="pill-tab" onclick="setArchiveCategory('all')">View All Entries</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="control-group" style="min-width:220px;">
+            <label for="archive-subpart-select">2. Filter by Source Section</label>
+            <select id="archive-subpart-select" class="select-box" onchange="setArchiveSubpart(this.value)">
+              <option value="all">All Sections of Part V</option>
+              <option value="overview">Introductory Overview (Necessity of Uṣūl)</option>
+              <option value="17">17. Five Foundational Sources</option>
+              <option value="18">18. Rejection of Tafseer bi-r-Ra'y</option>
+              <option value="19">19. Prerequisites of an Exegete</option>
+              <option value="20">20. Evaluation of Tafāsīr Works</option>
+            </select>
+          </div>
+          <div class="control-group" style="flex:1;min-width:220px;">
+            <label for="archive-search-input">3. Search Arabic, Surah, Scholar, or Keyword</label>
+            <input type="text" id="archive-search-input" class="search-input" placeholder="e.g. 33:40, Lāmī Būdī, Takhawwuf, Razi..." oninput="setArchiveSearch(this.value)">
+          </div>
+          <button type="button" class="btn-secondary" onclick="resetArchiveFilters()">Reset Filters</button>
+        </div>
+      </div>
+
+      <div id="archive-count-banner" style="font-family:var(--font-label);font-size:var(--label-size);text-transform:uppercase;letter-spacing:0.06em;color:var(--tertiary);"></div>
+      <div id="archive-results" class="card-grid" style="grid-template-columns:minmax(0,1fr);"></div>
+    </section>
+
+    <!-- MODULE 7: 5-QUESTION HORIZONTAL MCQ QUIZ -->
+    <section class="module-section" id="sec-quiz">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Assessment · Knowledge Verification</span>
+          <h2>Five-Question Exegetical Principles Mastery Quiz</h2>
+          <span class="section-arabic-tag">اِخْتِبَارُ أُصُولِ التَّفْسِيرِ</span>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-dots" id="quiz-dots" aria-label="Question Progress"></div>
+          <div class="quiz-score-pill" id="quiz-score-pill">Score: 0 / 5</div>
+        </div>
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Daura-e-Tafseer: Part V — Principles of Quranic Exegesis (Uṣūl-e-Tafseer)</strong><br>
+        Based strictly on lectures by Sheikh Mufti Syed Hisham Maghrabi (Source: Part 5.txt).
+      </div>
+      <div style="font-family:var(--font-label);font-size:var(--label-size);color:var(--outline);">
+        Al-Uṣūl-ul-Khamsah · Radd-e-Ra'y · Sharā'iṭ-ul-Mufassir · Naqd-e-Tafāsīr
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (100% grounded in Part 5.txt; zero bracketed line numbers)
+    // =========================================================================
+
+    const DISCOURSES = [
+      {
+        title: `First Discourse: Proofs of Divine Existence & Nature of Atheism`,
+        urdu: `Wujūd-e-Bāri Ta'ālā wa Ḥaqīqat-e-Ilḥād`,
+        desc: `Demonstrates the existence of the Creator (Wujūd-e-Bāri Ta'ālā) and critically examines the philosophical and epistemological reality of atheism (Ḥaqīqat-e-Ilḥād).`
+      },
+      {
+        title: `Second Discourse: Rational Necessity of Religion & Revelation`,
+        urdu: `Maẕhab kī Zarūrat wa 'Ilm-e-Waḥī`,
+        desc: `Establishes why human reason alone is insufficient for ultimate guidance and why humanity requires religion and divine revelation (Maẕhab kī Zarūrat).`
+      },
+      {
+        title: `Third Discourse: Authenticity & Inimitability of Islam & the Quran`,
+        urdu: `Islām wa Qur'ān kī Ḥaqqāniyyat`,
+        desc: `Demonstrates the exclusive authenticity, historical preservation, and miraculous inimitability (I'jāz) of Islam and the Holy Quran.`
+      },
+      {
+        title: `Fourth Discourse: Objective Principles of Quranic Exegesis`,
+        urdu: `Uṣūl-e-Tafseer (Al-Mīzān)`,
+        desc: `Defines the standardized, objective methodology to reach the authentic meaning and divine intent of the Quran rather than human speculation—acting as the indispensable scale (Al-Mīzān) separating valid exegesis from corrupt distortion.`
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        title: `A. The Qadiani / Ahmadiyya Heresy on Prophethood (Khatam-an-Nabiyyin)`,
+        verse: `Surah Al-Ahzab (33:40) — خَاتَمَ النَّبِيِّينَ`,
+        distortion: `Mirza Ghulam Ahmad Qadiani and his followers quote Surah Al-Ahzab (33:40) (خَاتَمَ النَّبِيِّينَ) and claim that Khatam does not mean the "last" or "final" Prophet. Instead, they claim Khatam means a "seal of approval" or "stamp of authorization," asserting that new prophets can continuously appear after Prophet Muhammad ﷺ under his approval (Zillī wa Barūzī Nubuwwat).`,
+        breakdown: `A layman relying purely on isolated dictionary definitions might be deceived by this sophistry. Objective exegetical principles (Uṣūl-e-Tafseer) demonstrate that this interpretation contradicts the explicit, mass-transmitted Prophetic Hadiths (لاَ نَبِيَّ بَعْدِي) and the consensus of the Ummah (Ijmā'), exposing Qadianism as explicit disbelief (Kufr).`
+      },
+      {
+        title: `B. Ghulam Ahmad Parwez & Denial of Hadith (Inkār-e-Ḥadīth) on Prayer`,
+        verse: `أَقِيمُوا الصَّلَاةَ (Aqīm-uṣ-Ṣalāh)`,
+        distortion: `Ghulam Ahmad Parwez and modern Hadith-rejecters quote أَقِيمُوا الصَّلَاةَ and assert that Ṣalāh does not mean the physical 5 daily ritual prayers (Al-'Ibādah al-Makkhṣūṣah). Instead, they claim Ṣalāh in Arabic lexicography means "heat," "movement," or "following," asserting that Aqīm-uṣ-Ṣalāh merely commands establishing a state socio-economic governance system (Niẓām-e-Rubūbiyyat).`,
+        breakdown: `By isolating the Quran from the Sunnah of Prophet Muhammad ﷺ (صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي) and internal Quranic references to prayer timings, ablution, and Friday congregation, this methodology dismantles the foundational pillars of Islam under the guise of Quranic interpretation.`
+      },
+      {
+        title: `C. Misinterpretation of Alcohol Prohibition (Fajtanibūh)`,
+        verse: `Surah Al-Ma'idah (5:90) — فَاجْتَنِبُوهُ`,
+        distortion: `Certain modernist commentators quote Surah Al-Ma'idah (5:90) (فَاجْتَنِبُوهُ) and argue that because the Quran used the word "avoid" (Ijtināb) rather than explicitly writing Ḥarām (forbidden), drinking alcohol is merely a non-binding moral recommendation rather than a strictly prohibited crime.`,
+        breakdown: `In Quranic terminology (such as Surah Az-Zumar 39:17: وَالَّذِينَ اجْتَنَبُوا الطَّاغُوتَ) and classical Arabic usage, فَاجْتَنِبُوهُ denotes the most severe, uncompromising level of prohibition (Shadīd Ḥurmāt)—demanding complete physical, commercial, and spatial distance from the sin labeled Rijs (defilement).`
+      },
+      {
+        title: `D. Distortion of Adultery Penalties (Az-Zāniyata waz-Zānī)`,
+        verse: `Surah An-Nur (24:2) — الزَّانِيَةُ وَالزَّانِي فَاجْلِدُوا كُلَّ وَاحِدٍ مِّنْهُمَا مِائَةَ جَلْدَةٍ`,
+        distortion: `Modernists (such as Javed Ahmad Ghamidi and Ammar Khan Nasir) quote Surah An-Nur (24:2) and claim that 100 lashes is the single universal punishment for all adultery, attempting to invalidate stoning (Rajm) for married adulterers.`,
+        breakdown: `Relying on isolated text while ignoring mass-transmitted Prophetic Sunnah (Sunnah Mutawātirah narrated by over 30 to 35 Companions) distorts legal rulings. Exegetical principles specify (Takhṣīṣ) that the verse applies to unmarried adulterers, while married adulterers are governed by Rajm.`
+      },
+      {
+        title: `E. Religious Pluralism (Waḥdat-e-Adyān) Misusing Surah Al-Baqarah (2:62)`,
+        verse: `Surah Al-Baqarah (2:62) — إِنَّ الَّذِينَ آمَنُوا وَالَّذِينَ هَادُوا وَالنَّصَارَىٰ وَالصَّابِئِينَ...`,
+        distortion: `Modernist pluralists quote Surah Al-Baqarah (2:62) to claim that Jews, Christians, and Sabians who believe in God and the Last Day will attain salvation in the Hereafter (Ākhirah) without needing to accept Islam, embrace Prophet Muhammad ﷺ, or follow Quranic law.`,
+        breakdown: `Isolating this verse contradicts explicit Quranic declarations in Surah Al-Imran (3:19 & 3:85: إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ and وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ) and Surah An-Nisa (4:150-151: أُولَٰئِكَ هُمُ الْكَافِرُونَ حَقًّـا), which mandate belief in all Messengers for salvation. Exegetical principles prove Surah Al-Baqarah (2:62) refers to pre-Islamic believers prior to abrogation (Naskh).`
+      }
+    ];
+
+    const FIVE_SOURCES = [
+      {
+        num: `First Source`,
+        title: `Exegesis of the Quran by the Quran (Al-Qur'ān Yufassiru Ba'ḍuhu Ba'ḍā)`,
+        points: [
+          `Absolute Internal Harmony ('Adam-ut-Tanāquḍ): Human writings inevitably display internal contradictions as human thought evolves, whereas the uncreated Word of Allah contains zero internal contradictions. Proof: Surah An-Nisa (4:82) — أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا.`,
+          `Rejection of Contradictory Readings: Any proposed meaning conflicting with another explicit Quranic verse is categorically void (Bāṭil).`,
+          `Epistemological Foundations (Kulliyyāt-e-Qur'āniyyah): Grounded in Surah Hud (11:1) — كِتَابٌ أُحْكِمَتْ آيَاتُهُ ثُمَّ فُصِّلَتْ مِن لَّدُنْ حَكِيمٍ خَبِيرٍ. The term فُصِّلَتْ signifies that Allah Himself structured the Quran so brief/general statements (Mujmal) in one place are elaborated, specified (Takhṣīṣ), or clarified (Tabyīn) in another.`,
+          `Refuted Case Studies: Refutes Waḥdat-e-Adyān (2:62 vs. 4:150–151), alcohol minimization (5:90 vs. 39:17 on Ijtināb), and Parwez's denial of Ṣalāh (comparing Quranic passages on timings, ablution in Al-Ma'idah, and Friday congregation in Al-Jumu'ah).`
+        ]
+      },
+      {
+        num: `Second Source`,
+        title: `Exegesis of the Quran by the Sunnah & Hadith (Al-Qur'ān bi-s-Sunnah)`,
+        points: [
+          `Prophetic Authority as Primary Divine Teacher (Yu'allimuhum-ul-Kitāb): Commissioned directly in Surah An-Nahl (16:44) — وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ, and Surah Al-Jumu'ah (62:2) / Al-Baqarah (2:151) — وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ. Without Prophetic teaching (Ta'līm-e-Kitāb), the Quran cannot be operationalized.`,
+          `Definitive Scope via Mutawātir & Authentic Hadith: Specifies general commands (Takhṣīṣ-ul-'Āmm) and details concise mandates (Tafṣīl-ul-Mujmal).`,
+          `Case Proof — Finality of Prophethood: Mutawātir Hadith (إِنِّي خَاتَمُ النَّبِيِّينَ لاَ نَبِيَّ بَعْدِي) definitively locks خَاتَمَ النَّبِيِّينَ (33:40) as absolute finality, exposing Qadianism as Kufr.`,
+          `Case Proof — Adultery Penalties & Ritual Prayer: Mutawātir Hadiths from 30–35+ Companions establish Rajm for married adulterers alongside 100 lashes (24:2) for unmarried ones; ritual units (Rak'āt), postures, and timings of Ṣalāh are governed by صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي.`
+        ]
+      },
+      {
+        num: `Third Source`,
+        title: `Exegesis by Practice & Statements of the Companions (Ta'āmul wa Aqwāl-us-Ṣaḥābah)`,
+        points: [
+          `Direct Witnesses of Revelatory Contexts (Asbāb-un-Nuzūl): They lived alongside the Prophet ﷺ, learned vocalization and practical application, and transmitted it verbatim.`,
+          `Benchmark of Truth (Me'yār-e-Ḥaqq) & 'Adālat-us-Ṣaḥābah: Sanctified in Surah At-Tawbah (9:100) — وَالسَّابِقُونَ الْأَوَّلُونَ... رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ, and Surah Al-Hujurat (49:7) — أُولَٰئِكَ هُمُ الرَّاشِدُونَ. All Companions are morally upright ('Adūl); scholarly disagreements among them stemmed from sincere Ijtihād rewarded by Allah.`,
+          `Primacy Over Later Opinion: When a modern reader claims "the Quran says X" against the Companions' unanimous "Y", the contest is not between the Quran and a human—it is between a modern reader's personal Fahm and the Companions' authoritative comprehension.`,
+          `Contextual Examples: Sayyidah Aishah (RA) correcting Urwah ibn al-Zubayr on Safa & Marwah (2:158); Abu Ayyub al-Ansari (RA) clarifying التَّهْلُكَةِ (2:195) at Constantinople; the Prophet ﷺ clarifying ظُلْمٍ in (6:82) as Shirk via (31:13).`
+        ]
+      },
+      {
+        num: `Fourth Source`,
+        title: `Exegesis by Consensus of the Ummah (Ijmā'-ul-Ummah)`,
+        points: [
+          `Binding Authority Across Centuries: Once qualified Mujtahid scholars of the Ummah agree upon a meaning or ruling, that consensus becomes binding law (Qaṭ'ī) and cannot be broken by later generations.`,
+          `Divine Protection of Collective Intellect ('Aql-e-Ijtimā'ī): Grounded in Surah An-Nisa (4:115) warning against following غَيْرَ سَبِيلِ الْمُؤْمِنِينَ, Surah Al-Baqarah (2:143) naming the Ummah أُمَّةً وَسَطًا, and Ibn Mas'ud's Hadith: "What the Muslims view as good is good in the sight of Allah."`,
+          `Rejection of Modern Isolated Opinions (Shādh): Any isolated modern opinion breaking established Ijmā' is void.`,
+          `Three Case Proofs: (1) Commercial bank interest & inflation adjustments remain prohibited Ribā (2:275) by Fiqh academy consensus; (2) Lahw-al-Hadīth (31:6) is singing/music per Ibn Mas'ud's triple oath (وَاللَّهِ هُوَ الْغِنَاءُ) and centuries of Ijmā'; (3) Bodily return of Prophet Isa (AS) is locked by Mutawātir Hadiths and Ijmā' (Anwar Shah Kashmiri's Al-Tasrīh bimā Tawātara fī Nuzūl-il-Masīh), refuting Qadiani twists of Mutawaffīka.`
+        ]
+      },
+      {
+        num: `Fifth Source`,
+        title: `Exegesis by Classical Arabic Language & Grammar (Al-Lughat-ul-'Arabiyyah)`,
+        points: [
+          `Strict Reliance on Classical Arabic: Grounded in Surah Yusuf (12:2) & Ash-Shura (42:7) — إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ. Translations are merely human understanding (Fahm-ul-Qur'ān); the Quran itself exists exclusively in classical Arabic.`,
+          `Pre-Islamic Poetry Registers (Dīwān-ul-'Arab) as Evidence (Istish-hād): Essential alongside syntax (Naḥw), morphology (Ṣarf), and rhetoric (Balāghat) over modern dictionary-only lookups.`,
+          `Classical Linguistic Exemplars: Umar ibn al-Khattab (RA) learning تَخَوُّفٍ (16:47) means gradual depletion (Tanaqquṣ) from an elderly Banu Hudhayl Bedouin citing poetry; Hasan al-Basri (RA) grasping مَتَاعُ الْغُرُورِ (3:185) as a discarded pot-cleaning rag; Imam al-Shafi'i spending 16 years among Banu Hudhayl.`,
+          `Permissible Expansion (Ta'wīl Maḥmūd) vs. Distortion: Ta'wīl Maḥmūd operates strictly within valid Arabic grammatical rules (Qawā'id) and scriptural boundaries, unlike forcing dictionary entries ("heat/movement" for Ṣalāh or "optional advice" for Ijtināb).`
+        ]
+      }
+    ];
+
+    const SOURCE_FLIPCARDS = [
+      {
+        kicker: `Source 1 · Internal Harmony`,
+        front: `Why does Surah Hud (11:1) use the word فُصِّلَتْ ("explained in detail")?`,
+        back: `It establishes that Allah Himself structured the Quran so concise or general verses (Mujmal) in one chapter are elaborated, specified (Takhṣīṣ), or clarified (Tabyīn) in another—grounding Al-Qur'ān Yufassiru Ba'ḍuhu Ba'ḍā.`
+      },
+      {
+        kicker: `Source 3 · Context of Revelation`,
+        front: `How did Sayyidah Aishah (RA) correct Urwah ibn al-Zubayr on Safa & Marwah (2:158)?`,
+        back: `Urwah thought فَلَا جُنَاحَ عَلَيْهِ made Sa'ī optional. Aishah (RA) explained the Asbāb-un-Nuzūl: Muslims hesitated only because pagan idols once stood on the hills, so Allah removed blame from performing an obligatory rite.`
+      },
+      {
+        kicker: `Source 4 · Consensus (Ijmā')`,
+        front: `What did Abdullah ibn Mas'ud (RA) swear three times regarding Surah Luqman (31:6)?`,
+        back: `Regarding لَهْوَ الْحَدِيثِ, Ibn Mas'ud (RA) swore three times by Allah: "وَاللَّهِ هُوَ الْغِنَاءُ" (By Allah, it refers to singing/music), locking centuries of scholarly consensus.`
+      },
+      {
+        kicker: `Source 5 · Classical Linguistics`,
+        front: `Why did Imam al-Shafi'i live 16 years among the Banu Hudhayl tribe?`,
+        back: `To immerse himself in the purest speakers of classical Arabic, mastering pre-Islamic poetic syntax and rhetorical idioms before authoring his foundational works on legal exegesis.`
+      }
+    ];
+
+    const AUX_SCIENCES = [
+      {
+        title: `1. Classical Arabic Syntax (Naḥw)`,
+        desc: `Mastery of grammatical inflections (I'rāb), structural shifts, and advanced Quranic syntax that transcend elementary textbooks. Lacking Naḥw produces absurd mistakes—exemplified by the Pakistani High Court judge reading لاَ نَبِيَّ بَعْدِي as "Lāmī Būdī" and Ghamidi averaging 25 grammatical errors per page.`
+      },
+      {
+        title: `2. Classical Arabic Morphology (Ṣarf)`,
+        desc: `Deep proficiency in morphological derivations, root patterns, verb forms, and semantic shifts required to distinguish precise textual meanings rather than relying on Urdu/English translations or modern dictionaries.`
+      },
+      {
+        title: `3. Science of Arabic Rhetoric ('Ilm-ul-Balāghat: Ma'ānī, Bayān, Badī')`,
+        desc: `Mandatory across all three branches to perceive Quranic inimitability (I'jāz): (a) 'Ilm-ul-Ma'ānī — sentence order, emphasis, and restriction (Ḥaṣr, e.g. fronting prepositions in فَبِذَٰلِكَ فَلْيَفْرَحُوا or بِسْمِ اللَّهِ); (b) 'Ilm-ul-Bayān — similes (Tashbīh), metaphors (Isti'ārah), metonymy (Kināyah); (c) 'Ilm-ul-Badī' — rhetorical embellishments and cadence (Saj', e.g. الْعَالَمِينَ... الرَّحِيمِ... الدِّينِ).`
+      },
+      {
+        title: `4. Principles of Hadith (Uṣūl-ul-Ḥadīth)`,
+        desc: `Ability to critically evaluate chains of narration (Isnād) and narrator integrity ('Ilm Asmā' ar-Rijāl) to separate Ṣaḥīḥ and Mutawātir reports from weak (Ḍa'īf) or fabricated (Mawḍū') narrations—as Hafiz Ibn Kathir rigorously practiced unlike more lenient compilers like Imam as-Suyuti in Ad-Durr al-Manthūr.`
+      },
+      {
+        title: `5. Science of Quranic Recitations ('Ilm-ul-Qirā'āt)`,
+        desc: `Knowledge of the mass-transmitted recitations (Al-Qirā'āt al-Mutawātirah) preserved from the Prophet ﷺ and Companions, which enrich textual meaning without contradiction (e.g., مَالِكِ vs. مَلِكِ in Al-Fatihah, or نَادَاهَا مِن تَحْتِهَا vs. نَادَىٰ مَنْ تَحْتَهَا in Surah Maryam)—refuting Ghamidi's denial of Sab'ah Qirā'āt.`
+      },
+      {
+        title: `6. Principles of Jurisprudence (Uṣūl-ul-Fiqh)`,
+        desc: `Essential to extract legal rulings (Is-tinbāṭ-ul-Aḥkām) and distinguish general ('Āmm) vs. specific (Khāṣṣ / Takhṣīṣ), absolute (Muṭlaq) vs. qualified (Muqayyad), abrogating (Nāsikh) vs. abrogated (Mansūkh), and decisive (Naṣṣ / Muḥkam) vs. allegorical (Mutashābih) texts.`
+      },
+      {
+        title: `7. Contexts of Revelation (Asbāb-un-Nuzūl)`,
+        desc: `Knowledge of the specific historical events and inquiries behind verse revelations, preventing misreadings such as mistaking Safa & Marwah (2:158) as optional or misapplying التَّهْلُكَةِ (2:195) to advancing in battle rather than abandoning Jihad for private farms and wealth.`
+      }
+    ];
+
+    const TAFSIR_WORKS = [
+      {
+        cat: `classical`,
+        title: `Tafseer Ibn Kathir`,
+        author: `Hafiz Imaduddin Ibn Kathir`,
+        tag: `Classical Arabic · Tafseer bi-l-Ma'thūr`,
+        strengths: `Gold standard of narration-grounded exegesis: interprets Quran by Quran, authentic Hadith, and Aqwāl-us-Ṣaḥābah. Applies rigorous Muhaddith criticism over Isnād, filtering weak/fabricated reports and explicitly refuting Isra'iliyyat (unlike more lenient compilers such as Imam as-Suyuti in Ad-Durr al-Manthūr).`,
+        caution: `Strictly excludes unguided personal opinion (Ra'y).`
+      },
+      {
+        cat: `classical`,
+        title: `Tafseer Al-Kashshāf`,
+        author: `Allamah Abul-Qasim al-Zamakhshari`,
+        tag: `Classical Arabic · Balāghat`,
+        strengths: `First major classical commentary to systematically uncover rhetorical nuances (Ma'ānī, Bayān, Badī'), linguistic elegance, and literary inimitability (I'jāz).`,
+        caution: `Warning: Zamakhshari was a staunch Mu'tazilite who subtly embedded Mu'tazilite theology (denying the beatific vision of Allah, claiming creation of the Quran, modifying divine attributes). Sunnī scholars like Imam Al-Zahabi and Allamah Ibn Al-Munayyir (Al-Inṣāf) wrote annotations and Takhrīj to neutralize his errors.`
+      },
+      {
+        cat: `classical`,
+        title: `Tafseer Al-Kabīr (Mafātīḥ-ul-Ghayb)`,
+        author: `Imam Fakhruddin al-Razi`,
+        tag: `Classical Arabic · 'Ilm-ul-Kalām & Rabṭ`,
+        strengths: `Masterful intellectual/philosophical defense ('Ilm-ul-Kalām) dismantling atheist, materialist, and heretical objections; unmatched in structural flow and contextual linkage (Rabṭ-ul-Āyāt); defines Ar-Ra'y-ul-Madhmūm vs. Ar-Ra'y-ul-Maḥmūd.`,
+        caution: `Requires scholarly grounding to follow dense rational arguments.`
+      },
+      {
+        cat: `classical`,
+        title: `Tafseer Al-Qurtubi (Al-Jāmi' li-Aḥkām-il-Qur'ān)`,
+        author: `Imam Abu Abdullah al-Qurtubi`,
+        tag: `Classical Arabic · Aḥkām-ul-Qur'ān`,
+        strengths: `Exhaustive statutory legal commentary extracting Fiqh rulings, Uṣūl principles, and mandates across all major schools with fairness, supported by pre-Islamic poetry (Dīwān-ul-'Arab) and authentic Hadiths without fanaticism.`,
+        caution: `Specialized legal-jurisprudential reference.`
+      },
+      {
+        cat: `classical`,
+        title: `Tafseer Al-Baizawi (Anwār-ut-Tanzīl wa Asrār-ut-Ta'wīl)`,
+        author: `Qadi Nasiruddin al-Baizawi`,
+        tag: `Classical Arabic · Synthesis & Asrār`,
+        strengths: `Condensed masterwork synthesizing Al-Kashshāf's rhetoric (purged of Mu'tazilite errors), Imam Razi's philosophical insights, and classical Naḥw; extracts subtle spiritual insights (Asrār) from syntax such as fronted prepositions/omitted verbs (Muqaddam / Mu'akhkhar) indicating exclusivity (Ḥaṣr) in بِسْمِ اللَّهِ.`,
+        caution: `Highly concise; presupposes strong Arabic grammar.`
+      },
+      {
+        cat: `urdu`,
+        title: `Bayan-ul-Quran`,
+        author: `Maulana Ashraf Ali Thanwi`,
+        tag: `Urdu Tafsīr · Precision & Sulūk`,
+        strengths: `Dense scholarly precision; uses bracketed insertions (Mā bayn-al-qawsayn) to weave textual linkages (Rabṭ) directly into translation; resolves anticipated doubts (Daf'-e-Dakhl-e-Muqaddar); derives heart purification (Masā'il-e-Sulūk) and includes technical translation notes (Mu'allaqāt-ut-Tarjamah).`,
+        caution: `Dense academic Urdu suited for careful study.`
+      },
+      {
+        cat: `urdu`,
+        title: `Tafseer Usmani`,
+        author: `Sheikh-ul-Hind Mahmud Hasan & Allamah Shabbir Ahmad Usmani`,
+        tag: `Urdu Tafsīr · Balanced Orthodox Reference`,
+        strengths: `Initiated by Sheikh-ul-Hind to cure the Ummah's distance from the Quran and internal division; completed with concise, balanced marginal notes (Ḥawāshī) by Allamah Shabbir Ahmad Usmani for both scholars and general readers.`,
+        caution: `Standard authoritative Urdu commentary.`
+      },
+      {
+        cat: `urdu`,
+        title: `Ma'ārif-ul-Quran (Mufti Shafi)`,
+        author: `Mufti Muhammad Shafi`,
+        tag: `Urdu Tafsīr · Practical & Contemporary Fiqh`,
+        strengths: `Expands upon Bayan-ul-Quran in clear, accessible Urdu to address 20th-century socio-economic realities, commercial transactions, banking, and legal dilemmas while preserving strict classical orthodoxy.`,
+        caution: `Ideal bridge for contemporary practical application.`
+      },
+      {
+        cat: `urdu`,
+        title: `Ma'ārif-ul-Quran (Maulana Kandhlawi)`,
+        author: `Maulana Idris Kandhlawi`,
+        tag: `Urdu Tafsīr · Hadith & Polemical Defense`,
+        strengths: `Authored by a master Muhaddith with extensive Hadith citations, deep research (Taḥqīq), and decisive refutations of modern heterodox sects (Qadianism and Shia doctrines like Badā'), plus exhaustive scriptural proofs for the bodily return of Prophet Isa (AS) (Ḥayāt-e-'Īsā).`,
+        caution: `Rich in Hadith and polemical argumentation.`
+      },
+      {
+        cat: `modernist`,
+        title: `Tafheem-ul-Quran`,
+        author: `Sayyid Abul A'la Maududi`,
+        tag: `Modernist Critique · Political Framing`,
+        strengths: `Fluent, modern Urdu with strong refutations of Western secular philosophy (defending Hijab, Islamic economics, and refuting usury).`,
+        caution: `Methodological Warnings: (1) Pervasive political framing (Taḥrīkī Angle) reducing comprehensive Deen and Prophetic histories primarily to a socio-political movement (Siyāsī Tehreek); (2) Improper characterizations of Prophets (e.g., alleging impatience in Prophet Yunus AS or moral lapses in Prophet Dawud AS) and critical evaluations of Companions, drawing warnings from traditional Sunnī scholarship.`
+      },
+      {
+        cat: `modernist`,
+        title: `Tadabbur-ul-Quran`,
+        author: `Amin Ahsan Islahi (Farahi School)`,
+        tag: `Non-Conformist Critique · Naẓm Over Hadith`,
+        strengths: `Grounded in Hamiduddin Farahi's focus on thematic structural coherence (Naẓm-ul-Qur'ān) across chapters.`,
+        caution: `Methodological Critique: Elevates subjective structural assumptions (Naẓm) to an absolute Qaṭ'ī status, frequently discarding authentic Hadiths, mass transmission, and classical Ijmā' whenever a narration conflicts with perceived structural arrangement.`
+      },
+      {
+        cat: `modernist`,
+        title: `Naturalist & Hadith-Rejectionist Trends`,
+        author: `Sir Syed Ahmad Khan & Ghulam Ahmad Parwez`,
+        tag: `Modernist Critique · Naturalism / Inkār-e-Ḥadīth`,
+        strengths: `None in exegetical authority; analyzed strictly as cautionary case studies of methodology collapse.`,
+        caution: `Sir Syed rationalized scripture under 19th-century naturalism, denying angels, Jinns, and physical miracles. Ghulam Ahmad Parwez rejected Hadith outright (Inkār-e-Ḥadīth), redefining Aqīm-uṣ-Ṣalāh as establishing a socio-economic governance system (Niẓām-e-Rubūbiyyat).`
+      },
+      {
+        cat: `modernist`,
+        title: `Contemporary Revisionist Writings (Mīzān & Lectures)`,
+        author: `Javed Ahmad Ghamidi`,
+        tag: `Modernist Critique · Breaking Ijmā'`,
+        strengths: `Analyzed to expose how dictionary-only lookups without classical mastery distort Islamic law.`,
+        caution: `(1) Denies Rajm for married adulterers under 24:2; (2) Rejects Sab'ah Qirā'āt in Mīzān; (3) Promotes Waḥdat-e-Adyān via 2:62; (4) Exempts commercial bank interest & inflation from Ribā; (5) Dr. Rizwan Nadwi identified 25 fundamental grammatical errors per page in Ghamidi's written Arabic.`
+      }
+    ];
+
+    // Dedicated Archive Entries across all 4 requested categories
+    const ARCHIVE_ITEMS = [
+      // CATEGORY 1: QURANI AYAH WITHOUT CLARIFICATION
+      {
+        id: `ap-1`,
+        category: `ayah_plain`,
+        subparts: [`overview`, `17`, `20`],
+        ref: `Surah Al-Ahzab (33:40)`,
+        arabic: `مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ`,
+        context: `Standalone sacred textual passage cited across Overview, Subpart 17, and Subpart 20.`
+      },
+      {
+        id: `ap-2`,
+        category: `ayah_plain`,
+        subparts: [`17`],
+        ref: `Surah Hud (11:1)`,
+        arabic: `كِتَابٌ أُحْكِمَتْ آيَاتُهُ ثُمَّ فُصِّلَتْ مِن لَّدُنْ حَكِيمٍ خَبِيرٍ`,
+        context: `Standalone sacred textual passage establishing divine textual elaboration (فُصِّلَتْ).`
+      },
+      {
+        id: `ap-3`,
+        category: `ayah_plain`,
+        subparts: [`18`, `19`],
+        ref: `Surah Muhammad (47:24)`,
+        arabic: `أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`,
+        context: `Standalone sacred textual passage cited in Subparts 18 and 19 on deep reflection (Tadabbur) vs. locked hearts.`
+      },
+      {
+        id: `ap-4`,
+        category: `ayah_plain`,
+        subparts: [`19`],
+        ref: `Surah Al-Baqarah (2:151) / Surah Al-Jumu'ah (62:2)`,
+        arabic: `وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ`,
+        context: `Standalone sacred textual passage defining the Prophetic mandate of teaching Book and Wisdom.`
+      },
+      {
+        id: `ap-5`,
+        category: `ayah_plain`,
+        subparts: [`20`],
+        ref: `Surah Al-Ma'idah (5:90)`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ`,
+        context: `Standalone sacred textual passage cited in Subpart 20 regarding the uncompromising prohibition of intoxicants.`
+      },
+
+      // CATEGORY 2: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN
+      {
+        id: `ag-1`,
+        category: `ayah_grammar`,
+        subparts: [`overview`],
+        ref: `Surah Al-Ahzab (33:40)`,
+        arabic: `مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ`,
+        meaning: `"Muhammad is not the father of [any] one of your men, but [he is] the Messenger of Allah and the seal of the prophets."`,
+        grammar: [
+          { word: `مَّا`, note: `Negative particle (Ḥarf Nafy).` },
+          { word: `كَانَ`, note: `Form I 3rd person masculine singular past incomplete verb (Fi'l Māḍī Nāqiṣ marked by Fatḥah).` },
+          { word: `مُحَمَّدٌ`, note: `Nominative proper noun functioning as subject of Kāna (Ism Kāna marked by Tanwīn Ḍammah).` },
+          { word: `أَبَا`, note: `Accusative masculine noun functioning as predicate of Kāna (Khabar Kāna marked by Alif in five nouns status), in genitive construction (Iḍāfah).` },
+          { word: `أَحَدٍ`, note: `Genitive singular noun functioning as possessor (Muḍāf Ilayh marked by Tanwīn Kasrah).` },
+          { word: `مِّن رِّجَالِكُمْ`, note: `Preposition (مِنْ) + genitive plural noun (رِجَالِ marked by Kasrah) + 2nd person masculine plural possessive pronoun (كُم).` },
+          { word: `وَلَٰكِن`, note: `Adversative conjunction particle (Ḥarf Istidrāk).` },
+          { word: `رَسُولَ`, note: `Accusative masculine noun functioning as predicate of omitted Kāna (Khabar Kāna marked by Fatḥah), in genitive construction (Iḍāfah).` },
+          { word: `اللَّهِ`, note: `Genitive Divine Name functioning as possessor (Muḍāf Ilayh marked by Kasrah).` },
+          { word: `وَخَاتَمَ`, note: `Conjoined accusative masculine noun (وَ + خَاتَمَ marked by Fatḥah), meaning "and the seal / last of."` },
+          { word: `النَّبِيِّينَ`, note: `Genitive sound masculine plural noun functioning as possessor (Muḍāf Ilayh marked by Yā'), meaning "of the prophets."` }
+        ]
+      },
+      {
+        id: `ag-2`,
+        category: `ayah_grammar`,
+        subparts: [`overview`],
+        ref: `Surah Al-Ma'idah (5:90)`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ`,
+        meaning: `"O you who have believed, indeed, intoxicants, gambling, stone altars [for sacrifice], and divining arrows are but defilement from the work of Satan, so avoid it that you may be successful."`,
+        grammar: [
+          { word: `فَاجْتَنِبُوهُ`, note: `Cause conjunction (فَ) + Form VIII 2nd person masculine plural imperative active verb (اجْتَنِبُوا marked by omission of Nūn) + 3rd person masculine singular object pronoun (هُ), commanding absolute avoidance/abstinence (Fi'l Amr li-l-Wujūb).` }
+        ]
+      },
+      {
+        id: `ag-3`,
+        category: `ayah_grammar`,
+        subparts: [`overview`],
+        ref: `Surah An-Nur (24:2)`,
+        arabic: `الزَّانِيَةُ وَالزَّانِي فَاجْلِدُوا كُلَّ وَاحِدٍ مِّنْهُمَا مِائَةَ جَلْدَةٍ`,
+        meaning: `"The woman and the man guilty of illegal sexual intercourse - lash each one of them with a hundred lashes."`,
+        grammar: [
+          { word: `الزَّانِيَةُ`, note: `Nominative feminine singular active participle noun functioning as subject (Mubtada' marked by Ḍammah).` },
+          { word: `وَالزَّانِي`, note: `Conjoined nominative masculine singular active participle noun (وَ + الزَّانِي marked by implied Ḍammah).` },
+          { word: `فَاجْلِدُوا`, note: `Conjunction (فَ) + Form I 2nd person masculine plural imperative active verb (اجْلِدُوا marked by omission of Nūn).` },
+          { word: `كُلَّ`, note: `Accusative singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah), in genitive construction (Iḍāfah).` },
+          { word: `وَاحِدٍ`, note: `Genitive singular noun functioning as possessor (Muḍāf Ilayh marked by Tanwīn Kasrah).` },
+          { word: `مِّنْهُمَا`, note: `Preposition (مِنْ) + dual pronoun (هُمَا).` },
+          { word: `مِائَةَ`, note: `Accusative noun functioning as cognate adverb / number object (Ma'fūl Muṭlaq / 'Adad marked by Fatḥah).` },
+          { word: `جَلْدَةٍ`, note: `Genitive singular noun functioning as counted specifier (Tamyeez / Muḍāf Ilayh marked by Tanwīn Kasrah).` }
+        ]
+      },
+      {
+        id: `ag-4`,
+        category: `ayah_grammar`,
+        subparts: [`17`, `19`],
+        ref: `Surah An-Nahl (16:44)`,
+        arabic: `وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ`,
+        meaning: `"And We revealed to you the message [Quran] that you may make clear to the people what was sent down to them."`,
+        grammar: [
+          { word: `وَأَنزَلْنَا`, note: `Conjunction (وَ) + Form IV 1st person plural past active verb (أَنزَلْنَا marked by Nā of plural actor), meaning "We sent down."` },
+          { word: `إِلَيْكَ`, note: `Preposition (إِلَى) + 2nd person masculine singular object pronoun (كَ), addressing Prophet Muhammad ﷺ.` },
+          { word: `الذِّكْرَ`, note: `Accusative masculine singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah), referring to the Quran.` },
+          { word: `لِتُبَيِّنَ`, note: `Subjunctive particle (لِ) + Form II 2nd person masculine singular subjunctive active verb (تُبَيِّنَ marked by Fatḥah), meaning "that you may explain / clarify (Tabyīn)."` },
+          { word: `لِلنَّاسِ`, note: `Preposition (لِ) + genitive plural noun (النَّاسِ marked by Kasrah).` },
+          { word: `مَا`, note: `Relative pronoun functioning as second direct object (Ism Mawṣūl in accusative status), meaning "that which."` },
+          { word: `نُزِّلَ`, note: `Form II 3rd person masculine singular passive past verb (نُزِّلَ marked by Fatḥah).` },
+          { word: `إِلَيْهِمْ`, note: `Preposition (إِلَى) + 3rd person masculine plural pronoun (هُمْ).` }
+        ]
+      },
+      {
+        id: `ag-5`,
+        category: `ayah_grammar`,
+        subparts: [`17`],
+        ref: `Surah At-Tawbah (9:100)`,
+        arabic: `وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ وَالَّذِينَ اتَّبَعُوهُم بِإِحْسَانٍ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ`,
+        meaning: `"And the first forerunners [in faith] among the Muhajireen and the Ansar and those who followed them with good conduct - Allah is pleased with them and they are pleased with Him."`,
+        grammar: [
+          { word: `وَالسَّابِقُونَ`, note: `Conjunction (وَ) + nominative sound masculine plural active participle noun functioning as subject (Mubtada' marked by Wāw and Nūn).` },
+          { word: `الْأَوَّلُونَ`, note: `Nominative sound masculine plural adjective attribute (Na't marked by Wāw and Nūn).` },
+          { word: `مِنَ الْمُهَاجِرِينَ`, note: `Preposition (مِنَ) + genitive sound masculine plural noun (الْمُهَاجِرِينَ marked by Yā').` },
+          { word: `وَالْأَنصَارِ`, note: `Conjoined genitive masculine plural noun (وَ + الْأَنصَارِ marked by Kasrah).` },
+          { word: `وَالَّذِينَ`, note: `Conjunction (وَ) + relative pronoun (الَّذِينَ in nominative status).` },
+          { word: `اتَّبَعُوهُم`, note: `Form VIII 3rd person masculine plural past active verb (اتَّبَعُوا) + 3rd person masculine plural object pronoun (هُمْ).` },
+          { word: `بِإِحْسَانٍ`, note: `Preposition (بِ) + genitive verbal noun (إِحْسَانٍ marked by Tanwīn Kasrah).` },
+          { word: `رَّضِيَ`, note: `Form I 3rd person masculine singular past active verb (رَضِيَ marked by Fatḥah).` },
+          { word: `اللَّهُ`, note: `Nominative Divine Name functioning as subject (Fā'il marked by Ḍammah).` },
+          { word: `عَنْهُمْ`, note: `Preposition (عَنْ) + pronoun (هُمْ).` },
+          { word: `وَرَضُوا عَنْهُ`, note: `Conjoined past verbal clause ("and they are pleased with Him").` }
+        ]
+      },
+      {
+        id: `ag-6`,
+        category: `ayah_grammar`,
+        subparts: [`17`, `20`],
+        ref: `Surah An-Nisa (4:115)`,
+        arabic: `وَمَن يُشَاقِقِ الرَّسُولَ مِن بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَىٰ وَيَتَّبِعْ غَيْرَ سَبِيلِ الْمُؤْمِنِينَ نُوَلِّهِ مَا تَوَلَّىٰ وَنُصْلِهِ جَهَنَّمَ`,
+        meaning: `"And whoever opposes the Messenger after guidance has become clear to him and follows other than the way of the believers - We will give him what he has taken and drive him into Hell."`,
+        grammar: [
+          { word: `وَمَن`, note: `Conjunction (وَ) + conditional relative pronoun functioning as subject (Ism Sharṭ in nominative status).` },
+          { word: `يُشَاقِقِ`, note: `Form III 3rd person masculine singular jussive imperfect active verb (يُشَاقِقِ marked by Kasrah due to silent encounter), meaning "opposes / splits from / breaks away."` },
+          { word: `الرَّسُولَ`, note: `Accusative masculine singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah).` },
+          { word: `مِن بَعْدِ`, note: `Prepositional phrase (مِن بَعْدِ marked by Kasrah).` },
+          { word: `مَا تَبَيَّنَ`, note: `Compound relative clause ("after what became clear").` },
+          { word: `لَهُ الْهُدَىٰ`, note: `Prepositional phrase + nominative noun (Fā'il marked by implied Ḍammah).` },
+          { word: `وَيَتَّبِعْ`, note: `Conjoined Form VIII jussive imperfect active verb (يَتَّبِعْ marked by Sukūn).` },
+          { word: `غَيْرَ`, note: `Accusative masculine singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah), in genitive construction (Iḍāfah).` },
+          { word: `سَبِيلِ`, note: `Genitive noun functioning as possessor (Muḍāf Ilayh marked by Kasrah).` },
+          { word: `الْمُؤْمِنِينَ`, note: `Genitive sound masculine plural noun functioning as second possessor (Muḍāf Ilayh marked by Yā'), meaning "the way of the believers (Ijmā')."` },
+          { word: `نُوَلِّهِ`, note: `Form II 1st person plural jussive imperfect active verb (نُوَلِّ marked by omission of final weak letter Yā') + 3rd person masculine singular object pronoun (هِ).` },
+          { word: `وَنُصْلِهِ جَهَنَّمَ`, note: `Conjoined jussive clause + accusative proper noun ("and We will burn him in Hell").` }
+        ]
+      },
+      {
+        id: `ag-7`,
+        category: `ayah_grammar`,
+        subparts: [`18`],
+        ref: `Surah Muhammad (47:24)`,
+        arabic: `أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`,
+        meaning: `"Then do they not reflect upon the Quran, or are there locks upon [their] hearts?"`,
+        grammar: [
+          { word: `أَ`, note: `Interrogative particle (Ḥarf Istifhām) expressing denunciation and reprimand.` },
+          { word: `فَ`, note: `Conjunction particle (Ḥarf 'Aṭf).` },
+          { word: `لَا`, note: `Negative particle (Ḥarf Nafy).` },
+          { word: `يَتَدَبَّرُونَ`, note: `Form V 3rd person masculine plural imperfect active verb (يَتَدَبَّرُونَ marked by retention of Nūn), meaning "they reflect / ponder deeply (Tadabbur)."` },
+          { word: `الْقُرْآنَ`, note: `Accusative masculine singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah).` },
+          { word: `أَمْ`, note: `Disjunctive conjunction particle (Ḥarf 'Aṭf), meaning "or."` },
+          { word: `عَلَىٰ`, note: `Preposition (Ḥarf Jarr).` },
+          { word: `قُلُوبٍ`, note: `Genitive broken plural noun functioning as object of preposition (Ism Majrūr marked by Tanwīn Kasrah), meaning "hearts."` },
+          { word: `أَقْفَالُهَا`, note: `Nominative plural noun functioning as deferred subject (Mubtada' Mu'akhkhar marked by Ḍammah) + 3rd person feminine singular possessive pronoun (هَا), meaning "its locks."` }
+        ]
+      },
+      {
+        id: `ag-8`,
+        category: `ayah_grammar`,
+        subparts: [`19`],
+        ref: `Surah Yusuf (12:2)`,
+        arabic: `إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ`,
+        meaning: `"Indeed, We have sent it down as an Arabic Quran that you might understand / exercise reason."`,
+        grammar: [
+          { word: `إِنَّا`, note: `Emphasizing accusative particle (إِنَّ) + 1st person plural pronoun (نَا functioning as noun of Inna).` },
+          { word: `أَنزَلْنَاهُ`, note: `Form IV 1st person plural past active verb (أَنزَلْنَا) + 3rd person masculine singular object pronoun (هُ), meaning "We sent it down."` },
+          { word: `قُرْآنًا`, note: `Accusative masculine singular verbal noun functioning as direct object / state (Ma'fūl bihi / Ḥāl marked by Tanwīn Fatḥah).` },
+          { word: `عَرَبِيًّا`, note: `Accusative masculine singular adjective attribute (Na't marked by Tanwīn Fatḥah), specifying the language.` },
+          { word: `لَّعَلَّكُمْ`, note: `Expectation particle (لَعَلَّ) + 2nd person masculine plural object pronoun (كُم).` },
+          { word: `تَعْقِلُونَ`, note: `Form I 2nd person masculine plural imperfect active verb (تَعْقِلُونَ marked by retention of Nūn), meaning "you may understand / exercise reason."` }
+        ]
+      },
+      {
+        id: `ag-9`,
+        category: `ayah_grammar`,
+        subparts: [`20`],
+        ref: `Surah Al-Imran (3:85)`,
+        arabic: `وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ وَهُوَ فِي الْآخِرَةِ مِنَ الْخَاسِرِينَ`,
+        meaning: `"And whoever desires other than Islam as religion - never will it be accepted from him, and he, in the Hereafter, will be among the losers."`,
+        grammar: [
+          { word: `وَمَن`, note: `Conjunction (وَ) + conditional relative pronoun functioning as subject (Ism Sharṭ in nominative status).` },
+          { word: `يَبْتَغِ`, note: `Form VIII 3rd person masculine singular jussive imperfect active verb (يَبْتَغِ marked by omission of final weak letter Yā').` },
+          { word: `غَيْرَ`, note: `Accusative masculine singular noun functioning as direct object (Ma'fūl bihi marked by Fatḥah).` },
+          { word: `الْإِسْلَامِ`, note: `Genitive noun functioning as possessor (Muḍāf Ilayh marked by Kasrah).` },
+          { word: `دِينًا`, note: `Accusative masculine singular noun functioning as specifier (Tamyeez Manṣūb marked by Tanwīn Fatḥah).` },
+          { word: `فَلَن`, note: `Result conjunction (فَ) + absolute future negative particle (لَن).` },
+          { word: `يُقْبَلَ`, note: `Form I 3rd person masculine singular subjunctive passive verb (يُقْبَلَ marked by Fatḥah).` },
+          { word: `مِنْهُ`, note: `Preposition (مِنْ) + pronoun (هُ).` },
+          { word: `وَهُوَ فِي الْآخِرَةِ مِنَ الْخَاسِرِينَ`, note: `Conjoined nominal clause establishing eternal loss for non-Islamic religious paths.` }
+        ]
+      },
+
+      // CATEGORY 3: HADITH WITH MEANING
+      {
+        id: `hd-1`,
+        category: `hadith`,
+        subparts: [`overview`, `17`],
+        ref: `Absolute Finality of Prophethood (Ṣaḥīḥ Muslim)`,
+        arabic: `عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: "إِنِّي خَاتَمُ النَّبِيِّينَ لاَ نَبِيَّ بَعْدِي"`,
+        meaning: `Abu Hurairah (RA) reported that the Messenger of Allah ﷺ said: "Indeed, I am the Seal of the Prophets; there is no prophet after me."`
+      },
+      {
+        id: `hd-2`,
+        category: `hadith`,
+        subparts: [`overview`, `20`],
+        ref: `Prophetic Form of Ritual Prayer (Ṣaḥīḥ al-Bukhārī)`,
+        arabic: `عَنْ مَالِكِ بْنِ الْحُوَيْرِثِ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: "صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي"`,
+        meaning: `Malik ibn al-Huwayrith (RA) reported that the Prophet ﷺ said: "Pray as you have seen me praying." (Refuting Ghulam Ahmad Parwez's re-interpretation of Aqīm-uṣ-Ṣalāh).`
+      },
+      {
+        id: `hd-3`,
+        category: `hadith`,
+        subparts: [`17`, `18`, `19`, `20`],
+        ref: `Warning Against Opinion-Based Interpretation — Tafseer bi-r-Ra'y (Sunan at-Tirmidhī)`,
+        arabic: `عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: "مَنْ قَالَ فِي الْقُرْآنِ بِرَأْيِهِ فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ"`,
+        meaning: `Ibn Abbas (RA) reported that the Prophet ﷺ said: "Whoever speaks regarding the Quran based on his personal opinion, let him seat himself in the Hellfire."`
+      },
+      {
+        id: `hd-4`,
+        category: `hadith`,
+        subparts: [`18`],
+        ref: `Warning Against Coincidentally Correct Personal Opinion (Sunan at-Tirmidhī)`,
+        arabic: `عَنْ جُنْدُبٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: "مَنْ قَالَ فِي الْقُرْآنِ بِرَأْيِهِ فَأَصَابَ فَقَدْ أَخْطَأَ"`,
+        meaning: `Jundub (RA) reported that the Prophet ﷺ said: "Whoever speaks regarding the Quran based on his personal opinion, even if he happens to be coincidentally correct, he has still committed a sin / error."`
+      },
+      {
+        id: `hd-5`,
+        category: `hadith`,
+        subparts: [`17`, `19`],
+        ref: `Benchmark of Muslim Consensus (Musnad Aḥmad)`,
+        arabic: `عَنِ ابْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: "مَا رَآهُ الْمُسْلِمُونَ حَسَنًا فَهُوَ عِنْدَ اللَّهِ حَسَنٌ"`,
+        meaning: `Abdullah ibn Mas'ud (RA) reported: "What the Muslims [collectively] view as good is good in the sight of Allah."`
+      },
+
+      // CATEGORY 4: STORIES & HISTORICAL ANECDOTES
+      {
+        id: `st-1`,
+        category: `stories`,
+        subparts: [`overview`],
+        title: `The Qadiani Exegetical Distortion of Khatam-an-Nabiyyin`,
+        details: [
+          `The Event: Mirza Ghulam Ahmad Qadiani attempted to bypass the finality of Prophethood by redefining Khatam as a "stamp of authorization" rather than "last."`,
+          `The Lesson: Sheikh Mufti Syed Hisham Maghrabi highlights this case to prove that without standardized exegetical principles (Uṣūl-e-Tafseer), a person can manipulate Arabic dictionary meanings to introduce false prophets and distort foundational Islamic creed.`
+        ]
+      },
+      {
+        id: `st-2`,
+        category: `stories`,
+        subparts: [`overview`],
+        title: `Ghulam Ahmad Parwez and the Denial of Ritual Prayer`,
+        details: [
+          `The Event: Ghulam Ahmad Parwez claimed that Aqīm-uṣ-Ṣalāh does not command physical prayer, but rather establishing a socio-economic state system (Niẓām-e-Rubūbiyyat).`,
+          `The Lesson: Isolating the Quran from the Sunnah of Prophet Muhammad ﷺ destroys the practical implementation of Islam, demonstrating why Uṣūl-e-Tafseer is essential to safeguard worship.`
+        ]
+      },
+      {
+        id: `st-3`,
+        category: `stories`,
+        subparts: [`overview`, `17`, `18`, `19`, `20`],
+        title: `The High Court Judge and the Grammatical Misreading (Lāmī Būdī)`,
+        details: [
+          `The Incident: Mufti Rashid Ahmed Thanwi related an anecdote regarding a senior High Court judge in Pakistan. During a legal conference, the judge asked in confusion: "Where is this 'Lāmī Būdī' written in Hadith?"`,
+          `The Breakdown: Upon inspection, it was revealed that the judge had read the famous Arabic Hadith statement لاَ نَبِيَّ بَعْدِي (Lā Nabiyya Ba'dī — "There is no prophet after me") as a single mangled phrase "Lāmī Būdī" due to total ignorance of Arabic grammar and phonetics.`,
+          `The Lesson: Secular legal authorities or uneducated laymen who attempt independent interpretation without mastering foundational exegetical principles, Arabic syntax (Naḥw), and auxiliary sciences inevitably fall into absurd, laughable errors.`
+        ]
+      },
+      {
+        id: `st-4`,
+        category: `stories`,
+        subparts: [`17`, `19`],
+        title: `Umar ibn al-Khattab (RA) and the Linguistic Meaning of Takhawwuf`,
+        details: [
+          `The Incident: While delivering a sermon on the minbar, Caliph Umar ibn al-Khattab (RA) recited Surah An-Nahl (16:47) (أَوْ يَأْخُذَهُمْ عَلَىٰ تَخَوُّفٍ) and asked the assembly if anyone knew the precise linguistic meaning of تَخَوُّفٍ in classical Arabic.`,
+          `The Resolution: An elderly Bedouin from the Banu Hudhayl tribe stood up and quoted an ancient pre-Islamic poem describing how a travel saddle gradually wears down and depletes (Tanaqquṣ) a camel's hump.`,
+          `The Exhortation: Umar (RA) immediately proclaimed: "O people! Hold fast to your registers of pre-Islamic Arabic poetry [Dīwān-ul-'Arab], for in them lies the explanation of your Book!"`
+        ]
+      },
+      {
+        id: `st-5`,
+        category: `stories`,
+        subparts: [`17`],
+        title: `Hasan al-Basri (RA) and the Bedouin Pot-Rag (Matā')`,
+        details: [
+          `The Incident: Great scholar Hasan al-Basri (RA) was passing near a Bedouin encampment when he heard a mother ask her daughter: "Where is the Matā' [utensil/cloth]?" The child replied: "A stray dog took it thinking it was a bone."`,
+          `The Insight: Hasan al-Basri inquired what specific object they called Matā', and they showed him a grease-stained, discarded rag used to wipe dirty cooking pots. Hasan al-Basri wept, realizing the profound depth of Surah Al-Imran (3:185) (وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ): worldly existence (Matā') is as fleeting and worthless as a discarded pot-wiping rag.`
+        ]
+      },
+      {
+        id: `st-6`,
+        category: `stories`,
+        subparts: [`17`],
+        title: `Imam al-Shafi'i's 16-Year Linguistic Immersion`,
+        details: [
+          `The Account: Imam Muhammad ibn Idris al-Shafi'i spent 16 continuous years living in the desert among the Banu Hudhayl tribe—renowned as the purest speakers of classical Arabic—to master pre-Islamic poetic syntax and rhetorical idioms before writing his foundational works on legal exegesis.`
+        ]
+      },
+      {
+        id: `st-7`,
+        category: `stories`,
+        subparts: [`18`],
+        title: `Hafiz Ibn Kathir vs. Imam Fakhruddin al-Razi on Exegetical Methodology`,
+        details: [
+          `The Context: Sheikh Mufti Syed Hisham Maghrabi compares two classic exegetical giants—Hafiz Ibn Kathir (Tafseer Ibn Kathir) and Imam Fakhruddin al-Razi (Tafseer al-Kabīr).`,
+          `The Contrast & Lesson: Hafiz Ibn Kathir refused personal opinion (Ra'y), restricting his work to Tafseer bi-l-Ma'thūr. Imam Razi acknowledged that while unguided Ar-Ra'y-ul-Madhmūm is forbidden, guided Ar-Ra'y-ul-Maḥmūd is essential to extract legal and theological principles. Both agreed subjective speculation without methodology leads to spiritual destruction.`
+        ]
+      },
+      {
+        id: `st-8`,
+        category: `stories`,
+        subparts: [`19`, `20`],
+        title: `Dr. Rizwan Nadwi's Linguistic Evaluation of Javed Ahmad Ghamidi`,
+        details: [
+          `The Incident: Dr. Rizwan Nadwi, a master of classical Arabic linguistics, conducted a formal academic evaluation of an Arabic treatise written by modernist commentator Javed Ahmad Ghamidi.`,
+          `The Finding: Dr. Nadwi identified 25 fundamental grammatical errors per page in Ghamidi's written Arabic.`,
+          `The Lesson: Despite modern media portraying contemporary writers as authorities on pre-Islamic Arabic poetry, their actual composition reveals a lack of basic grammatical proficiency (Naḥw), rendering their independent exegesis invalid.`
+        ]
+      },
+      {
+        id: `st-9`,
+        category: `stories`,
+        subparts: [`19`],
+        title: `Mufti Abdul Rauf Sukkurvi's (DB) Reprimand to Sheikh Hisham Maghrabi`,
+        details: [
+          `The Event: Early in his scholarly career, Sheikh Mufti Syed Hisham Maghrabi presented excuses regarding his heavy teaching and preaching workload to his mentor, Mufti Abdul Rauf Sukkurvi (DB).`,
+          `The Reprimand: Mufti Abdul Rauf (DB) sternly corrected him: "Leave preaching, leave teaching, leave everything else if necessary! But never abandon your daily spiritual routine (Ma'mūlāt) and heart purification (Tazkiyah). A scholar without spiritual discipline suffers from a reversed heart!"`,
+          `The Lesson: Spiritual purification and orthopraxy take absolute precedence over public academic activity for anyone dealing with sacred scripture.`
+        ]
+      },
+      {
+        id: `st-10`,
+        category: `stories`,
+        subparts: [`20`],
+        title: `Michael H. Hart's Ranking of Prophet Muhammad ﷺ in The 100`,
+        details: [
+          `The Event: Historian Michael H. Hart ranked Prophet Muhammad ﷺ #1 in The 100: A Ranking of the Most Influential Persons in History.`,
+          `The Reason: Hart declared: "He was the only man in history who was supremely successful on both the religious and secular levels." This historical evaluation refutes secular humanism and confirms the comprehensive practical efficacy of Islam.`
+        ]
+      },
+      {
+        id: `st-11`,
+        category: `stories`,
+        subparts: [`20`],
+        title: `Dr. Richard Dickson Crane (Advisor to US President Nixon)`,
+        details: [
+          `The Profile: Dr. Richard Dickson Crane (Harvard PhD in International Law, Foreign Affairs Advisor to US President Richard Nixon) embraced Islam.`,
+          `The Statement: At an international legal conference, Dr. Crane stated: "The 10 lines of Quranic inheritance law in Surah An-Nisa are more comprehensive, legally balanced, and complete than all 8 volumes of US inheritance law combined."`
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `According to the Hadith of Jundub (RA) in Sunan at-Tirmidhī, what is the ruling on a person who interprets the Quran based on personal opinion (Tafseer bi-r-Ra'y) and happens to arrive at a factually correct conclusion?`,
+        options: [
+          {
+            label: `He has still committed a sin and methodological error (Fa-in aṣāba fa-qad akhṭa'a)`,
+            correct: true,
+            feedback: `Correct. Part V establishes that interpreting scripture through an unguided, illegitimate process bypassing Al-Uṣūl-ul-Khamsah remains spiritually invalid and sinful even if coincidentally right.`
+          },
+          {
+            label: `He receives one reward for effort because the final conclusion aligned with truth`,
+            correct: false,
+            feedback: `Incorrect. Sincere Ijtihād applies only to qualified scholars operating within Al-Uṣūl-ul-Khamsah; unguided personal opinion (Ra'y Madhmūm) is condemned regardless of outcome.`
+          },
+          {
+            label: `It is permissible as Ar-Ra'y-ul-Maḥmūd whenever no dictionary rule is broken`,
+            correct: false,
+            feedback: `Incorrect. Ar-Ra'y-ul-Maḥmūd requires strict compliance with all five foundational sources and classical jurisprudence, not merely dictionary alignment.`
+          }
+        ]
+      },
+      {
+        q: `In the Five Foundational Sources (Al-Uṣūl-ul-Khamsah), which Quranic verse explicitly establishes that Allah structured the text so passages explain one another (Kulliyyāt-e-Qur'āniyyah)?`,
+        options: [
+          {
+            label: `Surah Hud (11:1) — كِتَابٌ أُحْكِمَتْ آيَاتُهُ ثُمَّ فُصِّلَتْ`,
+            correct: true,
+            feedback: `Correct. The verb فُصِّلَتْ ("explained in detail") signifies that brief or general statements (Mujmal) in one chapter are elaborated, specified (Takhṣīṣ), or clarified (Tabyīn) in another.`
+          },
+          {
+            label: `Surah Al-Baqarah (2:62) — إِنَّ الَّذِينَ آمَنُوا وَالَّذِينَ هَادُوا`,
+            correct: false,
+            feedback: `Incorrect. Surah Al-Baqarah (2:62) is the verse misused by modernist pluralists for Waḥdat-e-Adyān, which is refuted by Surah Al-Imran (3:85) and An-Nisa (4:150–151).`
+          },
+          {
+            label: `Surah Yusuf (12:2) — إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا`,
+            correct: false,
+            feedback: `Incorrect. Surah Yusuf (12:2) establishes the Fifth Source—that the Quran must be interpreted through classical Arabic language and grammar—not self-elaboration.`
+          }
+        ]
+      },
+      {
+        q: `How did classical Sunnī scholarship respond to the rhetorical brilliance yet theological bias of Allamah Zamakhshari's Tafseer Al-Kashshāf?`,
+        options: [
+          {
+            label: `Scholars like Imam Al-Zahabi and Ibn Al-Munayyir preserved its Balāghat while writing annotations (Al-Inṣāf) and Takhrīj to neutralize its Mu'tazilite errors`,
+            correct: true,
+            feedback: `Correct. Al-Kashshāf pioneered systematic rhetorical analysis (Ma'ānī, Bayān, Badī'), so Sunnī masters purged and annotated its Mu'tazilite theology rather than discarding its linguistic insights.`
+          },
+          {
+            label: `They declared Al-Kashshāf identical to Tafseer bi-l-Ma'thūr and banned its study among Arabic rhetoricians`,
+            correct: false,
+            feedback: `Incorrect. Tafseer Ibn Kathir is the gold standard of Tafseer bi-l-Ma'thūr; scholars utilized Al-Kashshāf's rhetoric while explicitly guarding against its dogmatic bias.`
+          },
+          {
+            label: `They adopted its Mu'tazilite view on attributes while replacing its Arabic syntax with Urdu marginalia`,
+            correct: false,
+            feedback: `Incorrect. Sunnī orthodoxy firmly rejected Mu'tazilite doctrines such as denying the beatific vision or asserting the creation of the Quran.`
+          }
+        ]
+      },
+      {
+        q: `What specific linguistic finding did Dr. Rizwan Nadwi uncover when auditing an Arabic treatise written by Javed Ahmad Ghamidi?`,
+        options: [
+          {
+            label: `25 fundamental grammatical errors per page in Ghamidi's written Arabic`,
+            correct: true,
+            feedback: `Correct. Dr. Nadwi's formal evaluation demonstrated that despite media claims of mastery over classical Arabic poetry, Ghamidi's Arabic composition lacked foundational Naḥw proficiency.`
+          },
+          {
+            label: `Complete reliance on pre-Islamic Banu Hudhayl poetry without modern dictionary lookups`,
+            correct: false,
+            feedback: `Incorrect. Relying on Banu Hudhayl Bedouin poetry was the hallmark of Umar (RA) and Imam al-Shafi'i, whereas modernist distortion stems from lacking classical mastery.`
+          },
+          {
+            label: `Strict adherence to the seven mass-transmitted recitations (Sab'ah Qirā'āt)`,
+            correct: false,
+            feedback: `Incorrect. Ghamidi explicitly rejected the seven authentic recitations (Sab'ah Qirā'āt) in Mīzān, violating Tawātur and Ijmā'.`
+          }
+        ]
+      },
+      {
+        q: `When Caliph Umar ibn al-Khattab (RA) asked from the minbar about the meaning of تَخَوُّفٍ in Surah An-Nahl (16:47), what did the elderly man from Banu Hudhayl demonstrate?`,
+        options: [
+          {
+            label: `That in pre-Islamic poetry, Takhawwuf means gradual reduction or depletion (Tanaqquṣ)`,
+            correct: true,
+            feedback: `Correct. Citing a Bedouin poem about a saddle gradually wearing down a camel's hump, he proved its classical meaning—prompting Umar (RA) to exhort preserving Dīwān-ul-'Arab.`
+          },
+          {
+            label: `That Takhawwuf refers to a discarded grease-stained pot-cleaning rag in Bedouin camps`,
+            correct: false,
+            feedback: `Incorrect. The discarded pot-cleaning rag incident refers to Hasan al-Basri (RA) understanding the term Matā' in Surah Al-Imran (3:185).`
+          },
+          {
+            label: `That Takhawwuf was an abrogated legal term applicable only prior to the Conquest of Constantinople`,
+            correct: false,
+            feedback: `Incorrect. The siege of Constantinople anecdote involves Abu Ayyub al-Ansari (RA) clarifying التَّهْلُكَةِ in Surah Al-Baqarah (2:195).`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with Gemini Notebook Shim API persistence)
+    // =========================================================================
+    let appState = {
+      completedModules: [],
+      activeDiscourse: 0,
+      activeCaseStudy: 0,
+      activeRay: 'madhmum',
+      activeEngagement: 'understand',
+      activeScience: 0,
+      activeTafsirCat: 'all',
+      archiveCategory: 'ayah_plain',
+      archiveSubpart: 'all',
+      archiveSearch: '',
+      quizIndex: 0,
+      quizAnswers: {} // { [qIndex]: selectedOptionIndex }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in non-host environments
+      }
+    }
+
+    // =========================================================================
+    // RENDER & INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function updateProgressUI() {
+      const count = appState.completedModules.length;
+      const pctEl = document.getElementById('progress-pct');
+      const fillEl = document.getElementById('progress-fill');
+      if (pctEl) pctEl.textContent = `${count} / 5 Modules`;
+      if (fillEl) fillEl.style.width = `${(count / 5) * 100}%`;
+
+      document.querySelectorAll('.module-check-btn').forEach((btn) => {
+        const id = btn.getAttribute('data-module');
+        const done = appState.completedModules.includes(id);
+        btn.classList.toggle('completed', done);
+        btn.textContent = done ? 'Studied ✓' : 'Mark Module Studied';
+      });
+    }
+
+    function toggleModuleComplete(modId) {
+      const idx = appState.completedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.completedModules.push(modId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function selectDiscourse(idx) {
+      appState.activeDiscourse = idx;
+      const btns = document.querySelectorAll('#discourse-stepper .discourse-btn');
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      const detail = document.getElementById('discourse-detail');
+      const d = DISCOURSES[idx];
+      if (detail && d) {
+        detail.innerHTML = `
+          <span class="section-eyebrow">Discourse 0${idx + 1} · ${d.urdu}</span>
+          <strong>${d.title}</strong>
+          <p style="margin:var(--space-xs) 0 0 0;">${d.desc}</p>
+        `;
+      }
+      persistState();
+    }
+
+    function selectCaseStudy(idx) {
+      appState.activeCaseStudy = idx;
+      const tabs = document.querySelectorAll('#case-tabs .pill-tab');
+      tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+      const stage = document.getElementById('case-study-stage');
+      const cs = CASE_STUDIES[idx];
+      if (stage && cs) {
+        stage.innerHTML = `
+          <div class="nested-callout">
+            <strong>${cs.title}</strong>
+            <div style="margin-top:var(--space-xs);font-family:var(--font-arabic);font-size:1.3rem;color:var(--primary);">${cs.verse}</div>
+          </div>
+          <div class="comparison-split">
+            <div class="panel-distortion">
+              <span class="panel-badge">The Exegetical Distortion</span>
+              <p style="margin:0;">${cs.distortion}</p>
+            </div>
+            <div class="panel-correction">
+              <span class="panel-badge">Correction via Uṣūl-e-Tafseer</span>
+              <p style="margin:0;">${cs.breakdown}</p>
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function renderSourcesAccordion() {
+      const container = document.getElementById('sources-accordion');
+      if (!container) return;
+      container.innerHTML = FIVE_SOURCES.map((src, i) => `
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="${i === 0 ? 'true' : 'false'}" onclick="toggleAccordion(${i}, this)">
+            <span><span class="section-eyebrow" style="margin-bottom:2px;">${src.num}</span>${src.title}</span>
+            <span class="accordion-icon">${i === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="accordion-body ${i === 0 ? 'open' : ''}">
+            <ul class="clean-list">
+              ${src.points.map((p) => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(idx, btn) {
+      const item = btn.closest('.accordion-item');
+      if (!item) return;
+      const body = item.querySelector('.accordion-body');
+      const icon = btn.querySelector('.accordion-icon');
+      if (!body) return;
+      const isOpen = body.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (icon) icon.textContent = isOpen ? '−' : '+';
+    }
+
+    function renderSourceFlipcards() {
+      const grid = document.getElementById('sources-flipcards');
+      if (!grid) return;
+      grid.innerHTML = SOURCE_FLIPCARDS.map((fc, i) => `
+        <button type="button" class="flipcard-btn" data-idx="${i}" data-flipped="false" onclick="toggleFlipcard(this, ${i})">
+          <span class="flipcard-kicker">${fc.kicker}</span>
+          <p class="flipcard-title">${fc.front}</p>
+          <span class="flipcard-hint">Click to reveal answer</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleFlipcard(btn, idx) {
+      const fc = SOURCE_FLIPCARDS[idx];
+      if (!fc || !btn) return;
+      const isFlipped = btn.getAttribute('data-flipped') === 'true';
+      const next = !isFlipped;
+      btn.setAttribute('data-flipped', next ? 'true' : 'false');
+      btn.classList.toggle('flipped', next);
+      btn.innerHTML = next
+        ? `<span class="flipcard-kicker">${fc.kicker} · Proof</span><p style="margin:0;font-size:0.9375rem;">${fc.back}</p><span class="flipcard-hint">Click to flip back</span>`
+        : `<span class="flipcard-kicker">${fc.kicker}</span><p class="flipcard-title">${fc.front}</p><span class="flipcard-hint">Click to reveal answer</span>`;
+    }
+
+    function selectRayType(type) {
+      appState.activeRay = type;
+      const tabMad = document.getElementById('tab-madhmum');
+      const tabMah = document.getElementById('tab-mahmud');
+      if (tabMad) tabMad.classList.toggle('active', type === 'madhmum');
+      if (tabMah) tabMah.classList.toggle('active', type === 'mahmud');
+
+      const panel = document.getElementById('ray-detail-panel');
+      if (!panel) return;
+      if (type === 'madhmum') {
+        panel.innerHTML = `
+          <div class="panel-distortion">
+            <span class="panel-badge">Prohibited · Ar-Ra'y-ul-Madhmūm</span>
+            <p style="margin:0 0 var(--space-xs) 0;">Interpretations disregarding the five foundational sources (Al-Uṣūl-ul-Khamsah) or driven by heterodox, sectarian, or modernist agendas.</p>
+            <ul class="clean-list">
+              <li>Qadiani redefinition of Khatam-an-Nabiyyin (33:40) as "stamp of approval."</li>
+              <li>Ghulam Ahmad Parwez redefining Aqīm-uṣ-Ṣalāh as Niẓām-e-Rubūbiyyat.</li>
+              <li>Modernist dilution of alcohol prohibition (5:90) and denial of Rajm (24:2).</li>
+              <li>Religious pluralism (Waḥdat-e-Adyān) distorting Surah Al-Baqarah (2:62).</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="panel-correction">
+            <span class="panel-badge">Commended · Ar-Ra'y-ul-Maḥmūd</span>
+            <p style="margin:0 0 var(--space-xs) 0;">Contextual analytical reasoning, extraction of legal subtleties (Is-tinbāṭ), and deep reflection (Tadabbur) strictly bound by Islamic jurisprudence (Qawā'id-e-Shar'iyyah) and classical Arabic linguistics.</p>
+            <ul class="clean-list">
+              <li>Grounded in Imam Fakhruddin al-Razi's Tafseer al-Kabīr and the Quranic command in Surah Muhammad (47:24): أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ.</li>
+              <li>If all intellectual deduction were banned, the divine command for Tadabbur would be rendered meaningless.</li>
+              <li>Permissible and commended exclusively within the authorized framework of Al-Uṣūl-ul-Khamsah.</li>
+            </ul>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function selectEngagementLevel(level) {
+      appState.activeEngagement = level;
+      const b1 = document.getElementById('lvl-understand');
+      const b2 = document.getElementById('lvl-author');
+      if (b1) b1.classList.toggle('active', level === 'understand');
+      if (b2) b2.classList.toggle('active', level === 'author');
+
+      const box = document.getElementById('engagement-detail');
+      if (!box) return;
+      if (level === 'understand') {
+        box.innerHTML = `
+          <strong>Understanding Exegesis (Tafseer ka Samajhna)</strong>
+          <p style="margin:var(--space-xs) 0 0 0;">Accessible to every student of knowledge and general believer by studying authentic commentaries compiled by qualified classical scholars.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <strong>Authoring / Deriving Exegesis (Tafseer ka Karna / Is-tinbāṭ)</strong>
+          <p style="margin:var(--space-xs) 0 0 0;">Extrapolating independent meanings, legal rulings, or textual commentary directly from scripture. Strictly forbidden for laymen and conditioned upon complete mastery of the foundational auxiliary sciences ('Ulūm-ul-Ālāt); attempting this without them yields blameworthy speculation (Ar-Ra'y-ul-Madhmūm).</p>
+        `;
+      }
+      persistState();
+    }
+
+    function selectScience(val) {
+      const idx = Math.max(0, Math.min(AUX_SCIENCES.length - 1, Number(val)));
+      appState.activeScience = idx;
+      const slider = document.getElementById('science-slider');
+      const label = document.getElementById('science-idx-label');
+      const detail = document.getElementById('science-detail');
+      if (slider) slider.value = idx;
+      if (label) label.textContent = `${idx + 1} of ${AUX_SCIENCES.length}`;
+      const sc = AUX_SCIENCES[idx];
+      if (detail && sc) {
+        detail.innerHTML = `
+          <strong>${sc.title}</strong>
+          <p style="margin:var(--space-xs) 0 0 0;">${sc.desc}</p>
+        `;
+      }
+      persistState();
+    }
+
+    function filterTafsirWorks(cat) {
+      appState.activeTafsirCat = cat;
+      const btns = document.querySelectorAll('#tafsir-cat-tabs .pill-tab');
+      const map = ['all', 'classical', 'urdu', 'modernist'];
+      btns.forEach((b, i) => b.classList.toggle('active', map[i] === cat));
+
+      const grid = document.getElementById('tafsir-works-grid');
+      if (!grid) return;
+      const list = cat === 'all' ? TAFSIR_WORKS : TAFSIR_WORKS.filter((w) => w.cat === cat);
+      grid.innerHTML = list.map((w) => `
+        <article class="${w.cat === 'modernist' ? 'modular-card-slate' : 'modular-card'}">
+          <span class="section-eyebrow">${w.tag}</span>
+          <h3 style="margin:0 0 4px 0;font-size:1.125rem;">${w.title}</h3>
+          <div style="font-size:0.875rem;color:var(--tertiary);font-weight:600;margin-bottom:var(--space-sm);">${w.author}</div>
+          <p style="margin:0 0 var(--space-sm) 0;font-size:0.9375rem;">${w.strengths}</p>
+          <div class="nested-callout" style="font-size:0.875rem;">
+            <strong>Methodological Boundary:</strong> ${w.caution}
+          </div>
+        </article>
+      `).join('');
+      persistState();
+    }
+
+    // Archive Filter Logic
+    function setArchiveCategory(cat) {
+      appState.archiveCategory = cat;
+      const map = ['ayah_plain', 'ayah_grammar', 'hadith', 'stories', 'all'];
+      document.querySelectorAll('#archive-cat-tabs .pill-tab').forEach((b, i) => {
+        b.classList.toggle('active', map[i] === cat);
+      });
+      renderArchive();
+      persistState();
+    }
+
+    function setArchiveSubpart(val) {
+      appState.archiveSubpart = val;
+      renderArchive();
+      persistState();
+    }
+
+    function setArchiveSearch(val) {
+      appState.archiveSearch = val;
+      renderArchive();
+    }
+
+    function resetArchiveFilters() {
+      appState.archiveCategory = 'all';
+      appState.archiveSubpart = 'all';
+      appState.archiveSearch = '';
+      const sel = document.getElementById('archive-subpart-select');
+      const inp = document.getElementById('archive-search-input');
+      if (sel) sel.value = 'all';
+      if (inp) inp.value = '';
+      setArchiveCategory('all');
+    }
+
+    function renderArchive() {
+      const container = document.getElementById('archive-results');
+      const banner = document.getElementById('archive-count-banner');
+      if (!container) return;
+
+      const q = (appState.archiveSearch || '').trim().toLowerCase();
+      const filtered = ARCHIVE_ITEMS.filter((item) => {
+        const catOk = appState.archiveCategory === 'all' || item.category === appState.archiveCategory;
+        const subOk = appState.archiveSubpart === 'all' || item.subparts.includes(appState.archiveSubpart);
+        if (!catOk || !subOk) return false;
+        if (!q) return true;
+        const blob = JSON.stringify(item).toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (banner) {
+        banner.textContent = `Showing ${filtered.length} of ${ARCHIVE_ITEMS.length} verified entries from Part V`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="modular-card-gold">
+            <strong>No matching scriptural or historical entries found.</strong>
+            <p style="margin:var(--space-xs) 0 var(--space-sm) 0;">Try clearing your search keyword or switching to "View All Entries" and "All Sections of Part V."</p>
+            <button type="button" class="btn-primary" onclick="resetArchiveFilters()">Show All Archive Entries</button>
+          </div>
+        `;
+        return;
+      }
+
+      const catLabel = {
+        ayah_plain: `1. Qurani Ayah Without Clarification`,
+        ayah_grammar: `2. Qurani Ayah with Meaning & Grammatical Breakdown`,
+        hadith: `3. Hadith with Meaning`,
+        stories: `4. Stories & Historical Anecdotes`
+      };
+
+      container.innerHTML = filtered.map((item) => {
+        if (item.category === 'ayah_plain') {
+          return `
+            <article class="modular-card-gold">
+              <span class="section-eyebrow">${catLabel[item.category]} · ${item.ref}</span>
+              <span class="ar-text">${item.arabic}</span>
+              <p style="margin:var(--space-sm) 0 0 0;font-size:0.875rem;color:var(--on-surface-variant);">${item.context}</p>
+            </article>
+          `;
+        }
+        if (item.category === 'ayah_grammar') {
+          return `
+            <article class="modular-card">
+              <span class="section-eyebrow">${catLabel[item.category]} · ${item.ref}</span>
+              <span class="ar-text">${item.arabic}</span>
+              <div class="nested-callout"><strong>Meaning:</strong> ${item.meaning}</div>
+              <div class="grammar-list">
+                ${item.grammar.map((g) => `
+                  <div class="grammar-token">
+                    <span class="grammar-word">${g.word}</span>
+                    <span class="grammar-note">${g.note}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }
+        if (item.category === 'hadith') {
+          return `
+            <article class="modular-card-slate">
+              <span class="section-eyebrow">${catLabel[item.category]} · ${item.ref}</span>
+              <span class="ar-text">${item.arabic}</span>
+              <div class="nested-callout"><strong>Meaning:</strong> ${item.meaning}</div>
+            </article>
+          `;
+        }
+        return `
+          <article class="modular-card">
+            <span class="section-eyebrow">${catLabel[item.category]}</span>
+            <h3 style="margin:0 0 var(--space-sm) 0;font-size:1.125rem;">${item.title}</h3>
+            <ul class="clean-list">
+              ${item.details.map((d) => `<li>${d}</li>`).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Quiz Engine (5 questions, horizontal 3-option layout, 1 question at a time via Next, feedback per option)
+    function computeScore() {
+      let s = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = appState.quizAnswers[idx];
+        if (chosen !== undefined && q.options[chosen] && q.options[chosen].correct) s++;
+      });
+      return s;
+    }
+
+    function selectQuizOption(optIdx) {
+      const qIdx = appState.quizIndex;
+      if (appState.quizAnswers[qIdx] !== undefined) return; // locked once answered
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        persistState();
+      } else {
+        appState.quizIndex = QUIZ_QUESTIONS.length; // summary state
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const dotsEl = document.getElementById('quiz-dots');
+      const scoreEl = document.getElementById('quiz-score-pill');
+      const stageEl = document.getElementById('quiz-stage');
+      if (!dotsEl || !scoreEl || !stageEl) return;
+
+      const score = computeScore();
+      scoreEl.textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+
+      dotsEl.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const chosen = appState.quizAnswers[idx];
+        let cls = 'quiz-dot';
+        if (idx === appState.quizIndex) cls += ' current';
+        else if (chosen !== undefined) cls += q.options[chosen].correct ? ' correct' : ' wrong';
+        return `<span class="${cls}" title="Question ${idx + 1}"></span>`;
+      }).join('');
+
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        stageEl.innerHTML = `
+          <div class="nested-callout">
+            <span class="section-eyebrow">Assessment Complete</span>
+            <h3 class="quiz-question-title">Final Score: ${score} out of ${QUIZ_QUESTIONS.length}</h3>
+            <p style="margin:0 0 var(--space-md) 0;">
+              ${score === 5
+                ? 'Excellent mastery of Uṣūl-e-Tafseer, Al-Uṣūl-ul-Khamsah, Radd-e-Ra\'y, Sharā\'iṭ-ul-Mufassir, and Naqd-e-Tafāsīr.'
+                : 'Review the explanations in the modules or scriptural archive above and retake the assessment to strengthen every principle.'}
+            </p>
+            <button type="button" class="btn-primary" onclick="restartQuiz()">Retake 5-Question Quiz</button>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const chosen = appState.quizAnswers[appState.quizIndex];
+      const answered = chosen !== undefined;
+
+      stageEl.innerHTML = `
+        <span class="section-eyebrow">Question ${appState.quizIndex + 1} of ${QUIZ_QUESTIONS.length}</span>
+        <h3 class="quiz-question-title">${qObj.q}</h3>
+        <div class="quiz-options-grid">
+          ${qObj.options.map((opt, oIdx) => {
+            let cls = 'quiz-option-card';
+            if (answered) {
+              if (oIdx === chosen) cls += opt.correct ? ' selected-correct' : ' selected-wrong';
+              else if (opt.correct) cls += ' revealed-correct';
+            }
+            const letter = ['A', 'B', 'C'][oIdx];
+            return `
+              <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="selectQuizOption(${oIdx})">
+                <span class="section-eyebrow" style="margin:0;">Option ${letter}</span>
+                <span style="font-weight:600;font-size:0.9375rem;">${opt.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${answered ? `
+          <div class="quiz-feedback-list">
+            ${qObj.options.map((opt, oIdx) => `
+              <div class="feedback-box ${opt.correct ? 'is-correct' : (oIdx === chosen ? 'is-wrong' : '')}">
+                <strong style="display:block;margin-bottom:4px;">Option ${['A', 'B', 'C'][oIdx]} ${opt.correct ? '(Correct)' : '(Distractor)'}</strong>
+                <span>${opt.feedback}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0 0 var(--space-md) 0;">Select one of the three options above to reveal individual explanatory feedback for every choice.</p>`}
+        <div class="quiz-actions">
+          <span style="font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant);">
+            ${answered ? 'Feedback unlocked for all 3 options.' : 'Awaiting your selection…'}
+          </span>
+          <button type="button" class="btn-primary" ${answered ? '' : 'disabled'} onclick="nextQuizQuestion()">
+            ${appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Finish & View Score →' : 'Next Question →'}
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INITIALIZATION & SHIM HYDRATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      updateProgressUI();
+      selectDiscourse(appState.activeDiscourse || 0);
+      selectCaseStudy(appState.activeCaseStudy || 0);
+      renderSourcesAccordion();
+      renderSourceFlipcards();
+      selectRayType(appState.activeRay || 'madhmum');
+      selectEngagementLevel(appState.activeEngagement || 'understand');
+      selectScience(appState.activeScience || 0);
+      filterTafsirWorks(appState.activeTafsirCat || 'all');
+
+      const subSel = document.getElementById('archive-subpart-select');
+      if (subSel) subSel.value = appState.archiveSubpart || 'all';
+      setArchiveCategory(appState.archiveCategory || 'ayah_plain');
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

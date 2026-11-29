@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2020–2026) — Principles, Proofs, and Exegesis of the Quran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette — User Brand Colors + Accessible Contrast Tokens */
+      --background: #F4F6F9;            /* Pale cool parchment */
+      --surface-container-low: #FAFBFD; /* Off-white ivory: nested callouts */
+      --surface-container: #DCE5EE;     /* Muted slate-navy: inner cards */
+      --surface-container-high: #EFE5CE;/* Soft warm gold-ivory: inner cards */
+      --surface-tint: #E6ECF3;
+
+      --primary: #0E2238;               /* Deep midnight navy */
+      --on-primary: #FAFBFD;            /* Ivory on navy */
+      --primary-muted: #1B3857;
+      --outline: #C8A24A;               /* Antique gold: borders, rosettes, text on navy */
+      --outline-interactive: #B88E2D;   /* Interactive antique gold */
+      --outline-variant: #CBD5E1;       /* Cool hairline divider */
+      --gold-hairline: #D4B76E;
+      --gold-ink: #785912;              /* Contrast-safe (>=4.5:1) antique gold ink on light backgrounds */
+
+      --on-surface: #0E2238;
+      --on-surface-variant: #3D4F63;    /* Slate ink >=7:1 on #F4F6F9 */
+
+      /* Semantic */
+      --positive: #1F5B49;
+      --positive-bg: #E3F0EC;
+      --warning: #785912;
+      --warning-bg: #F5ECD6;
+      --error: #8E2525;
+      --error-bg: #F9E6E6;
+      --focus: #B88E2D;
+
+      /* Fonts */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --arabic-scale: 1.55rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Modular diagonal corners — strictly flat, zero shadows */
+      --radius-modular: 18px 0 18px 0;
+      --radius-modular-alt: 0 18px 0 18px;
+      --radius-pill: 9999px;
+      --radius-sharp: 2px;
+
+      /* Hairline Rules */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-navy: 1px solid var(--primary);
+      --hairline-gold: 1px solid var(--outline);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    /* Zero drop shadows enforced globally */
+    *, *::before, *::after {
+      box-shadow: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--primary);
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.22;
+    }
+
+    h1 { font-size: var(--display-size); letter-spacing: -0.02em; }
+    h2 { font-size: var(--headline-size); letter-spacing: -0.01em; }
+    h3 { font-size: var(--subhead-size); }
+
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .micro-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-ink);
+      display: inline-block;
+    }
+
+    .micro-label--on-navy {
+      color: var(--outline);
+    }
+
+    .ar {
+      font-family: var(--font-arabic);
+      font-size: 1.18em;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.7;
+      display: inline-block;
+      unicode-bidi: isolate;
+      color: inherit;
+      font-weight: 400;
+    }
+
+    .ar-display {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-scale);
+      line-height: 1.95;
+      letter-spacing: 0;
+      text-transform: none;
+      direction: rtl;
+      text-align: right;
+      color: var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-modular);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+
+    .ar-display--navy {
+      background: var(--primary);
+      color: var(--outline);
+      border: 1px solid var(--outline);
+    }
+
+    /* Cover Title Band */
+    .hero-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-band h1 {
+      color: var(--on-primary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+      color: var(--surface-container);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .hero-stamp {
+      border: 1px solid var(--outline);
+      color: var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-modular);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-panel {
+      background: var(--primary-muted);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-rosette-bg {
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 340px;
+      height: 340px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-rosette-bg--left {
+      left: -80px;
+      bottom: -90px;
+      right: auto;
+      top: auto;
+      width: 280px;
+      height: 280px;
+      opacity: 0.09;
+    }
+
+    /* Controls & Progress Bar inside Hero Panel */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--outline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-track--light {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--outline);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill--navy {
+      background: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--outline-interactive);
+      cursor: pointer;
+      min-height: 28px;
+      font-family: inherit;
+    }
+
+    /* Navigation / Quick-Jump Syllabus Strip */
+    .syllabus-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .syllabus-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-pill);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline-interactive);
+    }
+
+    .nav-pill--accent {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .nav-pill--accent:hover {
+      background: var(--primary-muted);
+      border-color: var(--outline);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Section Architecture */
+    .treatise-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .section-header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      max-width: 66ch;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover { background: var(--primary-muted); }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+    }
+
+    .btn--secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn--studied {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .btn--on-navy {
+      background: transparent;
+      color: var(--outline);
+      border: 1px solid var(--outline);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    .btn--on-navy:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Capsule Pill Tabs */
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .pill-tab {
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-tab:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    .pill-tab[aria-selected="true"],
+    .pill-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-tab--gold.is-active {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline-interactive);
+    }
+
+    /* Modular Containers (Diagonal Rounded Corners: 18px 0 18px 0) */
+    .modular-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .modular-card--gold {
+      background: var(--surface-container-high);
+      border-color: var(--gold-hairline);
+      border-radius: var(--radius-modular-alt);
+    }
+
+    .modular-card--ivory {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-modular);
+    }
+
+    /* Nested Callouts */
+    .nested-callout {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-interactive);
+      border-radius: var(--radius-modular);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nested-callout--navy {
+      border-left-color: var(--primary);
+    }
+
+    /* Two-Column Editorial Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid--two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Flipcards */
+    .flipcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flipcard {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      min-height: 205px;
+      display: flex;
+    }
+
+    .flipcard-inner {
+      width: 100%;
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-modular);
+      background: var(--surface-container-high);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flipcard[aria-pressed="true"] .flipcard-inner {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .flipcard[aria-pressed="true"] h3,
+    .flipcard[aria-pressed="true"] p {
+      color: var(--on-primary);
+    }
+
+    .flipcard[aria-pressed="true"] .micro-label {
+      color: var(--outline);
+    }
+
+    .flipcard-hint {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .flipcard[aria-pressed="true"] .flipcard-hint {
+      color: var(--outline);
+      border-top-color: var(--primary-muted);
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      border: var(--hairline);
+      border-radius: var(--radius-modular);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+
+    .accordion-trigger[aria-expanded="true"] {
+      background: var(--surface-container);
+      border-bottom: var(--hairline);
+    }
+
+    .accordion-panel {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .accordion-panel[hidden] { display: none; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--radius-modular);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .badge--good {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .badge--caution {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--outline-interactive);
+    }
+
+    .badge--navy {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive 10-Proof Selector Grid */
+    .proof-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .proof-select-btn {
+      font-family: var(--font-body);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 68px;
+      border-radius: var(--radius-modular);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .proof-select-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .proof-select-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .proof-select-btn.is-active .micro-label {
+      color: var(--outline);
+    }
+
+    /* Fine-tuning / Entropy Simulator */
+    .sim-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sim-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--radius-modular);
+      padding: var(--space-md);
+    }
+
+    .sim-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* Input fields */
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-wrap label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-modular);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Compendium Special Grid */
+    .compendium-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .compendium-item--gold {
+      border-color: var(--gold-hairline);
+      background: var(--surface-container-high);
+      border-radius: var(--radius-modular-alt);
+    }
+
+    .compendium-item--slate {
+      background: var(--surface-container);
+    }
+
+    .compendium-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .bookmark-btn {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--gold-ink);
+      cursor: pointer;
+    }
+
+    .bookmark-btn.is-saved {
+      background: var(--primary);
+      color: var(--outline);
+      border-color: var(--primary);
+    }
+
+    /* Quiz Section — Horizontal 3-Option Card */
+    .quiz-shell {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-modular);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .quiz-score-badge {
+      background: var(--primary);
+      color: var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-option {
+      font-family: var(--font-body);
+      text-align: left;
+      padding: var(--space-lg);
+      min-height: 120px;
+      border-radius: var(--radius-modular);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled { cursor: default; }
+
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-modular);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .quiz-feedback--correct { border-left-color: var(--positive); }
+    .quiz-feedback--wrong { border-left-color: var(--error); }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Geometric Divider */
+    .rosette-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+
+    .rosette-divider::before,
+    .rosette-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--outline);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary);
+      color: var(--surface-container);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+
+    @container (max-width: 560px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .quiz-options-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-lg) var(--space-md); gap: var(--space-xl); }
+      .section-header { grid-template-columns: 1fr; }
+      .quiz-shell { padding: var(--space-lg) var(--space-md); }
+      .hero-band { padding: var(--space-xl) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Header Band -->
+  <header class="hero-band">
+    <svg class="hero-rosette-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="var(--outline)" stroke-width="1">
+        <rect x="35" y="35" width="130" height="130"/>
+        <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="88"/>
+        <circle cx="100" cy="100" r="56"/>
+        <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78"/>
+      </g>
+    </svg>
+    <svg class="hero-rosette-bg hero-rosette-bg--left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="var(--outline)" stroke-width="1">
+        <rect x="40" y="40" width="120" height="120"/>
+        <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="80"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <div>
+        <span class="micro-label micro-label--on-navy">Scholarly Course Treatise · 2020–2026</span>
+        <h1>Daura E Tafseer — Principles, Proofs, and Exegesis of the Quran</h1>
+        <p class="hero-subtitle">
+          A structured analytical compendium of the foundational lectures by <strong>Sheikh Mufti Syed Hisham Maghrabi</strong>, uniting Islamic epistemology, rational proofs for Divine existence, the necessity of revelation, the twelve dimensions of Quranic inimitability (<span class="ar" lang="ar" dir="rtl">إعجاز القرآن</span>), the five principles of exegesis (<span class="ar" lang="ar" dir="rtl">أصولِ تفسیر</span>), and the exegesis of <span class="ar" lang="ar" dir="rtl">سورة الفاتحة</span>.
+        </p>
+        <div class="hero-meta-row">
+          <span class="hero-stamp">6 Parts · 9 Chapters</span>
+          <span class="hero-stamp">12 Dimensions of <span class="ar" lang="ar" dir="rtl">إعجاز</span></span>
+          <span class="hero-stamp">Verbatim Arabic Preserved</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="control-group">
+          <div class="control-label">
+            <span>Course Completion Tracker</span>
+            <span id="overall-progress-label">0 / 9 Chapters</span>
+          </div>
+          <div class="progress-track" aria-label="Overall chapters studied">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="arabic-size-slider">
+            <span>Arabic Script Scale</span>
+            <span id="arabic-size-readout">1.55 rem</span>
+          </label>
+          <input type="range" id="arabic-size-slider" min="1.25" max="2.35" step="0.05" value="1.55" oninput="updateArabicScale(this.value)">
+        </div>
+
+        <div class="hero-meta-row">
+          <button type="button" class="btn btn--on-navy" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Study Progress</button>
+          <span class="micro-label micro-label--on-navy" id="bookmarks-count-label">0 Saved Items</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick-Jump Navigation -->
+  <nav class="syllabus-nav" aria-label="Course Sections">
+    <div class="syllabus-nav-inner">
+      <div class="nav-pills">
+        <a class="nav-pill" href="#part-1">Part I · Epistemology</a>
+        <a class="nav-pill" href="#part-2">Part II · Existence of Allah</a>
+        <a class="nav-pill" href="#part-3">Part III · Religion &amp; Miracles</a>
+        <a class="nav-pill" href="#part-4">Part IV · 12 Proofs of I'jaz</a>
+        <a class="nav-pill" href="#part-5">Part V · Principles &amp; Tafseer</a>
+        <a class="nav-pill" href="#part-6">Part VI · Surah Al-Fatihah</a>
+        <a class="nav-pill nav-pill--accent" href="#compendium">Ayah · Hadith · Stories</a>
+        <a class="nav-pill" href="#assessment">Final Assessment</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ==================== PART I ==================== -->
+    <section id="part-1" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part I · Chapter 1</span>
+          <h2>Objectives of Daura-e-Tafseer &amp; Epistemological Foundations</h2>
+          <p class="section-subtitle">
+            Before approaching Quranic exegesis, the student must establish why the course exists and dismantle the epistemic assumptions behind modern atheism (<span class="ar" lang="ar" dir="rtl">الحاد</span> / <span class="ar" lang="ar" dir="rtl">دہریت</span>).
+          </p>
+        </div>
+        <button type="button" class="btn btn--secondary" data-chapter="1" onclick="toggleChapterDone(1, this)">Mark Chapter 1 Studied</button>
+      </div>
+
+      <div class="nested-callout nested-callout--navy">
+        <span class="micro-label">The Four Core Prologue Questions</span>
+        <p>
+          Mufti Syed Hisham Maghrabi structures the introductory discourse around four sequential inquiries: (1) Proofs for Divine Existence (<span class="ar" lang="ar" dir="rtl">وجودِ باری تعالیٰ</span>) and the reality of atheism (<span class="ar" lang="ar" dir="rtl">الحاد</span>); (2) Why religion is indispensable (<span class="ar" lang="ar" dir="rtl">مذہب کی ضرورت</span>); (3) The truth of Islam and inimitability of the Quran (<span class="ar" lang="ar" dir="rtl">حقانیتِ اسلام و قرآن</span>); and (4) Authentic methodology for reaching Quranic meaning (<span class="ar" lang="ar" dir="rtl">اصولِ تفسیر</span>).
+        </p>
+      </div>
+
+      <div>
+        <span class="micro-label">Interactive 1 · Learning Outcomes (<span class="ar" lang="ar" dir="rtl">اہدافِ دورۂ تفسیر</span>) — Click Cards to Inspect</span>
+        <div class="flipcard-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Objective 01</span>
+                <h3><span class="ar" lang="ar" dir="rtl">ایمانیات و یقین</span></h3>
+              </div>
+              <p class="flip-body">Cultivating inner conviction in Allah, Prophethood, and the Hereafter while eliminating intellectual doubts (<span class="ar" lang="ar" dir="rtl">شکوک و شبہات</span>).</p>
+              <span class="flipcard-hint">Click to reveal full scholarly scope</span>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Objective 02</span>
+                <h3><span class="ar" lang="ar" dir="rtl">عملی بے اعتدالیوں کی تشخیص</span></h3>
+              </div>
+              <p class="flip-body">Diagnosing the moral and practical imbalances causing communal decline (<span class="ar" lang="ar" dir="rtl">زوالِ امت</span>) and charting Quranic reform.</p>
+              <span class="flipcard-hint">Click to reveal full scholarly scope</span>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Objective 03</span>
+                <h3><span class="ar" lang="ar" dir="rtl">مشکل عربی تراکیب</span></h3>
+              </div>
+              <p class="flip-body">Addressing intricate Arabic syntactic and morphological constructions (<span class="ar" lang="ar" dir="rtl">نحو و صرف</span>) specifically for <span class="ar" lang="ar" dir="rtl">علماء</span> and advanced students.</p>
+              <span class="flipcard-hint">Click to reveal full scholarly scope</span>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Objective 04</span>
+                <h3><span class="ar" lang="ar" dir="rtl">دلائلِ اعجاز القرآن</span></h3>
+              </div>
+              <p class="flip-body">Demonstrating 500–600 proofs of the Quran’s miraculous nature across the entire text to anchor <span class="ar" lang="ar" dir="rtl">یقین</span>.</p>
+              <span class="flipcard-hint">Click to reveal full scholarly scope</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Epistemology Tabs -->
+      <div class="modular-card">
+        <span class="micro-label">Interactive 2 · Epistemological Rules Against Atheism</span>
+        <div class="pill-bar" role="tablist" aria-label="Epistemological Rules">
+          <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" onclick="selectEpistemicTab(0, this)">1. Burden of Proof (<span class="ar" lang="ar" dir="rtl">مدعی</span>)</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectEpistemicTab(1, this)">2. Absence of Evidence (<span class="ar" lang="ar" dir="rtl">عدمِ علم</span>)</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectEpistemicTab(2, this)">3. Categories of Existence</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectEpistemicTab(3, this)">4. <span class="ar" lang="ar" dir="rtl">دلیل</span> vs. <span class="ar" lang="ar" dir="rtl">نظیر</span></button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectEpistemicTab(4, this)">5. Reason &amp; Revelation</button>
+        </div>
+        <div id="epistemic-panel" class="nested-callout"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PART II ==================== -->
+    <section id="part-2" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part II · Chapter 2</span>
+          <h2>Existence of Allah (<span class="ar" lang="ar" dir="rtl">وجودِ باری تعالیٰ</span>) &amp; Ten Rational Proofs</h2>
+          <p class="section-subtitle">
+            Distinguishing <span class="ar" lang="ar" dir="rtl">تحفظِ ایمان</span> (rational defense against <span class="ar" lang="ar" dir="rtl">الحاد</span>) from <span class="ar" lang="ar" dir="rtl">حصولِ ایمان</span> (spiritual light and attachment to Allah), through ten arguments grounded in reason, physics, psychology, and morality.
+          </p>
+        </div>
+        <button type="button" class="btn btn--secondary" data-chapter="2" onclick="toggleChapterDone(2, this)">Mark Chapter 2 Studied</button>
+      </div>
+
+      <!-- Interactive 1: 10 Proofs Filter + Detail Inspector -->
+      <div class="modular-card modular-card--gold">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="micro-label">Interactive 1 · The Ten Arguments for Divine Existence</span>
+          <div class="pill-bar">
+            <button type="button" class="pill-tab pill-tab--gold is-active" onclick="filterProofs('all', this)">All 10</button>
+            <button type="button" class="pill-tab pill-tab--gold" onclick="filterProofs('cosmological', this)">Cosmological</button>
+            <button type="button" class="pill-tab pill-tab--gold" onclick="filterProofs('fitrah', this)">Fitrah &amp; Mind</button>
+            <button type="button" class="pill-tab pill-tab--gold" onclick="filterProofs('moral', this)">Epistemic &amp; Moral</button>
+          </div>
+        </div>
+
+        <div id="proofs-grid" class="proof-btn-grid"></div>
+
+        <div id="proof-detail-box" class="nested-callout nested-callout--navy"></div>
+      </div>
+
+      <!-- Interactive 2: Fine-Tuning & Entropy Lab + Modern Thinkers Accordions -->
+      <div class="split-grid">
+        <div class="modular-card">
+          <span class="micro-label">Interactive 2 · Fine-Tuning &amp; Entropy Deviation Explorer</span>
+          <p style="font-size:0.93rem;">
+            Referring to Stephen Hawking’s <em>A Brief History of Time</em> and the Law of Entropy, Mufti Hisham notes that a deviation of even one-millionth of a second in early cosmic expansion causes total collapse, and isolated matter degrades unless sustained by a Higher Power.
+          </p>
+          <div class="control-group">
+            <label for="entropy-slider" style="font-size:var(--label-size); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary);">
+              Initial Expansion / Order Deviation (<span id="entropy-val-label">0.00</span> × 10⁻⁶ s)
+            </label>
+            <input type="range" id="entropy-slider" min="-5" max="5" step="1" value="0" oninput="updateEntropySim(this.value)">
+          </div>
+          <div class="sim-readout">
+            <div class="sim-tile">
+              <span class="micro-label">Cosmic Trajectory</span>
+              <div class="sim-value" id="sim-state">Equilibrium</div>
+            </div>
+            <div class="sim-tile">
+              <span class="micro-label">Entropy Outcome</span>
+              <div class="sim-value" id="sim-entropy">Sustained Order</div>
+            </div>
+          </div>
+          <div id="sim-commentary" class="nested-callout">
+            At exact calibration, physical constants support life—pointing directly to <span class="ar" lang="ar" dir="rtl">ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ</span>.
+          </div>
+        </div>
+
+        <div class="modular-card modular-card--ivory">
+          <span class="micro-label">Interactive 3 · Modern Scientists &amp; Philosophers Analyzed</span>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Bertrand Russell &amp; Moral Collapse</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                In <em>Why I Am Not a Christian</em>, Russell could not ground objective morality without God, and proposed merely "imagining" the universe existed on its own—an arbitrary assumption devoid of <span class="ar" lang="ar" dir="rtl">دلیل</span>.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Lawrence Krauss &amp; The Vacuum Fallacy</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                Claiming the universe arose from a "quantum vacuum" (<span class="ar" lang="ar" dir="rtl">خلا</span>) fails the challenge of <span class="ar" lang="ar" dir="rtl">أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ</span>: a vacuum is already "something" governed by physical laws, not absolute nothingness.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Antony Flew, Francis Collins &amp; George Smoot</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                Leading thinkers—Antony Flew (reversing lifelong atheism due to DNA information), Francis Collins, Lee Strobel, Paul Davies ("appearance of design is overwhelming"), Robert Jastrow, and Nobel laureate George Smoot—acknowledged that cosmic origins parallel creation <em>ex nihilo</em>.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Scandinavian Research on Innate Belief</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                Psychological studies among children in secular Finland and Scandinavia showed an innate human predisposition toward recognizing a Supreme Being—empirically echoing the Quranic covenant <span class="ar" lang="ar" dir="rtl">قَالُوا بَلَىٰ</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART III ==================== -->
+    <section id="part-3" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part III · Chapters 3 &amp; 4</span>
+          <h2>Necessity of Religion (<span class="ar" lang="ar" dir="rtl">مذہب کی ضرورت</span>) &amp; Criteria of True Miracles</h2>
+          <p class="section-subtitle">
+            Chapter 3 demonstrates why human intellect alone cannot fulfill humanity’s existential, legal, and moral needs; Chapter 4 establishes how to distinguish true revealed religion and genuine <span class="ar" lang="ar" dir="rtl">معجزہ</span> from imitation.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn--secondary" data-chapter="3" onclick="toggleChapterDone(3, this)">Ch. 3 Studied</button>
+          <button type="button" class="btn btn--secondary" data-chapter="4" onclick="toggleChapterDone(4, this)">Ch. 4 Studied</button>
+        </div>
+      </div>
+
+      <!-- Chapter 3: 4 Proofs for Religion -->
+      <div class="modular-card">
+        <span class="micro-label">Chapter 3 · Interactive 1 · Four Proofs for the Necessity of Revealed Religion</span>
+        <div class="pill-bar">
+          <button type="button" class="pill-tab is-active" onclick="selectReligionProof(0, this)">1. <span class="ar" lang="ar" dir="rtl">دلیلِ بقائی</span> (Eternity)</button>
+          <button type="button" class="pill-tab" onclick="selectReligionProof(1, this)">2. <span class="ar" lang="ar" dir="rtl">دلیلِ قانونی</span> (Law &amp; Society)</button>
+          <button type="button" class="pill-tab" onclick="selectReligionProof(2, this)">3. <span class="ar" lang="ar" dir="rtl">دلیلِ عقلی</span> (Limits of Reason)</button>
+          <button type="button" class="pill-tab" onclick="selectReligionProof(3, this)">4. <span class="ar" lang="ar" dir="rtl">دلیلِ نفسی و اخلاقی</span> (Devotion)</button>
+        </div>
+        <div id="religion-proof-panel" class="nested-callout nested-callout--navy"></div>
+      </div>
+
+      <!-- Chapter 4: Miracle Conditions + Comparison Table -->
+      <div class="split-grid">
+        <div class="modular-card modular-card--gold">
+          <span class="micro-label">Chapter 4 · Interactive 2 · Six Conditions of a Prophetic Miracle (<span class="ar" lang="ar" dir="rtl">معجزہ</span>)</span>
+          <p style="font-size:0.93rem;">
+            A miracle is not a mere marvel; all six strict juristic-theological conditions must hold simultaneously. Click any condition to verify why <span class="ar" lang="ar" dir="rtl">معجزہ</span> binds faith (<span class="ar" lang="ar" dir="rtl">ماننا واجب</span>).
+          </p>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>1–2. Beyond Human Power &amp; Against Norm (<span class="ar" lang="ar" dir="rtl">خرقِ عادت</span>)</span>
+                <span>−</span>
+              </button>
+              <div class="accordion-panel">
+                Sunrise is beyond human power yet follows cosmic custom (<span class="ar" lang="ar" dir="rtl">موافقِ عادت</span>). A miracle must both exceed human capacity and break ordinary natural custom (<span class="ar" lang="ar" dir="rtl">خلافِ عادت</span>).
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>3–4. Claimed as Proof &amp; Matches the Claim</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                A Prophet explicitly presents it as evidence of Prophethood (<span class="ar" lang="ar" dir="rtl">بطورِ دلیلِ نبوت</span>), and the event manifests precisely as announced—never contradicting his claim.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>5–6. Unchallengeable &amp; Zero Failure (<span class="ar" lang="ar" dir="rtl">عدمِ تکلف</span>)</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                Opponents are utterly unable to replicate it (<span class="ar" lang="ar" dir="rtl">مقابلہ سے عاجز</span>), and there is never a gap or failure between prophetic claim and manifestation.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modular-card modular-card--ivory">
+          <span class="micro-label">Chapter 4 · Interactive 3 · Taxonomy of Extraordinary Claims</span>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phenomenon</th>
+                  <th>Source &amp; Reliability</th>
+                  <th>Epistemic Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="ar" lang="ar" dir="rtl">معجزہ حسی</span></strong><br><small>e.g. <span class="ar" lang="ar" dir="rtl">شقُّ القمر</span></small></td>
+                  <td>Direct Act of Allah; 400 miracles recorded in Imam Bayhaqi’s <em>Dala'il an-Nubuwwah</em>.</td>
+                  <td><span class="badge badge--good">100% Certainty</span></td>
+                </tr>
+                <tr>
+                  <td><strong><span class="ar" lang="ar" dir="rtl">معجزہ علمی</span></strong><br><small>The Holy Quran</small></td>
+                  <td>Evaluated via <span class="ar" lang="ar" dir="rtl">اسبابِ علم</span> (revealed without reading/writing: <span class="ar" lang="ar" dir="rtl">وَمَا كُنتَ تَتْلُو</span>).</td>
+                  <td><span class="badge badge--good">Perpetual Proof</span></td>
+                </tr>
+                <tr>
+                  <td><strong><span class="ar" lang="ar" dir="rtl">کشف و کرامت</span></strong><br><small>Saints (<span class="ar" lang="ar" dir="rtl">اولیاء</span>)</small></td>
+                  <td>Non-binding unveiling without claim to Prophethood; subject to Shariah verification.</td>
+                  <td><span class="badge badge--navy">Non-Legislative</span></td>
+                </tr>
+                <tr>
+                  <td><strong><span class="ar" lang="ar" dir="rtl">کہانت و نجوم</span></strong><br><small>Astrology / Divination</small></td>
+                  <td>Conjecture-based; 60–70% coincidence tolerates 30–40% error—impossible for a Prophet.</td>
+                  <td><span class="badge badge--caution">Fallible</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nested-callout">
+            <span class="micro-label">Scriptural Preservation Criterion</span>
+            <p style="font-size:0.9rem;">
+              Even modern critical scholars admit of the Bible: <em>"Revelation is within this book"</em>—not the whole text. Islam alone preserves its foundational <span class="ar" lang="ar" dir="rtl">ماخذ</span> (Quran and <span class="ar" lang="ar" dir="rtl">احادیث</span> with <span class="ar" lang="ar" dir="rtl">اسناد</span>) intact.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART IV ==================== -->
+    <section id="part-4" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part IV · Chapters 5 &amp; 6</span>
+          <h2>The Twelve Dimensions of Quranic Inimitability (<span class="ar" lang="ar" dir="rtl">دلائلِ اعجاز القرآن</span>)</h2>
+          <p class="section-subtitle">
+            Chapter 5 covers Linguistic, Social, Historical, Prophetic, Spiritual, and Scientific proofs (1–6); Chapter 6 covers Gradual Revelation, Hidden Motives, Human Nature, Efficacy of Deeds, Scriptural Correction, and Prophetic Distinction (7–12).
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn--secondary" data-chapter="5" onclick="toggleChapterDone(5, this)">Ch. 5 Studied</button>
+          <button type="button" class="btn btn--secondary" data-chapter="6" onclick="toggleChapterDone(6, this)">Ch. 6 Studied</button>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 12 Dimensions Filterable Explorer -->
+      <div class="modular-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <span class="micro-label">Interactive 1 · Explore All 12 Dimensions</span>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);" id="ijaz-progress-text">0 of 12 Dimensions Inspected</div>
+          </div>
+          <div class="pill-bar">
+            <button type="button" class="pill-tab is-active" onclick="filterIjaz('all', this)">All 12</button>
+            <button type="button" class="pill-tab" onclick="filterIjaz('ch5', this)">Ch. 5 (1–6)</button>
+            <button type="button" class="pill-tab" onclick="filterIjaz('ch6', this)">Ch. 6 (7–12)</button>
+          </div>
+        </div>
+        <div class="progress-track progress-track--light">
+          <div class="progress-fill progress-fill--navy" id="ijaz-progress-fill"></div>
+        </div>
+
+        <div id="ijaz-grid" class="card-grid"></div>
+      </div>
+
+      <!-- Interactive 2: Rhetorical & Structural Comparison Table -->
+      <div class="modular-card modular-card--gold">
+        <span class="micro-label">Interactive 2 · Structural &amp; Rhetorical Distinctions (<span class="ar" lang="ar" dir="rtl">النظم البدیع</span>)</span>
+        <div class="pill-bar">
+          <button type="button" class="pill-tab pill-tab--gold is-active" onclick="selectRhetoricMode('prosody', this)">Prosody vs. Quranic Rhythm</button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectRhetoricMode('plagues', this)">Pharaoh’s Plagues Sequence</button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectRhetoricMode('qudsi', this)">Hadith Qudsi vs. Quran</button>
+        </div>
+        <div id="rhetoric-panel" class="nested-callout"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PART V ==================== -->
+    <section id="part-5" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part V · Chapters 7 &amp; 8</span>
+          <h2>Principles of Exegesis (<span class="ar" lang="ar" dir="rtl">اصولِ تفسیر</span>) &amp; Survey of Tafseer Literature</h2>
+          <p class="section-subtitle">
+            Chapter 7 establishes the five canonical criteria guarding against distorted readings (<span class="ar" lang="ar" dir="rtl">تحریفِ معنوی</span>); Chapter 8 evaluates classical, Deobandi, and contemporary ideological commentaries.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn--secondary" data-chapter="7" onclick="toggleChapterDone(7, this)">Ch. 7 Studied</button>
+          <button type="button" class="btn btn--secondary" data-chapter="8" onclick="toggleChapterDone(8, this)">Ch. 8 Studied</button>
+        </div>
+      </div>
+
+      <!-- Chapter 7: 5 Principles + Case Study Diagnostic Simulator -->
+      <div class="modular-card">
+        <span class="micro-label">Chapter 7 · Interactive 1 · Five-Principle Exegetical Diagnostic Simulator</span>
+        <p style="font-size:0.93rem;">
+          Select a real-world ideological misinterpretation addressed in the lectures to trace precisely which of the five <span class="ar" lang="ar" dir="rtl">اصولِ تفسیر</span> refutes it.
+        </p>
+        <div class="pill-bar">
+          <button type="button" class="pill-tab is-active" onclick="selectTafseerCase(0, this)">Case 1: <span class="ar" lang="ar" dir="rtl">خاتم النبیین</span> &amp; <span class="ar" lang="ar" dir="rtl">حیاتِ عیسیٰ</span></button>
+          <button type="button" class="pill-tab" onclick="selectTafseerCase(1, this)">Case 2: <span class="ar" lang="ar" dir="rtl">وحدتِ ادیان</span> (2:62)</button>
+          <button type="button" class="pill-tab" onclick="selectTafseerCase(2, this)">Case 3: <span class="ar" lang="ar" dir="rtl">أقيموا الصلاة</span> (Parwez)</button>
+          <button type="button" class="pill-tab" onclick="selectTafseerCase(3, this)">Case 4: <span class="ar" lang="ar" dir="rtl">الزانية والزاني</span> &amp; <span class="ar" lang="ar" dir="rtl">الربا</span></button>
+        </div>
+        <div id="tafseer-case-output" class="split-grid"></div>
+      </div>
+
+      <!-- Chapter 8: Literature Filter + Search -->
+      <div class="modular-card modular-card--ivory">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-md);">
+          <div>
+            <span class="micro-label">Chapter 8 · Interactive 2 · Advisory Guide to Tafseer Literature</span>
+            <h3 style="margin-top:4px;">Classical, Scholarly, &amp; Cautioned Commentaries</h3>
+          </div>
+          <div class="input-wrap" style="min-width:240px;">
+            <label for="tafseer-search">Filter by Title or Author</label>
+            <input type="text" id="tafseer-search" class="text-input" placeholder="Search Ibn Kathir, Munir, Maududi..." oninput="renderTafseerTable()">
+          </div>
+        </div>
+        <div class="pill-bar">
+          <button type="button" class="pill-tab is-active" onclick="setTafseerFilter('all', this)">All Works (16)</button>
+          <button type="button" class="pill-tab" onclick="setTafseerFilter('recommended', this)">Recommended Classical &amp; Scholarly</button>
+          <button type="button" class="pill-tab" onclick="setTafseerFilter('caution', this)">Scholarly Oversight / Ideological Caution</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Commentary / Work</th>
+                <th>Author / Tradition</th>
+                <th>Status &amp; Analytical Assessment</th>
+              </tr>
+            </thead>
+            <tbody id="tafseer-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART VI ==================== -->
+    <section id="part-6" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Part VI · Chapter 9</span>
+          <h2>Exegesis of <span class="ar" lang="ar" dir="rtl">سورة الفاتحة</span> — The Core Text (<span class="ar" lang="ar" dir="rtl">متن</span>) of the Quran</h2>
+          <p class="section-subtitle">
+            Surah Al-Fatihah encapsulates all central themes of the Quran—<span class="ar" lang="ar" dir="rtl">الوہیت، ربوبیت، رحمت، آخرت، عبادت</span>, and <span class="ar" lang="ar" dir="rtl">ہدایت</span>—serving as the concise <span class="ar" lang="ar" dir="rtl">متن</span> whose <span class="ar" lang="ar" dir="rtl">شرح</span> is the entire Book.
+          </p>
+        </div>
+        <button type="button" class="btn btn--secondary" data-chapter="9" onclick="toggleChapterDone(9, this)">Mark Chapter 9 Studied</button>
+      </div>
+
+      <!-- Interactive 1: Ayah-by-Ayah Explorer -->
+      <div class="modular-card modular-card--gold">
+        <span class="micro-label">Interactive 1 · Sequential Exegesis Explorer (<span class="ar" lang="ar" dir="rtl">تعوذ</span> to Ayah 7)</span>
+        <div class="pill-bar">
+          <button type="button" class="pill-tab pill-tab--gold is-active" onclick="selectFatihah(0, this)"><span class="ar" lang="ar" dir="rtl">تعوذ و تسمیہ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(1, this)"><span class="ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(2, this)"><span class="ar" lang="ar" dir="rtl">رَبِّ الْعَالَمِينَ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(3, this)"><span class="ar" lang="ar" dir="rtl">الرَّحْمَٰنِ الرَّحِيمِ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(4, this)"><span class="ar" lang="ar" dir="rtl">مَالِكِ يَوْمِ الدِّينِ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(5, this)"><span class="ar" lang="ar" dir="rtl">إِيَّاكَ نَعْبُدُ</span></button>
+          <button type="button" class="pill-tab pill-tab--gold" onclick="selectFatihah(6, this)"><span class="ar" lang="ar" dir="rtl">اهْدِنَا الصِّرَاطَ</span></button>
+        </div>
+        <div id="fatihah-panel" class="nested-callout nested-callout--navy"></div>
+      </div>
+
+      <!-- Interactive 2: 5 Meanings of Rabb + Servant vs Employee Flipcards -->
+      <div>
+        <span class="micro-label">Interactive 2 · Five Dimensions of <span class="ar" lang="ar" dir="rtl">رَبّ</span> &amp; Concept of <span class="ar" lang="ar" dir="rtl">عَبْدِيَّت</span> (Click to Reveal)</span>
+        <div class="flipcard-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Dimensions 1 &amp; 2 of <span class="ar" lang="ar" dir="rtl">رَبّ</span></span>
+                <h3><span class="ar" lang="ar" dir="rtl">خالق</span> &amp; <span class="ar" lang="ar" dir="rtl">مالک</span></h3>
+              </div>
+              <p class="flip-body">Originator out of nothing and Absolute Owner possessing unrestricted authority of disposal (<span class="ar" lang="ar" dir="rtl">حقِ تصرف</span>), unlike human owners who use items they did not create.</p>
+              <span class="flipcard-hint">Click to toggle focus</span>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Dimensions 3, 4 &amp; 5 of <span class="ar" lang="ar" dir="rtl">رَبّ</span></span>
+                <h3><span class="ar" lang="ar" dir="rtl">حاجت روا، مربی، حاکم</span></h3>
+              </div>
+              <p class="flip-body">Fulfiller of every survival need; Nurturer guiding creatures stage by stage from utter weakness to maturity (<span class="ar" lang="ar" dir="rtl">تربیت</span>); and True Sovereign (<span class="ar" lang="ar" dir="rtl">حاکمِ حقیقی</span>).</p>
+              <span class="flipcard-hint">Click to toggle focus</span>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard" aria-pressed="false" onclick="toggleFlipcard(this)">
+            <div class="flipcard-inner">
+              <div>
+                <span class="micro-label">Concept of <span class="ar" lang="ar" dir="rtl">عبدیت</span></span>
+                <h3><span class="ar" lang="ar" dir="rtl">غلام / عبد</span> vs. <span class="ar" lang="ar" dir="rtl">نوکر</span></h3>
+              </div>
+              <p class="flip-body">An employee (<span class="ar" lang="ar" dir="rtl">نوکر</span>) works fixed hours, claims wages/overtime, and separates "religious" from "secular" life; a true <span class="ar" lang="ar" dir="rtl">عبد</span> belongs to Allah 24 hours a day with zero entitlement.</p>
+              <span class="flipcard-hint">Click to toggle focus</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED 4-VIEW COMPENDIUM ==================== -->
+    <section id="compendium" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Dedicated Scriptural &amp; Narrative Compendium</span>
+          <h2>Qurani Ayahs, Hadiths &amp; Historical Stories</h2>
+          <p class="section-subtitle">
+            Dedicated interactive views preserving all Qurani ayahs, Hadiths, and Arabic terminology verbatim. Switch between the four specialized views or filter by topic and bookmark items for revision.
+          </p>
+        </div>
+        <span class="badge badge--navy">Arabic Text Verbatim · Zero Ayah Translation</span>
+      </div>
+
+      <div class="modular-card">
+        <div class="split-grid" style="align-items:end;">
+          <div>
+            <span class="micro-label">Select Dedicated View</span>
+            <div class="pill-bar" style="margin-top:var(--space-xs);">
+              <button type="button" class="pill-tab is-active" onclick="setCompendiumView('ayah_grammar', this)">1. Qurani Ayah (With Grammar)</button>
+              <button type="button" class="pill-tab" onclick="setCompendiumView('ayah_plain', this)">2. Qurani Ayah (Without Grammar)</button>
+              <button type="button" class="pill-tab" onclick="setCompendiumView('hadith', this)">3. Hadith With Meaning</button>
+              <button type="button" class="pill-tab" onclick="setCompendiumView('stories', this)">4. Historical Stories &amp; Anecdotes</button>
+            </div>
+          </div>
+
+          <div class="input-wrap">
+            <label for="compendium-search">Filter Current View</label>
+            <input type="text" id="compendium-search" class="text-input" placeholder="Search topic, surah, or keyword..." oninput="renderCompendium()">
+          </div>
+        </div>
+
+        <div id="compendium-view-banner" class="nested-callout nested-callout--navy"></div>
+
+        <div id="compendium-grid" class="card-grid--two"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL 5-QUESTION QUIZ ==================== -->
+    <section id="assessment" class="treatise-section card-wrapper">
+      <div class="section-header">
+        <div class="section-header-title-wrap">
+          <span class="micro-label">Course Mastery Assessment</span>
+          <h2>Five-Question Intellectual &amp; Exegetical Review</h2>
+          <p class="section-subtitle">
+            Test your grasp of the epistemology, scientific/moral arguments, miracle taxonomy, Tafseer principles, and Surah Al-Fatihah exegesis taught in the Daura-e-Tafseer.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-topbar">
+          <div>
+            <span class="micro-label" id="quiz-step-label">Question 1 of 5</span>
+            <div class="progress-track progress-track--light" style="width:220px; margin-top:6px;">
+              <div class="progress-fill progress-fill--navy" id="quiz-progress-fill" style="width:20%;"></div>
+            </div>
+          </div>
+          <span class="quiz-score-badge" id="quiz-score-badge">Score: 0 / 5</span>
+        </div>
+
+        <div id="quiz-stage"></div>
+
+        <div class="quiz-footer">
+          <span class="micro-label" id="quiz-status-note">Select one of the three options to see immediate analytical feedback.</span>
+          <div style="display:flex; gap:var(--space-sm);">
+            <button type="button" class="btn btn--secondary" id="quiz-restart-btn" onclick="restartQuiz()" style="display:none;">Retake Assessment</button>
+            <button type="button" class="btn" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="micro-label micro-label--on-navy">Source Attribution</span>
+        <p style="margin-top:4px; margin-bottom:0;">
+          Grounded in the <em>Daura-e-Quran</em> (2020–2026) lecture transcripts by <strong>Sheikh Mufti Syed Hisham Maghrabi</strong>, ASR Educational &amp; Welfare Trust.
+        </p>
+      </div>
+      <div>
+        <span class="hero-stamp">All Arabic Texts Preserved Verbatim</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================= DATA STORES (Template Literals Only) ================= */
+    const EPISTEMIC_TABS = [
+      {
+        title: `Burden of Proof — <span class="ar" lang="ar" dir="rtl">مدعی کے ذمے دلیل ہے</span>`,
+        body: `Atheists routinely assume the believer alone is the claimant (<span class="ar" lang="ar" dir="rtl">مدعی</span>) and must prove God while the denier sits exempt. Mufti Hisham dismantles this trap using classical <span class="ar" lang="ar" dir="rtl">اصول</span>: what accords with universal human custom (<span class="ar" lang="ar" dir="rtl">موافقِ عادت</span>—every effect having a cause, every motion a mover, every artifact a maker) requires no extraordinary proof. Claiming an entire universe emerged without a Creator (<span class="ar" lang="ar" dir="rtl">خلافِ عادت</span>) makes the atheist the claimant of non-existence (<span class="ar" lang="ar" dir="rtl">عدمِ وجود کا مدعی</span>). Hence the decisive question: <em>What is your proof that God does not exist?</em>`
+      },
+      {
+        title: `Absence of Evidence — <span class="ar" lang="ar" dir="rtl">عدمِ علم، علمِ عدم کو مستلزم نہیں</span>`,
+        body: `Human ignorance of something never proves its non-existence. Before Columbus reached America, humanity had no empirical awareness of it—yet the continent existed. Before penicillin was discovered, its medicinal reality already existed. Therefore, when an atheist says "I have no knowledge/evidence of God," that gap in human perception (<span class="ar" lang="ar" dir="rtl">عدمِ علم</span>) cannot logically establish non-existence (<span class="ar" lang="ar" dir="rtl">عدمِ وجود</span>).`
+      },
+      {
+        title: `Three Categories of Existence — <span class="ar" lang="ar" dir="rtl">واجب، ممکن، ممتنع الوجود</span>`,
+        body: `<strong>1. <span class="ar" lang="ar" dir="rtl">واجب الوجود</span>:</strong> Necessary Being whose non-existence is impossible and whose essence has no end (Allah).<br><strong>2. <span class="ar" lang="ar" dir="rtl">ممکن الوجود</span>:</strong> Contingent being whose existence and non-existence are both rationally conceivable (humanity and the cosmos).<br><strong>3. <span class="ar" lang="ar" dir="rtl">ممتنع الوجود</span>:</strong> Rational impossibility that can never exist (e.g., three distinct persons simultaneously being one God in <span class="ar" lang="ar" dir="rtl">تثلیث</span>).`
+      },
+      {
+        title: `Proof vs. Example — <span class="ar" lang="ar" dir="rtl">دلیل</span> vs. <span class="ar" lang="ar" dir="rtl">نظیر</span>`,
+        body: `A questioner may rightly demand <span class="ar" lang="ar" dir="rtl">دلیل</span> (sound evidence/testimony) for a claim, but may not demand <span class="ar" lang="ar" dir="rtl">نظیر</span> (a physical specimen or sensory demonstration on command). We accept Neil Armstrong walked on the Moon through credible <span class="ar" lang="ar" dir="rtl">خبر</span> and <span class="ar" lang="ar" dir="rtl">دلیل</span> without demanding someone fly us there as <span class="ar" lang="ar" dir="rtl">نظیر</span>. Demanding "Show me God" confuses <span class="ar" lang="ar" dir="rtl">دلیل</span> with <span class="ar" lang="ar" dir="rtl">نظیر</span>.`
+      },
+      {
+        title: `Reconciling Reason &amp; Revelation — <span class="ar" lang="ar" dir="rtl">تعارضِ عقلی و نقلی</span>`,
+        body: `Between <span class="ar" lang="ar" dir="rtl">دلیلِ عقلی</span> (rational proof) and <span class="ar" lang="ar" dir="rtl">دلیلِ نقلی</span> (scriptural transmission), four cases exist: (1) Both <span class="ar" lang="ar" dir="rtl">قطعی</span> (definitive)—a genuine contradiction is impossible because truth cannot contradict truth (2+2=4 cannot conflict with definitive revelation); (2) Both <span class="ar" lang="ar" dir="rtl">ظنی</span>—the stronger evidence prevails; (3–4) One <span class="ar" lang="ar" dir="rtl">قطعی</span> and one <span class="ar" lang="ar" dir="rtl">ظنی</span>—the <span class="ar" lang="ar" dir="rtl">قطعی</span> governs and the <span class="ar" lang="ar" dir="rtl">ظنی</span> is re-examined. Christianity errs by holding a <span class="ar" lang="ar" dir="rtl">نقل</span> that violates definitive reason.`
+      }
+    ];
+
+    const TEN_PROOFS = [
+      {
+        num: `01`, cat: `cosmological`, title: `Law of Entropy &amp; Purposeful Planning`,
+        ar: `ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ`,
+        detail: `Science’s own Law of Entropy states that physical systems naturally tend toward disorder and decay unless governed by a higher, stronger force. Information, DNA coding, and cosmic planning cannot arise without an All-Knowing Planner (<span class="ar" lang="ar" dir="rtl">علیم و خبیر</span>).`
+      },
+      {
+        num: `02`, cat: `cosmological`, title: `From Non-Existence to Existence`,
+        ar: `أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ`,
+        detail: `The Quran poses three exhaustive rational options: created from nothing (impossible), self-created (impossible), or created by another. Postulating a "multiverse" or Lawrence Krauss’s "vacuum" (<span class="ar" lang="ar" dir="rtl">خلا</span>) merely pushes the question back—a vacuum is not nothingness, and infinite regress (<span class="ar" lang="ar" dir="rtl">تسلسل</span>) is impossible.`
+      },
+      {
+        num: `03`, cat: `cosmological`, title: `Order Reveals the Organizer`,
+        ar: `إِنَّمَا خَلَقْنَاكُمْ عَبَثًا — حاشا للہ`,
+        detail: `From <span class="ar" lang="ar" dir="rtl">انتظام</span> (order) comes recognition of the <span class="ar" lang="ar" dir="rtl">منتظم</span> (Organizer). As Stephen Hawking noted, a deviation of one-millionth of a second in early cosmic expansion would collapse the universe. Coherent laws prove purposeful governance.`
+      },
+      {
+        num: `04`, cat: `cosmological`, title: `The First Uncaused Cause (<span class="ar" lang="ar" dir="rtl">سببِ اول</span>)`,
+        ar: `هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ`,
+        detail: `Asking "Who created God?" applies a creaturely category (<span class="ar" lang="ar" dir="rtl">مخلوق</span>) to the Necessary First Cause (<span class="ar" lang="ar" dir="rtl">سببِ اول</span>). Reason demands a terminus that generates all contingent beings while needing none.`
+      },
+      {
+        num: `05`, cat: `cosmological`, title: `Diversity &amp; Aesthetic Harmony (<span class="ar" lang="ar" dir="rtl">تنوع و حسن</span>)`,
+        ar: `فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ`,
+        detail: `Accidents destroy order; they never generate beauty. If a glass accidentally shatters, it yields jagged shards—not an intricate new vessel. The vast diversity and symmetry of nature refute blind chance.`
+      },
+      {
+        num: `06`, cat: `fitrah`, title: `Consciousness, Emotions &amp; <span class="ar" lang="ar" dir="rtl">کیفیات</span>`,
+        ar: `الْوَدُودُ · الْقَهَّارُ · الْجَبَّارُ`,
+        detail: `Love, awe, mercy, and moral feeling cannot emerge spontaneously from inert matter. Even advanced Artificial Intelligence performs mere data processing, completely devoid of living <span class="ar" lang="ar" dir="rtl">کیفیت</span>. Human attributes reflect the Divine Names.`
+      },
+      {
+        num: `07`, cat: `fitrah`, title: `Cry of Human Nature (<span class="ar" lang="ar" dir="rtl">فطرت کی پکار</span>)`,
+        ar: `قَالُوا بَلَىٰ · مُخْلِصِينَ لَهُ الدِّينَ`,
+        detail: `In moments of mortal peril when all material means fail, even avowed atheists instinctively cry out to a Supreme Being—illustrated by Dr. Laurence Brown’s conversion and Scandinavian psychological studies on innate childhood belief.`
+      },
+      {
+        num: `08`, cat: `fitrah`, title: `Self-Evident Necessity for the Agnostic`,
+        ar: `فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ`,
+        detail: `To the agnostic (<span class="ar" lang="ar" dir="rtl">متشکک</span>), rational arguments expose the fragility of skepticism while universal human <span class="ar" lang="ar" dir="rtl">فطرت</span> stands as a self-evident (<span class="ar" lang="ar" dir="rtl">بدیہی</span>) witness.`
+      },
+      {
+        num: `09`, cat: `moral`, title: `Convergence of Reason &amp; Prophetic Testimony`,
+        ar: `أَفَتُمَارُونَهُ عَلَىٰ مَا يَرَىٰ`,
+        detail: `When sound reason (<span class="ar" lang="ar" dir="rtl">عقلِ سلیم</span>) confirms possibility and unbroken prophetic eyewitness testimony (<span class="ar" lang="ar" dir="rtl">نقلِ صحیح</span> from Adam AS to Muhammad ﷺ) affirms reality, rejection is pure obstinacy (<span class="ar" lang="ar" dir="rtl">ضد و تعصب</span>).`
+      },
+      {
+        num: `10`, cat: `moral`, title: `The Moral Argument (<span class="ar" lang="ar" dir="rtl">برہانِ اخلاق</span>)`,
+        ar: `أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ`,
+        detail: `Highlighted by Hakim al-Ummah Maulana Ashraf Ali Thanwi: atheism cannot objectively define good vs. evil or justice vs. oppression. The equilibrium between moral opposites (<span class="ar" lang="ar" dir="rtl">خیر و شر، عدل و ظلم</span>) demands a Moral Lawgiver.`
+      }
+    ];
+
+    const RELIGION_PROOFS = [
+      {
+        title: `1. <span class="ar" lang="ar" dir="rtl">دلیلِ بقائی / فطری</span> — The Universal Longing for Eternity`,
+        text: `Every human being naturally desires permanence (<span class="ar" lang="ar" dir="rtl">بقا</span>)—a universal <span class="ar" lang="ar" dir="rtl">فطری</span> trait independent of culture, education, or era (already seen in Adam AS). Just as physical preservation requires physical causes (refrigeration, medicine), eternal spiritual survival requires spiritual causes (<span class="ar" lang="ar" dir="rtl">اسبابِ روحانیہ</span>). Atheism offers no answer to this innate drive; only <span class="ar" lang="ar" dir="rtl">علمِ وحی</span> charts the path to eternal success.`
+      },
+      {
+        title: `2. <span class="ar" lang="ar" dir="rtl">دلیلِ قانونی / اجتماعی</span> — Impartial Law Above Human Desire`,
+        text: `Humans are composed of <span class="ar" lang="ar" dir="rtl">قوتِ شہوانی</span> (desire) and <span class="ar" lang="ar" dir="rtl">قوتِ غضبی</span> (anger). Without a transcendent, impartial law, human societies fracture into tyranny. Secular legislation changes with flawed knowledge: in January 1920, the United States passed the 18th Amendment banning alcohol—resulting in toxic bootlegging, crime syndicates, and repeal. By contrast, Quranic revelation transformed an entire society permanently.`
+      },
+      {
+        title: `3. <span class="ar" lang="ar" dir="rtl">دلیلِ عقلی و علمی</span> — Insufficiency of Sensory &amp; Rational Faculties`,
+        text: `Human instruments of knowledge—sight, hearing, empirical science—are demonstrably incomplete (<span class="ar" lang="ar" dir="rtl">ناقص</span>) and bound to immediate time and space. Knowing how to navigate from transient worldly life to eternal salvation lies wholly outside the jurisdiction of unaided human reason, necessitating revelation (<span class="ar" lang="ar" dir="rtl">وحی</span>).`
+      },
+      {
+        title: `4. <span class="ar" lang="ar" dir="rtl">دلیلِ نفسی و اخلاقی</span> — Objective Morality &amp; The Perfect Beloved`,
+        text: `As Bertrand Russell and Immanuel Kant’s legacy demonstrates, without God, "truthfulness" or "justice" cannot be objectively grounded if death ends all accountability. Moreover, the human heart seeks an ultimate object of devotion based on perfection (<span class="ar" lang="ar" dir="rtl">کمالات</span>) and favors (<span class="ar" lang="ar" dir="rtl">انعامات</span>). Fleeting worldly idols—even a nation-state—fail this longing, echoing Maulana Rumi’s verse: <span class="ar" lang="ar" dir="rtl">عشقِ من پیدا و دلبر ناپدید</span>.`
+      }
+    ];
+
+    const IJAZ_DIMENSIONS = [
+      { num: 1, ch: `ch5`, title: `Eloquence &amp; Unique Structure`, ar: `فصاحت و بلاغت اور نظمِ بدیع`, summary: `All 114 Surahs display distinct rhythmic signatures (e.g., Ar-Rahman, Yaseen, Al-Qamar) beyond Arabic poetic meters (<span class="ar" lang="ar" dir="rtl">بحور</span>), maintaining seamless flow even with 6 consecutive short vowels (<span class="ar" lang="ar" dir="rtl">وَجَدَكَ</span>). Attested by Walid ibn Mughirah and the Jinn (<span class="ar" lang="ar" dir="rtl">قُرْآنًا عَجَبًا</span>).` },
+      { num: 2, ch: `ch5`, title: `Practical Social Transformation`, ar: `عملی نظامِ زندگی اور انقلاب`, summary: `Transformed Arabia into an enduring moral civilization. Modern contrasts include 20 years of NATO presence in Afghanistan failing to curb opium cultivation while Shariah governance eradicated it immediately.` },
+      { num: 3, ch: `ch5`, title: `Historical Narratives of Past Nations`, ar: `ماضی کے واقعات کی درست خبریں`, summary: `Accurate revelation of ancient events unknown in Mecca (Ashab al-Kahf, Dhul-Qarnayn, Prophet Yusuf AS, and the exact historical sequence of Pharaoh’s plagues) without access to earlier archives.` },
+      { num: 4, ch: `ch5`, title: `Fulfilled Future Prophecies`, ar: `مستقبل کی پیشین گوئیاں`, summary: `Announced the defeat and impending victory of the Romans over Sassanid Persia within <span class="ar" lang="ar" dir="rtl">بِضْعِ سِنِينَ</span> (3–9 years) when Roman collapse appeared irreversible.` },
+      { num: 5, ch: `ch5`, title: `Threefold Spiritual Impact`, ar: `روحانی تاثیر`, summary: `Observed at three levels: (1) On the Prophet ﷺ at revelation (sweating in severe winter cold); (2) On his own heart (weeping during Ibn Mas'ud’s recitation of Surah An-Nisa); (3) On listeners (German musician via Dr. Hamidullah).` },
+      { num: 6, ch: `ch5`, title: `Scientific &amp; Natural Insights`, ar: `علمی اکتشافات`, summary: `Descriptions of multi-colored geological strata and human embryology (<span class="ar" lang="ar" dir="rtl">عَلَقَة</span>) acknowledged by Prof. Keith Moore (<em>The Developing Human</em>); paired with King Faisal’s warning to Dr. Maurice Bucaille to study the Arabic text, not merely translations.` },
+      { num: 7, ch: `ch6`, title: `Gradual 23-Year Revelation Without Contradiction`, ar: `تدریجی نزول باوجود عدمِ تضاد`, summary: `Revealed piecemeal across 23 years of peace, war, migration, and shifting crises—including <span class="ar" lang="ar" dir="rtl">برزخی آیات</span> like <span class="ar" lang="ar" dir="rtl">أُذِنَ لِلَّذِينَ يُقَاتَلُونَ بِأَنَّهُمْ ظُلِمُوا</span>—yet woven into flawless coherence (<span class="ar" lang="ar" dir="rtl">وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا</span>).` },
+      { num: 8, ch: `ch6`, title: `Unveiling Opponents’ Hidden Secrets`, ar: `کشفِ اسرارِ مخالفین`, summary: `Exposed the private conspiracies, hypocrisies, and unspoken intentions of opponents before they could materialize.` },
+      { num: 9, ch: `ch6`, title: `The Manufacturer’s Guide to Human Nature`, ar: `بابِ فطریات`, summary: `Precisely diagnoses universal human psychology (<span class="ar" lang="ar" dir="rtl">زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ</span>) and moral restlessness—knowledge accessible only to the Creator who authored human nature.` },
+      { num: 10, ch: `ch6`, title: `Unseen Efficacy of Righteous Deeds`, ar: `خصائصِ اعمال`, summary: `Disclosed spiritual laws beyond empirical deduction—such as <span class="ar" lang="ar" dir="rtl">صلاۃ الاستسقاء</span> bringing rain and <span class="ar" lang="ar" dir="rtl">تقویٰ</span> unlocking <span class="ar" lang="ar" dir="rtl">برکت</span>—historically verified in the era of <span class="ar" lang="ar" dir="rtl">خلفاء راشدین</span>.` },
+      { num: 11, ch: `ch6`, title: `Correction of Earlier Scriptures`, ar: `پچھلی کتابوں کی تصحیح`, summary: `Rectified textual distortions (<span class="ar" lang="ar" dir="rtl">تحریف</span>) in prior scriptures, notably exonerating Prophet Sulayman AS (<span class="ar" lang="ar" dir="rtl">وَمَا كَفَرَ سُلَيْمَانُ</span>) and other Prophets from fabricated charges.` },
+      { num: 12, ch: `ch6`, title: `Distinctness from the Prophet’s Own Preference`, ar: `قرآن اور رسول اللہ ﷺ کا باہمی تعلق`, summary: `Expounded by Dr. Abdullah Darraz in <em>An-Naba' al-Azim</em>: revelation gently corrected the Prophet’s own <span class="ar" lang="ar" dir="rtl">اجتہاد</span>, as in <span class="ar" lang="ar" dir="rtl">عَبَسَ وَتَوَلَّىٰ</span> concerning Abdullah ibn Umm Maktum, proving the Quran is Divine speech, not self-authored.` }
+    ];
+
+    const RHETORIC_MODES = {
+      prosody: {
+        label: `Classical Prosody (<span class="ar" lang="ar" dir="rtl">علمِ عروض</span>) vs. Quranic Harmony`,
+        content: `Classical Arabic poetry relies on fixed metrical patterns (<span class="ar" lang="ar" dir="rtl">بحور</span>) and never permits four or five consecutive vowelized letters (<span class="ar" lang="ar" dir="rtl">متحرک حروف</span>) without breaking meter. In <span class="ar" lang="ar" dir="rtl">وَوَجَدَكَ ضَالًّا فَهَدَىٰ</span>, six consecutive short vowels (<span class="ar" lang="ar" dir="rtl">وَ-وَ-جَ-دَ-كَ-ضَـ</span>) occur while preserving effortless sweetness and cadence—proving the Quran transcends poetry.`
+      },
+      plagues: {
+        label: `Historical Accuracy &amp; Poetic Sound in Surah Al-A'raf`,
+        content: `When recounting Pharaoh’s chastisements (<span class="ar" lang="ar" dir="rtl">الطُّوفَانَ وَالْجَرَادَ وَالْقُمَّلَ وَالضَّفَادِعَ وَالدَّمَ</span>), human writers either sacrifice chronological sequence for rhyme or sacrifice literary cadence for chronology. The Quran preserves exact historical order (flood → locusts → lice → frogs → blood) alongside effortless rhetorical elegance.`
+      },
+      qudsi: {
+        label: `Hadith Qudsi vs. Quranic Diction`,
+        content: `Comparing the Prophet’s ﷺ own eloquent Hadith Qudsi (<span class="ar" lang="ar" dir="rtl">مَا لَا عَيْنٌ رَأَتْ وَلَا أُذُنٌ سَمِعَتْ وَلَا خَطَرَ عَلَىٰ قَلْبِ بَشَرٍ</span>) with the corresponding Quranic verse in Surah As-Sajdah demonstrates two unmistakable registers: even the noblest human speech of the Messenger ﷺ remains distinct from the inimitable majesty of the Quran.`
+      }
+    };
+
+    const TAFSEER_CASES = [
+      {
+        claim: `Qadiani / Ahmadi Claim: <span class="ar" lang="ar" dir="rtl">خَاتَمَ النَّبِيِّينَ</span> means "seal/certifier of future prophets," and <span class="ar" lang="ar" dir="rtl">إِنِّي مُتَوَفِّيكَ</span> proves Isa AS died naturally.`,
+        principles: [`1. Quran Explains Quran`, `2. Mutawatir Hadith &amp; Sunnah`, `3. Sahabah Consensus`, `4. Ijma of the Ummah`, `5. Classical Arabic Usage`],
+        refutation: `Every single principle invalidates this reading: Hadith explicitly defines <span class="ar" lang="ar" dir="rtl">لَا نَبِيَّ بَعْدِي</span>; <span class="ar" lang="ar" dir="rtl">اجماعِ صحابہ و امت</span> unanimously affirmed absolute finality of Prophethood; and in <span class="ar" lang="ar" dir="rtl">إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ</span>, <span class="ar" lang="ar" dir="rtl">توفی</span> carries the lexical sense of "taking completely/receiving," harmonized with <span class="ar" lang="ar" dir="rtl">وَإِن مِّنْ أَهْلِ الْكِتَابِ إِلَّا لَيُؤْمِنَنَّ بِهِ قَبْلَ مَوْتِهِ</span> and Mutawatir Hadiths on his descent.`
+      },
+      {
+        claim: `Religious Pluralism (<span class="ar" lang="ar" dir="rtl">وحدتِ ادیان</span>) via 2:62 (<span class="ar" lang="ar" dir="rtl">إِنَّ الَّذِينَ آمَنُوا وَالَّذِينَ هَادُوا وَالنَّصَارَىٰ وَالصَّابِئِينَ</span>): claiming all faiths yield salvation independently.`,
+        principles: [`1. Quran Explains Quran (<span class="ar" lang="ar" dir="rtl">القرآن یفسر بعضہ بعضاً</span>)`, `4. Ijma of the Ummah`],
+        refutation: `Testing this interpretation against Surah An-Nisa (4:150–151)—<span class="ar" lang="ar" dir="rtl">إِنَّ الَّذِينَ يَكْفُرُونَ بِاللَّهِ وَرُسُلِهِ وَيُرِيدُونَ أَن يُفَرِّقُوا بَيْنَ اللَّهِ وَرُسُلِهِ... أُولَٰئِكَ هُمُ الْكَافِرُونَ حَقًّا</span>—immediately collapses the pluralist reading: belief in Allah without accepting His final Messenger ﷺ is explicitly declared disbelief (<span class="ar" lang="ar" dir="rtl">کفر</span>).`
+      },
+      {
+        claim: `Ghulam Ahmad Parwez’s Claim: <span class="ar" lang="ar" dir="rtl">أَقِيمُوا الصَّلَاةَ</span> does not mean the five daily ritual prayers, but "establishing Nizam-e-Rububiyyat (a socioeconomic system)."`,
+        principles: [`1. Quran Explains Quran`, `2. Prophetic Sunnah (<span class="ar" lang="ar" dir="rtl">سنتِ متواترہ</span>)`, `3. Sahabah Practice`],
+        refutation: `Tested internally against Surah Al-Jumu'ah: <span class="ar" lang="ar" dir="rtl">فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِن فَضْلِ اللَّهِ</span>. If <span class="ar" lang="ar" dir="rtl">صلاة</span> meant the socioeconomic state system, dispersing into the earth "once the system is concluded" makes no sense—proving it refers strictly to the bounded congregational worship demonstrated by the Prophet ﷺ.`
+      },
+      {
+        claim: `Modernist Reinterpretation (Islahi, Ghamidi, Wahiduddin Khan): treating <span class="ar" lang="ar" dir="rtl">الزَّانِيَةُ وَالزَّانِي</span> as cancelling <span class="ar" lang="ar" dir="rtl">رجم</span> as a fixed <span class="ar" lang="ar" dir="rtl">حد</span>, or excluding modern inflation-adjusted banking interest from <span class="ar" lang="ar" dir="rtl">الربا</span>.`,
+        principles: [`2. Mutawatir Hadith &amp; Sunnah`, `3. Collective Practice of Sahabah`, `4. Ijma of the Ummah (<span class="ar" lang="ar" dir="rtl">وَيَتَّبِعْ غَيْرَ سَبِيلِ الْمُؤْمِنِينَ</span>)`],
+        refutation: `Both claims break with Mutawatir Prophetic precedent and <span class="ar" lang="ar" dir="rtl">اجماعِ امت</span>. Under Surah An-Nisa 4:115, departing from <span class="ar" lang="ar" dir="rtl">سَبِيلِ الْمُؤْمِنِينَ</span> after guidance is manifest is prohibited; the Federal Shariat Court and global consensus reaffirm that modern commercial interest falls squarely under <span class="ar" lang="ar" dir="rtl">حَرَّمَ الرِّبَا</span>.`
+      }
+    ];
+
+    const TAFSEER_WORKS = [
+      { title: `Tafseer Ibn Kathir`, author: `Imam Ibn Kathir`, cat: `recommended`, badge: `Recommended`, note: `Premier work for Hadith-authenticated exegesis (<span class="ar" lang="ar" dir="rtl">تفسیر بالماثور</span>) with rigorous scrutiny of narrations.` },
+      { title: `Al-Jami' li-Ahkam al-Quran`, author: `Imam al-Qurtubi`, cat: `recommended`, badge: `Recommended`, note: `Indispensable for juristic rulings (<span class="ar" lang="ar" dir="rtl">احکام القرآن</span>) and pre-Islamic Arabic poetic citations.` },
+      { title: `Tafseer al-Munir`, author: `Dr. Wahbah al-Zuhayli`, cat: `recommended`, badge: `Recommended`, note: `Comprehensive 30-part (15–16 vol) synthesis combining <span class="ar" lang="ar" dir="rtl">بلاغت، لغت، تراکیب، شانِ نزول</span>, Hadith, and Fiqh.` },
+      { title: `Tafseer Mazhari`, author: `Qadi Thanaullah Panipati`, cat: `recommended`, badge: `Recommended`, note: `Recommended by Mufti Muhammad Taqi Usmani at the conclusion of Daura-e-Hadith for balanced scholarship.` },
+      { title: `Tafseer al-Kabir`, author: `Imam Fakhr al-Din al-Razi`, cat: `recommended`, badge: `Recommended`, note: `Deep philosophical, rational, and theological exploration; essential reference for scholars.` },
+      { title: `Ruh al-Ma'ani`, author: `Allamah Alusi`, cat: `recommended`, badge: `Recommended`, note: `Comprehensive classical commentary; dense and advanced in literary and theological detail.` },
+      { title: `Bayan al-Quran`, author: `Maulana Ashraf Ali Thanwi`, cat: `recommended`, badge: `Recommended`, note: `Resolves implicit objections (<span class="ar" lang="ar" dir="rtl">دفعِ دخلِ مقدر</span>), clarifies verse links (<span class="ar" lang="ar" dir="rtl">ربط</span>), and integrates spiritual reformation (<span class="ar" lang="ar" dir="rtl">سلوک</span>).` },
+      { title: `Jawahir al-Quran`, author: `Maulana Ghulamullah Khan`, cat: `recommended`, badge: `Recommended`, note: `Valuable Urdu work emphasizing <span class="ar" lang="ar" dir="rtl">توحید</span>; praised for scriptural clarity.` },
+      { title: `Anwar al-Bayan`, author: `Mufti Ashiq Ilahi Bulandshahri`, cat: `recommended`, badge: `Recommended`, note: `Accessible scholarly Urdu commentary rooted in the classical Deobandi tradition.` },
+      { title: `I'rab al-Quran wa Bayanuhu`, author: `Muhyi al-Din ad-Darwish`, cat: `recommended`, badge: `Recommended`, note: `Essential grammatical parsing and rhetorical reference citing classical Arabic poetry.` },
+      { title: `Al-Fawz al-Kabir`, author: `Shah Waliullah Muhaddith Dehlawi`, cat: `recommended`, badge: `Foundational Usul`, note: `Core manual of <span class="ar" lang="ar" dir="rtl">اصولِ تفسیر</span> taught in seminaries.` },
+      { title: `Al-Kashshaf`, author: `Allamah Zamakhshari`, cat: `caution`, badge: `Scholarly Oversight`, note: `Pioneering masterpiece of <span class="ar" lang="ar" dir="rtl">بلاغت</span>, but requires theological caution due to Mu'tazili doctrines.` },
+      { title: `Fi Zilal al-Quran`, author: `Sayyid Qutb`, cat: `caution`, badge: `Scholarly Oversight`, note: `Remarkable Arabic literary warmth and cadence, yet shaped by an ideological framing requiring discernment.` },
+      { title: `Tafseer Haqqani`, author: `Maulana Abdul Haq Haqqani`, cat: `caution`, badge: `Caution`, note: `Occasionally offers overly far-fetched interpretations (<span class="ar" lang="ar" dir="rtl">بعید تاویلات</span>) compared to classical consensus.` },
+      { title: `Tafheem al-Quran`, author: `Syed Abul A'la Maududi`, cat: `caution`, badge: `Not Recommended for General Public`, note: `Interprets Quranic Surahs consistently through a modern political "Tehreek-e-Islami" prism (<span class="ar" lang="ar" dir="rtl">تفسیر بالرائے</span>), creating rigid ideological assumptions.` },
+      { title: `Tadabbur-e-Quran &amp; Dr. Israr Ahmad`, author: `Amin Ahsan Islahi / Dr. Israr Ahmad`, cat: `caution`, badge: `Not Recommended for General Public`, note: `Inherits Hamiduddin Farahi’s overly rigid <span class="ar" lang="ar" dir="rtl">نظم</span> thesis and departs from classical <span class="ar" lang="ar" dir="rtl">اجماع</span> on key rulings; Dr. Israr’s lectures inherit gaps from both <em>Tadabbur</em> and <em>Tafheem</em>.` }
+    ];
+
+    const FATIHAH_STEPS = [
+      {
+        ar: `أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ · بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ`,
+        grammar: `The Quran opens and closes (<span class="ar" lang="ar" dir="rtl">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ / النَّاسِ</span>) with seeking refuge, teaching that human intellect alone cannot defeat Shaytan. Regarding <span class="ar" lang="ar" dir="rtl">الله</span>, scholars note it was originally <span class="ar" lang="ar" dir="rtl">مشتق</span> from <span class="ar" lang="ar" dir="rtl">إِلاه</span> (the hamzah elided and lam assimilated), now functioning exclusively as the proper name (<span class="ar" lang="ar" dir="rtl">علم</span>) of the Divine Essence.`,
+        theology: `In the Hanafi/Kufi verse count, <span class="ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span> precedes Surah Al-Fatihah as an independent blessed opener, while <span class="ar" lang="ar" dir="rtl">أَنْعَمْتَ عَلَيْهِمْ</span> and <span class="ar" lang="ar" dir="rtl">غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</span> form two separate verses completing the seven.`
+      },
+      {
+        ar: `الْحَمْدُ لِلَّهِ`,
+        grammar: `Shifts from a verbal sentence (<span class="ar" lang="ar" dir="rtl">جملہ فعلیہ</span> such as <span class="ar" lang="ar" dir="rtl">أَحْمَدُ</span>, restricted to past/present/future) to a nominal sentence (<span class="ar" lang="ar" dir="rtl">جملہ اسمیہ</span>) signifying unbroken permanence (<span class="ar" lang="ar" dir="rtl">استمرار</span>) across all ages and every created realm.`,
+        theology: `Uproots <span class="ar" lang="ar" dir="rtl">شِرْك</span> by affirming no creature possesses independent perfection (<span class="ar" lang="ar" dir="rtl">موثرِ حقیقی</span>). Also cures inner vanity (<span class="ar" lang="ar" dir="rtl">عُجْب</span>), while distinguishing it from proper trust in Allah’s help (<span class="ar" lang="ar" dir="rtl">اعتماد</span>—guided by an <span class="ar" lang="ar" dir="rtl">اہلِ دل</span> mentor).`
+      },
+      {
+        ar: `رَبِّ الْعَالَمِينَ`,
+        grammar: `Associates <span class="ar" lang="ar" dir="rtl">رَبّ</span> with the plural <span class="ar" lang="ar" dir="rtl">الْعَالَمِينَ</span>, encompassing every realm—humanity, jinn, angels, <span class="ar" lang="ar" dir="rtl">عالمِ ارواح</span>, and <span class="ar" lang="ar" dir="rtl">عالمِ برزخ</span>.`,
+        theology: `Encompasses five integrated meanings (<span class="ar" lang="ar" dir="rtl">خالق، مالک، حاجت روا، مربی، حاکمِ حقیقی</span>). An infant first assumes its mother solves all needs, then looks to the father’s earnings, until mature reflection awakens recognition of the true Sustainer.`
+      },
+      {
+        ar: `الرَّحْمَٰنِ الرَّحِيمِ`,
+        grammar: `Maintains <span class="ar" lang="ar" dir="rtl">رعایتِ سجع</span> (matching cadenced endings across <span class="ar" lang="ar" dir="rtl">الْعَالَمِينَ / الرَّحِيمِ / الدِّينِ</span>) while ascending <span class="ar" lang="ar" dir="rtl">من الأدنى إلى الأعلى</span>: <span class="ar" lang="ar" dir="rtl">الرحمٰن</span> conveys vast worldly mercy while <span class="ar" lang="ar" dir="rtl">الرحيم</span> secures eternal Hereafter mercy—superior to transient dunya.`,
+        theology: `Answers <em>why</em> Allah created the cosmos: out of perfection of mercy (<span class="ar" lang="ar" dir="rtl">رحمتِ کاملہ</span>), providing both outward sustenance and inward spiritual guidance.`
+      },
+      {
+        ar: `مَالِكِ يَوْمِ الدِّينِ`,
+        grammar: `<span class="ar" lang="ar" dir="rtl">مَالِكِ</span> signifies absolute, uncontested ownership of the Day of Recompense (<span class="ar" lang="ar" dir="rtl">جزا و سزا</span>), demolishing false beliefs in coercive intercession.`,
+        theology: `100% absolute justice (<span class="ar" lang="ar" dir="rtl">عدلِ کامل</span>) is impossible in this world: a figure responsible for ten million deaths (e.g. WWII) can be executed at most once in earthly courts—proving the necessity of <span class="ar" lang="ar" dir="rtl">آخرت</span>.`
+      },
+      {
+        ar: `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`,
+        grammar: `Fronting the object (<span class="ar" lang="ar" dir="rtl">تقدیمِ مفعول</span>) produces exclusivity (<span class="ar" lang="ar" dir="rtl">حصر</span>). Both verbs use the plural (<span class="ar" lang="ar" dir="rtl">نَعْبُدُ / نَسْتَعِينُ</span>), uniting the worshipper with the entire community of believers. Seeking help (<span class="ar" lang="ar" dir="rtl">استعانت</span>) is singled out after worship because supplication expresses utmost helplessness.`,
+        theology: `Defines true 24-hour <span class="ar" lang="ar" dir="rtl">عبدیت</span> versus the defective "part-time employee" (<span class="ar" lang="ar" dir="rtl">نوکر</span>) mentality—and reminds us that sound <span class="ar" lang="ar" dir="rtl">عقیدہ</span> precedes deeds (Umar RA weeping over the monk described by <span class="ar" lang="ar" dir="rtl">عَامِلَةٌ نَّاصِبَةٌ</span>).`
+      },
+      {
+        ar: `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ · صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`,
+        grammar: `Concludes the core <span class="ar" lang="ar" dir="rtl">دعاء</span> (confirmed by the congregational <span class="ar" lang="ar" dir="rtl">آمِين</span>). Distinguishes <span class="ar" lang="ar" dir="rtl">الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span> from those who earned wrath or went astray.`,
+        theology: `Specifies <span class="ar" lang="ar" dir="rtl">نعمتِ خاصہ</span> (special spiritual favor granted to Prophets, Siddiqeen, Shuhada, and Saliheen) rather than general worldly wealth (<span class="ar" lang="ar" dir="rtl">نعمتِ عامہ</span>) shared even by disbelievers.`
+      }
+    ];
+
+    /* Dedicated 4-View Compendium Data */
+    const COMPENDIUM_DATA = {
+      ayah_grammar: [
+        {
+          id: `ag-1`, tag: `Surah Al-Fatihah 1:1`, title: `Nominal Sentence Permanence`,
+          ar: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ`,
+          grammar: `Shifted from <span class="ar" lang="ar" dir="rtl">جملہ فعلیہ</span> (<span class="ar" lang="ar" dir="rtl">أَحْمَدُ</span>) to <span class="ar" lang="ar" dir="rtl">جملہ اسمیہ</span> to denote timeless permanence (<span class="ar" lang="ar" dir="rtl">استمرار</span>). The definite article <span class="ar" lang="ar" dir="rtl">ال</span> denotes <span class="ar" lang="ar" dir="rtl">استغراق</span> across every era and creature.`
+        },
+        {
+          id: `ag-2`, tag: `Surah Al-Fatihah 1:4`, title: `Object Fronting for Exclusivity`,
+          ar: `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`,
+          grammar: `<span class="ar" lang="ar" dir="rtl">تقدیمِ مفعول</span> (<span class="ar" lang="ar" dir="rtl">إِيَّاكَ</span> before the verb) produces grammatical exclusivity (<span class="ar" lang="ar" dir="rtl">حصر</span>). Plural pronouns (<span class="ar" lang="ar" dir="rtl">نَـ</span>) embed communal solidarity; <span class="ar" lang="ar" dir="rtl">استعانت</span> is highlighted specifically after general <span class="ar" lang="ar" dir="rtl">عبادت</span>.`
+        },
+        {
+          id: `ag-3`, tag: `Surah Al-Fatihah 1:2–3`, title: `Rhymed Prose & Ascending Rank`,
+          ar: `الرَّحْمَٰنِ الرَّحِيمِ · مَالِكِ يَوْمِ الدِّينِ`,
+          grammar: `Exemplifies <span class="ar" lang="ar" dir="rtl">رعایتِ سجع</span> (harmonious endings) while ascending <span class="ar" lang="ar" dir="rtl">من الأدنى إلى الأعلى</span>: <span class="ar" lang="ar" dir="rtl">الرحمٰن</span> carries intensive worldly scope; <span class="ar" lang="ar" dir="rtl">الرحيم</span> carries enduring Hereafter mercy.`
+        },
+        {
+          id: `ag-4`, tag: `Surah Ad-Duha 93:7`, title: `Six Consecutive Harakat Without Disharmony`,
+          ar: `وَوَجَدَكَ ضَالًّا فَهَدَىٰ`,
+          grammar: `Six consecutive vowelized letters (<span class="ar" lang="ar" dir="rtl">وَ-وَ-جَ-دَ-كَ-ضَـ</span>) appear back-to-back—banned in standard Arabic prosody (<span class="ar" lang="ar" dir="rtl">علمِ عروض</span>)—yet preserve unbroken <span class="ar" lang="ar" dir="rtl">سلاست و روانی</span>.`
+        },
+        {
+          id: `ag-5`, tag: `Surah An-Nahl 16:47`, title: `Classical Lexical Proof via Poetry`,
+          ar: `أَوْ يَأْخُذَهُمْ عَلَىٰ تَخَوُّفٍ`,
+          grammar: `Umar رضي الله عنه queried the rare morphological noun <span class="ar" lang="ar" dir="rtl">تَخَوُّف</span>; a Hudhayli tribesman cited pre-Islamic poetry proving <span class="ar" lang="ar" dir="rtl">تَخَوُّف</span> signifies <span class="ar" lang="ar" dir="rtl">تَنْقُص</span> (gradual diminution).`
+        },
+        {
+          id: `ag-6`, tag: `Surah Al-Hajj 22:39`, title: `Transitional Barzakhi Ayah`,
+          ar: `أُذِنَ لِلَّذِينَ يُقَاتَلُونَ بِأَنَّهُمْ ظُلِمُوا`,
+          grammar: `Passive-voice construction (<span class="ar" lang="ar" dir="rtl">أُذِنَ / يُقَاتَلُونَ / ظُلِمُوا</span>) serving as a <span class="ar" lang="ar" dir="rtl">برزخی آیت</span> bridging Meccan patience and Medinan self-defense without disrupting Surah cohesion.`
+        },
+        {
+          id: `ag-7`, tag: `Surah Al-A'raf 7:133`, title: `Chronological Order Within Cadence`,
+          ar: `فَأَرْسَلْنَا عَلَيْهِمُ الطُّوفَانَ وَالْجَرَادَ وَالْقُمَّلَ وَالضَّفَادِعَ وَالدَّمَ`,
+          grammar: `Conjunction sequence (<span class="ar" lang="ar" dir="rtl">وَ</span>) preserves strict historical order of the plagues alongside flawless phonetic balance (<span class="ar" lang="ar" dir="rtl">الأسلوب العجيب</span>).`
+        },
+        {
+          id: `ag-8`, tag: `Surah Aal-Imran 3:55`, title: `Lexical Scope of Mutawaffika`,
+          ar: `إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ`,
+          grammar: `Active participle <span class="ar" lang="ar" dir="rtl">مُتَوَفِّيكَ</span> from <span class="ar" lang="ar" dir="rtl">توفی</span> denotes "receiving/taking in full," harmonized structurally with <span class="ar" lang="ar" dir="rtl">وَرَافِعُكَ</span> and other Quranic verses.`
+        }
+      ],
+      ayah_plain: [
+        {
+          id: `ap-1`, tag: `Surah At-Tur 52:35`, title: `Origin From Nothingness`,
+          ar: `أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ`,
+          context: `Cited in Part II (Proof 2) against infinite regress and cosmic self-generation.`
+        },
+        {
+          id: `ap-2`, tag: `Surah Al-Hadid 57:3`, title: `The Absolute First &amp; Last`,
+          ar: `هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ`,
+          context: `Cited in Part II (Proof 4) establishing the <span class="ar" lang="ar" dir="rtl">سببِ اول</span>.`
+        },
+        {
+          id: `ap-3`, tag: `Surah Yaseen / Al-An'am`, title: `Measure of the All-Knowing`,
+          ar: `ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ`,
+          context: `Cited in Part II (Proof 3) regarding cosmic order and calibration.`
+        },
+        {
+          id: `ap-4`, tag: `Surah An-Nisa 4:82`, title: `Absence of Contradiction`,
+          ar: `وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا`,
+          context: `Cited in Parts IV &amp; V as proof of gradual revelation’s coherence and internal Quranic consistency.`
+        },
+        {
+          id: `ap-5`, tag: `Surah Hud 11:1`, title: `Self-Expounded Scripture`,
+          ar: `كِتَابٌ أُحْكِمَتْ آيَاتُهُ ثُمَّ فُصِّلَتْ مِن لَّدُنْ حَكِيمٍ خَبِيرٍ`,
+          context: `Cited in Part V as the textual basis for Principle 1 (<span class="ar" lang="ar" dir="rtl">القرآن یفسر بعضہ بعضاً</span>).`
+        },
+        {
+          id: `ap-6`, tag: `Surah Al-Ankabut 29:48`, title: `Absence of Prior Reading or Writing`,
+          ar: `وَمَا كُنتَ تَتْلُو مِن قَبْلِهِ مِن كِتَابٍ وَلَا تَخُطُّهُ بِيَمِينِكَ إِذًا لَّارْتَابَ الْمُبْطِلُونَ`,
+          context: `Cited in Part III establishing the Quran as an <span class="ar" lang="ar" dir="rtl">علمی معجزہ</span>.`
+        },
+        {
+          id: `ap-7`, tag: `Surah Al-Baqarah 2:102`, title: `Vindicating Prophetic Honor`,
+          ar: `وَمَا كَفَرَ سُلَيْمَانُ`,
+          context: `Cited in Part IV (Dimension 11) correcting distortions in prior scriptures.`
+        },
+        {
+          id: `ap-8`, tag: `Surah Al-Ahzab 33:40`, title: `Finality of Prophethood`,
+          ar: `مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ`,
+          context: `Cited in Part V (Case Study 1) establishing absolute termination of Prophethood.`
+        },
+        {
+          id: `ap-9`, tag: `Surah An-Nisa 4:115`, title: `Path of the Believers`,
+          ar: `وَمَن يُشَاقِقِ الرَّسُولَ مِن بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَىٰ وَيَتَّبِعْ غَيْرَ سَبِيلِ الْمُؤْمِنِينَ`,
+          context: `Cited in Part V establishing the binding authority of <span class="ar" lang="ar" dir="rtl">اجماعِ امت</span>.`
+        },
+        {
+          id: `ap-10`, tag: `Surah Abasa 80:1–2`, title: `Divine Correction of Prophetic Ijtihad`,
+          ar: `عَبَسَ وَتَوَلَّىٰ أَن جَاءَهُ الْأَعْمَىٰ`,
+          context: `Cited in Part IV (Dimension 12) demonstrating the Quran’s origin outside the Prophet’s personal preference.`
+        }
+      ],
+      hadith: [
+        {
+          id: `hd-1`, tag: `Hadith Qudsi · Paradise`, title: `Beyond Eye, Ear, or Heart`,
+          ar: `مَا لَا عَيْنٌ رَأَتْ وَلَا أُذُنٌ سَمِعَتْ وَلَا خَطَرَ عَلَىٰ قَلْبِ بَشَرٍ`,
+          meaning: `Allah declares He has prepared for His righteous servants in Paradise realities that no eye has seen, no ear has heard, and no human heart has ever conceived. Cited by Mufti Hisham to contrast the Prophet’s own eloquent speech with the transcendent register of the Quran.`
+        },
+        {
+          id: `hd-2`, tag: `Battle of Hunayn · Confidence vs. Vanity`, title: `Unwavering Reliance in Service of Deen`,
+          ar: `أَنَا النَّبِيُّ لَا كَذِبَ أَنَا ابْنُ عَبْدِ الْمُطَّلِبِ`,
+          meaning: `Amid sudden confusion at Hunayn, the Prophet ﷺ stood firm declaring: "I am the Prophet, no lie; I am the son of Abdul-Muttalib." Cited in Surah Al-Fatihah to distinguish courageous confidence (<span class="ar" lang="ar" dir="rtl">اعتماد</span>) in serving Islam from blameworthy self-admiration (<span class="ar" lang="ar" dir="rtl">عُجْب</span>).`
+        },
+        {
+          id: `hd-3`, tag: `Sahih al-Bukhari · Kitab al-Wahy`, title: `Weight of Revelation in Winter Cold`,
+          ar: `يَتَفَصَّدُ جَبِينُهُ عَرَقًا`,
+          meaning: `Narrated by Sayyidah Aisha رضي الله عنها: even on bitterly cold mornings when revelation descended upon the Prophet ﷺ, beads of sweat would stream from his blessed forehead—demonstrating the immense spiritual weight (<span class="ar" lang="ar" dir="rtl">روحانی تاثیر</span>) of the Quran at its descent.`
+        },
+        {
+          id: `hd-4`, tag: `Sahih Narration · Abdullah ibn Mas'ud`, title: `The Messenger Weeping at Surah An-Nisa`,
+          ar: `اقْرَأْ عَلَيَّ... حَسْبُكَ الْآنَ`,
+          meaning: `The Prophet ﷺ asked Ibn Mas'ud رضي الله عنه to recite the Quran to him. Upon reaching <span class="ar" lang="ar" dir="rtl">فَكَيْفَ إِذَا جِئْنَا مِن كُلِّ أُمَّةٍ بِشَهِيدٍ</span>, the Prophet ﷺ said "Enough for now," and his blessed beard was wet with tears—showing the Quran’s overpowering effect upon the Messenger himself.`
+        },
+        {
+          id: `hd-5`, tag: `Night Prayer · Abdullah ibn Abbas`, title: `Five Juz in a Single Rak'ah`,
+          ar: `صَلَّى رَسُولُ اللَّهِ ﷺ بِقَدْرِ خَمْسَةِ أَجْزَاءٍ`,
+          meaning: `Narrated from the night the young Abdullah ibn Abbas رضي الله عنهما stayed at the home of his aunt Sayyidah Maymunah رضي الله عنها: the Prophet ﷺ stood in night prayer reciting roughly five parts (juz) in a single rak'ah out of sheer spiritual absorption in the Quran.`
+        },
+        {
+          id: `hd-6`, tag: `Prayer &amp; Al-Fatihah`, title: `Saying Ameen Together`,
+          ar: `إِذَا أَمَّنَ الْإِمَامُ فَأَمِّنُوا`,
+          meaning: `When the Imam concludes Surah Al-Fatihah and says <span class="ar" lang="ar" dir="rtl">آمِين</span>, the congregation joins in saying <span class="ar" lang="ar" dir="rtl">آمِين</span>—proving that the essential character and structure of Surah Al-Fatihah is a comprehensive <span class="ar" lang="ar" dir="rtl">دعاء</span>.`
+        }
+      ],
+      stories: [
+        {
+          id: `st-1`, tag: `Meccan Era · Eloquence`, title: `Walid ibn Mughirah’s Honest Confession`,
+          body: `As one of Quraysh’s foremost literary arbiters, Walid ibn Mughirah listened to the Quran and acknowledged privately that it possessed a sweetness (<span class="ar" lang="ar" dir="rtl">حلاوت</span>) and radiance unlike poetry, divination, or prose—leaving opponents speechless even while refusing submission.`
+        },
+        {
+          id: `st-2`, tag: `Modern Science · Conversion`, title: `Dr. Laurence Brown’s Crisis at Sea`,
+          body: `An avowed atheist physician found himself trapped in a life-threatening emergency when all human skill failed. Instinctively, he cried out directly to God for rescue (<span class="ar" lang="ar" dir="rtl">مُخْلِصِينَ لَهُ الدِّينَ</span>)—experiencing firsthand the Quranic proof of innate <span class="ar" lang="ar" dir="rtl">فطرت</span> that led him to Islam.`
+        },
+        {
+          id: `st-3`, tag: `Scholarship · Arabic Text`, title: `Dr. Maurice Bucaille &amp; King Faisal Shaheed`,
+          body: `Serving as royal physician to King Faisal, Dr. Bucaille studied the Bible and found grave scientific errors, then read the Quran in translation and marveled at its accuracy. King Faisal immediately reminded him: <em>"If you have only read a translation, you have not yet read the Quran—learn its Arabic!"</em>`
+        },
+        {
+          id: `st-4`, tag: `Embryology · Toronto`, title: `Prof. Keith Moore &amp; The Developing Human`,
+          body: `Examining the Quran’s precise embryological stage <span class="ar" lang="ar" dir="rtl">عَلَقَة</span>, Professor Keith Moore (University of Toronto) wrote that these descriptions could not have been known until centuries later, concluding that Muhammad ﷺ must have been a Messenger of God.`
+        },
+        {
+          id: `st-5`, tag: `Paris · Dr. Hamidullah`, title: `The German Musician’s Uninvented Melody`,
+          body: `Narrated via Dr. Muhammad Hamidullah: a German musicologist attended a gathering and heard someone reciting. Searching his entire technical repertoire of musical scales and rhythms, he was stunned to realize the melody did not exist in human music—discovering it was pure Quranic recitation.`
+        },
+        {
+          id: `st-6`, tag: `1920 USA vs. Medina`, title: `The Failure of the 18th Amendment`,
+          body: `When the United States legally banned alcohol in January 1920, illegal bootlegging and toxic liquor exploded until the law was repealed. In contrast, when Quranic prohibition descended, the Companions emptied their casks in the streets of Medina immediately—proving the unmatched authority of revealed law.`
+        },
+        {
+          id: `st-7`, tag: `Spiritual Reality · Surah Al-Fatihah`, title: `Corporate Overtime &amp; The Kidnapper’s Zuhr`,
+          body: `Mufti Hisham contrasts two cautionary anecdotes: a seemingly pious employer willing to fund Hajj yet refusing workers’ rightful overtime, and kidnappers pausing ransom negotiations to offer Zuhr prayer—showing how rituals detached from true 24-hour <span class="ar" lang="ar" dir="rtl">عبدیت</span> fail to transform character.`
+        },
+        {
+          id: `st-8`, tag: `Jerusalem · Umar رضي الله عنه`, title: `Umar RA Weeping Over the Devout Monk`,
+          body: `In Jerusalem, Sayyiduna Umar رضي الله عنه saw an elderly monk bent and emaciated from decades of exhausting worship and wept, reciting <span class="ar" lang="ar" dir="rtl">عَامِلَةٌ نَّاصِبَةٌ</span>—illustrating that grueling effort without sound <span class="ar" lang="ar" dir="rtl">عقیدہ</span> is spiritually unaccepted.`
+        }
+      ]
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `When an atheist argues, "I deny God because I have no empirical evidence of Him," which epistemological rule from Part I directly dismantles that claim?`,
+        options: [
+          {
+            label: `<span class="ar" lang="ar" dir="rtl">عدمِ علم، علمِ عدم کو مستلزم نہیں</span> — Absence of knowledge does not entail knowledge of absence.`,
+            correct: true,
+            feedback: `Correct. Just as America and penicillin existed long before humanity discovered them, lacking knowledge (<span class="ar" lang="ar" dir="rtl">عدمِ علم</span>) never establishes non-existence (<span class="ar" lang="ar" dir="rtl">عدمِ وجود</span>).`
+          },
+          {
+            label: `A claimant must first supply a sensory <span class="ar" lang="ar" dir="rtl">نظیر</span> before offering any <span class="ar" lang="ar" dir="rtl">دلیل</span>.`,
+            correct: false,
+            feedback: `Incorrect. Demanding a physical specimen (<span class="ar" lang="ar" dir="rtl">نظیر</span>) instead of valid evidence (<span class="ar" lang="ar" dir="rtl">دلیل</span>) is the very fallacy committed by deniers—just as one accepts the moon landing via testimony without flying there personally.`
+          },
+          {
+            label: `Reason (<span class="ar" lang="ar" dir="rtl">عقلِ قطعی</span>) overrides definitive revelation (<span class="ar" lang="ar" dir="rtl">نقلِ قطعی</span>) whenever they diverge.`,
+            correct: false,
+            feedback: `Incorrect. Mufti Hisham explains that two truly definitive (<span class="ar" lang="ar" dir="rtl">قطعی</span>) proofs—one rational and one revelatory—can never genuinely contradict one another, because truth is unified.`
+          }
+        ]
+      },
+      {
+        q: `How does the Law of Entropy support the argument for Divine Existence (<span class="ar" lang="ar" dir="rtl">وجودِ باری تعالیٰ</span>) in Part II?`,
+        options: [
+          {
+            label: `It proves the material cosmos is <span class="ar" lang="ar" dir="rtl">واجب الوجود</span> and self-sustaining.`,
+            correct: false,
+            feedback: `Incorrect. Only Allah is <span class="ar" lang="ar" dir="rtl">واجب الوجود</span>; the physical universe is contingent (<span class="ar" lang="ar" dir="rtl">ممکن الوجود</span>) and subject to decay.`
+          },
+          {
+            label: `It shows systems naturally drift toward disorder unless sustained by a higher governing force and purposeful planning.`,
+            correct: true,
+            feedback: `Correct. Entropy confirms that intricate biological and cosmic order (<span class="ar" lang="ar" dir="rtl">ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ</span>) cannot organize itself by blind accident without an All-Knowing Sustainer.`
+          },
+          {
+            label: `It proves that a quantum vacuum (<span class="ar" lang="ar" dir="rtl">خلا</span>) equals absolute nothingness capable of self-creation.`,
+            correct: false,
+            feedback: `Incorrect. Critiquing Lawrence Krauss, the lecture points out that a vacuum is still a physical state ("something"), not absolute nothingness (<span class="ar" lang="ar" dir="rtl">مِنْ غَيْرِ شَيْءٍ</span>).`
+          }
+        ]
+      },
+      {
+        q: `Why does the Quran’s identity as a written/recited Book not disqualify it from being a true <span class="ar" lang="ar" dir="rtl">معجزہ</span>?`,
+        options: [
+          {
+            label: `Because the Prophet ﷺ was never granted any sensory miracles (<span class="ar" lang="ar" dir="rtl">حسی معجزات</span>) like <span class="ar" lang="ar" dir="rtl">شقُّ القمر</span>.`,
+            correct: false,
+            feedback: `Incorrect. Imam Bayhaqi’s <em>Dala'il an-Nubuwwah</em> documents 400 miracles of the Prophet ﷺ, including sensory miracles such as <span class="ar" lang="ar" dir="rtl">شقُّ القمر</span>.`
+          },
+          {
+            label: `Because <span class="ar" lang="ar" dir="rtl">معجزہ</span> allows occasional failure (<span class="ar" lang="ar" dir="rtl">تخلف</span>), similar to astrology’s 60–70% accuracy.`,
+            correct: false,
+            feedback: `Incorrect. Unlike divination (<span class="ar" lang="ar" dir="rtl">کہانت</span>), a true <span class="ar" lang="ar" dir="rtl">معجزہ</span> admits zero failure (<span class="ar" lang="ar" dir="rtl">بے تکلف</span>).`
+          },
+          {
+            label: `Because the Quran is an <span class="ar" lang="ar" dir="rtl">علمی معجزہ</span> judged by <span class="ar" lang="ar" dir="rtl">اسبابِ علم</span>—revealed completely without prior reading, writing, or teachers.`,
+            correct: true,
+            feedback: `Correct. Evaluated on intellectual criteria (<span class="ar" lang="ar" dir="rtl">وَمَا كُنتَ تَتْلُو مِن قَبْلِهِ مِن كِتَابٍ</span>), producing an inimitable corpus without any worldly means of learning is both beyond human power and <span class="ar" lang="ar" dir="rtl">خرقِ عادت</span>.`
+          }
+        ]
+      },
+      {
+        q: `Which Tafseer principle directly refutes Ghulam Ahmad Parwez’s claim that <span class="ar" lang="ar" dir="rtl">أَقِيمُوا الصَّلَاةَ</span> means "establish an economic system" rather than daily prayer?`,
+        options: [
+          {
+            label: `<span class="ar" lang="ar" dir="rtl">القرآن یفسر بعضہ بعضاً</span> — comparing it with Surah Al-Jumu'ah (<span class="ar" lang="ar" dir="rtl">فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الْأَرْضِ</span>).`,
+            correct: true,
+            feedback: `Correct. Testing the claimed meaning against Surah Al-Jumu'ah collapses immediately: believers cannot "disperse once the economic state is concluded," proving <span class="ar" lang="ar" dir="rtl">صلاة</span> is the bounded act of worship.`
+          },
+          {
+            label: `Rejecting classical Arabic poetry (<span class="ar" lang="ar" dir="rtl">اشعارِ جاہلیت</span>) in favor of modern Urdu usage.`,
+            correct: false,
+            feedback: `Incorrect. Sayyiduna Umar رضي الله عنه and classical mufassireen like Imam al-Qurtubi explicitly relied on pre-Islamic Arabic poetry to verify Quranic vocabulary.`
+          },
+          {
+            label: `Adopting Mu'tazili methodology from Zamakhshari’s <em>Al-Kashshaf</em>.`,
+            correct: false,
+            feedback: `Incorrect. While <em>Al-Kashshaf</em> excels in <span class="ar" lang="ar" dir="rtl">بلاغت</span>, Mufti Hisham advises caution regarding its Mu'tazili theological assumptions.`
+          }
+        ]
+      },
+      {
+        q: `In Surah Al-Fatihah, what do the nominal construction <span class="ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ</span> and the phrase <span class="ar" lang="ar" dir="rtl">مَالِكِ يَوْمِ الدِّينِ</span> respectively establish?`,
+        options: [
+          {
+            label: `Time-bound praise restricted to the past, and complete earthly justice within human courts.`,
+            correct: false,
+            feedback: `Incorrect. Verbal sentences (<span class="ar" lang="ar" dir="rtl">جملہ فعلیہ</span>) are time-bound; <span class="ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ</span> uses a nominal sentence for timelessness, and absolute 100% justice is impossible in dunya.`
+          },
+          {
+            label: `Timeless permanence (<span class="ar" lang="ar" dir="rtl">استمرار</span>) of praise belonging solely to Allah, and the necessity of the Hereafter for 100% <span class="ar" lang="ar" dir="rtl">عدلِ کامل</span>.`,
+            correct: true,
+            feedback: `Correct. The <span class="ar" lang="ar" dir="rtl">جملہ اسمیہ</span> conveys eternal, universal praise dismantling <span class="ar" lang="ar" dir="rtl">شِرْك</span>, while <span class="ar" lang="ar" dir="rtl">مَالِكِ يَوْمِ الدِّينِ</span> affirms that mass atrocities (like ten million WWII victims) can only receive absolute justice in <span class="ar" lang="ar" dir="rtl">آخرت</span>.`
+          },
+          {
+            label: `Independence of human effort from Divine <span class="ar" lang="ar" dir="rtl">توفیق</span>, and exclusively political kingship in this world.`,
+            correct: false,
+            feedback: `Incorrect. <span class="ar" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ</span> cures <span class="ar" lang="ar" dir="rtl">عُجْب</span> by reminding the servant all good is from Allah, and <span class="ar" lang="ar" dir="rtl">يَوْمِ الدِّينِ</span> refers to the Day of Recompense.`
+          }
+        ]
+      }
+    ];
+
+    /* ================= APPLICATION STATE ================= */
+    const APP_STATE = {
+      studiedChapters: [],
+      inspectedIjaz: [],
+      bookmarks: [],
+      arabicScale: 1.55,
+      compendiumView: `ayah_grammar`,
+      quizIdx: 0,
+      quizScore: 0,
+      quizAnswers: {},
+      quizFinished: false
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            studiedChapters: APP_STATE.studiedChapters,
+            inspectedIjaz: APP_STATE.inspectedIjaz,
+            bookmarks: APP_STATE.bookmarks,
+            arabicScale: APP_STATE.arabicScale,
+            compendiumView: APP_STATE.compendiumView,
+            quizIdx: APP_STATE.quizIdx,
+            quizScore: APP_STATE.quizScore,
+            quizAnswers: APP_STATE.quizAnswers,
+            quizFinished: APP_STATE.quizFinished
+          });
+        }
+      } catch (e) { /* Ignore host shim errors outside sandbox */ }
+    }
+
+    /* ================= INTERACTIVE HANDLERS (Hoisted Functions) ================= */
+    function updateArabicScale(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      APP_STATE.arabicScale = num;
+      document.documentElement.style.setProperty(`--arabic-scale`, `${num}rem`);
+      const readout = document.getElementById(`arabic-size-readout`);
+      if (readout) readout.textContent = `${num.toFixed(2)} rem`;
+      const slider = document.getElementById(`arabic-size-slider`);
+      if (slider) slider.value = String(num);
+      persistState();
+    }
+
+    function toggleChapterDone(chNum, btn) {
+      const idx = APP_STATE.studiedChapters.indexOf(chNum);
+      if (idx === -1) {
+        APP_STATE.studiedChapters.push(chNum);
+      } else {
+        APP_STATE.studiedChapters.splice(idx, 1);
+      }
+      syncChapterButtons();
+      persistState();
+    }
+
+    function syncChapterButtons() {
+      const count = APP_STATE.studiedChapters.length;
+      const label = document.getElementById(`overall-progress-label`);
+      const fill = document.getElementById(`overall-progress-fill`);
+      if (label) label.textContent = `${count} / 9 Chapters`;
+      if (fill) fill.style.width = `${Math.round((count / 9) * 100)}%`;
+
+      document.querySelectorAll(`[data-chapter]`).forEach(function (btn) {
+        const ch = parseInt(btn.getAttribute(`data-chapter`), 10);
+        const done = APP_STATE.studiedChapters.indexOf(ch) !== -1;
+        if (done) {
+          btn.classList.add(`btn--studied`);
+          btn.textContent = `✓ Ch. ${ch} Studied`;
+        } else {
+          btn.classList.remove(`btn--studied`);
+          btn.textContent = ch <= 2 || ch === 9 ? `Mark Chapter ${ch} Studied` : `Ch. ${ch} Studied`;
+        }
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Study Progress`;
+      APP_STATE.studiedChapters = [];
+      APP_STATE.inspectedIjaz = [];
+      APP_STATE.bookmarks = [];
+      updateArabicScale(1.55);
+      syncChapterButtons();
+      updateIjazProgress();
+      updateBookmarkCounter();
+      renderCompendium();
+      restartQuiz();
+      persistState();
+    }
+
+    function toggleFlipcard(btn) {
+      const pressed = btn.getAttribute(`aria-pressed`) === `true`;
+      btn.setAttribute(`aria-pressed`, pressed ? `false` : `true`);
+      const hint = btn.querySelector(`.flipcard-hint`);
+      if (hint) {
+        hint.textContent = pressed ? `Click to reveal full scholarly scope` : `Highlighted · Click to return`;
+      }
+    }
+
+    function toggleAccordion(trigger) {
+      const expanded = trigger.getAttribute(`aria-expanded`) === `true`;
+      trigger.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = trigger.nextElementSibling;
+      if (panel) panel.hidden = expanded;
+      const sign = trigger.querySelector(`span:last-child`);
+      if (sign) sign.textContent = expanded ? `+` : `−`;
+    }
+
+    function selectEpistemicTab(index, btn) {
+      const item = EPISTEMIC_TABS[index];
+      const panel = document.getElementById(`epistemic-panel`);
+      if (panel && item) {
+        panel.innerHTML = `<span class="micro-label">${item.title}</span><p style="margin-top:4px;">${item.body}</p>`;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) {
+          t.classList.remove(`is-active`);
+          t.setAttribute(`aria-selected`, `false`);
+        });
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+    }
+
+    /* Part II: 10 Proofs */
+    let activeProofFilter = `all`;
+    let activeProofNum = `01`;
+
+    function filterProofs(cat, btn) {
+      activeProofFilter = cat;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      renderProofGrid();
+    }
+
+    function selectProof(num) {
+      activeProofNum = num;
+      renderProofGrid();
+    }
+
+    function renderProofGrid() {
+      const grid = document.getElementById(`proofs-grid`);
+      const detail = document.getElementById(`proof-detail-box`);
+      if (!grid || !detail) return;
+
+      const filtered = TEN_PROOFS.filter(function (p) {
+        return activeProofFilter === `all` || p.cat === activeProofFilter;
+      });
+      if (!filtered.some(function (p) { return p.num === activeProofNum; }) && filtered.length) {
+        activeProofNum = filtered[0].num;
+      }
+
+      grid.innerHTML = filtered.map(function (p) {
+        const active = p.num === activeProofNum ? ` is-active` : ``;
+        return `<button type="button" class="proof-select-btn${active}" onclick="selectProof('${p.num}')">
+          <span class="micro-label">Proof ${p.num}</span>
+          <strong style="font-size:0.86rem; line-height:1.3;">${p.title}</strong>
+        </button>`;
+      }).join(``);
+
+      const chosen = TEN_PROOFS.find(function (p) { return p.num === activeProofNum; }) || TEN_PROOFS[0];
+      detail.innerHTML = `
+        <span class="micro-label">Proof ${chosen.num} · Selected Analysis</span>
+        <h3 style="margin-top:4px;">${chosen.title}</h3>
+        <div class="ar-display" lang="ar" dir="rtl">${chosen.ar}</div>
+        <p>${chosen.detail}</p>
+      `;
+    }
+
+    function updateEntropySim(val) {
+      const n = parseInt(val, 10);
+      const label = document.getElementById(`entropy-val-label`);
+      const stateEl = document.getElementById(`sim-state`);
+      const entEl = document.getElementById(`sim-entropy`);
+      const commEl = document.getElementById(`sim-commentary`);
+      if (label) label.textContent = (n > 0 ? `+` : ``) + n + `.00`;
+
+      if (n === 0) {
+        if (stateEl) stateEl.textContent = `Equilibrium`;
+        if (entEl) entEl.textContent = `Sustained Order`;
+        if (commEl) commEl.innerHTML = `At exact calibration, physical constants support life—pointing directly to <span class="ar" lang="ar" dir="rtl">ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ</span>.`;
+      } else if (n < 0) {
+        if (stateEl) stateEl.textContent = `Gravitational Collapse`;
+        if (entEl) entEl.textContent = `Implosion`;
+        if (commEl) commEl.innerHTML = `Even a fractional negative shift causes expansion to stall and the cosmos to collapse inward—refuting blind accidental origin.`;
+      } else {
+        if (stateEl) stateEl.textContent = `Runaway Dispersion`;
+        if (entEl) entEl.textContent = `Maximum Disorder`;
+        if (commEl) commEl.innerHTML = `A slight positive shift scatters matter too rapidly for stars or galaxies to form, leaving inert thermodynamic disorder.`;
+      }
+    }
+
+    /* Part III: Religion Proofs */
+    function selectReligionProof(idx, btn) {
+      const panel = document.getElementById(`religion-proof-panel`);
+      const item = RELIGION_PROOFS[idx];
+      if (panel && item) {
+        panel.innerHTML = `<h3 style="margin-bottom:6px;">${item.title}</h3><p>${item.text}</p>`;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+    }
+
+    /* Part IV: 12 Dimensions */
+    let activeIjazFilter = `all`;
+    function filterIjaz(filter, btn) {
+      activeIjazFilter = filter;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      renderIjazGrid();
+    }
+
+    function toggleIjazInspect(num) {
+      if (APP_STATE.inspectedIjaz.indexOf(num) === -1) {
+        APP_STATE.inspectedIjaz.push(num);
+      } else {
+        const idx = APP_STATE.inspectedIjaz.indexOf(num);
+        APP_STATE.inspectedIjaz.splice(idx, 1);
+      }
+      updateIjazProgress();
+      renderIjazGrid();
+      persistState();
+    }
+
+    function updateIjazProgress() {
+      const count = APP_STATE.inspectedIjaz.length;
+      const txt = document.getElementById(`ijaz-progress-text`);
+      const fill = document.getElementById(`ijaz-progress-fill`);
+      if (txt) txt.textContent = `${count} of 12 Dimensions Inspected`;
+      if (fill) fill.style.width = `${Math.round((count / 12) * 100)}%`;
+    }
+
+    function renderIjazGrid() {
+      const grid = document.getElementById(`ijaz-grid`);
+      if (!grid) return;
+      const list = IJAZ_DIMENSIONS.filter(function (d) {
+        return activeIjazFilter === `all` || d.ch === activeIjazFilter;
+      });
+      grid.innerHTML = list.map(function (d) {
+        const open = APP_STATE.inspectedIjaz.indexOf(d.num) !== -1;
+        return `<div class="modular-card ${d.ch === `ch6` ? `modular-card--gold` : `modular-card--ivory`}" style="padding:var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="micro-label">Dimension ${d.num} · ${d.ch === `ch5` ? `Ch. 5` : `Ch. 6`}</span>
+            <button type="button" class="bookmark-btn ${open ? `is-saved` : ``}" onclick="toggleIjazInspect(${d.num})">${open ? `✓ Inspected` : `Inspect`}</button>
+          </div>
+          <h3>${d.title}</h3>
+          <div class="ar" lang="ar" dir="rtl" style="font-size:1.3rem; color:var(--primary); font-weight:700;">${d.ar}</div>
+          <p style="font-size:0.91rem;">${d.summary}</p>
+        </div>`;
+      }).join(``);
+    }
+
+    function selectRhetoricMode(key, btn) {
+      const panel = document.getElementById(`rhetoric-panel`);
+      const data = RHETORIC_MODES[key];
+      if (panel && data) {
+        panel.innerHTML = `<span class="micro-label">${data.label}</span><p style="margin-top:6px;">${data.content}</p>`;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+    }
+
+    /* Part V: Tafseer Case Simulator & Literature Table */
+    function selectTafseerCase(idx, btn) {
+      const box = document.getElementById(`tafseer-case-output`);
+      const c = TAFSEER_CASES[idx];
+      if (box && c) {
+        box.innerHTML = `
+          <div class="nested-callout">
+            <span class="micro-label">Tested Claim &amp; Governing Principles</span>
+            <p style="margin-top:6px;"><strong>Claim:</strong> ${c.claim}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+              ${c.principles.map(function (p) { return `<span class="badge badge--navy">${p}</span>`; }).join(``)}
+            </div>
+          </div>
+          <div class="nested-callout nested-callout--navy">
+            <span class="micro-label">Diagnostic Refutation</span>
+            <p style="margin-top:6px;">${c.refutation}</p>
+          </div>
+        `;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+    }
+
+    let tafseerFilter = `all`;
+    function setTafseerFilter(f, btn) {
+      tafseerFilter = f;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      renderTafseerTable();
+    }
+
+    function renderTafseerTable() {
+      const tbody = document.getElementById(`tafseer-table-body`);
+      const input = document.getElementById(`tafseer-search`);
+      if (!tbody) return;
+      const q = input ? input.value.trim().toLowerCase() : ``;
+
+      const rows = TAFSEER_WORKS.filter(function (w) {
+        const matchCat = tafseerFilter === `all` || w.cat === tafseerFilter;
+        const matchText = !q || w.title.toLowerCase().indexOf(q) !== -1 || w.author.toLowerCase().indexOf(q) !== -1 || w.note.toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchText;
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="3">No commentary matches "${q}". Clear the search field to inspect all 16 works.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function (w) {
+        const cls = w.cat === `recommended` ? `badge--good` : `badge--caution`;
+        return `<tr>
+          <td><strong>${w.title}</strong></td>
+          <td>${w.author}</td>
+          <td><span class="badge ${cls}" style="margin-bottom:6px;">${w.badge}</span><br>${w.note}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* Part VI: Surah Al-Fatihah */
+    function selectFatihah(idx, btn) {
+      const panel = document.getElementById(`fatihah-panel`);
+      const f = FATIHAH_STEPS[idx];
+      if (panel && f) {
+        panel.innerHTML = `
+          <div class="ar-display ar-display--navy" lang="ar" dir="rtl">${f.ar}</div>
+          <div class="card-grid--two" style="margin-top:var(--space-sm);">
+            <div class="nested-callout">
+              <span class="micro-label">Grammatical &amp; Rhetorical Structure</span>
+              <p>${f.grammar}</p>
+            </div>
+            <div class="nested-callout nested-callout--navy">
+              <span class="micro-label">Theological &amp; Spiritual Insight</span>
+              <p>${f.theology}</p>
+            </div>
+          </div>
+        `;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+    }
+
+    /* Dedicated 4-View Compendium */
+    function setCompendiumView(view, btn) {
+      APP_STATE.compendiumView = view;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(function (t) { t.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      renderCompendium();
+      persistState();
+    }
+
+    function toggleBookmark(id) {
+      const idx = APP_STATE.bookmarks.indexOf(id);
+      if (idx === -1) {
+        APP_STATE.bookmarks.push(id);
+      } else {
+        APP_STATE.bookmarks.splice(idx, 1);
+      }
+      updateBookmarkCounter();
+      renderCompendium();
+      persistState();
+    }
+
+    function updateBookmarkCounter() {
+      const lbl = document.getElementById(`bookmarks-count-label`);
+      if (lbl) lbl.textContent = `${APP_STATE.bookmarks.length} Saved Items`;
+    }
+
+    function renderCompendium() {
+      const banner = document.getElementById(`compendium-view-banner`);
+      const grid = document.getElementById(`compendium-grid`);
+      const input = document.getElementById(`compendium-search`);
+      if (!banner || !grid) return;
+
+      const view = APP_STATE.compendiumView;
+      const q = input ? input.value.trim().toLowerCase() : ``;
+
+      const banners = {
+        ayah_grammar: `<span class="micro-label">View 1 · Qurani Ayah With Grammatical Description</span><p>Verbatim Arabic verses paired strictly with their grammatical, morphological, and rhetorical (<span class="ar" lang="ar" dir="rtl">نحو و بلاغت</span>) descriptions from the lectures—with zero English translation of the Quranic text.</p>`,
+        ayah_plain: `<span class="micro-label">View 2 · Qurani Ayah Without Grammatical Description</span><p>Pure verbatim Arabic verses presented cleanly without grammatical breakdown or English translation, indexed solely by Surah and lecture context.</p>`,
+        hadith: `<span class="micro-label">View 3 · Hadith With Its Meaning</span><p>Verbatim Arabic Prophetic narrations and Hadith Qudsi alongside their scholarly meaning and context as taught by Sheikh Mufti Syed Hisham Maghrabi.</p>`,
+        stories: `<span class="micro-label">View 4 · Historical Stories &amp; Anecdotes</span><p>Historical narratives, scholarly dialogues, conversion accounts, and cautionary parables drawn from the 2020–2026 Daura-e-Tafseer transcripts.</p>`
+      };
+      banner.innerHTML = banners[view] || banners.ayah_grammar;
+
+      const list = (COMPENDIUM_DATA[view] || []).filter(function (item) {
+        if (!q) return true;
+        return JSON.stringify(item).toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="nested-callout"><p>No entries match "${q}" in this view. Try clearing your filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(function (item, i) {
+        const saved = APP_STATE.bookmarks.indexOf(item.id) !== -1;
+        const cardStyle = i % 2 === 0 ? `compendium-item` : `compendium-item compendium-item--gold`;
+        let bodyHtml = ``;
+        if (view === `ayah_grammar`) {
+          bodyHtml = `<div class="ar-display" lang="ar" dir="rtl">${item.ar}</div><p>${item.grammar}</p>`;
+        } else if (view === `ayah_plain`) {
+          bodyHtml = `<div class="ar-display" lang="ar" dir="rtl">${item.ar}</div><p style="font-size:0.9rem; color:var(--on-surface-variant);">${item.context}</p>`;
+        } else if (view === `hadith`) {
+          bodyHtml = `<div class="ar-display" lang="ar" dir="rtl">${item.ar}</div><p><strong>Meaning &amp; Context:</strong> ${item.meaning}</p>`;
+        } else {
+          bodyHtml = `<p>${item.body}</p>`;
+        }
+
+        return `<article class="${cardStyle}">
+          <div class="compendium-head">
+            <span class="micro-label">${item.tag}</span>
+            <button type="button" class="bookmark-btn ${saved ? `is-saved` : ``}" onclick="toggleBookmark('${item.id}')">${saved ? `★ Saved` : `☆ Save`}</button>
+          </div>
+          <h3>${item.title}</h3>
+          ${bodyHtml}
+        </article>`;
+      }).join(``);
+    }
+
+    /* ================= 5-QUESTION QUIZ ================= */
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const stepLabel = document.getElementById(`quiz-step-label`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const restartBtn = document.getElementById(`quiz-restart-btn`);
+      const statusNote = document.getElementById(`quiz-status-note`);
+      if (!stage) return;
+
+      if (scoreBadge) scoreBadge.textContent = `Score: ${APP_STATE.quizScore} / 5`;
+
+      if (APP_STATE.quizFinished) {
+        if (stepLabel) stepLabel.textContent = `Assessment Complete (5 / 5)`;
+        if (progFill) progFill.style.width = `100%`;
+        if (nextBtn) nextBtn.style.display = `none`;
+        if (restartBtn) restartBtn.style.display = `inline-flex`;
+        if (statusNote) statusNote.textContent = `Review complete. You may retake the assessment at any time.`;
+
+        stage.innerHTML = `
+          <div class="nested-callout nested-callout--navy">
+            <span class="micro-label">Final Result</span>
+            <h3 style="margin-top:4px;">You scored ${APP_STATE.quizScore} out of 5</h3>
+            <p style="margin-top:6px;">
+              ${APP_STATE.quizScore >= 4
+                ? `Commanding mastery of the Daura-e-Tafseer foundations—covering epistemology, <span class="ar" lang="ar" dir="rtl">إعجاز القرآن</span>, <span class="ar" lang="ar" dir="rtl">اصولِ تفسیر</span>, and <span class="ar" lang="ar" dir="rtl">سورة الفاتحة</span>.`
+                : `Review the highlighted chapters and the dedicated Ayah/Hadith Compendium above, then retake the assessment to strengthen your grasp of these five core arguments.`}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const qIdx = APP_STATE.quizIdx;
+      const qObj = QUIZ_QUESTIONS[qIdx];
+      const chosenIdx = APP_STATE.quizAnswers[qIdx];
+      const hasAnswered = typeof chosenIdx === `number`;
+
+      if (stepLabel) stepLabel.textContent = `Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (progFill) progFill.style.width = `${Math.round(((qIdx + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+      if (restartBtn) restartBtn.style.display = `none`;
+      if (nextBtn) {
+        nextBtn.style.display = `inline-flex`;
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `Finish Assessment →` : `Next Question →`;
+      }
+      if (statusNote) {
+        statusNote.textContent = hasAnswered ? `Feedback unlocked below. Proceed when ready.` : `Select one of the three options to see immediate analytical feedback.`;
+      }
+
+      const letters = [`Option A`, `Option B`, `Option C`];
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const picked = qObj.options[chosenIdx];
+        feedbackHtml = `<div class="quiz-feedback ${picked.correct ? `quiz-feedback--correct` : `quiz-feedback--wrong`}">
+          <span class="micro-label">${picked.correct ? `Correct Analysis` : `Distractor Analysis`}</span>
+          <p style="margin-top:4px;">${picked.feedback}</p>
+        </div>`;
+      }
+
+      stage.innerHTML = `
+        <h3 style="margin-bottom:var(--space-md);">${qIdx + 1}. ${qObj.q}</h3>
+        <div class="quiz-options-row">
+          ${qObj.options.map(function (opt, idx) {
+            let cls = `quiz-option`;
+            if (hasAnswered) {
+              if (idx === chosenIdx) {
+                cls += opt.correct ? ` is-correct` : ` is-wrong`;
+              } else if (opt.correct) {
+                cls += ` is-correct`;
+              }
+            }
+            return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx})">
+              <span class="micro-label">${letters[idx]}</span>
+              <span style="font-size:0.92rem; line-height:1.48;">${opt.label}</span>
+            </button>`;
+          }).join(``)}
+        </div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function answerQuiz(optIdx) {
+      const qIdx = APP_STATE.quizIdx;
+      if (typeof APP_STATE.quizAnswers[qIdx] === `number`) return;
+      APP_STATE.quizAnswers[qIdx] = optIdx;
+      if (QUIZ_QUESTIONS[qIdx].options[optIdx].correct) {
+        APP_STATE.quizScore += 1;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (APP_STATE.quizIdx < QUIZ_QUESTIONS.length - 1) {
+        APP_STATE.quizIdx += 1;
+      } else {
+        APP_STATE.quizFinished = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function restartQuiz() {
+      APP_STATE.quizIdx = 0;
+      APP_STATE.quizScore = 0;
+      APP_STATE.quizAnswers = {};
+      APP_STATE.quizFinished = false;
+      renderQuiz();
+      persistState();
+    }
+
+    /* ================= INITIALIZATION ================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.studiedChapters)) APP_STATE.studiedChapters = saved.studiedChapters;
+            if (Array.isArray(saved.inspectedIjaz)) APP_STATE.inspectedIjaz = saved.inspectedIjaz;
+            if (Array.isArray(saved.bookmarks)) APP_STATE.bookmarks = saved.bookmarks;
+            if (typeof saved.arabicScale === `number`) APP_STATE.arabicScale = saved.arabicScale;
+            if (typeof saved.compendiumView === `string`) APP_STATE.compendiumView = saved.compendiumView;
+            if (typeof saved.quizIdx === `number`) APP_STATE.quizIdx = saved.quizIdx;
+            if (typeof saved.quizScore === `number`) APP_STATE.quizScore = saved.quizScore;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) APP_STATE.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizFinished === `boolean`) APP_STATE.quizFinished = saved.quizFinished;
+          }
+        }
+      } catch (e) { /* Standalone fallback */ }
+
+      updateArabicScale(APP_STATE.arabicScale);
+      syncChapterButtons();
+      selectEpistemicTab(0, document.querySelector(`#part-1 .pill-tab`));
+      renderProofGrid();
+      updateEntropySim(0);
+      selectReligionProof(0, document.querySelector(`#part-3 .pill-tab`));
+      updateIjazProgress();
+      renderIjazGrid();
+      selectRhetoricMode(`prosody`, document.querySelector(`#part-4 .pill-tab--gold`));
+      selectTafseerCase(0, document.querySelector(`#part-5 .pill-tab`));
+      renderTafseerTable();
+      selectFatihah(0, document.querySelector(`#part-6 .pill-tab`));
+      updateBookmarkCounter();
+
+      const viewTabs = document.querySelectorAll(`#compendium .pill-tab`);
+      const viewOrder = [`ayah_grammar`, `ayah_plain`, `hadith`, `stories`];
+      const activeIdx = Math.max(0, viewOrder.indexOf(APP_STATE.compendiumView));
+      viewTabs.forEach(function (t, i) {
+        t.classList.toggle(`is-active`, i === activeIdx);
+      });
+      renderCompendium();
+      renderQuiz();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

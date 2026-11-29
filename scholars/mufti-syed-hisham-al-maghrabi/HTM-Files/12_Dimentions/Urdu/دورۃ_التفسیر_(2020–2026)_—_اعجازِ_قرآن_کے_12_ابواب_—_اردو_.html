@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>دورۂ تفسیر (2020–2026) — اعجازِ قرآن کے بارہ پہلو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette from user specification & Charter structure */
+      --background: #F8F5F2;
+      --surface-container-low: #FCFBF9;
+      --surface-container: #EFE2E5;
+      --surface-container-alt: #DCE5EE;
+      --surface-container-high: #E7DADF;
+
+      --primary: #3B131E;
+      --on-primary: #F8F5F2;
+      --secondary: #0E2238;
+      --on-secondary: #F8F5F2;
+
+      --on-surface: #0E2238;
+      --on-surface-burgundy: #3B131E;
+      --on-surface-variant: #3D4B5C;
+
+      --outline: #C8A24A;
+      --outline-accent: #B88E2D;
+      --outline-subtle: #D5C5A3;
+      --outline-navy: #B6C5D6;
+      --outline-burgundy: #D7BCC3;
+      --gold-ink: #6D500E;
+
+      --positive: #1F5740;
+      --positive-bg: #E6F0EB;
+      --warning: #7D540C;
+      --warning-bg: #F6EFE0;
+      --error: #8C1D24;
+      --error-bg: #F7E4E6;
+      --on-error: #F8F5F2;
+      --focus: #B88E2D;
+
+      /* Typography */
+      --font-headline: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      --font-body: 'Noto Naskh Arabic', serif;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-label: 'Noto Naskh Arabic', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.85rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Geometry: diagonal rounded corners + pills */
+      --radius-diag: 18px 0 18px 0;
+      --radius-diag-sm: 12px 0 12px 0;
+      --radius-pill: 9999px;
+
+      /* Borders (Flat vector, zero drop shadows) */
+      --border-gold: 1px solid var(--outline);
+      --border-navy: 1px solid var(--outline-navy);
+      --border-burgundy: 1px solid var(--outline-burgundy);
+      --border-hairline: 1px solid var(--outline-subtle);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.8;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: 1.35em;
+      line-height: 2;
+      color: var(--primary);
+      direction: rtl;
+    }
+
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.12em;
+      font-weight: 700;
+      color: var(--primary);
+      padding-inline: var(--space-xs);
+    }
+
+    /* Hero / Masthead */
+    .masthead {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-bottom: 3px solid var(--outline);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      color: var(--outline);
+      pointer-events: none;
+    }
+
+    .masthead-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      position: relative;
+      z-index: 1;
+    }
+
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-gold);
+      border-radius: var(--radius-pill);
+      color: var(--outline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .masthead h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      line-height: 2.1;
+      margin: 0 0 var(--space-sm) 0;
+      font-weight: 700;
+      color: var(--on-secondary);
+    }
+
+    .masthead-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--outline);
+      margin: 0 0 var(--space-md) 0;
+      font-weight: 600;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline);
+      font-size: var(--label-size);
+      color: var(--on-secondary);
+    }
+
+    .meta-pill {
+      background-color: var(--primary);
+      border: var(--border-gold);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-primary);
+    }
+
+    /* Main layout container */
+    .page-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Control & Progress Bar */
+    .study-tracker {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .tracker-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .stat-box {
+      background-color: var(--surface-container-alt);
+      border: var(--border-navy);
+      border-radius: var(--radius-diag-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 130px;
+    }
+
+    .stat-box.burgundy {
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 8px;
+      background-color: var(--surface-container-alt);
+      border-radius: var(--radius-pill);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-alt);
+      border: 1px solid var(--outline-navy);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Primary Mode Capsule Navigation */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--radius-pill);
+      justify-content: center;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn:hover {
+      background-color: var(--surface-container-alt);
+      border-color: var(--outline-navy);
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .pill-btn.secondary-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--outline);
+    }
+
+    /* Section Headings */
+    .section-header {
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid var(--outline-subtle);
+      padding-block: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 2;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+      font-size: 0.95rem;
+    }
+
+    /* Dimension Selector Strip */
+    .dim-grid-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dim-chip {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--border-navy);
+      border-radius: var(--radius-diag-sm);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .dim-chip:hover {
+      background-color: var(--surface-container-alt);
+    }
+
+    .dim-chip.active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--outline);
+    }
+
+    .dim-chip.done .dim-num {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .dim-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Modular Dimension Card */
+    .dimension-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .dim-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-subtle);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dim-kicker {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .dim-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 2;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .dim-subtitle-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      color: var(--gold-ink);
+      font-weight: 700;
+      margin-top: var(--space-xs);
+    }
+
+    .complete-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--radius-pill);
+      border: var(--border-navy);
+      background-color: var(--surface-container-alt);
+      color: var(--secondary);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .complete-btn.is-done {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Sub-tabs inside each Dimension */
+    .inner-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .inner-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      border: var(--border-burgundy);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inner-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    /* Subtopic Accordions */
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .acc-item {
+      border: var(--border-navy);
+      border-radius: var(--radius-diag-sm);
+      background-color: var(--surface-container-alt);
+      overflow: hidden;
+    }
+
+    .acc-item.burgundy-tint {
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .acc-item.burgundy-tint .acc-trigger {
+      color: var(--primary);
+    }
+
+    .acc-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      border: var(--border-gold);
+      background-color: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .acc-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      display: none;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    .subtopic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pearl-callout {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag-sm);
+      padding: var(--space-md);
+    }
+
+    .pearl-callout h4 {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+      font-size: 1rem;
+      border-bottom: 1px solid var(--outline-subtle);
+      padding-bottom: var(--space-xs);
+    }
+
+    .pearl-callout ul {
+      margin: 0;
+      padding-right: 1.25rem;
+      padding-left: 0;
+    }
+
+    .pearl-callout li {
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Flipcards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flip-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag-sm);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      width: 100%;
+    }
+
+    .flip-card.flipped {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--outline);
+    }
+
+    .flip-card.flipped .flip-badge {
+      background-color: var(--primary);
+      color: var(--outline);
+    }
+
+    .flip-card.flipped .arabic-inline {
+      color: var(--outline);
+    }
+
+    .flip-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .flip-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .flip-card.flipped .flip-hint {
+      color: var(--outline);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-gold);
+      border-radius: var(--radius-diag-sm);
+      background-color: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      font-weight: 700;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-subtle);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--background);
+    }
+
+    /* Scriptural & Narrative Explorer */
+    .explorer-controls {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .field-group input,
+    .field-group select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-navy);
+      border-radius: var(--radius-diag-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .view-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .scripture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .scripture-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-gold);
+      border-radius: var(--radius-diag);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .scripture-card.rose {
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+    }
+
+    .scripture-card.steel {
+      background-color: var(--surface-container-alt);
+      border: var(--border-navy);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-subtle);
+      padding-bottom: var(--space-sm);
+    }
+
+    .ref-tag {
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .dim-tag {
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+      border: var(--border-gold);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gram-breakdown {
+      background-color: var(--surface-container-low);
+      border: var(--border-hairline);
+      border-radius: var(--radius-diag-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .gram-row {
+      display: grid;
+      grid-template-columns: minmax(90px, auto) 1fr;
+      gap: var(--space-sm);
+      border-bottom: 1px dashed var(--outline-subtle);
+      padding-bottom: var(--space-xs);
+    }
+
+    .gram-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .gram-word {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .gram-note {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-diag);
+      padding: var(--space-xl);
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-subtle);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 2;
+      color: var(--primary);
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-opt-btn {
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-navy);
+      border-radius: var(--radius-diag-sm);
+      background-color: var(--surface-container-alt);
+      color: var(--secondary);
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--positive-bg);
+      border: 2px solid var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-opt-btn.opt-wrong {
+      background-color: var(--error-bg);
+      border: 2px solid var(--error);
+      color: var(--error);
+    }
+
+    .opt-feedback {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--on-surface);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-subtle);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .primary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--radius-pill);
+      border: var(--border-gold);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--radius-pill);
+      border: var(--border-navy);
+      background-color: var(--surface-container-alt);
+      color: var(--secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      border: var(--border-burgundy);
+      border-radius: var(--radius-diag-sm);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .hidden-panel { display: none !important; }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .study-tracker { grid-template-columns: 1fr; }
+      .page-grid { padding: var(--space-md); }
+      .dimension-card, .quiz-shell { padding: var(--space-md); }
+      .gram-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <svg class="masthead-pattern" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <pattern id="islamic-geo" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="15" y="15" width="30" height="30" fill="none" stroke="currentColor" stroke-width="0.8"/>
+          <circle cx="30" cy="30" r="6" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#islamic-geo)"/>
+    </svg>
+    <div class="masthead-inner">
+      <div class="masthead-badge">
+        <span>دورۂ تفسیر (2020–2026)</span>
+        <span>•</span>
+        <span>اصول، دلائل اور تفسیرِ قرآن</span>
+      </div>
+      <h1>دلائلِ اعجازِ القرآن: قرآنِ مجید کے بارہ اعجازی پہلو</h1>
+      <p class="masthead-subtitle">پیشکش: شیخ مفتی سید ہشام مغربی — ماخذ: اعجازِ قرآن کے بارہ پہلوؤں کا جامع علمی خاکہ</p>
+      <div class="masthead-meta">
+        <span class="meta-pill">کل ابواب: ۱۲ ابوابِ اعجاز</span>
+        <span class="meta-pill">نصوص و شواہد: آیات، صرفی و نحوی تجزیہ، احادیث اور تاریخی واقعات</span>
+        <span class="meta-pill">خود احتسابی: ۵ سوالات پر مشتمل علمی کوئز</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Study Progress & Interactive Slider -->
+    <section class="study-tracker" aria-label="مطالعہ کی پیشرفت">
+      <div class="tracker-stats">
+        <div class="stat-box burgundy">
+          <span class="stat-label">مکمل شدہ ابواب</span>
+          <span class="stat-value" id="stat-completed">۰ / ۱۲</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">فعال باب</span>
+          <span class="stat-value" id="stat-current">باب ۱</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">کوئز اسکور</span>
+          <span class="stat-value" id="stat-quiz">۰ / ۵</span>
+        </div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label-row">
+          <label for="dim-progress-slider">باب کے انتخاب اور مطالعہ کی رفتار کا سلائیڈر</label>
+          <span id="slider-readout">باب ۱ از ۱۲</span>
+        </div>
+        <input type="range" id="dim-progress-slider" min="1" max="12" value="1" oninput="handleSliderNav(this.value)">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Section Switcher -->
+    <nav class="mode-nav" aria-label="بنیادی حصوں کی نیویگیشن">
+      <button type="button" class="pill-btn active" id="nav-btn-dimensions" onclick="switchWorkspace('dimensions')">بارہ ابوابِ اعجاز</button>
+      <button type="button" class="pill-btn" id="nav-btn-scripture" onclick="switchWorkspace('scripture')">قرآنی آیات، احادیث اور تاریخی واقعات</button>
+      <button type="button" class="pill-btn" id="nav-btn-quiz" onclick="switchWorkspace('quiz')">تحقیقی کوئز (۵ سوالات)</button>
+    </nav>
+
+    <!-- WORKSPACE 1: 12 DIMENSIONS -->
+    <section id="workspace-dimensions" aria-label="اعجازِ قرآن کے بارہ پہلو">
+      <div class="section-header">
+        <div>
+          <h2>اعجازِ قرآن کے بارہ جامع ابواب</h2>
+          <p class="section-lede">کسی بھی باب پر کلک کریں؛ ہر باب میں ذیلی موضوعات کا مکمل اکارڈین، اہم علمی نکات کے فلپ کارڈز اور تقابلی یا تجزیاتی جدول شامل ہے۔</p>
+        </div>
+        <button type="button" class="secondary-btn" onclick="expandAllAccordions()">تمام ذیلی موضوعات کھولیں</button>
+      </div>
+
+      <div class="dim-grid-nav" id="dim-grid-nav"></div>
+      <div id="active-dimension-host"></div>
+    </section>
+
+    <!-- WORKSPACE 2: 4 DEDICATED SCRIPTURAL & NARRATIVE VIEWS -->
+    <section id="workspace-scripture" class="hidden-panel" aria-label="نصوص و واقعات کی درجہ بندی">
+      <div class="section-header">
+        <div>
+          <h2>قرآنی آیات، احادیث اور تاریخی واقعات کا فلٹر ایبل ذخیرہ</h2>
+          <p class="section-lede">مندرجہ ذیل چار مخصوص علمی زاویوں میں سے کسی ایک کا انتخاب کریں اور باب یا کلیدی لفظ کے ذریعے تلاش کریں۔</p>
+        </div>
+      </div>
+
+      <div class="view-pills" role="tablist" aria-label="چار مخصوص علمی نظارے">
+        <button type="button" class="pill-btn active" id="view-pill-ayah_plain" onclick="setScriptureView('ayah_plain')">۱. قرآنی آیات (بغیر تشریح)</button>
+        <button type="button" class="pill-btn" id="view-pill-ayah_grammar" onclick="setScriptureView('ayah_grammar')">۲. قرآنی آیات مع ترجمہ و صرفی و نحوی تجزیہ</button>
+        <button type="button" class="pill-btn" id="view-pill-hadith" onclick="setScriptureView('hadith')">۳. احادیث و آثارِ نبوی مع ترجمہ</button>
+        <button type="button" class="pill-btn" id="view-pill-story" onclick="setScriptureView('story')">۴. قصص و تاریخی واقعات</button>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="field-group">
+          <label for="scripture-dim-filter">متعلقہ بابِ اعجاز سے فلٹر کریں</label>
+          <select id="scripture-dim-filter" onchange="renderScriptureItems()">
+            <option value="all">تمام بارہ ابواب</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="scripture-search-input">اردو یا عربی متن میں تلاش کریں</label>
+          <input type="text" id="scripture-search-input" placeholder="مثال: النذر، روم، ثقلِ وحی، نجاشی..." oninput="renderScriptureItems()">
+        </div>
+      </div>
+
+      <div id="scripture-results" class="scripture-grid"></div>
+    </section>
+
+    <!-- WORKSPACE 3: 5-QUESTION MCQ QUIZ -->
+    <section id="workspace-quiz" class="hidden-panel" aria-label="اعجازِ قرآن کا تحقیقی کوئز">
+      <div class="section-header">
+        <div>
+          <h2>تحقیقی جائزہ: پانچ سوالات پر مشتمل کوئز</h2>
+          <p class="section-lede">ایک وقت میں ایک سوال پیش کیا جائے گا۔ ہر جواب کے انتخاب پر تینوں ممکنہ جوابات کی علمی وضاحت اور درست دلیل فوری طور پر ظاہر ہوگی۔</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>دورۂ تفسیر (2020–2026) — اصول، دلائل اور تفسیرِ قرآن | ماخذ: «دلائلِ اعجازِ القرآن» (شیخ مفتی سید ہشام مغربی)</p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const DIMENSIONS = [
+      {
+        id: 1,
+        titleUr: `فصاحت و بلاغت اور منفرد اسلوبِ بیان`,
+        titleAr: `فصاحة وبلاغة ونظم بديع`,
+        summary: `قرآنِ مجید کا نظمِ بدیع کلاسیکی نثر، سجع اور شاعری کے تمام اوزان سے ماوراء ہے اور عوام و خواص دونوں کو بیک وقت متاثر کرتا ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. منفرد لسانی تشکیل (النظم البدیع)`,
+            cards: [
+              { title: `کلاسیکی ادبی اصناف سے ماورائیت`, points: [`مسجع نثر (سجع) سے واضح امتیاز`, `کلاسیکی عربی شاعری (شعر) سے مکمل علیحدگی`, `قبل از اسلام شعری اوزان و بحور (عروض) سے آزادی`] },
+              { title: `کلامِ الٰہی کا امتیازی اسلوبی نشان`, points: [`وحیِ متلو (کلامِ الٰہی) اور وحیِ غیر متلو (حدیثِ نبوی) کے درمیان جمالیاتی و اسلوبی فرق`, `سورتوں کی ساخت میں تنوع کے باوجود وحدتِ آہنگ کا تحفظ`] }
+            ]
+          },
+          {
+            heading: `۲. صوتی ہم آہنگی اور ثقلِ صوتی کا ازالہ`,
+            cards: [
+              { title: `متوالی حرکات کی ہم آہنگی`, points: [`متعدد متوالی حرکات میں صوتی بوجھ کا حل (مثلاً سورۃ الضحیٰ ۹۳:۷ میں چھ متوالی مختصر حرکات)`] },
+              { title: `نادر اور ثقیل الفاظ کا حسین امتزاج`, points: [`سیاق و سباق کے ذریعے ثقیل و غریب الفاظ کی نرمی: النُّذُرِ، عُقُبًـا، غَيْضَ، ضِيزَىٰ`, `نادر الفاظ کے باوجود ادبی حلاوت و سلاست کا برقرار رہنا`] },
+              { title: `غیر فصیح جمع اور تاریخی ترتیب`, points: [`غیر مانوس جمع کے صیغوں (جیسے ارض کے لیے ارضین/ارضون) سے اجتناب اور متوازن تراکیب کا استعمال`, `ہلکے الفاظ کے درمیان ثقیل الفاظ کی ایسی ترتیب کہ تاریخی تسلسل اور صوتی جمال بیک وقت محفوظ رہیں (سورۃ الاعراف ۷:۱۳۳ میں فرعون کے عذابات)`] }
+            ]
+          },
+          {
+            heading: `۳. دو سطحی مخاطبین سے ہم آہنگی (العامۃ والخاصۃ)`,
+            cards: [
+              { title: `عوام الناس کے لیے سہل رسائی`, points: [`اُمی سامعین اور بدوؤں کے لیے براہِ راست وضاحت اور فوری نصیحت`] },
+              { title: `علماء و ماہرینِ لسانیات کے لیے لامتناہی گہرائی`, points: [`بنیادی تعبیرات سے فقہ، عقیدہ اور فلسفیانہ نکات کا استنباط (مثلاً سورۃ الغاشیہ ۸۸:۱۷ میں تخلیق کا مشاہدہ)`] }
+            ]
+          },
+          {
+            heading: `۴. دلیلِ عقلی اور وعظِ روحانی کا امتزاج`,
+            cards: [
+              { title: `دوہری تاثیر والی آیات`, points: [`ایک ہی جملے میں عقلِ سلیم اور قلبِ انسانی کو بیک وقت متاثر کرنا`, `فطری مشاہدے سے ماورائی دلیل کی طرف منتقلی (سورۃ فصلت ۴۱:۳۹ میں مردہ زمین کے احیاء سے حشر کی دلیل)`] }
+            ]
+          },
+          {
+            heading: `۵. اعجاز بالاِیجاز اور مضامین کا سمٹاؤ`,
+            cards: [
+              { title: `کثیر المقاصد مختصر سورتیں`, points: [`کم ترین الفاظ میں متعدد بڑے مضامین کا جامع بیان (مثلاً سورۃ الکوثر: ۳ آیات اور ۱۰ الفاظ میں ۸ بنیادی مضامین)`] },
+              { title: `آیات میں نحوی اختصار و جامعیت`, points: [`ایک ہی آیت میں امر، نہی اور بشارت کا دوہرا جوڑ (سورۃ القصص ۲۸:۷)`, `ترغیبِ معصیت کے اسباب اور روحانی تحفظ کے ذرائع کا تہہ دار تقابل (سورۃ یوسف ۱۲:۲۳)`] }
+            ]
+          },
+          {
+            heading: `۶. مخالفین کے عجز کی تاریخی شہادتیں اور علومِ بلاغت`,
+            cards: [
+              { title: `مشرک فصحاء و ادباء کے اعترافات`, points: [`مکی ادبی ناقدین (ولید بن مغیرہ، عتبہ بن ربیعہ) اور بدوی شعراء (انیس غفاری / ابوذر غفاری) کے اعترافات`, `ابن المقفع اور اصمعی جیسے نثر نگاروں کا معارضے سے دستبردار ہونا اور معلقاتِ سبعہ کا اتارنا`, `مسیلمہ کذاب جیسے مدعیوں کی بھونڈی نقالی کا لغو ثابت ہونا`] },
+              { title: `علومِ بلاغت کی تدوین و نکات`, points: [`علم المعانی، علم البیان اور علم البدیع کی علمی درجہ بندی`, `ایک ایک آیت سے ۲۱ سے ۴۰ بلاغی نکات کا استخراج (مثلاً سورۃ ہود ۱۱:۴۴)`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `اعجاز بالاِیجاز کی نمایاں مثال (سورۃ الکوثر)`, back: `صرف تین آیات اور دس الفاظ میں آٹھ عظیم مضامین کی سموئی ہوئی جامعیت۔` },
+          { front: `کلامِ الٰہی اور حدیث میں فرق`, back: `وحیِ متلو (قرآن) کا اپنا ایک منفرد صوتی اور اسلوبی نشان ہے جو وحیِ غیر متلو (حدیث) سے صاف ممتاز رہتا ہے۔` },
+          { front: `ثقیل الفاظ کی صوتی تحلیل`, back: `الفاظ النُّذُرِ، عُقُبًـا، غَيْضَ، ضِيزَىٰ سیاق کے حسین آہنگ میں ڈھل کر ثقلِ لسانی سے پاک ہو جاتے ہیں۔` }
+        ],
+        table: {
+          headers: [`ادبی معیار`, `قرآنی نظمِ بدیع`, `کلاسیکی عربی شعر و نثر`],
+          rows: [
+            [`ہیئت اور وزن`, `سجع اور عروضی بحور سے آزاد مستقل اسلوب`, `مقید بحورِ عروض یا تکلف آمیز سجع کا پابند`],
+            [`مخاطبین کی سطح`, `عوام کے لیے واضح اور علماء کے لیے بحرِ معانی`, `اکثر کسی خاص طبقے یا محدود موضوع تک محدود`],
+            [`معارضہ کی تاریخ`, `فصحاء و نثر نگار معارضے سے عاجز و دستبردار`, `شعراء کے ہاں باہمی مسابقت اور برتری ممکن`]
+          ]
+        }
+      },
+      {
+        id: 2,
+        titleUr: `عملی نظامِ زندگی اور سماجی انقلاب`,
+        titleAr: `النظام العملي للحياة والانقلاب الاجتماعي`,
+        summary: `قرآن نے محض نظری وعظ کے بجائے ۲۳ برس میں اُمی معاشرے کو عالمی قانونی، معاشی، عائلی اور اخلاقی قیادت میں تبدیل کر دیا۔`,
+        subtopics: [
+          {
+            heading: `۱. عملی انقلاب کا تاریخی ظہور`,
+            cards: [
+              { title: `تیز رفتار تہذیبی کایا پلٹ`, points: [`۲۳ برس کے مختصر عرصے میں اُمی بدوؤں کی عالمی قانونی و اخلاقی قیادت میں تبدیلی`, `قبائلی جاہلیت و انارکی سے الٰہی قانون کے تحت منظم ادارہ جاتی حکومت کی طرف منتقلی`] },
+              { title: `گہری سماجی برائیوں کا بتدریج خاتمہ`, points: [`دختر کشی (وأد البنات) کا مکمل انسداد`, `نسل در نسل جاری قبائلی خونریزی اور عصبیت کا خاتمہ`, `شراب نوشی (تحریم الخمر) اور سودی استحصال (تحریم الربا) کا تدریجی مگر قطعی استیصال`] }
+            ]
+          },
+          {
+            heading: `۲. جامع نظامِ زندگی کے بنیادی شعبہ جات`,
+            cards: [
+              { title: `الف۔ معاشی و تجارتی نظام`, points: [`سود (ربا) اور مصنوعی مالیاتی قیاس آرائی کی ممانعت`, `زکوٰۃ اور صدقات کے ذریعے دولت کی لازمی گردش`, `قبضے (قبض) کے بغیر تجارت کی ممانعت، خواتین کے حقِ ملکیت کا تحفظ اور شفاف عقود`] },
+              { title: `ب۔ قانونی و فقہی نظام`, points: [`قانونِ وراثت (احکام المیراث) کی منضبط تقسیم`, `جرائم و تعزیرات کا قانون (احکام القصاص والحدود)`, `گواہی، عدالتی غیر جانبداری اور بنیادی حقوق (جان، مال، نسل، عقل، عزت) کا تحفظ`] },
+              { title: `ج۔ معاشرتی، عائلی اور سیاسی نظام`, points: [`احکامِ نکاح، طلاق و نفقہ، حجاب و حیا، نسب و حقوقِ اطفال اور تقویٰ کی بنیاد پر نسلی مساوات`, `حاکمیتِ الٰہیہ بمقابلہ عوامی حاکمیت، اصولِ شوریٰ، امانت و عدالت پر مبنی قیادت اور رعایا کی فلاح`, `تزکیہ و اخلاق: احسان، باطنی امراض کا علاج اور شہری ذمہ داری`] }
+            ]
+          },
+          {
+            heading: `۳. عملی خصوصیات اور وضعی نظاموں سے موازنہ`,
+            cards: [
+              { title: `ابدی افادیت، توازن اور نفوذ`, points: [`۱۴۰۰ سال سے زائد عرصے تک بغیر فرسودگی کے عالمگیر تطبیق`, `انفرادی ملکیت اور اجتماعی فلاح، نیز آزادی اور حدود کے درمیان توازن`, `بغیر کسی روایتی مادی سلطنت کے نفاذ کی عملی صلاحیت`] },
+              { title: `انسانی و سیکولر قانون سازی کی حدود`, points: [`انسانی قوانین میں جذباتی اتار چڑھاؤ، مقامی تعصبات اور چار صفاتِ کاملہ کا فقدان: علمِ کامل، قدرتِ تامہ، رحمتِ کاملہ اور مکمل غیر جانبداری`, `سرمایہ داری، اشتراکیت اور سیکولر جمہوریت کے مقابلے میں قرآنِ فرقان کا متوازن نظام`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `کامل قانون ساز کی چار ناگزیر صفات`, back: `علمِ کامل، قدرتِ تامہ، رحمتِ کاملہ اور غیر جانبداری — جو صرف خالقِ کائنات میں پائی جاتی ہیں۔` },
+          { front: `خواتین کے معاشی حقوق کا قرآنی اصول`, back: `قرآن نے عورت کی مالیاتی خود مختاری اور حقِ ملکیت کو قانونی تحفظ فراہم کیا۔` },
+          { front: `شوریٰ اور امانتِ قیادت`, back: `سیاسی نظام کی اساس حاکمیتِ الٰہیہ، باہمی مشاورت (شوریٰ) اور اہلیت و عدالت پر ہے۔` }
+        ],
+        table: {
+          headers: [`نظامِ حیات`, `اساس اور امتیازی خصوصیت`, `بنیادی کمزوری یا قرآنی برتری`],
+          rows: [
+            [`سرمایہ دارانہ نظام`, `لامحدود نجی منافع اور سود پر مبنی معیشت`, `معاشی استحصال؛ قرآن سود ختم کر کے زکوٰۃ و صدقات سے توازن قائم کرتا ہے`],
+            [`اشتراکیت / کمیونزم`, `ریاستی کنٹرول اور انفرادی ملکیت کی نفی`, `انفرادیت کا کچلا جانا؛ قرآن نجی ملکیت اور اجتماعی فلاح میں توازن رکھتا ہے`],
+            [`قرآنی نظامِ حیات`, `وحیِ الٰہی، تقویٰ اور احکامِ شریعت`, `۱۴۰۰ سال سے زمان و مکان سے بالا تر دائمی افادیت و توازن`]
+          ]
+        }
+      },
+      {
+        id: 3,
+        titleUr: `سابقہ اقوام اور قدیم انبیاء کے تاریخی احوال`,
+        titleAr: `أخبار الأقوام الماضية والأنبياء السابقين`,
+        summary: `اُمی نبی ﷺ کی زبان سے قدیم اقوام اور انبیاء کی تاریخ کا دقیق بیان، تاریخی غلطیوں کی اصلاح اور عصمتِ انبیاء کا تحفظ وحیِ الٰہی کی واضح دلیل ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. غیر امدادی تاریخی ترسیل کا علمی پس منظر`,
+            cards: [
+              { title: `نبی کریم ﷺ کی اُمی حیثیت`, points: [`ساتویں صدی کے عرب میں رسمی مدارس، کتب خانوں اور تاریخی آرکائیوز کا فقدان`, `عہدِ نبوی میں یہودی و مسیحی کتب کے عربی تراجم کا عدم وجود`] },
+              { title: `تاریخی علم کا الٰہی سرچشمہ`, points: [`انبیاء الغیب کا براہِ راست بذریعہ وحی نزول`, `کسی انسانی استاد، راہب کی تربیت یا نقل نویسی کے الزامات کی مکمل تردید`] }
+            ]
+          },
+          {
+            heading: `۲. تاریخی واقعات اور تہذیبوں کا جامع بیان`,
+            cards: [
+              { title: `قبل از ابراہیم اقوام اور ابراہیمی سلسلہ`, points: [`قومِ نوح اور طوفان، قومِ عاد و ہود، قومِ ثمود و صالح (ناقۃ اللہ)، اہلِ مدین و شعیب، قومِ لوط`, `حضرت ابراہیم و نمرود، اسماعیل، اسحاق، یعقوب اور قصۂ یوسف علیہم السلام`] },
+              { title: `عہدِ موسوی، ملوکیت اور مخصوص اقوام`, points: [`موسیٰ و ہارون علیہم السلام کا فرعون سے مقابلہ، خروج، صحرائے تیہ اور بچھڑے کا واقعہ`, `داؤد، سلیمان، عزیر، ایوب، یونس، زکریا، یحییٰ، عیسیٰ اور سیدہ مریم علیہم السلام`, `اصحابِ کہف، مہماتِ ذوالقرنین، اصحابِ اخدود اور اصحابِ فیل`] }
+            ]
+          },
+          {
+            heading: `۳. تاریخی اصطلاحات کی درستگی اور یہودی سوالات کے جوابات`,
+            cards: [
+              { title: `مصری القاب کی تاریخی درستی اور عصمتِ انبیاء`, points: [`عہدِ یوسف کے لیے «الملک» اور عہدِ موسیٰ کے لیے «فرعون» کا دقیق فرق جو جدید مصریات سے مطابقت رکھتا ہے`, `محرف کتب میں انبیاء (سلیمان، داؤد، لوط، ہارون) پر لگائے گئے اخلاقی الزامات کی تردید اور عصمتِ انبیاء کی بحالی`] },
+              { title: `علمائے یہود کے سوالات اور آثاریاتی شواہد`, points: [`مدینہ کے یہودی احبار کے مخفی سوالات (اصحابِ کہف، ذوالقرنین، روح) کے فیصلہ کن جوابات`, `جدید آثارِ قدیمہ اور فرعون کے حنوط شدہ جسم کے نشانِ عبرت کے طور پر محفوظ رہنے سے قرآنی بیانات کی تصدیق`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `عہدِ یوسف اور عہدِ موسیٰ کے شاہی القاب`, back: `قرآن نے یوسف کے دور میں «الملک» (بادشاہ) اور موسیٰ کے دور میں «فرعون» کا دقیق تاریخی فرق برقرار رکھا۔` },
+          { front: `عصمتِ انبیاء کا قرآنی دفاع`, back: `سابقہ محرف کتب کے برعکس قرآن نے حضرت سلیمان، داؤد، لوط اور ہارون کو تمام اخلاقی و اعتقادی تہمتوں سے بری قرار دیا۔` },
+          { front: `مدینہ کے احبار کے تین امتحانی سوالات`, back: `اصحابِ کہف، ذوالقرنین اور روح کے متعلق وہ مخفی تفصیلات بیان کی گئیں جو خود زبانی روایات سے گم ہو چکی تھیں۔` }
+        ],
+        table: {
+          headers: [`تاریخی پہلو`, `سابقہ تحریف شدہ بیانات / اعتراضات`, `قرآنی تاریخی صداقت`],
+          rows: [
+            [`مصری بادشاہ کا لقب`, `متعدد مقامات پر عہد کی تفریق کے بغیر عمومی لقب`, `دورِ یوسف میں «الملک» اور دورِ موسیٰ میں «فرعون» کی عین مطابقت`],
+            [`انبیاء کا کردار`, `سلیمان، داؤد اور لوط علیہم السلام پر سنگین الزامات`, `انبیاء کی کامل اخلاقی طہارت اور عصمت کا اثبات`],
+            [`فرعون کا انجام`, `مکمل انجام کی واضح نشانی کا فقدان`, `لاشه عبرت کے طور پر محفوظ کیے جانے کی پیشین گوئی و تصدیق`]
+          ]
+        }
+      },
+      {
+        id: 4,
+        titleUr: `غیبی خبریں اور مستقبل کی سچی پیش گوئیاں`,
+        titleAr: `أخبار الغيب والنبوءات المستقبلية`,
+        summary: `کئی دہائیوں کے بدلتے ہوئے سیاسی و جنگی حالات میں قرآن کی پیش گوئیوں کا حرف بہ حرف پورا ہونا علمِ غیبِ الٰہی کی ناقابلِ تردید دلیل ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. وحیِ غیب کی علمی و اعتقادی نوعیت`,
+            cards: [
+              { title: `علمِ الٰہی بمقابلہ انسانی قیاس آرائی`, points: [`علمِ غیب کا خالصتاً اللہ تعالیٰ کی صفت ہونا`, `الٰہی پیش گوئی اور انسانی سیاسی تجزیے، نجوم یا کہانت کے درمیان قطعی فرق`, `بدلتے جغرافیائی و سیاسی حالات میں دہائیوں پر محیط پیش گوئیوں کی درستگی کا انسانی اندازے سے ناممکن ہونا`] }
+            ]
+          },
+          {
+            heading: `۲. بین الاقوامی سیاسی اور جنگی پیش گوئیاں`,
+            cards: [
+              { title: `رومی و فارسی جنگ کا انقلاب (سورۃ الروم ۳۰:۱–۴)`, points: [`نشیبی / قریب ترین سرزمین (ادنی الارض) میں رومیوں کی شکست کا بیان`, `مخصوص مدت (بضع سنین یعنی ۳ سے ۹ سال) میں رومی فتح کی پیش گوئی`, `۶۲۴ عیسوی میں جنگِ اسوس میں رومی فتح کا غزوۂ بدر میں مسلمانوں کی فتح سے عین ہم آہنگ ہونا`] },
+              { title: `قدیم سپر پاورز کا زوال اور فتوحات`, points: [`فارس اور بازنطینی سلطنتوں کے حتمی انہدام کی خبر`, `مکی دورِ ابتلاء میں قریش کے لشکر کی شکست (سورۃ القمر ۵۴:۴۵) اور فتحِ مکہ (سورۃ الفتح ۴۸:۲۷)`, `اسلام کے عالمگیر غلبے اور صالحین کی خلافت فی الارض (النور ۲۴:۵۵) کی بشارت`] }
+            ]
+          },
+          {
+            heading: `۳. انفرادی انجام، حفاظتِ نبوی اور موسمی پیش گوئیاں`,
+            cards: [
+              { title: `انفرادی و باطنی پیش گوئیاں`, points: [`نبی کریم ﷺ کی قاتلانہ حملوں سے حفاظتِ الٰہی کی ضمانت (المائدہ ۵:۶۷)`, `ابو لہب کا کفر پر مرنا (المسد ۱۱۱:۱–۵) باوجود اس کے کہ وہ دس سال تک ظاہری اسلام لا کر جھٹلا سکتا تھا`, `دشمنانِ نبوت کی نسل و شہرت کے منقطع ہونے (الابتر — الکوثر ۱۰۸:۳) اور منافقین کے بے نقاب ہونے کی خبریں`] },
+              { title: `قحطِ مکہ اور حفاظتِ قرآن`, points: [`مکہ کے شدید قحط اور آسمان پر دکھائی دینے والے دھوئیں (دخان مبین — ۴۴:۱۰–۱۶) کی پیش گوئی`, `قیامت تک قرآن کی زبانی و تحریری عالمگیر حفاظت اور اشراطِ ساعت کی خبریں`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `سورۃ المسد کا کھلا چیلنج`, back: `ابو لہب کو دس برس سے زائد مہلت ملی مگر وہ جھوٹا کلمہ بھی نہ پڑھ سکا، اور پیش گوئی کے عین مطابق کفر پر مرا۔` },
+          { front: `بضع سنین کی قید (سورۃ الروم)`, back: `عربی میں «بضع» ۳ سے ۹ سال پر دلالت کرتا ہے؛ عین اسی مدت میں رومیوں نے فارسیوں پر فتح حاصل کی۔` },
+          { front: `قریش کے لشکر کی شکست (سورۃ القمر ۵۴:۴۵)`, back: `مکی مظلومیت کے دور میں اعلان کیا گیا کہ یہ لشکر شکست کھا کر پیٹھ پھیرے گا، جو بدر میں پورا ہوا۔` }
+        ],
+        table: {
+          headers: [`پیش گوئی و سورت`, `نزول کا پس منظر`, `تاریخی وقوع و تکمیل`],
+          rows: [
+            [`رومیوں کی فتح (الروم ۳۰:۱–۴)`, `رومی سلطنت کے مکمل زوال کے آثار`, `بضع سنین میں ۶۲۴ عیسوی میں فتح، غزوۂ بدر کے ساتھ`],
+            [`دشمنوں کی شکست (القمر ۵۴:۴۵)`, `مکہ میں مسلمانوں کی کمزوری و ابتلاء`, `میدانِ بدر میں سردارانِ قریش کی فیصلہ کن شکست`],
+            [`امن کے ساتھ دخولِ حرم (الفتح ۴۸:۲۷)`, `صلحِ حدیبیہ کے بعد بظاہر واپسی`, `مسجدِ حرام میں سر منڈوائے امن کے ساتھ تاریخی فتحِ مکہ`]
+          ]
+        }
+      },
+      {
+        id: 5,
+        titleUr: `تاثیرِ قلوب اور روحانی انقلاب`,
+        titleAr: `التأثير الروحي وتزكية القلوب`,
+        summary: `قرآنِ کریم کی تاثیر جسمانی کیفیتِ وحی سے لے کر سخت ترین دلوں کو نرم کرنے، باطنی امراض مٹانے اور اخوتِ ایمانی پیدا کرنے تک محیط ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. قرآنی روحانی تاثیر کی اقسام`,
+            cards: [
+              { title: `الف۔ براہِ راست جسمانی اور نزولی تاثیر`, points: [`ثقلِ وحی کا مادی وزن، سواریوں کا بیٹھ جانا اور قریب بیٹھے صحابی کی ران پر شدید دباؤ`, `شدید سردی میں نبی کریم ﷺ کا پسینے میں شرابور ہو جانا`, `پہاڑوں کو ریزہ ریزہ کرنے کی معنوی و کائناتی صلاحیت (الحشر ۵۹:۲۱)`] },
+              { title: `ب۔ ذاتِ نبوی ﷺ اور عمومِ انسانیت پر تاثیر`, points: [`تہجد میں طویل گریہ و بکا اور سینۂ مبارک سے ہانڈی ابلنے جیسی آواز (ازیز المرجل)`, `مخصوص آیات (مثلاً النساء ۴:۴۱) کی سماعت پر رقتِ قلب`, `سخت دلوں کا نرم ہونا، رونگٹے کھڑے ہونا (الزمر ۳۹:۲۳)، آنسوؤں کا جاری ہونا (المائدہ ۵:۸۳)، سجدے میں گرنا (الاسراء ۱۷:۱۰۷–۱۰۹) اور غیر مسلموں و غیر عربیوں پر صوتی کشش`] }
+            ]
+          },
+          {
+            heading: `۲. تزکیۂ نفس اور باطنی شفاء`,
+            cards: [
+              { title: `باطنی امراض کا استیصال`, points: [`تکبر و عصبیت، عجب (خود پسندی)، حسد و کینہ و بغض کا خاتمہ`, `حبِ جاہ و شہرت اور شکوک و نفاق کا قلع قمع`] },
+              { title: `بلند روحانی مقامات کی آبیاری`, points: [`خشوع و خضوع، محبتِ الٰہی اور معرفت کی گہرائی`, `اضطراب و مایوسی کے تریاق کے طور پر توکل، مراقبہ، محاسبۂ نفس اور بصیرت کا نور`] }
+            ]
+          },
+          {
+            heading: `۳. معاشرتی تالیفِ قلوب، شرائطِ تاثیر اور شواہد`,
+            cards: [
+              { title: `تالیفِ قلوب اور ایثار`, points: [`مادی خزانوں سے ماوراء دشمن دلوں کو جوڑنا (الانفال ۸:۶۳) اور قبائلی عداوت کو اخوت میں بدلنا (آل عمران ۳:۱۰۳)`, `انصار و مہاجرین کا ایثار اور حضرت حنظلہؓ جیسی قلبی بیداری`] },
+              { title: `تاثیر کی شرائط اور تاریخی شواہد`, points: [`تصحیحِ نیت (ہدایت کی طلب)، اظہارِ عجز (تعوذ) اور حضورِ قلب (ق ۵۰:۳۷)`, `نجاشی اور حبشی علماء کا سورۂ مریم سن کر رونا، حضرت عمرؓ کا سورۂ طہٰ سے قبولِ اسلام اور مغربی موسیقاروں و اہلِ علم کے مشاہدات`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `تاثیرِ قرآن کی تین بنیادی شرائط`, back: `۱۔ تصحیحِ نیت (ہدایت کی طلب)، ۲۔ اظہارِ عجز و استعاذہ، ۳۔ حضورِ قلب کے ساتھ سماع (سورۃ ق ۵۰:۳۷)۔` },
+          { front: `ازیز المرجل کی کیفیت`, back: `نمازِ تہجد میں تلاوت و گریہ کے وقت حضور ﷺ کے سینۂ مبارک سے ہانڈی کے ابلنے جیسی گونج سنائی دیتی تھی۔` },
+          { front: `تالیفِ قلوب (الانفال ۸:۶۳)`, back: `تمام روئے زمین کی دولت خرچ کر کے بھی جو دل نہ جڑ سکتے تھے، قرآن نے انہیں باہم اخوت میں پرو دیا۔` }
+        ],
+        table: {
+          headers: [`باطنی مرض`, `قرآنی روحانی علاج`, `حاصل ہونے والی صفت`],
+          rows: [
+            [`تکبر و عجب`, `بندگی اور عظمتِ الٰہی کا استحضار`, `خشوع، خضوع اور تواضع`],
+            [`حسد، کینہ اور قبائلی بغض`, `تالیفِ قلوب اور اخوتِ ایمانی کی آیات`, `ایثار، محبتِ الٰہی اور باہمی ہمدردی`],
+            [`ذہنی اضطراب و مایوسی`, `ذکرِ الٰہی اور توکل کی تعلیمات`, `اطمینانِ قلب اور نورِ بصیرت`]
+          ]
+        }
+      },
+      {
+        id: 6,
+        titleUr: `تدریجی نزول اور تضادات سے پاک ہونا`,
+        titleAr: `التدريج في النزول وعدم التخالف`,
+        summary: `۲۳ برس کے طویل اور متغیر حالات میں تھوڑا تھوڑا نازل ہونے کے باوجود قرآن کا مکمل طور پر اختلاف و تضاد سے پاک رہنا اس کے کلامِ الٰہی ہونے کی برہان ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. تدریجی نزول کی چھ الٰہی حکمتیں`,
+            cards: [
+              { title: `تثبیتِ فؤاد، تحملِ وحی اور تدریجِ احکام`, points: [`الف۔ مصائب و مخالفت میں قلبِ نبوی کی تسلی و تقویت (الفرقان ۲۵:۳۲–۳۳)`, `ب۔ وحی کے شدید جسمانی و روحانی بوجھ کو برداشت کرنے میں آسانی`, `ج۔ شراب نوشی جیسی جمی ہوئی برائیوں کے خاتمے کے لیے تدریجی قانون سازی`] },
+              { title: `حفظ و فہم، حوادثِ زمانہ اور نگرانیِ الٰہی`, points: [`د۔ اُمی معاشرے کے لیے لفظ بلفظ حفظ، تدبر اور عمل کی سہولت`, `ہ۔ جنگی و سماجی حوادث (احد، حنین، افک، تیمم) اور یہودی سوالات کا فوری حل`, `و۔ مسلسل آسمانی سرپرستی اور اعجاز کا عملی ثبوت`] }
+            ]
+          },
+          {
+            heading: `۲. ۲۳ سالہ داخلی ہم آہنگی اور عدمِ تناقض`,
+            cards: [
+              { title: `انسانی تصنیف کی حدود سے موازنہ`, points: [`جلاوطنی، جنگ، فتح، غم اور ریاستی انتظام جیسے متضاد حالات میں اسلوب اور پیغام کی مکمل یکسانیت`, `طویل انسانی تصنیفات میں فطری طور پر در آنے والے تغیر و تناقض کا مکمل فقدان`, `سورۃ النساء ۴:۸۲ کا کھلا چیلنج کہ اگر غیر اللہ کی طرف سے ہوتا تو بہت سے اختلافات پائے جاتے`] }
+            ]
+          },
+          {
+            heading: `۳. آیاتِ برزخیہ کا ربط اور اعتراضات کا رد`,
+            cards: [
+              { title: `نظمِ سورت میں پیوستگی اور غیر جانبداری`, points: [`سفر و ہجرت میں نازل ہونے والی آیات (مثلاً الحج ۲۲:۳۹) کا متعلقہ سورت میں بے جوڑ ہوئے بغیر انضمام`, `نبی کریم ﷺ کے ذاتی میلان یا حالات سے آزاد الٰہی کلام (سورۃ عبس، التحریم، التوبہ)`] },
+              { title: `یکبارگی نزول کے مطالبے اور توقفِ وحی کی توجیہ`, points: [`مشرکین کے یکبارگی کتاب اتارنے (جملۃ واحدۃ — الفرقان ۲۵:۳۲) کے اعتراض کا علمی جواب`, `عین سوالات کے موقع پر عارضی توقفِ وحی (مثلاً ۱۵ روزہ وقفہ) کا بطورِ تنبیہ و ابتلاء ہونا، نہ کہ ناکامی (تخلف)`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `تدریجی نزول کی پہلی حکمت`, back: `تثبیتِ فؤاد: مخالفین کے نت نئے اعتراضات اور سخت حالات میں قلبِ نبوی کو مسلسل تسلی فراہم کرنا۔` },
+          { front: `آیاتِ برزخیہ سے کیا مراد ہے؟`, back: `وہ آیات جو مختلف اسفار یا ہجرت کے دوران نازل ہوئیں مگر سورت کے مرکزی نظم میں اس طرح پیوست ہیں کہ کوئی جھول محسوس نہیں ہوتا۔` },
+          { front: `سورۃ النساء ۴:۸۲ کا معیارِ حق`, back: `۲۳ سال کے متفرق نزول میں ذاتی یا فکری تضاد کا نہ پایا جانا خود منجانب اللہ ہونے کی قطعی دلیل ہے۔` }
+        ],
+        table: {
+          headers: [`موازنہ کا پہلو`, `طویل انسانی تصنیف`, `قرآنی تدریجی نزول (۲۳ سال)`],
+          rows: [
+            [`اسلوب و لب و لہجہ`, `عمر اور حالات بدلنے سے اندازِ تحریر بدل جاتا ہے`, `مکی و مدنی ہر دور میں نظمِ بدیع کی کامل یکسانیت`],
+            [`نظریاتی تسلسل`, `سابقہ بیانات میں ترمیم و تضاد ناگزیر ہوتا ہے`, `ابتدا سے انتہا تک مکمل عدمِ تخالف و عدمِ تناقض`],
+            [`مصنف کے ذاتی جذبات`, `غم، غصے اور ذاتی پسند کا عکس تحریر میں نمایاں ہوتا ہے`, `کلامِ الٰہی ذاتی جذبات سے بالا تر بلکہ حسبِ ضرورت تنبیہ پر مشتمل`]
+          ]
+        }
+      },
+      {
+        id: 7,
+        titleUr: `کشف الاسرار اور خفیہ سازشوں کا انکشاف`,
+        titleAr: `كشف الأسرار والمؤامرات الخفية`,
+        summary: `قرآن نے عین وقت پر منافقین کی خفیہ مجالس، جاسوسی اڈوں، یہودی سازشوں اور دلوں کے مخفی وسوسوں کو بے نقاب کر کے نبوت کی صداقت ثابت کی۔`,
+        subtopics: [
+          {
+            heading: `۱. باطنی رازوں کے انکشاف کی نوعیت`,
+            cards: [
+              { title: `علمِ الٰہی بمقابلہ انسانی جاسوسی`, points: [`دلوں کی پوشیدہ کیفیات کا فوری وحی کے ذریعے انکشاف (کشف الباطن)`, `انسانی نفسیاتی اندازوں اور سیاسی انٹیلی جنس سے ماوراء حقائق کی نقاب کشائی`, `سازشی عناصر پر فوری نفسیاتی ہیبت اور حواس باختگی`] }
+            ]
+          },
+          {
+            heading: `۲. منافقین کی خفیہ سازشوں کا پردہ چاک`,
+            cards: [
+              { title: `مسجدِ ضرار اور خفیہ حلف`, points: [`مسجدِ ضرار کی اصل نیت اور اسے اللہ و رسول کے خلاف جاسوسی اڈہ (ارصاداً لمن حارب اللہ ورسولہ — التوبہ ۹:۱۰۷–۱۰۸) قرار دینا`, `جلاس کے واقعہ کی طرح تنہائی میں کفر کے پوشیدہ کلمات کا انکشاف (التوبہ ۹:۷۴)`] },
+              { title: `سرگوشیاں، آداب میں تحریف اور جنگی بزدلی`, points: [`خفیہ مجلسوں (النجویٰ — المجادلہ ۵۸:۷–۸) اور سلام میں تحریف شدہ طعنوں کا افشاء`, `احد، احزاب اور تبوک کے موقع پر پسپائی کی خفیہ باتیں (آل عمران ۳:۱۵۴، الاحزاب ۳۳:۱۲–۱۳) اور جھوٹے عذر (التوبہ ۹:۴۲–۴۳، ۸۶–۸۷)`] }
+            ]
+          },
+          {
+            heading: `۳. یہودی سازشیں اور مومنین کے پوشیدہ خیالات`,
+            cards: [
+              { title: `احبار و قبائل کی خفیہ گٹھ جوڑ`, points: [`مدینہ کے یہودی علماء کے خفیہ امتحانی منصوبوں کے برمحل جوابات اور کتمانِ حق کا انکشاف`, `منافقین اور دشمن قبائل کے خفیہ عسکری معاہدوں کا قبل از وقت توڑ`] },
+              { title: `مومنین کے غیر ملفوظ تردد کی اصلاح`, points: [`غزوۂ بدر سے قبل غیر مسلح قافلے کو جنگی لشکر پر ترجیح دینے کے باطنی میلان کا بیان (الانفال ۸:۵–۷)`, `مسلمانوں کے دو دستوں میں پیدا ہونے والے خفیہ تردد (آل عمران ۳:۱۲۲) کی نشاندہی اور تربیتِ توکل`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `مسجدِ ضرار کی اصل حقیقت`, back: `بظاہر مسجد تھی مگر وحی نے بے نقاب کیا کہ یہ رسولِ اکرم ﷺ کے خلاف سازش اور جاسوسی کا مرکز (ارصاد) تھی۔` },
+          { front: `سورۃ المجادلہ میں النجویٰ کا انکشاف`, back: `منافقین کی خفیہ سرگوشیوں اور سلام کے الفاظ بگاڑ کر کیے جانے والے طعنوں کو فوراً آشکار کر دیا گیا۔` },
+          { front: `مومنین کے پوشیدہ جذبات کا بیان`, back: `غزوۂ بدر سے پہلے دل کی خواہش (قافلے کی طرف مائل ہونا) بیان کر کے اللہ نے توکل کی تربیت فرمائی۔` }
+        ],
+        table: {
+          headers: [`مخفی سازش یا کیفیت`, `ظاہری پردہ داری`, `وحیِ الٰہی کے ذریعے انکشاف`],
+          rows: [
+            [`مسجدِ ضرار (التوبہ ۹:۱۰۷–۱۰۸)`, `عبادت اور کمزوروں کی سہولت کا بہانہ`, `تفرقہ، کفر اور دشمنِ رسول کے لیے کمین گاہ قرار دینا`],
+            [`جلاس کا قول (التوبہ ۹:۷۴)`, `قسمیں کھا کر کفرِ باطن سے انکار`, `تنہائی میں کہے گئے کلمات کا برملا اعلان`],
+            [`احد و تبوک کے وسوسے`, `ظاہری عذر خواہی اور رخصت کی درخواست`, `دلوں کے نفاق اور جھوٹے بہانوں کی نقاب کشائی`]
+          ]
+        }
+      },
+      {
+        id: 8,
+        titleUr: `فطرتِ انسانی سے کامل ہم آہنگی`,
+        titleAr: `باب الفطريات وموافقة الفطرة الإنسانية`,
+        summary: `قرآنِ کریم خالقِ کائنات کا عطا کردہ وہ کتابچۂ حیات ہے جو انسان کی نفسیاتی کمزوریوں، صلاحیتوں اور فطری تقاضوں کی عین ترجمانی کرتا ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. فطرتِ انسانی (الفطرۃ) کے علمی معیارات`,
+            cards: [
+              { title: `آفاقیت، بین الثقافتی یکسانیت اور بدیہی ادراک`, points: [`جغرافیائی، نسلی اور زمانی حدود سے بالا تر آفاقی قبولیت`, `مقامی رسوم و رواج سے آزاد تمام تہذیبوں میں یکساں فطری تقاضے`, `بغیر رسمی فلسفیانہ تعلیم کے اُمی و عالم سب کے لیے یکساں بدیہی فہم`] }
+            ]
+          },
+          {
+            heading: `۲. انسانی نفسیاتی کمزوریوں اور جبلتوں کی دقیق تشخیص`,
+            cards: [
+              { title: `انسان کے فطری رجحانات کا بیان`, points: [`بے لگام مال و اقتدار پر سرکشی و استغناء کا نفسیاتی واہمہ (العلق ۹۶:۶–۷)`, `بنیادی دنیوی شہوات کی جامع فہرست: بیویاں، اولاد، سونا چاندی، عمدہ گھوڑے، مویشی اور کھیتی (آل عمران ۳:۱۴)`, `جلد بازی و عجلت (عجول — الانبیاء ۲۱:۳۷، الاسراء ۱۷:۱۱)`, `مصیبت میں گھبراہٹ (جزوع) اور خوشحالی میں بخل (منوع — المعارج ۷۰:۱۹–۲۱)`] },
+              { title: `فطری حیا اور ستر پوشی`, points: [`حیوانات کے برعکس انسان میں ستر پوشی اور شرم و حیا کا آفاقی فطری جذبہ`] }
+            ]
+          },
+          {
+            heading: `۳. شرعی احکام میں سہولت، نفسیاتی شفاء اور خالق کا کتابچہ`,
+            cards: [
+              { title: `انسانی طاقت سے مطابقت (عسر بمقابلہ یسر)`, points: [`وسعت سے زائد ذمہ داری کا نہ ہونا (البقرہ ۲:۲۸۶)`, `بیماری، سفر اور اضطرار میں رخصتیں (تیمم، قصر نماز، غذائی استثناء)`, `غیر فطری رہبانیت اور تجردِ کامل کے بجائے متوازن عائلی و معاشی زندگی`] },
+              { title: `نفسیاتی علاج اور خالق و صانع کی مثال`, points: [`توکل اور ذکرِ الٰہی (الرعد ۱۳:۲۸) سے مایوسی و اضطراب کا علاج اور نفسِ لوامہ کی تربیت`, `صرف خالق و مصور ہی انسانی فطرت کا مکمل کتابچہ (Booklet) عطا کر سکتا ہے`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `انسان کی فطری کیفیتِ ہَلَع (المعارج ۷۰:۱۹–۲۱)`, back: `جب تکلیف پہنچے تو سخت گھبراہٹ (جزوع) اور جب بھلائی ملے تو روک لینا (منوع) انسانی نفسیات کا دقیق تجزیہ ہے۔` },
+          { front: `فطرت اور رہبانیت میں تضاد`, back: `قرآن نے غیر فطری رہبانیت کو رد کر کے نکاح، خاندان اور معیشت میں اعتدال کو فطری راستہ قرار دیا۔` },
+          { front: `عدمِ تکلیفِ ما لا یطاق (البقرہ ۲:۲۸۶)`, back: `کوئی بھی شرعی حکم انسانی جسمانی و نفسیاتی طاقت سے متصادم نہیں بلکہ مرض و سفر میں رخصتیں موجود ہیں۔` }
+        ],
+        table: {
+          headers: [`فطری انسانی رجحان`, `قرآنی تشخیص`, `قرآنی رہنمائی و توازن`],
+          rows: [
+            [`مادی رغبت (شہوات)`, `آل عمران ۳:۱۴ میں ۶ بنیادی رغبتوں کا تذکرہ`, `تزکیہ اور حلال حدود کے اندر اعتدال`],
+            [`تکلیف و راحت میں انتہا پسندی`, `مصیبت میں بے صبری، نعمت میں بخل (المعارج)`, `توکل، صبر اور انفاق فی سبیل اللہ`],
+            [`جسم و روح کا تقاضا`, `حیا و ستر پوشی کا فطری جذبہ`, `رہبانیت کی نفی اور متوازن عائلی نظام`]
+          ]
+        }
+      },
+      {
+        id: 9,
+        titleUr: `اعمال کے باطنی خواص اور روحانی نتائج`,
+        titleAr: `خصائص الأعمال وآثارها الروحية`,
+        summary: `مادی حساب کتاب سے بالا تر، ہر نیک یا بد عمل کے ایسے اٹل روحانی و دنیوی اثرات (سننِ الٰہیہ) ہیں جن کا ادراک صرف وحی کے ذریعے ممکن ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. خصائصِ اعمال کا علمی و شرعی دائرہ`,
+            cards: [
+              { title: `عقل و سائنس سے ماوراء قوانینِ الٰہیہ`, points: [`تجرباتی سائنس اور مادی منطق کا اعمال کے روحانی خواص جاننے سے عاجز ہونا`, `اخلاقی اعمال اور مابعدالطبیعیاتی نتائج کے درمیان غیر متبدل سننِ الٰہیہ`, `خلفائے راشدین کے دور میں ان وعدوں کا تاریخی و تجرباتی ثبوت`] }
+            ]
+          },
+          {
+            heading: `۲. عبادات کے ذاتی و اجتماعی خواص`,
+            cards: [
+              { title: `نماز، زکوٰۃ و صدقات، استسقاء اور جہاد`, points: [`نماز کی فحشاء و منکر سے روکنے کی داخلی صلاحیت اور خشوع سے مشقت کا زائل ہونا`, `زکوٰۃ و صدقات سے بخل کی صفائی اور مادی حساب کے برعکس صدقہ سے برکت و سود سے بربادی (یمحق اللہ الربا ویربی الصدقات)`, `اجتماعی توبہ و نمازِ استسقاء سے بارانِ رحمت کا نزول`, `جہاد و قتال سے عزت و تحفظ اور عددی تناسب سے بالا تر نصرتِ الٰہی`] }
+            ]
+          },
+          {
+            heading: `۳. اخلاقی اعمال کے خواص اور اجتماعی برکات`,
+            cards: [
+              { title: `تقویٰ، غضِ بصر، صلہ رحمی، صدق اور ظلم`, points: [`تقویٰ کے نتیجے میں ناقابلِ حل بحرانوں سے نکلنے کی راہ (یجعل لہ مخرجاً) اور غیر متوقع رزق (من حیث لا یحتسب)`, `غضِ بصر سے عفت و باطنی پاکیزگی کا تحفظ؛ صلہ رحمی و صدق سے عمر و رزق میں برکت`, `ظلم و ناانصافی کا فوری عذابِ الٰہی اور تباہی کو دعوت دینے کی خاصیت`] },
+              { title: `آسمانی و زمینی برکات اور رزقِ غیبی`, points: [`اجتماعی ایمان و تقویٰ سے زمین و آسمان کی برکات کے دروازے کھلنا (الاعراف ۷:۹۶)`, `مادی ریاضی اور غیبی رزقِ الٰہی کا واضح فرق`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `مادی حساب کے برعکس صدقہ و ربا کا قانون`, back: `مادی طور پر سود بڑھتا اور صدقہ گھٹتا نظر آتا ہے، مگر قرآنی قانونِ اعمال کے تحت اللہ سود کو مٹاتا اور صدقات کو بڑھاتا ہے۔` },
+          { front: `تقویٰ کا دوہرا انعام (الطلاق ۶۵:۲–۳)`, back: `۱۔ مشکلات سے نکلنے کا راستہ (مخرجاً)، ۲۔ وہاں سے رزق جہاں انسان کا گمان بھی نہ ہو۔` },
+          { front: `اجتماعی تقویٰ کا ثمر (الاعراف ۷:۹۶)`, back: `اگر بستیوں والے ایمان لائیں اور تقویٰ اختیار کریں تو آسمان و زمین کی برکات ان پر کھول دی جاتی ہیں۔` }
+        ],
+        table: {
+          headers: [`عملِ خیر یا شر`, `ظاہری مادی گمان`, `قرآن کا بیان کردہ حقیقی خاصہ`],
+          rows: [
+            [`زکوٰۃ و صدقہ`, `مال میں کمی کا اندیشہ`, `قلب کی پاکیزگی اور مال میں حقیقی نمو و برکت`],
+            [`سود (ربا)`, `سرمائے میں یقینی اضافہ`, `برکت کا خاتمہ اور معاشی تباہی (محق)`],
+            [`صلہ رحمی اور تقویٰ`, `مادی وسائل سے غیر متعلق عمل`, `وسعتِ رزق، طوالتِ عمر اور بحران سے نجات`]
+          ]
+        }
+      },
+      {
+        id: 10,
+        titleUr: `سابقہ الہامی کتب کی تصدیق اور اصلاح`,
+        titleAr: `تصحيح وتصديق الكتب السابقة`,
+        summary: `قرآن سابقہ کتبِ سماویہ کی اصل کی تصدیق کرتے ہوئے انسانی تحریفات، اضافوں، حذفیات اور عقائدی انحرافات پر «المہیمن» بن کر اصلاح کرتا ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. قرآن بطورِ «المہیمن» (نگہبان و کسوٹی)`,
+            cards: [
+              { title: `تصدیقِ اصل اور اصلاحِ تحریفات`, points: [`تورات، انجیل، زبور اور صحفِ ابراہیم کی اصل وحیِ الٰہی ہونے کی تصدیق (تصدیق)`, `انسانی تحریفات، اضافات (زیادات) اور حذفیات کی منظم اصلاح`, `اصل کلامِ الٰہی اور انسانی شروحات کے مابین قطعی امتیاز`] }
+            ]
+          },
+          {
+            heading: `۲. عصمتِ انبیاء کی عالمگیر بحالی`,
+            cards: [
+              { title: `انبیاء پر لگائے گئے بہتانات کا ازالہ`, points: [`تمام سابقہ انبیاء کو بے حیائی، بت پرستی اور خیانت کے جھوٹے الزامات سے بری کرنا`, `حضرت سلیمانؑ کو کفر و جادو اور بت پرستی کے الزام سے، نیز حضرت داؤدؑ، لوطؑ اور ہارونؑ کو اخلاقی تہمتوں سے پاک قرار دینا`, `حضرت ابراہیمؑ اور حضرت یعقوبؑ کی سیرت کا درست بیان`] }
+            ]
+          },
+          {
+            heading: `۳. عقائدی انحرافات اور تاریخی غلطیوں کی اصلاح`,
+            cards: [
+              { title: `مسیحی و اسرائیلی عقائد کی تصحیح`, points: [`عقیدۂ تثلیث اور ابنیتِ الٰہی کی تردید اور حضرت عیسیٰؑ کو «عبداللہ و رسولہ» کے اصل مقام پر فائز کرنا`, `قتل و صلیب کی نفی اور رفعِ جسمانی کا اثبات، نیز بن باپ ولادت اور گہوارے میں کلام کی وضاحت`, `اسرائیلیوں کے خصوصی محبوب و ابناء اللہ ہونے کے زعم اور غذائی تحریمات (اونٹ کے گوشت وغیرہ) کی غلط فہمی کا ازالہ`] },
+              { title: `تاریخی القاب اور گمشدہ واقعات کی بحالی`, points: [`مصر کے شاہی القاب (الملک بمقابلہ فرعون) کی درستی اور ذوالقرنین، اصحابِ کہف و موسیٰ و خضر کے گمشدہ یا مسخ شدہ واقعات کی اصل شکل میں بحالی`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `قرآن کی صفت «المہیمن» کا مفہوم`, back: `ایسی اعلیٰ نگہبان کسوٹی جو سابقہ کتب کی اصل سچائی کی تصدیق کرے اور ان میں داخل ہونے والی تحریفات کی اصلاح کر دے۔` },
+          { front: `حضرت عیسیٰؑ کے متعلق تین بنیادی اصلاحات`, back: `تثلیث و ابنیت کی نفی، عبد و رسول ہونے کا اثبات، اور مصلوب ہونے کے بجائے رفع الی اللہ کی تصحیح۔` },
+          { front: `غذائی تحریمات کی حقیقت`, back: `بنی اسرائیل کی بعض غذائی پابندیاں خود ان کی اپنی شرارتوں یا حضرت اسرائیل کی ذاتی پرہیزگاری کی وجہ سے تھیں، نہ کہ اصل آسمانی تحریم۔` }
+        ],
+        table: {
+          headers: [`موضوع`, `سابقہ محرف تصور`, `قرآن کی «المہیمن» اصلاح`],
+          rows: [
+            [`توحید و عیسائیت`, `تثلیث، ابنیتِ الٰہی اور واقعۂ صلیب`, `خالص توحید، عیسیٰؑ بطور عبد و رسول اور رفعِ الی السماء`],
+            [`سیرتِ انبیاء`, `سلیمان، داؤد، لوط و ہارون پر سنگین الزامات`, `تمام انبیاء کی کامل عصمت اور اخلاقی بلندی`],
+            [`برگزیدگی کا دعویٰ`, `ہم اللہ کے بیٹے اور چہیتے ہیں (نسلی استحقاق)`, `فضیلت کا معیار صرف ایمان و تقویٰ اور عملِ صالح`]
+          ]
+        }
+      },
+      {
+        id: 11,
+        titleUr: `احوالِ نبوی اور خطابِ الٰہی کا منفرد انداز`,
+        titleAr: `أحوال النبي ﷺ والخطاب الإلهي`,
+        summary: `قرآن میں ذاتِ نبوی ﷺ کے ذاتی اجتہادات پر محبت آمیز عتاب (عتابِ محبوبی) اور القابِ تعظیمیہ کا یکجا ہونا اس کے غیر مخلوق کلامِ الٰہی ہونے کی قطعی دلیل ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. کلامِ الٰہی اور احوالِ نبوی کے درمیان امتیاز`,
+            cards: [
+              { title: `وحی کا ذاتی انسانی جذبات سے آزاد ہونا`, points: [`نبی کریم ﷺ کے ذاتی غم، جذبات اور خواہشات سے وحیِ الٰہی کا مکمل طور پر آزاد ہونا`, `قرآن میں کسی ذاتی، خاندانی یا وقتی تعصب کا عدم وجود`, `وحیِ متلو (کلامِ الٰہی) اور وحیِ غیر متلو (حدیثِ نبوی) کا واضح امتیاز`] }
+            ]
+          },
+          {
+            heading: `۲. ذاتی اجتہادات پر محبت آمیز تنبیہ (عتابِ محبوبی)`,
+            cards: [
+              { title: `عظیم قرآنی مثالیں`, points: [`قبائلی سرداروں کی بجائے نابینا سائل پر توجہ دینے سے متعلق اصلاح (عبس ۸۰:۱–۳)`, `غزوۂ بدر کے قیدیوں (اسریٰ) کے فدیے سے متعلق تنبیہ (الانفال ۸:۶۷–۶۸)`, `حلال چیز کو اپنے اوپر حرام قرار دینے کی قسم پر عتاب (التحریم ۶۶:۱)`, `منافقین کی صداقت پرکھے بغیر رخصت دینے (التوبہ ۹:۴۳) اور پختہ منافقین کے لیے استغفار و نمازِ جنازہ کی ممانعت (التوبہ ۹:۸۰، ۸۴)`] }
+            ]
+          },
+          {
+            heading: `۳. خطابِ الٰہی کا منفرد انداز اور ثبوتِ وحی`,
+            cards: [
+              { title: `تعظیمی القاب اور کردار کا دفاع`, points: [`سابقہ انبیاء کے برعکس براہِ راست ذاتی نام کے بجائے محبت و تعظیم بھرے القاب سے خطاب: يَا أَيُّهَا النَّبِيُّ، يَا أَيُّهَا الرَّسُولُ، يَا أَيُّهَا الْمُدَّثِّرُ، يَا أَيُّهَا الْمُزَّمِّلُ`, `مخالفین کے مجنون، شاعر یا ساحر ہونے کے الزامات کا رد (القلم ۶۸:۱–۴، النجم ۵۳:۱–۴) اور خُلُقِ عظیم و مقامِ محمود کی بشارت`] },
+              { title: `وحی کی تابع داری اور تالیفِ بشری کی نفی`, points: [`تحریف یا جھوٹ منسوب کرنے پر سخت تنبیہ (الحاقہ ۶۹:۴۴–۴۷) اور نبی ﷺ کا بطور «عبد» اور متبعِ وحی مقام`, `قرآن میں خود نبی ﷺ کے اجتہادات پر عتاب کا موجود ہونا اس امر کا ناقابلِ تردید ثبوت ہے کہ یہ آپ ﷺ کا اپنا گھڑا ہوا کلام نہیں`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `عتابِ محبوبی اعجاز کی دلیل کیوں ہے؟`, back: `کوئی بھی مصنف اپنی کتاب میں اپنی ذاتی لغزش یا اجتہادی خطا پر سخت تنبیہ محفوظ کر کے عام نہیں کرتا؛ یہ خالص کلامِ الٰہی ہونے کی دلیل ہے۔` },
+          { front: `دیگر انبیاء اور خاتم النبیین سے خطاب کا فرق`, back: `قرآن نے سابقہ انبیاء کو ذاتی ناموں سے پکارا جبکہ نبی کریم ﷺ کو ہمیشہ يَا أَيُّهَا النَّبِيُّ اور يَا أَيُّهَا الرَّسُولُ جیسے القاب سے مخاطب کیا۔` },
+          { front: `سورۃ الحاقہ ۶۹:۴۴–۴۷ کی تنبیہ`, back: `کلامِ الٰہی میں ادنیٰ سی تبدیلی یا جھوٹی نسبت کے فرضی تصور پر بھی شدید وعید بیان کر کے وحی کی کاملاً حفاظت واضح کی گئی۔` }
+        ],
+        table: {
+          headers: [`مقامِ قرآن`, `واقعہ یا انسانی اجتہاد`, `خطابِ الٰہی کا پیغام`],
+          rows: [
+            [`سورۃ عبس ۸۰:۱–۳`, `سرداروں کی دعوت کے دوران نابینا صحابی کی آمد`, `ہدایت کے حقیقی طلبگار کی قدر و منزلت کی تعلیم`],
+            [`سورۃ الانفال ۸:۶۷–۶۸`, `اسیرانِ بدر سے فدیہ لینے کا مشاورتی فیصلہ`, `اہلِ ایمان کی تدبیر پر وحی کے معیار کی بالادستی`],
+            [`سورۃ القلم ۶۸:۱–۴`, `کفار کی جانب سے دیوانگی کا طعنہ`, `نبی ﷺ کے خُلُقِ عظیم کی قطعی الٰہی گواہی`]
+          ]
+        }
+      },
+      {
+        id: 12,
+        titleUr: `سائنسی اشارات اور کائناتی حقائق`,
+        titleAr: `الإشارات العلمية وحقائق الكون`,
+        summary: `ساتویں صدی کے توہمات سے پاک رہتے ہوئے قرآن نے فلکیات، ارضیات، بحریات، جنینیات اور ماحولیاتی توازن کے ایسے اشارات دیے جن کی تائید جدید سائنس کرتی ہے۔`,
+        subtopics: [
+          {
+            heading: `۱. سائنسی تفسیر کا منہج اور علمی اصول`,
+            cards: [
+              { title: `علم بمقابلہ مادیت (Scientism)`, points: [`قطعی وحی (قرآن) بمقابلہ تغیر پذیر تجرباتی سائنس (ظنی)`, `قرآن بنیادی طور پر کتابِ ہدایت ہے نہ کہ بدلتی ہوئی سائنسی درسی کتاب`, `سائنسی دریافتیں محض تائیدی اشارات (معینات/تائید) ہیں؛ نیز ساتویں صدی کی توہمات (مثلاً چپٹی زمین کے افسانوں) اور ۱۴۰۰ سال میں کسی سائنسی تضاد کا مکمل عدم وجود`] }
+            ]
+          },
+          {
+            heading: `۲. فلکیات، ارضیات اور بحریات کے اشارات`,
+            cards: [
+              { title: `کائنات کی تخلیق اور اجرامِ فلکی کی حرکت`, points: [`کائنات کا زمانی آغاز بمقابلہ ازلی کائنات کا باطل تصور؛ ابتدائی نقطہ اور پھیلاؤ`, `سورج کی اپنے مستقر کی طرف حرکت (تَجْرِي لِمُسْتَقَرٍّ لَّهَا) اور مداروں میں تیرنا (كُلٌّ فِي فَلَكٍ يَسْبَحُونَ)`, `محفوظ چھت (سَقْفًا مَّحْفُوظًا) جو مہلک کائناتی شعاعوں سے بچاتی ہے`] },
+              { title: `پہاڑوں کی جڑیں اور سمندروں کے اسرار`, points: [`پہاڑوں کی زیرِ زمین میخیں (أَوْتَادًا) جو زمینی پرت کو متوازن رکھتی ہیں، اور رنگ برنگی چٹانی تہیں (جُدَدٌ بِيضٌ وَحُمْرٌ وَغَرَابِيبُ سُودٌ)`, `دو سمندروں کا سنگم، ان کے درمیان غیر مرئی رکاوٹ (بَرْزَخ / حِجْرًا مَّحْجُورًا) اور گہرے سمندر کی تہہ در تہہ تاریکیاں و اندرونی لہریں (مَوْجٌ مِّن فَوْقِهِ مَوْجٌ)`] }
+            ]
+          },
+          {
+            heading: `۳. حیاتیات، جنینیات اور ماحولیاتی توازن`,
+            cards: [
+              { title: `انسانی جنین کے تدریجی مراحل اور نباتات`, points: [`نطفہ (نُطْفَة)، جونک نما لوتھڑا (عَلَقَة)، چبایا ہوا گوشت (مُضْغَة)، ہڈیوں کی تشکیل (عِظَام)، گوشت چڑھانا (فَكَسَوْنَا الْعِظَامَ لَحْمًا) اور منفرد مخلوق (خَلْقًا آخَرَ)`, `ہواؤں کے ذریعے بارآوری (الرِّيَاحَ لَوَاقِحَ) اور دانے و گٹھلی کا پھٹنا (فَالِقُ الْحَبِّ وَالنَّوَىٰ)`] },
+              { title: `کائناتی تناسب اور ماحولیاتی توازن`, points: [`مقررہ مقدار و تناسب (بِقَدَرٍ مَّعْلُومٍ)، فضائی گیسوں کا تناسب اور آبی چکر و زیرِ زمین ذخائر کا نظام`] }
+            ]
+          }
+        ],
+        flipcards: [
+          { front: `قطعی وحی اور ظنی سائنس کا فرق`, back: `قرآنی نص قطعی ہے جبکہ سائنسی نظریات تجربے کے ساتھ بدلتے رہتے ہیں؛ اس لیے سائنس تائید کرتی ہے، حکم نہیں لگاتی۔` },
+          { front: `بحرِ لُجی کی دوہری لہریں`, back: `سمندر کی سطح کے نیچے کثافت کے فرق سے پیدا ہونے والی داخلی لہریں جدید بحریات نے دریافت کیں، جس کا ذکر مَوْجٌ مِّن فَوْقِهِ مَوْجٌ میں ہے۔` },
+          { front: `پہاڑ بطورِ اوتاد (میخیں)`, back: `پہاڑوں کا اصل حجم زمین کی گہرائی میں جڑوں کی صورت موجود ہوتا ہے جو زمینی پلیٹوں کے توازن میں معاون ہے۔` }
+        ],
+        table: {
+          headers: [`سائنسی میدان`, `قرآنی اشارہ (عربی تعبیر)`, `جدید مشاہدہ و مفہوم`],
+          rows: [
+            [`فلکیات`, `سَقْفًا مَّحْفُوظًا / كُلٌّ فِي فَلَكٍ يَسْبَحُونَ`, `محفوظ فضائی غلاف اور سورج و سیاروں کی مداری گردش`],
+            [`ارضیات و بحریات`, `أَوْتَادًا / بَرْزَخ / حِجْرًا مَّحْجُورًا`, `پہاڑوں کی گہری جڑیں اور مختلف کثافت والے سمندروں کی حدِ فاصل`],
+            [`جنینیات و نباتات`, `عَلَقَة، مُضْغَة، عِظَام / الرِّيَاحَ لَوَاقِحَ`, `جنین کے دقیق ارتقائی مراحل اور ہواؤں کے ذریعے زیرگی`]
+          ]
+        }
+      }
+    ];
+
+    const SCRIPTURAL_ITEMS = [
+      // 1. Qurani Ayah Without Clarification
+      {
+        type: `ayah_plain`,
+        dimId: 1,
+        ref: `الآيات والمفردات المذكورة في الفصاحة`,
+        arabic: `النُّذُرِ • عُقُبًـا • غَيْضَ • ضِيزَىٰ`,
+        note: `ثقیل اور نادر الفاظ جنہیں قرآنی سیاق نے صوتی حلاوت بخشی`
+      },
+      {
+        type: `ayah_plain`,
+        dimId: 4,
+        ref: `سورۃ القمر ۵۴:۴۵`,
+        arabic: `سَيُهْزَمُ الْجَمْعُ وَيُوَلُّونَ الدُّبُرَ`,
+        note: `مکی دور میں قریش کے لشکر کی شکست کی قطعی پیش گوئی`
+      },
+      {
+        type: `ayah_plain`,
+        dimId: 4,
+        ref: `سورۃ المائدہ ۵:۶۷`,
+        arabic: `وَاللَّهُ يَعْصِمُكَ مِنَ النَّاسِ`,
+        note: `قاتلانہ حملوں سے نبی کریم ﷺ کی حفاظتِ الٰہی کی ضمانت`
+      },
+      {
+        type: `ayah_plain`,
+        dimId: 11,
+        ref: `خطاباتِ تعظیمیہ (القرآن الكريم)`,
+        arabic: `يَا أَيُّهَا النَّبِيُّ • يَا أَيُّهَا الرَّسُولُ • يَا أَيُّهَا الْمُدَّثِّرُ • يَا أَيُّهَا الْمُزَّمِّلُ`,
+        note: `سابقہ انبیاء کے مقابلے میں نبی کریم ﷺ کے لیے منفرد تعظیمی خطابات`
+      },
+      {
+        type: `ayah_plain`,
+        dimId: 12,
+        ref: `سورۃ یس ۳۶:۳۸ اور الانبیاء ۲۱:۳۲–۳۳`,
+        arabic: `تَجْرِي لِمُسْتَقَرٍّ لَّهَا • كُلٌّ فِي فَلَكٍ يَسْبَحُونَ • سَقْفًا مَّحْفُوظًا`,
+        note: `فلکیات اور محفوظ فضائی غلاف سے متعلق قرآنی اشارات`
+      },
+      {
+        type: `ayah_plain`,
+        dimId: 9,
+        ref: `سورۃ البقرہ ۲:۲۷۶ اور سورۃ الطلاق ۶۵:۲–۳`,
+        arabic: `يَمْحَقُ اللَّهُ الرِّبَا وَيُرْبِي الصَّدَقَاتِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ`,
+        note: `اعمال کے روحانی و معاشی خواص کا قانونِ الٰہی`
+      },
+
+      // 2. Qurani Ayah with Meaning & Grammatical Breakdown
+      {
+        type: `ayah_grammar`,
+        dimId: 1,
+        ref: `سورۃ النجم ۵۳:۲۲ / القمر ۵۴:۱۶ / ہود ۱۱:۴۴`,
+        arabic: `ضِيزَىٰ • النُّذُرِ • غَيْضَ • عُقُبًـا`,
+        translation: `ناانصافی پر مبنی تقسیم (ضِيزَىٰ)، ڈراوے (النُّذُرِ)، پانی کا خشک ہو جانا (غَيْضَ)، اور انجام کے اعتبار سے بہترین (عُقُبًـا)۔`,
+        breakdown: [
+          { word: `النُّذُرِ`, detail: `صرف و نحو: «نذیر» کی جمعِ مکسر (فُعُل)، بمعنی ڈرانے والے یا انذار؛ بلاغت: سورت کے اختتامی قافیے اور رعب انگیز صوتی آہنگ سے ہم آہنگ۔` },
+          { word: `عُقُبًـا`, detail: `صرف و نحو: مصدر/اسم بمعنی انجام، منصوب بطور تمییز؛ بلاغت: دو پیش (عُقُب) کے بعد الفِ عوض صوتی وقار پیدا کرتا ہے۔` },
+          { word: `غَيْضَ`, detail: `صرف و نحو: فعلِ ماضی مجہول از باب «غاض یغیض» بمعنی پانی کا زمین میں جذب ہونا؛ بلاغت: «غیض الماء» میں انتہائی ایجاز کے ساتھ طوفانِ نوح کے اختتام کی تصویر کشی۔` },
+          { word: `ضِيزَىٰ`, detail: `صرف و نحو: صفتِ مشبہ بوزنِ «فُعلیٰ» بمعنی ٹیڑھی اور غیر منصفانہ؛ بلاغت: ماقبل کی آیات کے «یٰ» پر مبنی صوتی اختتام سے کامل مطابقت۔` }
+        ]
+      },
+      {
+        type: `ayah_grammar`,
+        dimId: 12,
+        ref: `سورۃ المؤمنون ۲۳:۱۴ اور سورۃ الانبیاء ۲۱:۳۳`,
+        arabic: `فَكَسَوْنَا الْعِظَامَ لَحْمًا • كُلٌّ فِي فَلَكٍ يَسْبَحُونَ`,
+        translation: `پھر ہم نے ہڈیوں کو گوشت کا لباس پہنایا، اور ہر ایک (سیارہ و ستارہ) اپنے مدار میں تیر رہا ہے۔`,
+        breakdown: [
+          { word: `فَكَسَوْنَا`, detail: `صرف و نحو: «ف» تعقیب و ترتیب کے لیے، فعلِ ماضی جمع متکلم از مادہ «ک س و»؛ بلاغت: ہڈیوں پر پٹھوں اور گوشت کے چڑھنے کو لباس پہنانے سے استعارہ کیا گیا۔` },
+          { word: `الْعِظَامَ لَحْمًا`, detail: `صرف و نحو: «العظام» مفعولِ اول اور «لحماً» مفعولِ ثانی (کیونکہ کسا دو مفعول لیتا ہے)؛ ترتیب میں پہلے ہڈی اور پھر گوشت کی تشکیل کا دقیق تسلسل۔` },
+          { word: `يَسْبَحُونَ`, detail: `صرف و نحو: فعلِ مضارع جمع مذکر سالم (عاقل کی ضمیر کے ساتھ کیونکہ اجرامِ فلکی گویا باارادہ حرکت کرتے ہیں)؛ معنی: ہلکے پن اور ہمواری کے ساتھ مدار میں تیرنا۔` }
+        ]
+      },
+      {
+        type: `ayah_grammar`,
+        dimId: 11,
+        ref: `سورۃ القلم ۶۸:۴ اور تعظیمی ندا`,
+        arabic: `وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ • يَا أَيُّهَا الْمُزَّمِّلُ`,
+        translation: `اور بے شک آپ اخلاق کے عظیم مرتبے پر فائز ہیں؛ اے چادر اوڑھ کر لیٹنے والے۔`,
+        breakdown: [
+          { word: `لَعَلَىٰ خُلُقٍ عَظِيمٍ`, detail: `صرف و نحو: «إِنَّ» اور لامِ تاکید «لَ» کے ساتھ حرفِ جر «عَلَىٰ» استعلاء و بلندی کے لیے، یعنی آپ ﷺ عظیم اخلاق پر متمکن و غالب ہیں۔` },
+          { word: `يَا أَيُّهَا الْمُزَّمِّلُ`, detail: `صرف و نحو: «یا» حرفِ ندا، «أیُّ» منادیٰ نکرہ مقصودہ، «المزمل» اصل میں «المتزمل» تھا جس میں تاء کو زاء میں ادغام کیا گیا؛ بلاغت: ذاتی نام کے بجائے محبت و شفقت بھرا وصفی خطاب۔` }
+        ]
+      },
+      {
+        type: `ayah_grammar`,
+        dimId: 7,
+        ref: `سورۃ التوبہ ۹:۱۰۷ اور سورۃ المجادلہ ۵۸:۷–۸`,
+        arabic: `وَإِرْصَادًا لِّمَنْ حَارَبَ اللَّهَ وَرَسُولَهُ • النَّجْوَىٰ`,
+        translation: `اور اس شخص کے لیے گھات لگانے کی جگہ (جاسوسی مرکز) جس نے اللہ اور اس کے رسول سے جنگ کی؛ اور خفیہ سرگوشیاں۔`,
+        breakdown: [
+          { word: `إِرْصَادًا`, detail: `صرف و نحو: بابِ افعال کا مصدر، مفعولٌ لہ منصوب بمعنی گھات لگانے اور انتظار کرنے کے لیے؛ منافقین کی مسجدِ ضرار کے اصل فوجی و جاسوسی مقصد کی تعلیل۔` },
+          { word: `النَّجْوَىٰ`, detail: `صرف و نحو: اسمِ مصدر بمعنی تنہائی میں کی جانے والی خفیہ سرگوشی؛ وحی نے عین وقت پر ان مخفی سرگوشیوں کو ظاہر کر کے منافقین کے اوسان خطا کر دیے۔` }
+        ]
+      },
+
+      // 3. Hadith with Meaning
+      {
+        type: `hadith`,
+        dimId: 5,
+        ref: `آثارِ نبوی: ثقلِ وحی اور جسمانی کیفیت`,
+        arabic: `تُثْقَلُ الرَّاحِلَةُ وَيَتَفَصَّدُ جَبِينُهُ عَرَقًا فِي الْيَوْمِ الشَّاتِي`,
+        translation: `نزولِ وحی کے وقت کلامِ الٰہی کے مادی و روحانی بوجھ (ثقلِ وحی) سے سواری کا جانور بیٹھ جاتا، قریب بیٹھے صحابی اپنی ران پر شدید دباؤ محسوس کرتے، اور شدید سردی کے دن میں بھی نبی کریم ﷺ کی پیشانیِ مبارک پسینے سے شرابور ہو جاتی۔`
+      },
+      {
+        type: `hadith`,
+        dimId: 5,
+        ref: `آثارِ نبوی: نمازِ تہجد میں رقتِ قلب`,
+        arabic: `أَزِيزٌ كَأَزِيزِ الْمِرْجَلِ مِنَ الْبُكَاءِ`,
+        translation: `رات کی نمازِ تہجد میں تلاوتِ قرآن اور مسلسل گریہ و بکا کے باعث نبی کریم ﷺ کے سینۂ مبارک سے ایسی آواز سنائی دیتی تھی جیسے ہانڈی ابلنے کی آواز (ازیز المرجل) ہوتی ہے۔`
+      },
+      {
+        type: `hadith`,
+        dimId: 1,
+        ref: `اصولِ وحی: وحیِ متلو اور وحیِ غیر متلو کا فرق`,
+        arabic: `الْقُرْآنُ وَحْيٌ مَّتْلُوٌّ وَالْحَدِيثُ وَحْيٌ غَيْرُ مَّتْلُوٍّ`,
+        translation: `قرآنِ مجید وحیِ متلو (الفاظ و معانی سمیت تلاوت کیا جانے والا کلامِ الٰہی) ہے اور حدیثِ نبوی وحیِ غیر متلو ہے؛ دونوں کے درمیان اسلوبی و صوتی امتیاز خود کلامِ الٰہی کے اعجاز کی دلیل ہے۔`
+      },
+      {
+        type: `hadith`,
+        dimId: 5,
+        ref: `حالتِ ایمانی: حضرت حنظلہؓ کی قلبی بیداری`,
+        arabic: `نَافَقَ حَنْظَلَةُ`,
+        translation: `صحابیِ رسول حضرت حنظلہؓ مختلف روزمرہ ماحول میں دل کی کیفیات کے اتار چڑھاؤ پر اس قدر متفکر و بیدار رہتے تھے کہ محفلِ نبوی سے باہر آ کر قلبی کیفیت میں فرق محسوس کرنے پر فوراً خود احتسابی فرماتے۔`
+      },
+
+      // 4. Stories & Historical Anecdotes
+      {
+        type: `story`,
+        dimId: 1,
+        ref: `مشرک فصحاء اور ادبی ناقدین کا اعتراف`,
+        arabic: `وَلِيد بْنِ الْمُغِيرَة • عُتْبَة بْنِ رَبِيعَة • الْمُعَلَّقَات`,
+        translation: `مکہ کے کٹر مخالف اور ماہرینِ لسان ولید بن مغیرہ اور عتبہ بن ربیعہ، نیز انیس غفاری و ابوذر غفاری نے قرآن کی حیرت انگیز فصاحت کا برملا اعتراف کیا۔ بعد ازاں ابن المقفع اور اصمعی جیسے نثر نگار معارضے سے دستبردار ہوئے، فصیح قصائد (معلقات) اتار لیے گئے اور مسیلمہ کذاب کی نقالی مضحکہ خیز ثابت ہوئی۔`
+      },
+      {
+        type: `story`,
+        dimId: 4,
+        ref: `رومی و فارسی جنگ کا تاریخی معجزہ (۶۲۴ء)`,
+        arabic: `غُلِبَتِ الرُّومُ فِي أَدْنَى الْأَرْضِ • فِي بِضْعِ سِنِينَ`,
+        translation: `جب ساسانی فارس نے بازنطینی روم کو شدید شکست دی اور رومی سلطنت کی بحالی ناممکن نظر آتی تھی، تب قرآن نے «بضع سنین» (۳ تا ۹ برس) میں رومی فتح کی خبر دی۔ عین پیش گوئی کے مطابق ۶۲۴ عیسوی میں رومیوں نے معرکۂ اسوس میں فتح پائی اور اسی روز مسلمانوں نے غزوۂ بدر میں فتح حاصل کی۔`
+      },
+      {
+        type: `story`,
+        dimId: 5,
+        ref: `شاہِ حبشہ نجاشی اور حضرت عمرؓ کا قبولِ اسلام`,
+        arabic: `أَسْلَمَ عُمَرُ بِسَمَاعِ سُورَةِ طٰهٰ وَبَكَى النَّجَاشِيُّ`,
+        translation: `حبشہ کے دربار میں جب سورۂ مریم کی تلاوت کی گئی تو بادشاہ نجاشی اور مسیحی علماء پر رقت طاری ہو گئی اور ان کی آنکھوں سے آنسو بہہ نکلے۔ اسی طرح حضرت عمر بن خطابؓ سخت عداوت کے عالم میں نکلے مگر سورۂ طہٰ کی تلاوت سن کر ان کا دل پگھل گیا اور ایمان لے آئے۔ ڈاکٹر حمید اللہ کے بیانات میں مغربی موسیقاروں کے قبولِ اسلام کے واقعات بھی اسی تاثیر کے شاہد ہیں۔`
+      },
+      {
+        type: `story`,
+        dimId: 3,
+        ref: `مدینہ کے یہودی علماء کے تین امتحانی سوالات`,
+        arabic: `أَصْحَابُ الْكَهْفِ • ذُو الْقَرْنَيْنِ • الرُّوحُ`,
+        translation: `مدینہ کے یہودی احبار نے آپس میں مشورہ کر کے امتحان کے لیے تین مخفی تاریخی و علمی سوالات (اصحابِ کہف، ذوالقرنین اور روح) پیش کیے۔ وحی میں پندرہ روزہ حکمت آمیز توقف کے بعد قرآن نے تمام گمشدہ تفصیلات کے ساتھ ایسے جامع جوابات دیے جنہوں نے مخالفین کو لاجواب کر دیا۔`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `۱. فصاحت و بلاغت کے باب میں قرآنِ مجید نے «نظمِ بدیع» اور صوتی ہم آہنگی کا کون سا امتیازی ثبوت پیش کیا؟`,
+        options: [
+          {
+            text: `یہ مسجع نثر اور عروضی بحور سے آزاد ہے، اور اس نے النُّذُرِ، عُقُبًـا، غَيْضَ، ضِيزَىٰ جیسے نادر الفاظ کو بھی صوتی سلاست میں ڈھال دیا۔`,
+            correct: true,
+            feedback: `درست جواب! ماخذ کے مطابق قرآن سجع اور شعری بحورِ عروض سے ماوراء منفرد اسلوب رکھتا ہے اور ثقیل و نادر الفاظ کو بھی سیاق کے آہنگ سے لطیف بنا دیتا ہے۔`
+          },
+          {
+            text: `قرآن نے قبل از اسلام کے مقبول شعری اوزان (معلقات) کو اختیار کر کے ان میں نئے قافیے شامل کیے۔`,
+            correct: false,
+            feedback: `غلط۔ قرآن عروضی شعری اوزان سے بالکل آزاد ہے، بلکہ قرآنی نظم سن کر شعراء نے خود معلقات کو اتار کر معارضے سے دستبرداری اختیار کی۔`
+          },
+          {
+            text: `قرآن اور حدیثِ نبوی کا صوتی و اسلوبی آہنگ بالکل یکساں رکھا گیا تاکہ دونوں میں فرق نہ ہو۔`,
+            correct: false,
+            feedback: `غلط۔ وحیِ متلو (قرآن) اور وحیِ غیر متلو (حدیثِ نبوی) کے درمیان واضح جمالیاتی اور اسلوبی فرق پایا جاتا ہے۔`
+          }
+        ]
+      },
+      {
+        q: `۲. سابقہ اقوام اور تاریخ کے باب میں مصر کے شاہی القاب سے متعلق قرآن کی کون سی تاریخی دقت نمایاں ہے؟`,
+        options: [
+          {
+            text: `قرآن نے عہدِ یوسفؑ اور عہدِ موسیٰؑ دونوں کے بادشاہوں کے لیے یکساں طور پر لفظ «فرعون» استعمال کیا۔`,
+            correct: false,
+            feedback: `غلط۔ یکساں «فرعون» کا استعمال دراصل سابقہ تاریخی بیانات کی خامی تھی جسے قرآن نے درست کیا۔`
+          },
+          {
+            text: `قرآن نے عہدِ یوسفؑ کے بادشاہ کے لیے «الملک» اور عہدِ موسیٰؑ کے حکمران کے لیے «فرعون» استعمال کر کے جدید مصریات سے مطابقت دکھائی۔`,
+            correct: true,
+            feedback: `درست جواب! قرآن نے تاریخی زمانوں کا دقیق فرق محفوظ رکھا: یوسفؑ کے دور میں «الملک» اور موسیٰؑ کے دور میں «فرعون»۔`
+          },
+          {
+            text: `قرآن نے مصری تاریخ کے القاب کا ذکر کرنے سے مکمل اجتناب کیا تاکہ تاریخی اختلاف نہ ہو۔`,
+            correct: false,
+            feedback: `غلط۔ قرآن نے باقاعدہ ہر عہد کے لیے صحیح تاریخی لقب بیان کر کے تاریخی تحریف کی اصلاح کی۔`
+          }
+        ]
+      },
+      {
+        q: `۳. تدریجی نزول (۲۳ برس) کے دوران پندرہ روزہ عارضی «توقفِ وحی» کی علمی توجیہ ماخذ میں کیا بیان کی گئی ہے؟`,
+        options: [
+          {
+            text: `یہ ایک تربیتی تنبیہ اور امتحان (ابتلاء) تھا، نہ کہ وحی کے سلسلے کی ناکامی (تخلف)۔`,
+            correct: true,
+            feedback: `درست جواب! عارضی توقفِ وحی ایک حکیمانہ تنبیہ و ابتلاء تھا، اور اس کے بعد تمام معلق سوالات (اصحابِ کہف، ذوالقرنین، روح) کے مکمل جوابات نازل ہوئے۔`
+          },
+          {
+            text: `اس وقفے کی وجہ یہ تھی کہ مدینہ میں کوئی کاتبِ وحی موجود نہ تھا۔`,
+            correct: false,
+            feedback: `غلط۔ توقفِ وحی کا تعلق کتابت کی کمی سے نہیں بلکہ یہودی احبار کے سوالات کے موقع پر ایک الٰہی حکمت اور تنبیہ سے تھا۔`
+          },
+          {
+            text: `اس دوران قرآن کو یکبارگی کتابی شکل (جملۃ واحدۃ) میں نازل کرنے کی تیاری ہو رہی تھی۔`,
+            correct: false,
+            feedback: `غلط۔ یکبارگی نزول (جملۃ واحدۃ) تو مشرکین کا اعتراض تھا جسے قرآن نے سورۃ الفرقان ۲۵:۳۲ میں حکمتِ تدریج بیان کر کے رد فرمایا۔`
+          }
+        ]
+      },
+      {
+        q: `۴. «احوالِ نبوی و خطابِ الٰہی» کے باب میں سورۃ عبس، الانفال اور التحریم میں مذکور «عتابِ محبوبی» کس حقیقت کا قطعی ثبوت ہے؟`,
+        options: [
+          {
+            text: `اس بات کا کہ نبی کریم ﷺ نے اپنی خطائیں خود اصلاح کے لیے قلمبند کیں۔`,
+            correct: false,
+            feedback: `غلط۔ کوئی انسانی مصنف اپنی تحریر میں اپنی اجتہادی ترجیحات پر اس انداز کی آسمانی تنبیہ درج کر کے اسے دائمی تلاوت کا حصہ نہیں بناتا۔`
+          },
+          {
+            text: `اس بات کا ناقابلِ تردید ثبوت کہ قرآن نبی کریم ﷺ کی ذاتی تصنیف نہیں بلکہ خالص غیر مخلوق کلامِ الٰہی ہے۔`,
+            correct: true,
+            feedback: `درست جواب! کلامِ الٰہی کا نبی ﷺ کے ذاتی جذبات و اجتہادات سے بالا تر ہونا اور محبت آمیز تنبیہ کا موجود ہونا قرآن کے منجانب اللہ ہونے کی قطعی دلیل ہے۔`
+          },
+          {
+            text: `اس بات کا کہ نبی کریم ﷺ کو دیگر انبیاء کی طرح صرف ذاتی نام لے کر مخاطب کیا جاتا تھا۔`,
+            correct: false,
+            feedback: `غلط۔ قرآن میں نبی کریم ﷺ کو ذاتی نام کے بجائے يَا أَيُّهَا النَّبِيُّ اور يَا أَيُّهَا الرَّسُولُ جیسے تعظیمی القاب سے مخاطب کیا گیا۔`
+          }
+        ]
+      },
+      {
+        q: `۵. «فطرتِ انسانی اور سائنسی اشارات» کے ابواب کے مطابق خالص سائنسی نظریات اور قرآنی نص کے درمیان علمی نسبت کیا ہے؟`,
+        options: [
+          {
+            text: `سائنس قطعی (یقینی) معیار ہے اور قرآنی آیات کو ہر نئے سائنسی مفروضے کے مطابق بدلا جا سکتا ہے۔`,
+            correct: false,
+            feedback: `غلط۔ تجرباتی سائنس ظنی اور تغیر پذیر ہے جبکہ قرآنی نص قطعی ہے؛ قرآن ہدایت کی کتاب ہے نہ کہ بدلتی ہوئی سائنسی درسی کتاب۔`
+          },
+          {
+            text: `قرآنی نص قطعی ہے اور جدید سائنسی دریافتیں محض تائیدی اشارات (معینات/تائید) کا درجہ رکھتی ہیں۔`,
+            correct: true,
+            feedback: `درست جواب! وحی قطعی علم ہے اور سائنس ظنی؛ سائنسی حقائق قرآن کی تائید کرتے ہیں اور قرآن ۱۴۰۰ برس میں کسی سائنسی تضاد سے مکمل پاک ہے۔`
+          },
+          {
+            text: `قرآن میں ساتویں صدی کے عرب میں رائج چپٹی زمین کے افسانوں کو بطورِ مثال قبول کیا گیا ہے۔`,
+            correct: false,
+            feedback: `غلط۔ قرآن اپنے عہد کے تمام مقامی سائنسی توہمات (جیسے چپٹی زمین کے افسانوں) سے مکمل طور پر پاک ہے۔`
+          }
+        ]
+      }
+    ];
+
+    const appState = {
+      workspace: `dimensions`,
+      activeDimId: 1,
+      activeInnerTab: `subtopics`,
+      completedDims: [],
+      scriptureView: `ayah_plain`,
+      quizIndex: 0,
+      quizSelected: [null, null, null, null, null],
+      quizScore: 0
+    };
+
+    function toUrduDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            workspace: appState.workspace,
+            activeDimId: appState.activeDimId,
+            completedDims: appState.completedDims,
+            scriptureView: appState.scriptureView,
+            quizIndex: appState.quizIndex,
+            quizSelected: appState.quizSelected,
+            quizScore: appState.quizScore
+          });
+        }
+      } catch (e) {
+        // Silent fallback when outside host
+      }
+    }
+
+    function updateTrackerHUD() {
+      const compEl = document.getElementById(`stat-completed`);
+      const curEl = document.getElementById(`stat-current`);
+      const quizEl = document.getElementById(`stat-quiz`);
+      const sliderEl = document.getElementById(`dim-progress-slider`);
+      const readoutEl = document.getElementById(`slider-readout`);
+      const fillEl = document.getElementById(`overall-progress-fill`);
+
+      if (compEl) compEl.textContent = `${toUrduDigits(appState.completedDims.length)} / ۱۲`;
+      if (curEl) curEl.textContent = `باب ${toUrduDigits(appState.activeDimId)}`;
+      if (quizEl) quizEl.textContent = `${toUrduDigits(appState.quizScore)} / ۵`;
+      if (sliderEl) sliderEl.value = appState.activeDimId;
+      if (readoutEl) readoutEl.textContent = `باب ${toUrduDigits(appState.activeDimId)} از ۱۲`;
+      if (fillEl) {
+        const pct = Math.round((appState.completedDims.length / 12) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function switchWorkspace(target) {
+      appState.workspace = target;
+      const workspaces = [`dimensions`, `scripture`, `quiz`];
+      workspaces.forEach(w => {
+        const panel = document.getElementById(`workspace-${w}`);
+        const btn = document.getElementById(`nav-btn-${w}`);
+        if (panel) panel.classList.toggle(`hidden-panel`, w !== target);
+        if (btn) btn.classList.toggle(`active`, w === target);
+      });
+      if (target === `scripture`) renderScriptureItems();
+      if (target === `quiz`) renderQuiz();
+      persistState();
+    }
+
+    function handleSliderNav(val) {
+      const id = Number(val);
+      if (id >= 1 && id <= 12) {
+        appState.activeDimId = id;
+        if (appState.workspace !== `dimensions`) switchWorkspace(`dimensions`);
+        renderDimNav();
+        renderActiveDimension();
+        updateTrackerHUD();
+        persistState();
+      }
+    }
+
+    function selectDimension(id) {
+      appState.activeDimId = id;
+      appState.activeInnerTab = `subtopics`;
+      renderDimNav();
+      renderActiveDimension();
+      updateTrackerHUD();
+      persistState();
+    }
+
+    function toggleDimensionComplete(id) {
+      const idx = appState.completedDims.indexOf(id);
+      if (idx === -1) {
+        appState.completedDims.push(id);
+      } else {
+        appState.completedDims.splice(idx, 1);
+      }
+      renderDimNav();
+      renderActiveDimension();
+      updateTrackerHUD();
+      persistState();
+    }
+
+    function setInnerTab(tabName) {
+      appState.activeInnerTab = tabName;
+      renderActiveDimension();
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest(`.acc-item`);
+      if (!item) return;
+      const isOpen = item.classList.toggle(`open`);
+      const icon = btn.querySelector(`.acc-icon`);
+      if (icon) icon.textContent = isOpen ? `−` : `+`;
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    function expandAllAccordions() {
+      const items = document.querySelectorAll(`#active-dimension-host .acc-item`);
+      items.forEach(item => {
+        item.classList.add(`open`);
+        const icon = item.querySelector(`.acc-icon`);
+        const btn = item.querySelector(`.acc-trigger`);
+        if (icon) icon.textContent = `−`;
+        if (btn) btn.setAttribute(`aria-expanded`, `true`);
+      });
+    }
+
+    function toggleFlipCard(btn) {
+      btn.classList.toggle(`flipped`);
+      const front = btn.querySelector(`.flip-front`);
+      const back = btn.querySelector(`.flip-back`);
+      const badge = btn.querySelector(`.flip-badge`);
+      const isFlipped = btn.classList.contains(`flipped`);
+      if (front) front.classList.toggle(`hidden-panel`, isFlipped);
+      if (back) back.classList.toggle(`hidden-panel`, !isFlipped);
+      if (badge) badge.textContent = isFlipped ? `علمی وضاحت` : `سوال / نکتہ`;
+    }
+
+    function renderDimNav() {
+      const host = document.getElementById(`dim-grid-nav`);
+      if (!host) return;
+      host.innerHTML = DIMENSIONS.map(d => {
+        const isActive = d.id === appState.activeDimId;
+        const isDone = appState.completedDims.includes(d.id);
+        return `
+          <button type="button" class="dim-chip ${isActive ? `active` : ``} ${isDone ? `done` : ``}" onclick="selectDimension(${d.id})">
+            <span>${d.titleUr}</span>
+            <span class="dim-num">${isDone ? `✓` : toUrduDigits(d.id)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderActiveDimension() {
+      const host = document.getElementById(`active-dimension-host`);
+      if (!host) return;
+      const dim = DIMENSIONS.find(d => d.id === appState.activeDimId) || DIMENSIONS[0];
+      const isDone = appState.completedDims.includes(dim.id);
+
+      const subtopicsHtml = `
+        <div class="accordion-stack">
+          ${dim.subtopics.map((st, idx) => `
+            <div class="acc-item ${idx % 2 === 1 ? `burgundy-tint` : ``} ${idx === 0 ? `open` : ``}">
+              <button type="button" class="acc-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion(this)">
+                <span>${st.heading}</span>
+                <span class="acc-icon">${idx === 0 ? `−` : `+`}</span>
+              </button>
+              <div class="acc-body">
+                <div class="subtopic-grid">
+                  ${st.cards.map(c => `
+                    <div class="pearl-callout">
+                      <h4>${c.title}</h4>
+                      <ul>
+                        ${c.points.map(pt => `<li>${pt}</li>`).join(``)}
+                      </ul>
+                    </div>
+                  `).join(``)}
+                </div>
+              </div>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+
+      const flipcardsHtml = `
+        <div class="flip-grid">
+          ${dim.flipcards.map(fc => `
+            <button type="button" class="flip-card" onclick="toggleFlipCard(this)">
+              <div>
+                <span class="flip-badge">سوال / نکتہ</span>
+                <div class="flip-front"><strong>${fc.front}</strong></div>
+                <div class="flip-back hidden-panel">${fc.back}</div>
+              </div>
+              <div class="flip-hint">وضاحت دیکھنے کے لیے کلک کریں</div>
+            </button>
+          `).join(``)}
+        </div>
+      `;
+
+      const tableHtml = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>${dim.table.headers.map(h => `<th>${h}</th>`).join(``)}</tr>
+            </thead>
+            <tbody>
+              ${dim.table.rows.map(r => `
+                <tr>${r.map(cell => `<td>${cell}</td>`).join(``)}</tr>
+              `).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      host.innerHTML = `
+        <article class="dimension-card">
+          <div class="dim-top-bar">
+            <div>
+              <span class="dim-kicker">بابِ اعجاز نمبر ${toUrduDigits(dim.id)} از ۱۲</span>
+              <h3 class="dim-title">${dim.titleUr}</h3>
+              <div class="dim-subtitle-ar">${dim.titleAr}</div>
+            </div>
+            <button type="button" class="complete-btn ${isDone ? `is-done` : ``}" onclick="toggleDimensionComplete(${dim.id})">
+              <span>${isDone ? `✓ مطالعہ مکمل` : `مطالعہ مکمل نشان زد کریں`}</span>
+            </button>
+          </div>
+          <p>${dim.summary}</p>
+          <div class="inner-tabs" role="tablist" aria-label="باب کے تفصیلی نظارے">
+            <button type="button" class="inner-tab-btn ${appState.activeInnerTab === `subtopics` ? `active` : ``}" onclick="setInnerTab('subtopics')">مکمل ذیلی موضوعات (اکارڈین)</button>
+            <button type="button" class="inner-tab-btn ${appState.activeInnerTab === `flipcards` ? `active` : ``}" onclick="setInnerTab('flipcards')">کلیدی تصورات (فلپ کارڈز)</button>
+            <button type="button" class="inner-tab-btn ${appState.activeInnerTab === `table` ? `active` : ``}" onclick="setInnerTab('table')">تقابلی و تجزیاتی جدول</button>
+          </div>
+          ${appState.activeInnerTab === `subtopics` ? subtopicsHtml : ``}
+          ${appState.activeInnerTab === `flipcards` ? flipcardsHtml : ``}
+          ${appState.activeInnerTab === `table` ? tableHtml : ``}
+        </article>
+      `;
+    }
+
+    function populateDimFilter() {
+      const sel = document.getElementById(`scripture-dim-filter`);
+      if (!sel) return;
+      DIMENSIONS.forEach(d => {
+        const opt = document.createElement(`option`);
+        opt.value = String(d.id);
+        opt.textContent = `باب ${toUrduDigits(d.id)}: ${d.titleUr}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setScriptureView(viewKey) {
+      appState.scriptureView = viewKey;
+      const keys = [`ayah_plain`, `ayah_grammar`, `hadith`, `story`];
+      keys.forEach(k => {
+        const btn = document.getElementById(`view-pill-${k}`);
+        if (btn) btn.classList.toggle(`active`, k === viewKey);
+      });
+      renderScriptureItems();
+      persistState();
+    }
+
+    function renderScriptureItems() {
+      const host = document.getElementById(`scripture-results`);
+      const dimSel = document.getElementById(`scripture-dim-filter`);
+      const searchEl = document.getElementById(`scripture-search-input`);
+      if (!host) return;
+
+      const dimVal = dimSel ? dimSel.value : `all`;
+      const query = searchEl ? searchEl.value.trim() : ``;
+
+      const filtered = SCRIPTURAL_ITEMS.filter(item => {
+        if (item.type !== appState.scriptureView) return false;
+        if (dimVal !== `all` && String(item.dimId) !== dimVal) return false;
+        if (query) {
+          const hay = `${item.arabic || ``} ${item.translation || ``} ${item.note || ``} ${item.ref || ``}`;
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        host.innerHTML = `
+          <div class="empty-state">
+            <p><strong>اس فلٹر کے تحت کوئی اندراج موجود نہیں ہے۔</strong></p>
+            <p>تلاش کے الفاظ تبدیل کریں یا باب کا انتخاب «تمام بارہ ابواب» پر سیٹ کریں۔</p>
+          </div>
+        `;
+        return;
+      }
+
+      host.innerHTML = filtered.map((item, idx) => {
+        const dimObj = DIMENSIONS.find(d => d.id === item.dimId);
+        const dimLabel = dimObj ? `باب ${toUrduDigits(dimObj.id)}: ${dimObj.titleUr}` : ``;
+        const cardStyle = idx % 2 === 0 ? `rose` : `steel`;
+
+        let bodyHtml = ``;
+        if (item.type === `ayah_plain`) {
+          bodyHtml = `
+            <div class="arabic-text">${item.arabic}</div>
+            <p>${item.note}</p>
+          `;
+        } else if (item.type === `ayah_grammar`) {
+          bodyHtml = `
+            <div class="arabic-text">${item.arabic}</div>
+            <p><strong>مفہوم و ترجمہ:</strong> ${item.translation}</p>
+            <div class="gram-breakdown">
+              ${item.breakdown.map(b => `
+                <div class="gram-row">
+                  <div class="gram-word">${b.word}</div>
+                  <div class="gram-note">${b.detail}</div>
+                </div>
+              `).join(``)}
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="arabic-text">${item.arabic}</div>
+            <p>${item.translation}</p>
+          `;
+        }
+
+        return `
+          <article class="scripture-card ${cardStyle}">
+            <div class="card-meta-row">
+              <span class="ref-tag">${item.ref}</span>
+              <span class="dim-tag">${dimLabel}</span>
+            </div>
+            ${bodyHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectQuizOption(optIdx) {
+      if (appState.quizSelected[appState.quizIndex] !== null) return;
+      appState.quizSelected[appState.quizIndex] = optIdx;
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      if (qObj && qObj.options[optIdx] && qObj.options[optIdx].correct) {
+        appState.quizScore += 1;
+      }
+      updateTrackerHUD();
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        persistState();
+      } else {
+        appState.quizIndex = QUIZ_QUESTIONS.length;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz() {
+      appState.quizIndex = 0;
+      appState.quizSelected = [null, null, null, null, null];
+      appState.quizScore = 0;
+      updateTrackerHUD();
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const host = document.getElementById(`quiz-container`);
+      if (!host) return;
+
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        host.innerHTML = `
+          <div class="quiz-hud">
+            <strong>نتیجہِ امتحان</strong>
+            <span class="ref-tag">حتمی اسکور: ${toUrduDigits(appState.quizScore)} از ۵</span>
+          </div>
+          <h3 class="quiz-q-title">آپ نے اعجازِ قرآن کے بارہ پہلوؤں کا تحقیقی کوئز مکمل کر لیا ہے۔</h3>
+          <p>آپ کے درست جوابات کی تعداد <strong>${toUrduDigits(appState.quizScore)}</strong> از <strong>۵</strong> ہے۔ تمام بارہ ابواب اور صرفی و نحوی شواہد کا دوبارہ مطالعہ کر کے اپنی تیاری مزید پختہ کر سکتے ہیں۔</p>
+          <div class="quiz-actions">
+            <button type="button" class="primary-btn" onclick="resetQuiz()">کوئز دوبارہ شروع کریں</button>
+            <button type="button" class="secondary-btn" onclick="switchWorkspace('dimensions')">بارہ ابواب کی طرف واپس جائیں</button>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const chosen = appState.quizSelected[appState.quizIndex];
+      const answered = chosen !== null;
+
+      host.innerHTML = `
+        <div class="quiz-hud">
+          <span class="dim-tag">سوال نمبر ${toUrduDigits(appState.quizIndex + 1)} از ۵</span>
+          <span class="ref-tag">موجودہ اسکور: ${toUrduDigits(appState.quizScore)} / ۵</span>
+        </div>
+        <h3 class="quiz-q-title">${qObj.q}</h3>
+        <div class="quiz-options">
+          ${qObj.options.map((opt, idx) => {
+            let cls = ``;
+            if (answered) {
+              if (opt.correct) cls = `opt-correct`;
+              else if (chosen === idx) cls = `opt-wrong`;
+            }
+            return `
+              <button type="button" class="quiz-opt-btn ${cls}" ${answered ? `disabled` : ``} onclick="selectQuizOption(${idx})">
+                <span>${opt.text}</span>
+                ${answered ? `<span class="opt-feedback">${opt.feedback}</span>` : ``}
+              </button>
+            `;
+          }).join(``)}
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="secondary-btn" onclick="resetQuiz()">نئے سرے سے شروع کریں</button>
+          <button type="button" class="primary-btn" ${answered ? `` : `disabled`} onclick="nextQuizQuestion()">
+            ${appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `نتیجہ دیکھیں` : `اگلا سوال ←`}
+          </button>
+        </div>
+      `;
+    }
+
+    async function initApp() {
+      populateDimFilter();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.workspace) appState.workspace = saved.workspace;
+            if (saved.activeDimId) appState.activeDimId = Number(saved.activeDimId);
+            if (Array.isArray(saved.completedDims)) appState.completedDims = saved.completedDims;
+            if (saved.scriptureView) appState.scriptureView = saved.scriptureView;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizSelected)) appState.quizSelected = saved.quizSelected;
+            if (typeof saved.quizScore === `number`) appState.quizScore = saved.quizScore;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      renderDimNav();
+      renderActiveDimension();
+      setScriptureView(appState.scriptureView);
+      switchWorkspace(appState.workspace);
+      updateTrackerHUD();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
