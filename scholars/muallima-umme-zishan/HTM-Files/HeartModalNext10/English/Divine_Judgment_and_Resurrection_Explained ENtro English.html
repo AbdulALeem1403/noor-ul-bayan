@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Heart Module By Muallima of Jamia Amina Principal — Qalbi Framework (Lectures 11–20)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Customised Terracotta-inspired Palette for Heart Module */
+      --background: #F5F1E6;               /* warm parchment-ivory */
+      --surface-container-low: #FAF8F2;    /* off-white ivory nested callouts */
+      --surface-container: #EFE5CE;        /* soft gold-ivory inner cards */
+      --surface-sage: #DCE5DF;             /* muted sage-slate inner cards */
+      --surface-container-high: #E5D9BD;   /* deeper gold-ivory hover/header */
+
+      /* Ink */
+      --on-surface: #112236;               /* deep midnight navy primary ink */
+      --on-surface-variant: #2D4050;       /* dark slate-navy secondary ink */
+
+      /* Rules & Borders */
+      --outline: #C59B3B;                  /* antique gold foil rules */
+      --outline-variant: #CFC5AE;          /* 1px hairline parchment border */
+      --outline-emerald: #9BB3A5;          /* 1px hairline sage border */
+
+      /* Accents */
+      --primary: #143B2A;                  /* forest emerald green */
+      --on-primary: #FAF8F2;               /* off-white ivory on emerald */
+      --primary-container: #DCE5DF;        /* muted sage-slate fill */
+      --on-primary-container: #143B2A;     /* emerald ink on sage */
+      --secondary: #112236;                /* deep midnight navy */
+      --on-secondary: #F5F1E6;             /* parchment on navy */
+      --gold: #C59B3B;                     /* antique gold foil */
+      --gold-accent: #B3882B;              /* interactive gold accent */
+      --tertiary: #7A5912;                 /* WCAG-AA accessible dark gold text on ivory */
+      --tertiary-container: #EFE5CE;       /* soft gold-ivory fill */
+      --on-tertiary-container: #112236;
+      --error: #9B2424;
+      --on-error: #FAF8F2;
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #143B2A;
+      --warning: #7A5912;
+      --focus: #143B2A;
+
+      /* Fonts */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', serif;
+
+      /* Type Scale — Narrative */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.125rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.15vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape: Diagonally opposite rounded corners + capsule pills */
+      --leaf-shape: 1.5rem 0 1.5rem 0;
+      --leaf-mirror: 0 1.5rem 0 1.5rem;
+      --leaf-sm: 0.875rem 0 0.875rem 0;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* Flat Borders & Motion (Zero drop shadows) */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-emerald: 1px solid var(--outline-emerald);
+      --hairline-gold: 1px solid var(--gold);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--gold), var(--outline-variant));
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Arabic & Terminology Voice */
+    .arabic-script {
+      font-family: var(--font-arabic);
+      font-size: 1.3em;
+      line-height: 1.9;
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-block;
+      color: var(--primary);
+    }
+    .term-italic {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Hero Masthead — Deep Navy & Forest Emerald Geometric Frame */
+    .hero-banner {
+      position: relative;
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border: 1px solid var(--gold);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      overflow: hidden;
+    }
+    .hero-corner-motif {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 220px;
+      height: 220px;
+      color: var(--gold);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-corner-motif-bl {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 140px;
+      height: 140px;
+      color: var(--gold);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--primary);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--on-secondary);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 28ch;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--surface-container);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--gold);
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hero-meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .hero-meta-val {
+      font-weight: 500;
+      color: var(--on-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Quick-Jump Navigation & Progress Bar */
+    .study-control-bar {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover, .nav-pill.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .progress-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .progress-track-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Structure */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    /* Modular Diagonally-Rounded Cards (Zero Shadows, 1px Hairline Borders) */
+    .card-sage {
+      background-color: var(--surface-sage);
+      border: var(--hairline-emerald);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-lg);
+    }
+    .card-gold {
+      background-color: var(--surface-container);
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+    }
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--gold-accent);
+      border-radius: var(--leaf-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Capsule Pill Buttons & Controls */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--gold-accent);
+    }
+    .pill-btn.active {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .pill-btn-emerald.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--gold-accent);
+      background-color: var(--gold);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Overview Interactive Pillars & Transition Map */
+    .pillar-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pillar-card:hover {
+      background-color: var(--surface-container);
+    }
+    .pillar-card.is-selected {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+    .pillar-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .surah-arc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .surah-node {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-sm);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .surah-node.part-one {
+      background-color: var(--surface-container);
+      border-color: var(--gold);
+    }
+    .surah-node.is-selected {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .surah-node.is-selected .pillar-tag,
+    .surah-node.is-selected .surah-sub {
+      color: var(--gold);
+    }
+    .surah-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Range Slider Bar for Lectures 11–20 */
+    .scrubber-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Lecture Cards */
+    .lectures-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lecture-card {
+      border-radius: var(--leaf-shape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .lecture-card.tone-sage {
+      background-color: var(--surface-sage);
+      border: var(--hairline-emerald);
+    }
+    .lecture-card.tone-gold {
+      background-color: var(--surface-container);
+      border: var(--hairline-gold);
+      border-radius: var(--leaf-mirror);
+    }
+    .lecture-card.is-hidden {
+      display: none;
+    }
+    .lecture-card.is-highlighted {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+    .lecture-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .lecture-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .badge-num {
+      background-color: var(--secondary);
+      color: var(--gold);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.06em;
+    }
+    .badge-surah {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--hairline-emerald);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .lecture-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.3;
+    }
+    .lecture-purpose {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lecture-points {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lecture-points li {
+      color: var(--on-surface);
+    }
+
+    /* Checkable Study Toggle */
+    .study-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .study-toggle.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Accordion Drawer inside Lectures & Sections */
+    .accordion-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .accordion-btn:hover {
+      background-color: var(--background);
+      border-color: var(--gold-accent);
+    }
+    .accordion-panel {
+      display: none;
+      margin-top: var(--space-xs);
+    }
+    .accordion-panel.is-open {
+      display: block;
+    }
+
+    /* Flipcards */
+    .flipgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flipcard {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      min-height: 156px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .flipcard:hover {
+      border-color: var(--gold-accent);
+    }
+    .flipcard.is-flipped {
+      background-color: var(--secondary);
+      border-color: var(--gold);
+      color: var(--on-secondary);
+    }
+    .flipcard.is-flipped .pillar-tag,
+    .flipcard.is-flipped .flip-hint {
+      color: var(--gold);
+    }
+    .flipcard.is-flipped .arabic-script {
+      color: var(--gold);
+    }
+    .flipcard .flip-back {
+      display: none;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .flipcard.is-flipped .flip-front {
+      display: none;
+    }
+    .flipcard.is-flipped .flip-back {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .flip-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--gold);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.data-table tr.is-hidden-row {
+      display: none;
+    }
+
+    /* Tabs Panel */
+    .tab-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-lg);
+    }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Timeline / Anecdotes */
+    .anecdote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .anecdote-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .anecdote-card.is-hidden {
+      display: none;
+    }
+
+    /* Horizontal 5-Question MCQ Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--gold);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .score-badge {
+      background-color: var(--secondary);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-step-dots {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .quiz-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+    }
+    .quiz-dot.is-current {
+      background-color: var(--gold-accent);
+      border-color: var(--gold-accent);
+    }
+    .quiz-dot.is-correct {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .quiz-dot.is-wrong {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-option-btn {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--leaf-sm);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--gold-accent);
+    }
+    .quiz-option-btn.is-correct-choice {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.is-wrong-choice {
+      background-color: var(--surface-container);
+      border-color: var(--error);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .quiz-feedback-box {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-feedback-item {
+      border-radius: var(--leaf-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      background-color: var(--background);
+      font-size: 0.93rem;
+    }
+    .quiz-feedback-item.is-right {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+    .quiz-feedback-item.is-selected-wrong {
+      border-color: var(--error);
+      background-color: var(--surface-container);
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--gold);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Query for Lecture Card Inner Layout */
+    @container (min-width: 620px) {
+      .lecture-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+    @container (max-width: 619px) {
+      .lecture-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-banner, .quiz-shell {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .progress-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="hero-banner">
+      <!-- Subtle Geometric 8-Pointed Star Border Motifs -->
+      <svg class="hero-corner-motif" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <polygon points="100,10 124,76 190,100 124,124 100,190 76,124 10,100 76,76" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="100" cy="100" r="38" stroke="currentColor" stroke-width="1"/>
+        <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 4"/>
+      </svg>
+      <svg class="hero-corner-motif-bl" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <rect x="20" y="20" width="100" height="100" stroke="currentColor" stroke-width="1"/>
+        <rect x="20" y="20" width="100" height="100" transform="rotate(45 70 70)" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div class="hero-kicker">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        <span>Qalbi Framework — Introductory Lecture Dossier (Part II)</span>
+      </div>
+      <h1 class="hero-title">Heart Module By Muallima of <em>Jamia Amina Principal</em></h1>
+      <p class="hero-subtitle">Heart Module (Part II: Lectures 11 to 20): Introductory Framework — An analytical and spiritual study guide transitioning from foundational narratives into eschatology, divine omniscience, and prophetic moral excellence.</p>
+
+      <div class="hero-meta-grid">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Main Topic</span>
+          <span class="hero-meta-val">The Heart Module (<span class="term-italic" style="color: var(--gold);">Qalbi Framework</span>)</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Speaker</span>
+          <span class="hero-meta-val">Muallima Umme Zishan (Muallima Zubeda Baji)</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Part II Scope</span>
+          <span class="hero-meta-val">Lectures 11 to 20 · Surah Qaf, Al-Qamar, Al-Qalam &amp; Al-Qadr</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Core Transformation</span>
+          <span class="hero-meta-val"><span class="term-italic" style="color: var(--gold);">Ma'loomaat to Ma'moolaat</span> (Knowledge to Daily Habit)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION & STUDY PROGRESS BAR -->
+    <nav class="study-control-bar" aria-label="Module sections and study progress">
+      <div class="nav-pills">
+        <a class="nav-pill is-active" href="#overview">1. Overview &amp; Purpose</a>
+        <a class="nav-pill" href="#lectures">2. Lectures 11–20 Framework</a>
+        <a class="nav-pill" href="#ayah-plain">3. Qurani Ayah Without Clarification</a>
+        <a class="nav-pill" href="#ayah-grammar">4. Qurani Ayah with Meaning &amp; Grammar</a>
+        <a class="nav-pill" href="#hadith-section">5. Hadith with Meaning</a>
+        <a class="nav-pill" href="#stories-section">6. Stories &amp; Historical Anecdotes</a>
+        <a class="nav-pill" href="#quiz-section">7. Self-Assessment Quiz</a>
+      </div>
+
+      <div class="progress-strip">
+        <div class="progress-track-wrap">
+          <div class="progress-label-row">
+            <span>Part II Lecture Mastery Progress (<span id="studied-count">0</span> of 10 Lectures Marked Studied)</span>
+            <span id="studied-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="mastery-progressbar">
+            <div class="progress-fill" id="mastery-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="pill-btn" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset Progress</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: OVERVIEW & SPIRITUAL PURPOSE -->
+    <section id="overview" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 01 · General Overview</div>
+        <h2 class="section-title">Overview &amp; Spiritual Purpose of Lectures 11 to 20</h2>
+        <p class="section-lede">
+          The second half of the <strong>Heart Module</strong> transitions from the foundational narratives of <strong>Surah Al-Fatihah</strong> and <strong>Surah Al-Qasas</strong> into a deep, analytical, and spiritual immersion across <strong>Surah Qaf, Surah Al-Qamar, Surah Al-Qalam, and Surah Al-Qadr</strong>. Delivered by <strong>Muallima Umme Zishan</strong> (Muallima Zubeda Baji), this phase focuses on eschatology (resurrection and afterlife proceedings), divine omniscience, prophetic moral excellence (<span class="term-italic">Khuluq-e-'Azeem</span>), and the mechanics of turning Quranic knowledge into permanent daily habits (<span class="term-italic">Ma'loomaat to Ma'moolaat</span>).
+        </p>
+      </div>
+
+      <!-- Interactive Element 1A: Four Spiritual Pillars Switcher -->
+      <div class="card-sage">
+        <div class="pill-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="pillar-tag">Interactive Thematic Matrix</span>
+            <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Four Core Focus Areas of Part II</h3>
+          </div>
+          <span class="badge-surah">Select a pillar to inspect lecture mapping</span>
+        </div>
+
+        <div class="card-grid-4" id="pillar-grid">
+          <button type="button" class="pillar-card is-selected" data-pillar="eschatology" onclick="selectPillar('eschatology')">
+            <span class="pillar-tag">Pillar 01</span>
+            <span class="pillar-title">Eschatology (Resurrection &amp; Afterlife Proceedings)</span>
+            <span class="surah-sub">Surah Qaf, Al-Qamar &amp; Al-Qalam</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="omniscience" onclick="selectPillar('omniscience')">
+            <span class="pillar-tag">Pillar 02</span>
+            <span class="pillar-title">Divine Omniscience &amp; Cosmic Decree</span>
+            <span class="surah-sub">Taqdeer, Preserved Tablet &amp; Istidraj</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="khuluq" onclick="selectPillar('khuluq')">
+            <span class="pillar-tag">Pillar 03</span>
+            <span class="pillar-title">Prophetic Moral Excellence (<span class="term-italic">Khuluq-e-'Azeem</span>)</span>
+            <span class="surah-sub">Surah Al-Qalam (Parts I–V)</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="mamoolaat" onclick="selectPillar('mamoolaat')">
+            <span class="pillar-tag">Pillar 04</span>
+            <span class="pillar-title">Knowledge to Daily Habits (<span class="term-italic">Ma'loomaat to Ma'moolaat</span>)</span>
+            <span class="surah-sub">Self-Audit, 7-Day Challenge &amp; Al-Qadr</span>
+          </button>
+        </div>
+
+        <div class="nested-callout" id="pillar-detail-box" style="margin-top: var(--space-md);">
+          <strong id="pillar-detail-title">Eschatology (Resurrection &amp; Afterlife Proceedings)</strong>
+          <p id="pillar-detail-body" style="margin: var(--space-xs) 0 0 0;">
+            Examines the five sequential states of Resurrection Day (Lecture 12), the ultimate honour of believers in the "Seat of Truth" (<span class="term-italic">Maq'ad-e-Sidq</span>, Lecture 14), the severe Judgment Day trial when humanity is called to prostrate (<span class="term-italic">Kashf 'an Saq</span>) and why hypocrites and disbelievers will be physically unable to bow (Lecture 16), and the contrast of eternal outcomes between the God-fearing (<span class="term-italic">Muttaqeen</span>) and criminals (<span class="term-italic">Mujrimeen</span>) alongside the Hadith on the manifestation of Divine Light (Lecture 18).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Element 1B: Part I to Part II Surah Curriculum Map -->
+      <div class="card-gold">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="pillar-tag">Interactive Curriculum Trajectory</span>
+          <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">From Part I Foundations to Part II Immersion</h3>
+        </div>
+
+        <div class="surah-arc" id="surah-arc">
+          <button type="button" class="surah-node part-one is-selected" onclick="selectSurahNode('part1', this)">
+            <span class="pillar-tag">Part I Foundation</span>
+            <strong>Surah Al-Fatihah &amp; Al-Qasas</strong>
+            <span class="surah-sub">Foundational narratives</span>
+          </button>
+          <button type="button" class="surah-node" onclick="selectSurahNode('qaf', this)">
+            <span class="pillar-tag">Lecture 11</span>
+            <strong>Surah Qaf (Part IV)</strong>
+            <span class="surah-sub">Consolation, Nifaq &amp; Self-Audit</span>
+          </button>
+          <button type="button" class="surah-node" onclick="selectSurahNode('qamar', this)">
+            <span class="pillar-tag">Lectures 12–14</span>
+            <strong>Surah Al-Qamar (Parts I–III)</strong>
+            <span class="surah-sub">Qaf (<span class="arabic-script" style="font-size: 1em;">ق</span>) Section · Sanad &amp; Nations</span>
+          </button>
+          <button type="button" class="surah-node" onclick="selectSurahNode('qalam', this)">
+            <span class="pillar-tag">Lectures 15–19</span>
+            <strong>Surah Al-Qalam (Parts I–V)</strong>
+            <span class="surah-sub">Khuluq-e-'Azeem &amp; Cosmic Order</span>
+          </button>
+          <button type="button" class="surah-node" onclick="selectSurahNode('qadr', this)">
+            <span class="pillar-tag">Lecture 20</span>
+            <strong>Surah Al-Qadr (+ Al-'Alaq)</strong>
+            <span class="surah-sub">Kamāl-e-'Ilmi &amp; Kamāl-e-'Amali</span>
+          </button>
+        </div>
+
+        <div class="nested-callout" id="surah-node-detail" style="margin-top: var(--space-md);">
+          <strong>Part I Foundation — Surah Al-Fatihah &amp; Surah Al-Qasas:</strong>
+          <span>The second half of the Heart Module builds directly upon the foundational narratives of Surah Al-Fatihah and Surah Al-Qasas before entering the analytical and spiritual immersion of Lectures 11 to 20.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LECTURE-BY-LECTURE INTRODUCTORY FRAMEWORK (11 TO 20) -->
+    <section id="lectures" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 02 · Lecture-by-Lecture Introductory Framework</div>
+        <h2 class="section-title">Lectures 11 to 20: Complete Analytical Breakdown</h2>
+        <p class="section-lede">
+          Every lecture title, introductory purpose, and sub-topic from Muallima Umme Zishan's Part II framework is presented in full below. Filter by Surah, scrub across Lectures 11–20 with the range slider, flip terminology cards, or mark lectures as studied.
+        </p>
+      </div>
+
+      <!-- Interactive Element 2A: Surah Filter Capsule Pills + Lecture Range Scrubber -->
+      <div class="scrubber-panel">
+        <div class="pill-row" role="group" aria-label="Filter lectures by Surah">
+          <button type="button" class="pill-btn pill-btn-emerald active" data-surah-filter="all" onclick="filterLectures('all', this)">All Lectures (11–20)</button>
+          <button type="button" class="pill-btn pill-btn-emerald" data-surah-filter="qaf" onclick="filterLectures('qaf', this)">Surah Qaf (L11)</button>
+          <button type="button" class="pill-btn pill-btn-emerald" data-surah-filter="qamar" onclick="filterLectures('qamar', this)">Surah Al-Qamar (L12–14)</button>
+          <button type="button" class="pill-btn pill-btn-emerald" data-surah-filter="qalam" onclick="filterLectures('qalam', this)">Surah Al-Qalam (L15–19)</button>
+          <button type="button" class="pill-btn pill-btn-emerald" data-surah-filter="qadr" onclick="filterLectures('qadr', this)">Surah Al-Qadr (L20)</button>
+          <button type="button" class="pill-btn" id="toggle-all-accordions-btn" onclick="toggleAllLectureAccordions(this)">Expand All Structured Frameworks</button>
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label" for="lecture-scrubber">
+            <span>Lecture Focus Scrubber (Lectures 11 to 20)</span>
+            <span id="scrubber-readout">Lecture 11: Surah Qaf (Part IV)</span>
+          </label>
+          <input type="range" id="lecture-scrubber" min="11" max="20" step="1" value="11" oninput="scrubToLecture(this.value)">
+        </div>
+      </div>
+
+      <!-- Lectures 11–20 Cards (Full Untruncated Source Hierarchy) -->
+      <div class="lectures-list" id="lectures-list">
+
+        <!-- LECTURE 11 -->
+        <article class="lecture-card tone-sage" id="lec-11" data-surah="qaf" data-lec="11">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 11</span>
+                <span class="badge-surah">Surah Qaf (Part IV)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 11: Surah Qaf (Part IV) – Divine Consolation, Hypocrisy in Madinah &amp; Lifetime Self-Audit</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="11" onclick="toggleLectureStudied(11)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Bridges the conclusion of Surah Qaf with practical self-accountability. It details the historical reasons why hypocrisy (<span class="term-italic">Nifaq</span>) arose in Madinah rather than Makkah, presents divine patience (<span class="term-italic">Sabr</span>) and praise (<span class="term-italic">Tasbeeh</span>) as remedies for emotional distress, and introduces a structured lifetime self-audit exercise alongside the four strict conditions of sincere repentance (<span class="term-italic">Taubah-e-Nasooh</span>).</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Historical reasons why hypocrisy (<span class="term-italic">Nifaq</span>) arose in Madinah rather than Makkah.</li>
+                <li>Divine patience (<span class="term-italic">Sabr</span>) and praise (<span class="term-italic">Tasbeeh</span>) as remedies for emotional distress.</li>
+                <li>Structured lifetime self-audit exercise for practical self-accountability.</li>
+                <li>Four strict conditions of sincere repentance (<span class="term-italic">Taubah-e-Nasooh</span>).</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Structured Frameworks in Lecture 11 (4 Items)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Sociopolitical Context:</strong> Emergence of <span class="term-italic">Nifaq</span> in Madinah rather than Makkah.</li>
+                  <li><strong>Emotional Remedies:</strong> <span class="term-italic">Sabr</span> (divine patience) and <span class="term-italic">Tasbeeh</span> (praise).</li>
+                  <li><strong>Accountability Exercise:</strong> Structured lifetime self-audit.</li>
+                  <li><strong>Repentance Standard:</strong> Four strict conditions of <span class="term-italic">Taubah-e-Nasooh</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 12 -->
+        <article class="lecture-card tone-gold" id="lec-12" data-surah="qamar" data-lec="12">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 12</span>
+                <span class="badge-surah">Surah Al-Qamar (Part I)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 12: Surah Al-Qamar (Part I) – Sanad Framework, Moon-Splitting &amp; Resurrection States</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="12" onclick="toggleLectureStudied(12)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Initiates the study of Surah Al-Qamar under the <span class="term-italic">Qaf</span> (<span class="arabic-script">ق</span>) section of the Qalbi framework. It highlights the sacred tradition of continuous scholarly authorization (<span class="term-italic">Sanad-e-Muttasil / Ijazah</span>), details the cosmic miracle of Moon-Splitting (<span class="term-italic">Shaqq-ul-Qamar</span>) verified historically by Maharaja Cheraman Perumal of Malabar, explains Uthmanic manuscript rules (<span class="term-italic">Rasm al-Mushaf</span>), and outlines the five sequential states of Resurrection Day.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Initiation under the <span class="term-italic">Qaf</span> (<span class="arabic-script">ق</span>) section of the Qalbi framework.</li>
+                <li>Sacred tradition of continuous scholarly authorisation (<span class="term-italic">Sanad-e-Muttasil / Ijazah</span>).</li>
+                <li>Cosmic miracle of Moon-Splitting (<span class="term-italic">Shaqq-ul-Qamar</span>) verified historically by Maharaja Cheraman Perumal of Malabar.</li>
+                <li>Uthmanic manuscript rules (<span class="term-italic">Rasm al-Mushaf</span>).</li>
+                <li>Five sequential states of Resurrection Day.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Manuscript, Sanad &amp; Eschatology Scope (Lecture 12)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Framework Section:</strong> <span class="term-italic">Qaf</span> (<span class="arabic-script">ق</span>) section of the Qalbi framework.</li>
+                  <li><strong>Transmission Chain:</strong> <span class="term-italic">Sanad-e-Muttasil / Ijazah</span>.</li>
+                  <li><strong>Historical Verification:</strong> Maharaja Cheraman Perumal of Malabar witnessing <span class="term-italic">Shaqq-ul-Qamar</span>.</li>
+                  <li><strong>Orthography &amp; Sequence:</strong> <span class="term-italic">Rasm al-Mushaf</span> rules and the 5 sequential states of Resurrection Day.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 13 -->
+        <article class="lecture-card tone-sage" id="lec-13" data-surah="qamar" data-lec="13">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 13</span>
+                <span class="badge-surah">Surah Al-Qamar (Part II)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 13: Surah Al-Qamar (Part II) – People of Nuh (AS), 15 Sacred Sciences &amp; Nation of 'Aad</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="13" onclick="toggleLectureStudied(13)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Focuses on historical admonitions and the academic rigor required for Quranic exegesis. It analyzes Prophet Nuh’s (AS) 4-word prayer of helplessness, the metonymic design of the Ark (<span class="term-italic">Zati Alwahin wa Dusur</span>), the rationale behind repeated Quranic refrains, the 15 prerequisite sciences required for formal Tafseer, and the divine destruction of the nation of 'Aad by a roaring wind.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Prophet Nuh’s (AS) 4-word prayer of helplessness.</li>
+                <li>Metonymic design of the Ark (<span class="term-italic">Zati Alwahin wa Dusur</span>).</li>
+                <li>Rationale behind repeated Quranic refrains.</li>
+                <li>15 prerequisite sciences required for formal <span class="term-italic">Tafseer</span>.</li>
+                <li>Divine destruction of the nation of 'Aad by a roaring wind.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Exegetical &amp; Historical Benchmarks (Lecture 13)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Syntactic Compression:</strong> Prophet Nuh’s (AS) 4-word prayer of helplessness.</li>
+                  <li><strong>Rhetorical Metonymy:</strong> <span class="term-italic">Zati Alwahin wa Dusur</span> (design of the Ark).</li>
+                  <li><strong>Academic Rigor:</strong> 15 prerequisite sciences required for formal <span class="term-italic">Tafseer</span>.</li>
+                  <li><strong>Historical Admonition:</strong> Nation of 'Aad destroyed by a roaring wind.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 14 -->
+        <article class="lecture-card tone-gold" id="lec-14" data-surah="qamar" data-lec="14">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 14</span>
+                <span class="badge-surah">Surah Al-Qamar (Part III)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 14: Surah Al-Qamar (Part III) – People of Thamud, People of Lut &amp; Divine Decree</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="14" onclick="toggleLectureStudied(14)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Concludes Surah Al-Qamar by examining the destruction of Thamud following the slaying of the She-Camel (<span class="term-italic">Naqatullah</span>) and the blinding of the People of Lut. It details the Makkan defeat prophecy at Badr, establishes the foundational creed of divine destiny (<span class="term-italic">Taqdeer</span>), and explores the ultimate honor of believers in the "Seat of Truth" (<span class="term-italic">Maq'ad-e-Sidq</span>).</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Destruction of Thamud following the slaying of the She-Camel (<span class="term-italic">Naqatullah</span>).</li>
+                <li>Blinding of the People of Lut.</li>
+                <li>Makkan defeat prophecy at Badr.</li>
+                <li>Foundational creed of divine destiny (<span class="term-italic">Taqdeer</span>).</li>
+                <li>Ultimate honour of believers in the "Seat of Truth" (<span class="term-italic">Maq'ad-e-Sidq</span>).</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Creed, Prophecy &amp; Reward (Lecture 14)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Past Nations:</strong> Thamud (<span class="term-italic">Naqatullah</span>) and the People of Lut (blinding).</li>
+                  <li><strong>Prophetic Foresight:</strong> Makkan defeat prophecy at Badr.</li>
+                  <li><strong>Aqeedah &amp; Eschatology:</strong> <span class="term-italic">Taqdeer</span> (divine destiny) and <span class="term-italic">Maq'ad-e-Sidq</span> ("Seat of Truth").</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 15 -->
+        <article class="lecture-card tone-sage" id="lec-15" data-surah="qalam" data-lec="15">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 15</span>
+                <span class="badge-surah">Surah Al-Qalam (Part I)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 15: Surah Al-Qalam (Part I) – Circumstances of Revelation, Khuluq-e-'Azeem &amp; Mudahanat</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="15" onclick="toggleLectureStudied(15)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Introduces Surah Al-Qalam using the historical context recorded by Shah Abdul Aziz Dehlavi (RA). It provides a divine defense of Prophet Muhammad’s (<span class="arabic-script">ﷺ</span>) intellect, explores two interpretations of <span class="term-italic">Khuluq-e-'Azeem</span>, warns against soft compromise (<span class="term-italic">mudahanat</span>) in core creed, details the nine vile character traits of Walid ibn al-Mughirah, and presents the parable of the Owners of the Garden (<span class="term-italic">Ashab al-Jannah</span>).</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Historical context recorded by Shah Abdul Aziz Dehlavi (RA).</li>
+                <li>Divine defence of Prophet Muhammad’s (<span class="arabic-script">ﷺ</span>) intellect.</li>
+                <li>Two interpretations of <span class="term-italic">Khuluq-e-'Azeem</span>.</li>
+                <li>Warning against soft compromise (<span class="term-italic">mudahanat</span>) in core creed.</li>
+                <li>Nine vile character traits of Walid ibn al-Mughirah.</li>
+                <li>Parable of the Owners of the Garden (<span class="term-italic">Ashab al-Jannah</span>).</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Character Contrast &amp; Context (Lecture 15)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Scholarly Source:</strong> Shah Abdul Aziz Dehlavi (RA).</li>
+                  <li><strong>Prophetic Defence:</strong> Intellect of Prophet Muhammad (<span class="arabic-script">ﷺ</span>) and two interpretations of <span class="term-italic">Khuluq-e-'Azeem</span>.</li>
+                  <li><strong>Creedal Firmness:</strong> Prohibition of <span class="term-italic">mudahanat</span> (soft compromise in core creed).</li>
+                  <li><strong>Moral Foil &amp; Parable:</strong> 9 vile character traits of Walid ibn al-Mughirah and <span class="term-italic">Ashab al-Jannah</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 16 -->
+        <article class="lecture-card tone-gold" id="lec-16" data-surah="qalam" data-lec="16">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 16</span>
+                <span class="badge-surah">Surah Al-Qalam (Part II)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 16: Surah Al-Qalam (Part II) – Detailed Exegesis &amp; Judgment Day Sujood</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="16" onclick="toggleLectureStudied(16)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Examines the severe trial of Judgment Day when humanity is called to prostrate (<span class="term-italic">Kashf 'an Saq</span>). It details why hypocrites and disbelievers will be physically unable to bow, warns against deceptive worldly leniency (<span class="term-italic">Istidraj</span>), and breaks down the moral downfall of the Zarwan garden owners.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Severe trial of Judgment Day when humanity is called to prostrate (<span class="term-italic">Kashf 'an Saq</span>).</li>
+                <li>Why hypocrites and disbelievers will be physically unable to bow.</li>
+                <li>Warning against deceptive worldly leniency (<span class="term-italic">Istidraj</span>).</li>
+                <li>Moral downfall of the Zarwan garden owners.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Judgment Day &amp; Deception Themes (Lecture 16)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Eschatological Trial:</strong> <span class="term-italic">Kashf 'an Saq</span> and physical inability of hypocrites and disbelievers to bow.</li>
+                  <li><strong>Spiritual Warning:</strong> <span class="term-italic">Istidraj</span> (deceptive worldly leniency).</li>
+                  <li><strong>Case Study:</strong> Moral downfall of the Zarwan garden owners.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 17 -->
+        <article class="lecture-card tone-sage" id="lec-17" data-surah="qalam" data-lec="17">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 17</span>
+                <span class="badge-surah">Surah Al-Qalam (Part III)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 17: Surah Al-Qalam (Part III) – Tafseer-e-Charkhi, Cosmic Architecture &amp; Seeker's Code</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="17" onclick="toggleLectureStudied(17)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Draws from the 8th-century Naqshbandi commentary <span class="term-italic">Tafseer-e-Charkhi</span> (originating from Hazrat Yaqoob Charkhi's 782 AH dream in Bukhara). It details the 13-tier cosmic stacking model beneath the earth, the physical nature of the Divine Pen and Preserved Tablet (<span class="term-italic">Lauh-e-Mahfouz</span>), the spiritual seeker's code (<span class="term-italic">Naseeb-e-Dervish</span>), and the prohibition of cozying up to religious innovators.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>8th-century Naqshbandi commentary <span class="term-italic">Tafseer-e-Charkhi</span> (originating from Hazrat Yaqoob Charkhi's 782 AH dream in Bukhara).</li>
+                <li>13-tier cosmic stacking model beneath the earth.</li>
+                <li>Physical nature of the Divine Pen and Preserved Tablet (<span class="term-italic">Lauh-e-Mahfouz</span>).</li>
+                <li>Spiritual seeker's code (<span class="term-italic">Naseeb-e-Dervish</span>).</li>
+                <li>Prohibition of cozying up to religious innovators.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Tafseer-e-Charkhi &amp; Cosmic Model (Lecture 17)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Commentary Origin:</strong> <span class="term-italic">Tafseer-e-Charkhi</span> (8th-century Naqshbandi), Hazrat Yaqoob Charkhi's 782 AH dream in Bukhara.</li>
+                  <li><strong>Cosmology:</strong> 13-tier cosmic stacking model beneath the earth; physical nature of the Divine Pen and <span class="term-italic">Lauh-e-Mahfouz</span>.</li>
+                  <li><strong>Spiritual Discipline:</strong> <span class="term-italic">Naseeb-e-Dervish</span> and avoiding closeness to religious innovators.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 18 -->
+        <article class="lecture-card tone-gold" id="lec-18" data-surah="qalam" data-lec="18">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 18</span>
+                <span class="badge-surah">Surah Al-Qalam (Part IV)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 18: Surah Al-Qalam (Part IV) – Muttaqeen vs. Mujrimeen, Kashf 'an Saq &amp; Prophet Yunus (AS)</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="18" onclick="toggleLectureStudied(18)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Contrasts the eternal outcomes of the God-fearing (<span class="term-italic">Muttaqeen</span>) against criminals (<span class="term-italic">Mujrimeen</span>). It features four challenges demanding scriptural proof, the Hadith on the manifestation of Divine Light, the 400-year health of Pharaoh as an example of <span class="term-italic">Istidraj</span>, and the narrative of Prophet Yunus (AS) (<span class="term-italic">Sahib-il-Hoot</span>) in Mosul.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Contrast of eternal outcomes between the God-fearing (<span class="term-italic">Muttaqeen</span>) and criminals (<span class="term-italic">Mujrimeen</span>).</li>
+                <li>Four challenges demanding scriptural proof.</li>
+                <li>Hadith on the manifestation of Divine Light.</li>
+                <li>400-year health of Pharaoh as an example of <span class="term-italic">Istidraj</span>.</li>
+                <li>Narrative of Prophet Yunus (AS) (<span class="term-italic">Sahib-il-Hoot</span>) in Mosul.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Scriptural Challenges &amp; Precedents (Lecture 18)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Outcomes:</strong> <span class="term-italic">Muttaqeen</span> vs. <span class="term-italic">Mujrimeen</span>.</li>
+                  <li><strong>Evidentiary Rigor:</strong> Four challenges demanding scriptural proof.</li>
+                  <li><strong>Hadith &amp; History:</strong> Manifestation of Divine Light; Pharaoh's 400-year health (<span class="term-italic">Istidraj</span>); Prophet Yunus (AS) (<span class="term-italic">Sahib-il-Hoot</span>) in Mosul.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 19 -->
+        <article class="lecture-card tone-sage" id="lec-19" data-surah="qalam" data-lec="19">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 19</span>
+                <span class="badge-surah">Surah Al-Qalam (Part V)</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 19: Surah Al-Qalam (Part V) – Evil Eye (Nazar-e-Bad), Generosity vs. Bakhil &amp; 7-Day Challenge</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="19" onclick="toggleLectureStudied(19)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Concludes Surah Al-Qalam with the scriptural reality and protective remedies for the Evil Eye (<span class="term-italic">Nazar-e-Bad</span> and the incident of Dilh). It contrasts generosity in sharing knowledge with stinginess (<span class="term-italic">Bakhil</span>), highlights Imam Abu Hanifah's respect for knowledge, and outlines the 7-day practical character challenge.</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Scriptural reality and protective remedies for the Evil Eye (<span class="term-italic">Nazar-e-Bad</span> and the incident of Dilh).</li>
+                <li>Contrast between generosity in sharing knowledge and stinginess (<span class="term-italic">Bakhil</span>).</li>
+                <li>Imam Abu Hanifah's respect for knowledge.</li>
+                <li>7-day practical character challenge.</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Protection, Adab &amp; Practice (Lecture 19)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Spiritual Protection:</strong> <span class="term-italic">Nazar-e-Bad</span> (Evil Eye) and the incident of Dilh.</li>
+                  <li><strong>Scholarly Ethos:</strong> Generosity in sharing knowledge vs. <span class="term-italic">Bakhil</span>; Imam Abu Hanifah's respect for knowledge.</li>
+                  <li><strong><span class="term-italic">Ma'moolaat</span> Action:</strong> 7-day practical character challenge.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LECTURE 20 -->
+        <article class="lecture-card tone-gold" id="lec-20" data-surah="qadr" data-lec="20">
+          <div class="lecture-top">
+            <div>
+              <div class="lecture-badges">
+                <span class="badge-num">Lecture 20</span>
+                <span class="badge-surah">Surah Al-Qadr</span>
+              </div>
+              <h3 class="lecture-heading">Lecture 20: Surah Al-Qadr – Exegesis, Laylat-ul-Qadr &amp; Synthesis of Knowledge and Action</h3>
+            </div>
+            <button type="button" class="study-toggle" data-lec-btn="20" onclick="toggleLectureStudied(20)">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Mark Studied</span>
+            </button>
+          </div>
+          <div class="lecture-split">
+            <div>
+              <p class="lecture-purpose"><strong>Lecture Intro &amp; Purpose:</strong> Explores the extraordinary honor of Laylat-ul-Qadr. It breaks down the distinction between <span class="term-italic">Anzala</span> (revelation all at once) and <span class="term-italic">Nazzala</span> (gradual revelation), the numerical math of 1,000 months (83+ years), the angelic descent led by Jibreel (AS) with the Green Banner on the Ka'bah, the four categories excluded from forgiveness, Nafl prayer prescriptions, and synthesizes <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span>) with <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span>).</p>
+              <ul class="lecture-points" style="margin-top: var(--space-sm);">
+                <li>Distinction between <span class="term-italic">Anzala</span> (revelation all at once) and <span class="term-italic">Nazzala</span> (gradual revelation).</li>
+                <li>Numerical math of 1,000 months (83+ years).</li>
+                <li>Angelic descent led by Jibreel (AS) with the Green Banner on the Ka'bah.</li>
+                <li>Four categories excluded from forgiveness.</li>
+                <li><span class="term-italic">Nafl</span> prayer prescriptions.</li>
+                <li>Synthesis of <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span>) with <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span>).</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>Laylat-ul-Qadr Synthesis (Lecture 20)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-panel nested-callout">
+                <ul class="lecture-points">
+                  <li><strong>Revelation Modes:</strong> <span class="term-italic">Anzala</span> (all at once) vs. <span class="term-italic">Nazzala</span> (gradual).</li>
+                  <li><strong>Time &amp; Majesty:</strong> 1,000 months (83+ years); Jibreel (AS) with the Green Banner on the Ka'bah.</li>
+                  <li><strong>Devotional Synthesis:</strong> 4 categories excluded from forgiveness; <span class="term-italic">Nafl</span> prescriptions; <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span>) + <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Element 2B: Key Terminology Flipcards -->
+      <div class="card-sage">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="pillar-tag">Interactive Terminology Flipcards</span>
+          <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Core Arabic &amp; Urdu Concepts Across Lectures 11–20</h3>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">Select any card to reveal its source-grounded meaning and lecture location.</p>
+        </div>
+        <div class="flipgrid" id="term-flipgrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: QURANI AYAH WITHOUT CLARIFICATION -->
+    <section id="ayah-plain" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 03 · Scriptural Index</div>
+        <h2 class="section-title">Qurani Ayah Without Clarification</h2>
+        <p class="section-lede">
+          Drawn strictly from the Introductory Framework, this section catalogues the Quranic Surahs, scriptural letters, and verbatim Quranic terms cited in the notes without inline grammatical parsing or extended exegesis.
+        </p>
+      </div>
+
+      <div class="nested-callout">
+        <strong>Source Grounding Scope:</strong> Because the source document is an <em>Introductory Framework</em> (Lectures 11 to 20), it indexes Surahs and specific scriptural phrases rather than reproducing full verbatim verse blocks. No external verse text has been added.
+      </div>
+
+      <!-- Interactive Element 3A: Filter Pills -->
+      <div class="pill-row" role="group" aria-label="Filter scriptural terms by Surah">
+        <button type="button" class="pill-btn active" onclick="filterAyahPlain('all', this)">All Scriptural References</button>
+        <button type="button" class="pill-btn" onclick="filterAyahPlain('foundational', this)">Foundational &amp; Qaf</button>
+        <button type="button" class="pill-btn" onclick="filterAyahPlain('qamar', this)">Surah Al-Qamar</button>
+        <button type="button" class="pill-btn" onclick="filterAyahPlain('qalam', this)">Surah Al-Qalam</button>
+        <button type="button" class="pill-btn" onclick="filterAyahPlain('qadr', this)">Surah Al-Qadr &amp; Al-'Alaq</button>
+      </div>
+
+      <!-- Interactive Element 3B: Scriptural Flipcards -->
+      <div class="flipgrid" id="ayah-plain-grid"></div>
+    </section>
+
+    <!-- SECTION 4: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+    <section id="ayah-grammar" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 04 · Linguistic, Morphological &amp; Rhetorical Analysis</div>
+        <h2 class="section-title">Qurani Ayah with Meaning &amp; Grammatical Breakdown</h2>
+        <p class="section-lede">
+          Preserving every linguistic, morphological, syntactic, orthographic, and rhetorical note explicitly recorded in Muallima Umme Zishan's Introductory Framework.
+        </p>
+      </div>
+
+      <!-- Interactive Element 4A: Interactive Linguistic Comparison Table -->
+      <div class="card-gold" style="display: grid; gap: var(--space-md);">
+        <div class="pill-row" style="justify-content: space-between;">
+          <div>
+            <span class="pillar-tag">Interactive Comparison Table</span>
+            <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Morphology, Syntax, Rhetoric &amp; Orthography</h3>
+          </div>
+          <div class="pill-row" role="group" aria-label="Filter linguistic categories">
+            <button type="button" class="pill-btn active" onclick="filterGrammarTable('all', this)">All Categories</button>
+            <button type="button" class="pill-btn" onclick="filterGrammarTable('morphology', this)">Morphology &amp; Lexis</button>
+            <button type="button" class="pill-btn" onclick="filterGrammarTable('rhetoric', this)">Syntax &amp; Rhetoric</button>
+            <button type="button" class="pill-btn" onclick="filterGrammarTable('orthography', this)">Manuscript &amp; Exegesis</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="grammar-table">
+            <thead>
+              <tr>
+                <th>Scriptural Term / Feature</th>
+                <th>Analytical Category</th>
+                <th>Surah &amp; Lecture</th>
+                <th>Meaning &amp; Breakdown from Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-gcat="morphology">
+                <td><span class="term-italic">Anzala</span> vs. <span class="term-italic">Nazzala</span></td>
+                <td>Morphological &amp; Lexical Distinction</td>
+                <td>Surah Al-Qadr · Lecture 20</td>
+                <td>Breaks down the verbal distinction between <span class="term-italic">Anzala</span> (revelation all at once) and <span class="term-italic">Nazzala</span> (gradual revelation).</td>
+              </tr>
+              <tr data-gcat="rhetoric">
+                <td><span class="term-italic">Zati Alwahin wa Dusur</span></td>
+                <td>Rhetorical Figure (Metonymy)</td>
+                <td>Surah Al-Qamar (Part II) · Lecture 13</td>
+                <td>Analyzes the metonymic design of Prophet Nuh’s (AS) Ark.</td>
+              </tr>
+              <tr data-gcat="rhetoric">
+                <td>Prophet Nuh’s (AS) 4-word prayer</td>
+                <td>Syntactic Conciseness</td>
+                <td>Surah Al-Qamar (Part II) · Lecture 13</td>
+                <td>Analyzes Prophet Nuh’s (AS) 4-word prayer of helplessness alongside the rationale behind repeated Quranic refrains.</td>
+              </tr>
+              <tr data-gcat="rhetoric">
+                <td>Repeated Quranic refrains</td>
+                <td>Discourse &amp; Structural Rhetoric</td>
+                <td>Surah Al-Qamar (Part II) · Lecture 13</td>
+                <td>Examines the rationale behind repeated Quranic refrains across historical admonitions.</td>
+              </tr>
+              <tr data-gcat="orthography">
+                <td><span class="term-italic">Rasm al-Mushaf</span></td>
+                <td>Uthmanic Orthography</td>
+                <td>Surah Al-Qamar (Part I) · Lecture 12</td>
+                <td>Explains Uthmanic manuscript rules (<span class="term-italic">Rasm al-Mushaf</span>) alongside the <span class="term-italic">Qaf</span> (<span class="arabic-script" style="font-size: 1em;">ق</span>) section framework.</td>
+              </tr>
+              <tr data-gcat="orthography">
+                <td>15 Prerequisite Sciences</td>
+                <td>Exegetical Methodology</td>
+                <td>Surah Al-Qamar (Part II) · Lecture 13</td>
+                <td>Establishes the academic rigour and 15 prerequisite sciences required for formal <span class="term-italic">Tafseer</span>.</td>
+              </tr>
+              <tr data-gcat="morphology">
+                <td><span class="term-italic">Khuluq-e-'Azeem</span></td>
+                <td>Semantic Dual Interpretation</td>
+                <td>Surah Al-Qalam (Part I) · Lecture 15</td>
+                <td>Explores two interpretations of prophetic moral excellence (<span class="term-italic">Khuluq-e-'Azeem</span>) in defence of Prophet Muhammad’s (<span class="arabic-script" style="font-size: 1em;">ﷺ</span>) intellect.</td>
+              </tr>
+              <tr data-gcat="morphology">
+                <td>1,000 months &amp; <span class="term-italic">Kamāl</span> Synthesis</td>
+                <td>Numerical &amp; Thematic Synthesis</td>
+                <td>Surah Al-Qadr &amp; Al-'Alaq · Lecture 20</td>
+                <td>Numerical math of 1,000 months (83+ years), synthesising <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span>) with <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Element 4B: Tabbed Analytical Notes -->
+      <div>
+        <div class="pill-row" role="tablist" aria-label="Grammatical and exegetical breakdown tabs" style="margin-bottom: var(--space-md);">
+          <button type="button" role="tab" aria-selected="true" class="pill-btn pill-btn-emerald active" onclick="selectGrammarTab('tab-anzala', this)">1. Anzala vs. Nazzala &amp; Kamāl</button>
+          <button type="button" role="tab" aria-selected="false" class="pill-btn pill-btn-emerald" onclick="selectGrammarTab('tab-rhetoric', this)">2. Ark Metonymy &amp; 4-Word Prayer</button>
+          <button type="button" role="tab" aria-selected="false" class="pill-btn pill-btn-emerald" onclick="selectGrammarTab('tab-rigor', this)">3. Rasm al-Mushaf &amp; 15 Tafseer Sciences</button>
+        </div>
+
+        <div id="tab-anzala" class="tab-panel is-active" role="tabpanel">
+          <h3 style="margin: 0; font-family: var(--font-headline); color: var(--secondary);">Revelation Verbs &amp; Structural Synthesis (Lecture 20)</h3>
+          <p style="margin: 0;">In Lecture 20 (Surah Al-Qadr), Muallima Umme Zishan breaks down two foundational linguistic and thematic pairs:</p>
+          <div class="card-grid-2">
+            <div class="nested-callout">
+              <strong><span class="term-italic">Anzala</span> vs. <span class="term-italic">Nazzala</span></strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Distinguishes <span class="term-italic">Anzala</span> (revelation all at once) from <span class="term-italic">Nazzala</span> (gradual revelation), paired with the numerical calculation of 1,000 months (83+ years) for <span class="term-italic">Laylat-ul-Qadr</span>.</p>
+            </div>
+            <div class="nested-callout">
+              <strong><span class="term-italic">Kamāl-e-'Ilmi</span> &amp; <span class="term-italic">Kamāl-e-'Amali</span></strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Synthesises <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span> — perfection of knowledge) with <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span> — perfection of action), fulfilling the module's <span class="term-italic">Ma'loomaat to Ma'moolaat</span> purpose.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-rhetoric" class="tab-panel" role="tabpanel">
+          <h3 style="margin: 0; font-family: var(--font-headline); color: var(--secondary);">Syntax, Metonymy &amp; Repeated Refrains (Lecture 13)</h3>
+          <div class="card-grid-2">
+            <div class="nested-callout">
+              <strong><span class="term-italic">Zati Alwahin wa Dusur</span> (Metonymy)</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Lecture 13 analyses the metonymic design of Prophet Nuh’s (AS) Ark (<span class="term-italic">Zati Alwahin wa Dusur</span>) alongside his concise 4-word prayer of helplessness.</p>
+            </div>
+            <div class="nested-callout">
+              <strong>Repeated Quranic Refrains</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Examines the rhetorical rationale behind repeated Quranic refrains within Surah Al-Qamar's sequence of historical admonitions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-rigor" class="tab-panel" role="tabpanel">
+          <h3 style="margin: 0; font-family: var(--font-headline); color: var(--secondary);">Orthographic Rules, Sanad &amp; Exegetical Sciences (Lectures 12, 13 &amp; 15)</h3>
+          <div class="card-grid-2">
+            <div class="nested-callout">
+              <strong><span class="term-italic">Rasm al-Mushaf</span> &amp; 15 Prerequisite Sciences</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Lecture 12 explains Uthmanic manuscript rules (<span class="term-italic">Rasm al-Mushaf</span>) and continuous scholarly authorisation (<span class="term-italic">Sanad-e-Muttasil / Ijazah</span>); Lecture 13 details the 15 prerequisite sciences required for formal <span class="term-italic">Tafseer</span>.</p>
+            </div>
+            <div class="nested-callout">
+              <strong>Two Interpretations of <span class="term-italic">Khuluq-e-'Azeem</span></strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Lecture 15 explores two interpretations of prophetic moral excellence (<span class="term-italic">Khuluq-e-'Azeem</span>) alongside a divine defence of Prophet Muhammad’s (<span class="arabic-script" style="font-size: 1em;">ﷺ</span>) intellect.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HADITH WITH MEANING -->
+    <section id="hadith-section" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 05 · Prophetic Traditions &amp; Contexts</div>
+        <h2 class="section-title">Hadith with Meaning</h2>
+        <p class="section-lede">
+          Strictly reflecting the Introductory Framework's citations: the explicitly referenced Hadith on the manifestation of Divine Light (Lecture 18), accompanied by the Prophetic transmission frameworks and devotional prescriptions recorded in the notes.
+        </p>
+      </div>
+
+      <!-- Interactive Element 5A: Filter Tabs -->
+      <div class="pill-row" role="group" aria-label="Filter Hadith and Prophetic references">
+        <button type="button" class="pill-btn active" onclick="filterHadith('all', this)">All Entries</button>
+        <button type="button" class="pill-btn" onclick="filterHadith('explicit', this)">Explicitly Cited Hadith</button>
+        <button type="button" class="pill-btn" onclick="filterHadith('prescriptions', this)">Prophetic Contexts &amp; Prescriptions</button>
+      </div>
+
+      <!-- Interactive Element 5B: Expandable Context-to-Practice Accordions -->
+      <div class="card-sage" style="display: grid; gap: var(--space-md);" id="hadith-list">
+        <div class="nested-callout hadith-item" data-hcat="explicit">
+          <div class="pill-row" style="justify-content: space-between;">
+            <span class="badge-num">Explicit Hadith Reference · Lecture 18</span>
+            <span class="badge-surah">Surah Al-Qalam (Part IV)</span>
+          </div>
+          <h3 style="margin: var(--space-sm) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Hadith on the Manifestation of Divine Light</h3>
+          <p style="margin: var(--space-xs) 0;">
+            Cited in Lecture 18 alongside the contrast between the eternal outcomes of the God-fearing (<span class="term-italic">Muttaqeen</span>) and criminals (<span class="term-italic">Mujrimeen</span>), and the Judgment Day scene of <span class="term-italic">Kashf 'an Saq</span>.
+          </p>
+          <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Framework Meaning &amp; Source Scope Note</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel" style="padding-top: var(--space-sm);">
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              <strong>Meaning in Framework:</strong> Illustrates eschatological reality during the Judgment Day proceedings (<span class="term-italic">Kashf 'an Saq</span>), distinguishing the state of believers from criminals (<span class="term-italic">Muttaqeen</span> vs. <span class="term-italic">Mujrimeen</span>). Note: The Introductory Framework cites this Hadith by topic without reproducing the full Arabic <span class="term-italic">matn</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="nested-callout hadith-item" data-hcat="prescriptions">
+          <div class="pill-row" style="justify-content: space-between;">
+            <span class="badge-num">Transmission Framework · Lecture 12</span>
+            <span class="badge-surah">Surah Al-Qamar (Part I)</span>
+          </div>
+          <h3 style="margin: var(--space-sm) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Continuous Scholarly Authorisation (<span class="term-italic">Sanad-e-Muttasil / Ijazah</span>)</h3>
+          <p style="margin: var(--space-xs) 0;">
+            Highlights the sacred tradition of unbroken chain-based transmission and authorisation in Islamic scholarship.
+          </p>
+          <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Framework Application (<span class="term-italic">Ma'loomaat → Ma'moolaat</span>)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel" style="padding-top: var(--space-sm);">
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              Establishes authentic scholarly lineage (<span class="term-italic">Sanad-e-Muttasil / Ijazah</span>) alongside Uthmanic manuscript integrity (<span class="term-italic">Rasm al-Mushaf</span>) before engaging in Quranic exegesis.
+            </p>
+          </div>
+        </div>
+
+        <div class="nested-callout hadith-item" data-hcat="prescriptions">
+          <div class="pill-row" style="justify-content: space-between;">
+            <span class="badge-num">Spiritual Remedies · Lecture 19</span>
+            <span class="badge-surah">Surah Al-Qalam (Part V)</span>
+          </div>
+          <h3 style="margin: var(--space-sm) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Scriptural Reality &amp; Protective Remedies for the Evil Eye (<span class="term-italic">Nazar-e-Bad</span>)</h3>
+          <p style="margin: var(--space-xs) 0;">
+            Addresses the reality of <span class="term-italic">Nazar-e-Bad</span>, the historical incident of Dilh, and protective spiritual remedies.
+          </p>
+          <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Framework Application (<span class="term-italic">Ma'loomaat → Ma'moolaat</span>)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel" style="padding-top: var(--space-sm);">
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              Links scriptural protection against <span class="term-italic">Nazar-e-Bad</span> with generosity in sharing knowledge (versus <span class="term-italic">Bakhil</span>) and the 7-day practical character challenge.
+            </p>
+          </div>
+        </div>
+
+        <div class="nested-callout hadith-item" data-hcat="prescriptions">
+          <div class="pill-row" style="justify-content: space-between;">
+            <span class="badge-num">Laylat-ul-Qadr Prescriptions · Lecture 20</span>
+            <span class="badge-surah">Surah Al-Qadr</span>
+          </div>
+          <h3 style="margin: var(--space-sm) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">Angelic Descent, Four Excluded Categories &amp; <span class="term-italic">Nafl</span> Prescriptions</h3>
+          <p style="margin: var(--space-xs) 0;">
+            Details Jibreel (AS) descending with the Green Banner on the Ka'bah, the four categories excluded from forgiveness, and <span class="term-italic">Nafl</span> prayer prescriptions.
+          </p>
+          <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Framework Application (<span class="term-italic">Ma'loomaat → Ma'moolaat</span>)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel" style="padding-top: var(--space-sm);">
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              Guides believers to remove the obstacles of the four excluded categories and engage in <span class="term-italic">Nafl</span> worship on <span class="term-italic">Laylat-ul-Qadr</span>, completing <span class="term-italic">Kamāl-e-'Amali</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: STORIES & HISTORICAL ANECDOTES -->
+    <section id="stories-section" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 06 · Historical &amp; Prophetic Narratives</div>
+        <h2 class="section-title">Stories &amp; Historical Anecdotes</h2>
+        <p class="section-lede">
+          All 15 historical episodes, prophetic narratives, classical scholarly accounts, and parables explicitly cited across Lectures 11 to 20, preserving every name, place, and date from the source.
+        </p>
+      </div>
+
+      <!-- Interactive Element 6A: Category Filter Pills -->
+      <div class="pill-row" role="group" aria-label="Filter stories and historical anecdotes">
+        <button type="button" class="pill-btn pill-btn-emerald active" onclick="filterAnecdotes('all', this)">All Episodes (15)</button>
+        <button type="button" class="pill-btn pill-btn-emerald" onclick="filterAnecdotes('nations', this)">Prophetic &amp; Quranic Nations (6)</button>
+        <button type="button" class="pill-btn pill-btn-emerald" onclick="filterAnecdotes('history', this)">Makkan-Madinan &amp; Scholarly History (6)</button>
+        <button type="button" class="pill-btn pill-btn-emerald" onclick="filterAnecdotes('parables', this)">Parables &amp; Spiritual Incidents (3)</button>
+      </div>
+
+      <!-- Interactive Element 6B: Expandable Anecdote Timeline Cards -->
+      <div class="anecdote-grid" id="anecdotes-grid"></div>
+    </section>
+
+    <!-- SECTION 7: HORIZONTAL 5-QUESTION SELF-ASSESSMENT QUIZ -->
+    <section id="quiz-section" class="module-section">
+      <div class="section-header">
+        <div class="ornament-rule">Section 07 · Knowledge Verification</div>
+        <h2 class="section-title">Self-Assessment Quiz (Lectures 11 to 20)</h2>
+        <p class="section-lede">
+          Test your command of the Qalbi Framework (Part II). Answer one question at a time across a horizontal 3-option layout; each option provides separate analytical feedback.
+        </p>
+      </div>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-header-bar">
+          <div>
+            <span class="pillar-tag" id="quiz-q-counter">Question 1 of 5</span>
+            <div class="quiz-step-dots" id="quiz-dots" style="margin-top: var(--space-xs);"></div>
+          </div>
+          <div class="score-badge" id="quiz-score-badge">Score: 0 / 5</div>
+        </div>
+
+        <h3 class="quiz-question-text" id="quiz-question-text">Loading question…</h3>
+
+        <div class="quiz-options-grid" id="quiz-options-grid"></div>
+
+        <div class="quiz-feedback-box" id="quiz-feedback-box" aria-live="polite"></div>
+
+        <div class="quiz-footer">
+          <button type="button" class="pill-btn" id="quiz-restart-btn" onclick="restartQuiz()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Restart Quiz</span>
+          </button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>
+            <span>Next Question</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Heart Module By Muallima of Jamia Amina Principal</strong> · Speaker: Muallima Umme Zishan (Muallima Zubeda Baji)
+      </div>
+      <div>
+        Source: Qalbi Framework Introductory Notes (Part II: Lectures 11 to 20) · Strictly grounded with zero external additions
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (100% Grounded in Source Context; Backtick Template Literals Only)
+    // =========================================================================
+
+    const PILLAR_DATA = {
+      eschatology: {
+        title: `Eschatology (Resurrection & Afterlife Proceedings)`,
+        body: `Examines the five sequential states of Resurrection Day (Lecture 12), the ultimate honour of believers in the "Seat of Truth" (<span class="term-italic">Maq'ad-e-Sidq</span>, Lecture 14), the severe Judgment Day trial when humanity is called to prostrate (<span class="term-italic">Kashf 'an Saq</span>) and why hypocrites and disbelievers will be physically unable to bow (Lecture 16), and the contrast of eternal outcomes between the God-fearing (<span class="term-italic">Muttaqeen</span>) and criminals (<span class="term-italic">Mujrimeen</span>) alongside the Hadith on the manifestation of Divine Light (Lecture 18).`
+      },
+      omniscience: {
+        title: `Divine Omniscience & Cosmic Decree`,
+        body: `Establishes the foundational creed of divine destiny (<span class="term-italic">Taqdeer</span>) and the Makkan defeat prophecy at Badr (Lecture 14), warns against deceptive worldly leniency (<span class="term-italic">Istidraj</span>, Lectures 16 &amp; 18 — exemplified by the 400-year health of Pharaoh), and examines the 13-tier cosmic stacking model beneath the earth alongside the physical nature of the Divine Pen and Preserved Tablet (<span class="term-italic">Lauh-e-Mahfouz</span>, Lecture 17).`
+      },
+      khuluq: {
+        title: `Prophetic Moral Excellence (<span class="term-italic">Khuluq-e-'Azeem</span>)`,
+        body: `Provides a divine defence of Prophet Muhammad's (<span class="arabic-script" style="font-size: 1em;">ﷺ</span>) intellect and explores two interpretations of <span class="term-italic">Khuluq-e-'Azeem</span> while warning against soft compromise (<span class="term-italic">mudahanat</span>) in core creed and detailing the nine vile character traits of Walid ibn al-Mughirah (Lecture 15). Contrasts generosity in sharing knowledge with stinginess (<span class="term-italic">Bakhil</span>) and highlights Imam Abu Hanifah's respect for knowledge (Lecture 19).`
+      },
+      mamoolaat: {
+        title: `Mechanics of Turning Knowledge into Permanent Daily Habits (<span class="term-italic">Ma'loomaat to Ma'moolaat</span>)`,
+        body: `Bridges Surah Qaf with a structured lifetime self-audit exercise and the four strict conditions of sincere repentance (<span class="term-italic">Taubah-e-Nasooh</span>, Lecture 11); introduces the spiritual seeker's code (<span class="term-italic">Naseeb-e-Dervish</span>, Lecture 17); outlines the 7-day practical character challenge (Lecture 19); and culminates in Lecture 20 by synthesising <span class="term-italic">Surah Al-'Alaq</span> (<span class="term-italic">Kamāl-e-'Ilmi</span>) with <span class="term-italic">Surah Al-Qadr</span> (<span class="term-italic">Kamāl-e-'Amali</span>).`
+      }
+    };
+
+    const SURAH_ARC_DATA = {
+      part1: `<strong>Part I Foundation — Surah Al-Fatihah &amp; Surah Al-Qasas:</strong> The second half of the Heart Module transitions from these foundational narratives into a deep, analytical, and spiritual immersion across Lectures 11 to 20.`,
+      qaf: `<strong>Lecture 11 — Surah Qaf (Part IV):</strong> Bridges the conclusion of Surah Qaf with practical self-accountability, Madinan hypocrisy (<span class="term-italic">Nifaq</span>), emotional remedies (<span class="term-italic">Sabr</span> &amp; <span class="term-italic">Tasbeeh</span>), lifetime self-audit, and four strict conditions of <span class="term-italic">Taubah-e-Nasooh</span>.`,
+      qamar: `<strong>Lectures 12–14 — Surah Al-Qamar (Parts I–III):</strong> Initiated under the <span class="term-italic">Qaf</span> (<span class="arabic-script" style="font-size: 1em;">ق</span>) section. Covers <span class="term-italic">Sanad-e-Muttasil / Ijazah</span>, <span class="term-italic">Shaqq-ul-Qamar</span> (Malabar), <span class="term-italic">Rasm al-Mushaf</span>, Nuh (AS), 15 sciences for <span class="term-italic">Tafseer</span>, 'Aad, Thamud (<span class="term-italic">Naqatullah</span>), Lut, Badr prophecy, <span class="term-italic">Taqdeer</span>, and <span class="term-italic">Maq'ad-e-Sidq</span>.`,
+      qalam: `<strong>Lectures 15–19 — Surah Al-Qalam (Parts I–V):</strong> Covers Shah Abdul Aziz Dehlavi (RA), <span class="term-italic">Khuluq-e-'Azeem</span>, <span class="term-italic">mudahanat</span>, Walid ibn al-Mughirah, <span class="term-italic">Ashab al-Jannah</span> / Zarwan, <span class="term-italic">Kashf 'an Saq</span>, <span class="term-italic">Istidraj</span>, <span class="term-italic">Tafseer-e-Charkhi</span> (782 AH, Bukhara), <span class="term-italic">Lauh-e-Mahfouz</span>, <span class="term-italic">Naseeb-e-Dervish</span>, <span class="term-italic">Muttaqeen</span> vs. <span class="term-italic">Mujrimeen</span>, Prophet Yunus (AS) in Mosul, <span class="term-italic">Nazar-e-Bad</span> (Dilh), <span class="term-italic">Bakhil</span>, Imam Abu Hanifah, and the 7-day challenge.`,
+      qadr: `<strong>Lecture 20 — Surah Al-Qadr (&amp; Synthesis with Surah Al-'Alaq):</strong> Distinguishes <span class="term-italic">Anzala</span> vs. <span class="term-italic">Nazzala</span>, 1,000 months (83+ years), Jibreel (AS) with the Green Banner on the Ka'bah, 4 categories excluded from forgiveness, <span class="term-italic">Nafl</span> prescriptions, and <span class="term-italic">Kamāl-e-'Ilmi</span> + <span class="term-italic">Kamāl-e-'Amali</span>.`
+    };
+
+    const KEY_TERMS = [
+      { term: `Ma'loomaat to Ma'moolaat`, lec: `Overview`, desc: `The mechanics of turning Quranic knowledge into permanent daily habits.` },
+      { term: `Nifaq`, lec: `Lecture 11`, desc: `Hypocrisy; the framework details the historical reasons why Nifaq arose in Madinah rather than Makkah.` },
+      { term: `Taubah-e-Nasooh`, lec: `Lecture 11`, desc: `Sincere repentance governed by four strict conditions alongside a structured lifetime self-audit.` },
+      { term: `Sanad-e-Muttasil / Ijazah`, lec: `Lecture 12`, desc: `The sacred tradition of continuous scholarly authorisation.` },
+      { term: `Shaqq-ul-Qamar`, lec: `Lecture 12`, desc: `The cosmic miracle of Moon-Splitting, verified historically by Maharaja Cheraman Perumal of Malabar.` },
+      { term: `Rasm al-Mushaf`, lec: `Lecture 12`, desc: `Uthmanic manuscript orthographic rules explained in Surah Al-Qamar (Part I).` },
+      { term: `Zati Alwahin wa Dusur`, lec: `Lecture 13`, desc: `The metonymic design of Prophet Nuh's (AS) Ark analysed in Surah Al-Qamar (Part II).` },
+      { term: `Taqdeer & Maq'ad-e-Sidq`, lec: `Lecture 14`, desc: `The foundational creed of divine destiny (Taqdeer) and the ultimate honour of believers in the "Seat of Truth" (Maq'ad-e-Sidq).` },
+      { term: `Mudahanat`, lec: `Lecture 15`, desc: `Soft compromise in core creed, against which Surah Al-Qalam (Part I) warns.` },
+      { term: `Kashf 'an Saq`, lec: `Lectures 16 & 18`, desc: `The severe trial of Judgment Day when humanity is called to prostrate, where hypocrites and disbelievers will be physically unable to bow.` },
+      { term: `Istidraj`, lec: `Lectures 16 & 18`, desc: `Deceptive worldly leniency, illustrated in Lecture 18 by the 400-year health of Pharaoh.` },
+      { term: `Naseeb-e-Dervish`, lec: `Lecture 17`, desc: `The spiritual seeker's code presented alongside the prohibition of cozying up to religious innovators.` },
+      { term: `Nazar-e-Bad`, lec: `Lecture 19`, desc: `The scriptural reality of the Evil Eye and its protective remedies, illustrated by the incident of Dilh.` },
+      { term: `Bakhil`, lec: `Lecture 19`, desc: `Stinginess, contrasted with generosity in sharing knowledge and Imam Abu Hanifah's respect for knowledge.` },
+      { term: `Anzala vs. Nazzala`, lec: `Lecture 20`, desc: `Linguistic distinction between revelation all at once (Anzala) and gradual revelation (Nazzala).` },
+      { term: `Kamāl-e-'Ilmi & Kamāl-e-'Amali`, lec: `Lecture 20`, desc: `Synthesis between Surah Al-'Alaq (Kamāl-e-'Ilmi) and Surah Al-Qadr (Kamāl-e-'Amali).` }
+    ];
+
+    const AYAH_PLAIN_ITEMS = [
+      { cat: `foundational`, title: `Surah Al-Fatihah & Surah Al-Qasas`, surah: `Part I Foundation`, arabic: `—`, detail: `Foundational narratives from which the second half of the Heart Module (Lectures 11–20) transitions.` },
+      { cat: `foundational`, title: `Surah Qaf & Qaf Section`, surah: `Surah Qaf / Al-Qamar (L11–12)`, arabic: `ق`, detail: `Surah Qaf (Part IV) concludes with self-audit; Lecture 12 initiates Surah Al-Qamar under the Qaf (ق) section of the Qalbi framework.` },
+      { cat: `qamar`, title: `Naqatullah`, surah: `Surah Al-Qamar (Part III · L14)`, arabic: `—`, detail: `The She-Camel whose slaying preceded the destruction of the People of Thamud.` },
+      { cat: `qamar`, title: `Maq'ad-e-Sidq`, surah: `Surah Al-Qamar (Part III · L14)`, arabic: `—`, detail: `The "Seat of Truth", representing the ultimate honour of believers.` },
+      { cat: `qalam`, title: `Ashab al-Jannah`, surah: `Surah Al-Qalam (Parts I–II · L15–16)`, arabic: `—`, detail: `The Owners of the Garden parable, detailing the moral downfall of the Zarwan garden owners.` },
+      { cat: `qalam`, title: `Kashf 'an Saq`, surah: `Surah Al-Qalam (Parts II & IV · L16, L18)`, arabic: `—`, detail: `The Judgment Day call to prostrate when hypocrites and disbelievers will be physically unable to bow.` },
+      { cat: `qalam`, title: `Lauh-e-Mahfouz`, surah: `Surah Al-Qalam (Part III · L17)`, arabic: `—`, detail: `The Preserved Tablet, examined with the physical nature of the Divine Pen.` },
+      { cat: `qalam`, title: `Muttaqeen vs. Mujrimeen`, surah: `Surah Al-Qalam (Part IV · L18)`, arabic: `—`, detail: `The God-fearing contrasted against criminals in their eternal outcomes.` },
+      { cat: `qalam`, title: `Sahib-il-Hoot`, surah: `Surah Al-Qalam (Part IV · L18)`, arabic: `—`, detail: `Scriptural title referring to Prophet Yunus (AS), whose narrative in Mosul is covered in Lecture 18.` },
+      { cat: `qadr`, title: `Laylat-ul-Qadr (1,000 Months)`, surah: `Surah Al-Qadr (L20)`, arabic: `—`, detail: `Explored through its extraordinary honour, equivalent in numerical math to 83+ years.` }
+    ];
+
+    const ANECDOTES = [
+      { cat: `history`, lec: `Lecture 11`, title: `Why Hypocrisy (Nifaq) Arose in Madinah Rather Than Makkah`, detail: `Details the historical reasons why hypocrisy (Nifaq) emerged in Madinah rather than Makkah, framing the self-accountability conclusion of Surah Qaf.` },
+      { cat: `history`, lec: `Lecture 12`, title: `Maharaja Cheraman Perumal of Malabar & Moon-Splitting (Shaqq-ul-Qamar)`, detail: `Details the cosmic miracle of Moon-Splitting (Shaqq-ul-Qamar) verified historically by Maharaja Cheraman Perumal of Malabar.` },
+      { cat: `nations`, lec: `Lecture 13`, title: `People of Nuh (AS), His 4-Word Prayer & the Ark`, detail: `Analyses Prophet Nuh's (AS) 4-word prayer of helplessness and the metonymic design of the Ark (Zati Alwahin wa Dusur).` },
+      { cat: `nations`, lec: `Lecture 13`, title: `Destruction of the Nation of 'Aad`, detail: `Covers the divine destruction of the nation of 'Aad by a roaring wind as a historical admonition.` },
+      { cat: `nations`, lec: `Lecture 14`, title: `People of Thamud & the Slaying of Naqatullah`, detail: `Examines the destruction of Thamud following the slaying of the She-Camel (Naqatullah).` },
+      { cat: `nations`, lec: `Lecture 14`, title: `Blinding of the People of Lut`, detail: `Concludes the historical admonitions of Surah Al-Qamar with the blinding of the People of Lut.` },
+      { cat: `history`, lec: `Lecture 14`, title: `Makkan Defeat Prophecy at Badr`, detail: `Details the prophecy predicting the Makkan defeat at Badr within Surah Al-Qamar (Part III).` },
+      { cat: `history`, lec: `Lecture 15`, title: `Shah Abdul Aziz Dehlavi (RA) & Walid ibn al-Mughirah's Nine Traits`, detail: `Introduces Surah Al-Qalam using the historical context recorded by Shah Abdul Aziz Dehlavi (RA) and details the nine vile character traits of Walid ibn al-Mughirah.` },
+      { cat: `parables`, lec: `Lectures 15 & 16`, title: `Owners of the Garden (Ashab al-Jannah) of Zarwan`, detail: `Presents the parable of the Owners of the Garden (Ashab al-Jannah) in Lecture 15 and breaks down the moral downfall of the Zarwan garden owners in Lecture 16.` },
+      { cat: `history`, lec: `Lecture 17`, title: `Hazrat Yaqoob Charkhi's 782 AH Dream in Bukhara (Tafseer-e-Charkhi)`, detail: `Draws from the 8th-century Naqshbandi commentary Tafseer-e-Charkhi, originating from Hazrat Yaqoob Charkhi's 782 AH dream in Bukhara.` },
+      { cat: `nations`, lec: `Lecture 18`, title: `400-Year Health of Pharaoh as Istidraj`, detail: `Presents the 400-year health of Pharaoh as an example of deceptive worldly leniency (Istidraj).` },
+      { cat: `nations`, lec: `Lecture 18`, title: `Prophet Yunus (AS) (Sahib-il-Hoot) in Mosul`, detail: `Covers the narrative of Prophet Yunus (AS) (Sahib-il-Hoot) in Mosul.` },
+      { cat: `parables`, lec: `Lecture 19`, title: `Incident of Dilh & the Evil Eye (Nazar-e-Bad)`, detail: `Concludes Surah Al-Qalam with the scriptural reality and protective remedies for the Evil Eye (Nazar-e-Bad and the incident of Dilh).` },
+      { cat: `history`, lec: `Lecture 19`, title: `Imam Abu Hanifah's Respect for Knowledge`, detail: `Highlights Imam Abu Hanifah's respect for knowledge alongside contrasting generosity in sharing knowledge with stinginess (Bakhil).` },
+      { cat: `parables`, lec: `Lecture 20`, title: `Angelic Descent Led by Jibreel (AS) with the Green Banner on the Ka'bah`, detail: `Describes the angelic descent on Laylat-ul-Qadr led by Jibreel (AS) with the Green Banner on the Ka'bah.` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `According to Muallima Umme Zishan's Introductory Framework, how does Part II of the Heart Module (Lectures 11 to 20) transition from Part I, and what is its overarching practical goal?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `It transitions from the foundational narratives of Surah Al-Fatihah and Surah Al-Qasas into Surah Qaf, Surah Al-Qamar, Surah Al-Qalam, and Surah Al-Qadr, focusing on eschatology, divine omniscience, Khuluq-e-'Azeem, and turning Ma'loomaat into Ma'moolaat.`,
+            isCorrect: true,
+            feedback: `Correct. Part II moves directly from Surah Al-Fatihah and Surah Al-Qasas into Surah Qaf, Surah Al-Qamar, Surah Al-Qalam, and Surah Al-Qadr, uniting eschatology, divine omniscience, Khuluq-e-'Azeem, and Ma'loomaat to Ma'moolaat.`
+          },
+          {
+            letter: `Option B`,
+            text: `It transitions from Surah Al-Fatihah and Surah Al-Qasas into Surah Qaf, Surah Al-Qamar, Surah Al-Qalam, and Surah Al-Qadr, focusing solely on the 15 sciences of Tafseer without addressing daily habit formation.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: The Surah progression is accurate, but the 15 prerequisite sciences belong specifically to Lecture 13, whereas the overarching purpose explicitly includes turning knowledge into permanent daily habits (Ma'loomaat to Ma'moolaat).`
+          },
+          {
+            letter: `Option C`,
+            text: `It transitions from Surah Al-'Alaq and Surah Al-Qasas into Surah Al-Qalam and Surah Al-Qadr to establish Khuluq-e-'Azeem and eschatology, leaving out Surah Qaf and Surah Al-Qamar.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Khuluq-e-'Azeem and eschatology are genuine themes of Part II, and Surah Al-'Alaq is synthesised in Lecture 20, but Part I's foundational narratives are Surah Al-Fatihah and Surah Al-Qasas, and Part II also covers Surah Qaf and Surah Al-Qamar.`
+          }
+        ]
+      },
+      {
+        q: `Which combination of historical verification, manuscript science, and exegetical methodology is established across Lectures 12 and 13 (Surah Al-Qamar, Parts I & II)?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `Verification of Shaqq-ul-Qamar by Maharaja Cheraman Perumal of Malabar and Uthmanic Rasm al-Mushaf rules (Lecture 12), alongside the 13-tier cosmic stacking model beneath the earth (Lecture 13).`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Cheraman Perumal of Malabar and Rasm al-Mushaf are accurately from Lecture 12, but the 13-tier cosmic stacking model beneath the earth belongs to Tafseer-e-Charkhi in Lecture 17, not Lecture 13.`
+          },
+          {
+            letter: `Option B`,
+            text: `Continuous scholarly authorisation (Sanad-e-Muttasil / Ijazah), Shaqq-ul-Qamar verified by Maharaja Cheraman Perumal of Malabar, and Rasm al-Mushaf (Lecture 12), followed by Prophet Nuh's (AS) 4-word prayer, Zati Alwahin wa Dusur, and the 15 prerequisite sciences for formal Tafseer (Lecture 13).`,
+            isCorrect: true,
+            feedback: `Correct. Lecture 12 establishes Sanad-e-Muttasil / Ijazah, Maharaja Cheraman Perumal's verification of Shaqq-ul-Qamar, and Rasm al-Mushaf; Lecture 13 analyses Nuh's (AS) 4-word prayer, Zati Alwahin wa Dusur, and the 15 sciences required for formal Tafseer.`
+          },
+          {
+            letter: `Option C`,
+            text: `Sanad-e-Muttasil / Ijazah and the five sequential states of Resurrection Day (Lecture 12), followed by the slaying of Naqatullah by Thamud and the 15 prerequisite sciences for Tafseer (Lecture 13).`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Sanad-e-Muttasil / Ijazah, the five states of Resurrection Day, and the 15 sciences are genuine, but the slaying of Naqatullah (Thamud) is covered in Lecture 14, whereas Lecture 13 covers Nuh (AS) and the nation of 'Aad.`
+          }
+        ]
+      },
+      {
+        q: `In Lectures 15 and 16 (Surah Al-Qalam, Parts I & II), how are moral corruption and eschatological accountability paired?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `Lecture 15 cites Shah Abdul Aziz Dehlavi (RA), warns against mudahanat, details Walid ibn al-Mughirah's nine vile character traits, and introduces Ashab al-Jannah; Lecture 16 examines Kashf 'an Saq, why hypocrites and disbelievers cannot bow, Istidraj, and the Zarwan garden owners' downfall.`,
+            isCorrect: true,
+            feedback: `Correct. Every historical authority, creedal warning (mudahanat), character foil (Walid ibn al-Mughirah), parable (Ashab al-Jannah / Zarwan), and eschatological trial (Kashf 'an Saq & Istidraj) matches Lectures 15 and 16.`
+          },
+          {
+            letter: `Option B`,
+            text: `Lecture 15 warns against mudahanat and introduces Ashab al-Jannah, while Lecture 16 explains Kashf 'an Saq using Pharaoh's 400-year health and Prophet Yunus's (AS) narrative in Mosul.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Mudahanat, Ashab al-Jannah, and Kashf 'an Saq belong to Lectures 15–16, whereas Pharaoh's 400-year health and Prophet Yunus (AS) in Mosul are taught in Lecture 18.`
+          },
+          {
+            letter: `Option C`,
+            text: `Lecture 15 cites Shah Abdul Aziz Dehlavi (RA) and details the nine vile traits of Walid ibn al-Mughirah, while Lecture 16 introduces the four strict conditions of Taubah-e-Nasooh for the Zarwan garden owners.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Shah Abdul Aziz Dehlavi (RA), Walid's nine traits, and the Zarwan garden owners are accurate, but the four strict conditions of Taubah-e-Nasooh belong to Lecture 11 (Surah Qaf, Part IV).`
+          }
+        ]
+      },
+      {
+        q: `Which set of scholarly sources, historical locations, and spiritual themes accurately represents Lectures 17, 18, and 19 of Surah Al-Qalam?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `Lecture 17 draws on Tafseer-e-Charkhi (from Hazrat Yaqoob Charkhi's 782 AH dream in Bukhara), Lecture 18 covers the Makkan defeat prophecy at Badr, and Lecture 19 contrasts generosity in knowledge with Bakhil.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Lectures 17 and 19 are accurately stated, but the Makkan defeat prophecy at Badr belongs to Lecture 14 (Surah Al-Qamar), whereas Lecture 18 covers Muttaqeen vs. Mujrimeen, Divine Light Hadith, Pharaoh's Istidraj, and Yunus (AS) in Mosul.`
+          },
+          {
+            letter: `Option B`,
+            text: `Lecture 17 outlines Naseeb-e-Dervish and Lauh-e-Mahfouz, Lecture 18 narrates Prophet Yunus (AS) (Sahib-il-Hoot) in Mosul, and Lecture 19 presents the incident of Dilh alongside Imam Abu Hanifah's 782 AH dream in Bukhara.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Naseeb-e-Dervish, Lauh-e-Mahfouz, Yunus (AS) in Mosul, and Dilh are accurate, but the 782 AH dream in Bukhara belongs to Hazrat Yaqoob Charkhi in Lecture 17, whereas Lecture 19 highlights Imam Abu Hanifah's respect for knowledge and the 7-day character challenge.`
+          },
+          {
+            letter: `Option C`,
+            text: `Lecture 17 draws on the 8th-century Naqshbandi Tafseer-e-Charkhi (782 AH dream in Bukhara), the 13-tier cosmic model, and Naseeb-e-Dervish; Lecture 18 contrasts Muttaqeen vs. Mujrimeen with Pharaoh's 400-year Istidraj and Yunus (AS) in Mosul; Lecture 19 addresses Nazar-e-Bad (incident of Dilh), Bakhil, Imam Abu Hanifah's respect for knowledge, and the 7-day challenge.`,
+            isCorrect: true,
+            feedback: `Correct. All dates, locations, scholarly works, and themes across Lectures 17, 18, and 19 are accurately aligned with the Introductory Framework.`
+          }
+        ]
+      },
+      {
+        q: `How does Lecture 20 conclude the Heart Module through Surah Al-Qadr's linguistic, numerical, and structural synthesis?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `It distinguishes Anzala (gradual revelation) from Nazzala (revelation all at once), equates 1,000 months to 83+ years, and pairs Surah Al-'Alaq (Kamāl-e-'Amali) with Surah Al-Qadr (Kamāl-e-'Ilmi).`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: The 83+ years equivalence is correct, but both conceptual pairs are inverted: Anzala is revelation all at once and Nazzala is gradual revelation, while Surah Al-'Alaq represents Kamāl-e-'Ilmi and Surah Al-Qadr represents Kamāl-e-'Amali.`
+          },
+          {
+            letter: `Option B`,
+            text: `It distinguishes Anzala (revelation all at once) from Nazzala (gradual revelation), computes 1,000 months as 83+ years, describes Jibreel (AS) descending with the Green Banner on the Ka'bah, notes four categories excluded from forgiveness and Nafl prescriptions, and synthesises Surah Al-'Alaq (Kamāl-e-'Ilmi) with Surah Al-Qadr (Kamāl-e-'Amali).`,
+            isCorrect: true,
+            feedback: `Correct. Lecture 20 unites the lexical contrast (Anzala vs. Nazzala), the 83+ years math, Jibreel's (AS) Green Banner on the Ka'bah, the four excluded categories, Nafl prescriptions, and the Kamāl-e-'Ilmi / Kamāl-e-'Amali synthesis.`
+          },
+          {
+            letter: `Option C`,
+            text: `It distinguishes Anzala from Nazzala, describes Jibreel (AS) with the Green Banner on the Ka'bah, and synthesises Surah Al-Fatihah (Kamāl-e-'Ilmi) with Surah Al-Qadr (Kamāl-e-'Amali), listing five categories excluded from forgiveness.`,
+            isCorrect: false,
+            feedback: `Partially correct distractor: Anzala vs. Nazzala and the Green Banner on the Ka'bah are accurate, but the synthesis is with Surah Al-'Alaq (not Surah Al-Fatihah), and four categories—not five—are noted as excluded from forgiveness.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+
+    let appState = {
+      studiedLectures: [],
+      quizIndex: 0,
+      quizAnswers: {}, // { questionIndex: selectedOptionIndex }
+      quizScore: 0
+    };
+
+    // =========================================================================
+    // HOISTED INTERACTIVE FUNCTIONS (Overview, Lectures, Sections 3–6, Quiz)
+    // =========================================================================
+
+    function selectPillar(pillarKey) {
+      const data = PILLAR_DATA[pillarKey];
+      if (!data) return;
+
+      const cards = document.querySelectorAll('#pillar-grid .pillar-card');
+      cards.forEach(function(btn) {
+        if (btn.dataset.pillar === pillarKey) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+
+      const titleEl = document.getElementById('pillar-detail-title');
+      const bodyEl = document.getElementById('pillar-detail-body');
+      if (titleEl) titleEl.innerHTML = data.title;
+      if (bodyEl) bodyEl.innerHTML = data.body;
+    }
+
+    function selectSurahNode(nodeKey, btnEl) {
+      const detail = SURAH_ARC_DATA[nodeKey];
+      if (!detail) return;
+
+      const nodes = document.querySelectorAll('#surah-arc .surah-node');
+      nodes.forEach(function(n) { n.classList.remove('is-selected'); });
+      if (btnEl) btnEl.classList.add('is-selected');
+
+      const box = document.getElementById('surah-node-detail');
+      if (box) box.innerHTML = detail;
+    }
+
+    function filterLectures(surahKey, btnEl) {
+      const btns = document.querySelectorAll('[data-surah-filter]');
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const cards = document.querySelectorAll('#lectures-list .lecture-card');
+      cards.forEach(function(card) {
+        if (surahKey === 'all' || card.dataset.surah === surahKey) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    }
+
+    function scrubToLecture(val) {
+      const lecNum = String(val);
+      const target = document.getElementById('lec-' + lecNum);
+      const readout = document.getElementById('scrubber-readout');
+
+      // Reset filter to all so target is visible
+      const allBtn = document.querySelector('[data-surah-filter="all"]');
+      filterLectures('all', allBtn);
+
+      const cards = document.querySelectorAll('#lectures-list .lecture-card');
+      cards.forEach(function(c) { c.classList.remove('is-highlighted'); });
+
+      if (target) {
+        target.classList.add('is-highlighted');
+        const headingEl = target.querySelector('.lecture-heading');
+        if (readout && headingEl) {
+          readout.textContent = headingEl.textContent;
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleAccordion(btnEl) {
+      if (!btnEl) return;
+      const panel = btnEl.nextElementSibling;
+      if (!panel) return;
+      const isOpen = panel.classList.toggle('is-open');
+      btnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function toggleAllLectureAccordions(btnEl) {
+      const panels = document.querySelectorAll('#lectures-list .accordion-panel');
+      const btns = document.querySelectorAll('#lectures-list .accordion-btn');
+      const shouldOpen = btnEl && btnEl.dataset.expanded !== 'true';
+
+      panels.forEach(function(p) {
+        if (shouldOpen) p.classList.add('is-open');
+        else p.classList.remove('is-open');
+      });
+      btns.forEach(function(b) {
+        b.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      });
+
+      if (btnEl) {
+        btnEl.dataset.expanded = shouldOpen ? 'true' : 'false';
+        btnEl.textContent = shouldOpen ? 'Collapse All Structured Frameworks' : 'Expand All Structured Frameworks';
+      }
+    }
+
+    function toggleFlipcard(cardEl) {
+      if (!cardEl) return;
+      const flipped = cardEl.classList.toggle('is-flipped');
+      cardEl.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    }
+
+    function filterAyahPlain(cat, btnEl) {
+      const row = btnEl ? btnEl.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.pill-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      const cards = document.querySelectorAll('#ayah-plain-grid .flipcard');
+      cards.forEach(function(card) {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'grid';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterGrammarTable(cat, btnEl) {
+      const row = btnEl ? btnEl.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.pill-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      const rows = document.querySelectorAll('#grammar-table tbody tr');
+      rows.forEach(function(tr) {
+        if (cat === 'all' || tr.dataset.gcat === cat) {
+          tr.classList.remove('is-hidden-row');
+        } else {
+          tr.classList.add('is-hidden-row');
+        }
+      });
+    }
+
+    function selectGrammarTab(tabId, btnEl) {
+      const row = btnEl ? btnEl.parentElement : null;
+      if (row) {
+        row.querySelectorAll('[role="tab"]').forEach(function(t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      document.querySelectorAll('#ayah-grammar .tab-panel').forEach(function(panel) {
+        if (panel.id === tabId) panel.classList.add('is-active');
+        else panel.classList.remove('is-active');
+      });
+    }
+
+    function filterHadith(cat, btnEl) {
+      const row = btnEl ? btnEl.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.pill-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('#hadith-list .hadith-item').forEach(function(item) {
+        if (cat === 'all' || item.dataset.hcat === cat) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function filterAnecdotes(cat, btnEl) {
+      const row = btnEl ? btnEl.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.pill-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('#anecdotes-grid .anecdote-card').forEach(function(card) {
+        if (cat === 'all' || card.dataset.acat === cat) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    }
+
+    async function toggleLectureStudied(lecNum) {
+      const idx = appState.studiedLectures.indexOf(lecNum);
+      if (idx === -1) {
+        appState.studiedLectures.push(lecNum);
+      } else {
+        appState.studiedLectures.splice(idx, 1);
+      }
+      renderStudiedUI();
+      await saveAppState();
+    }
+
+    async function handleResetProgress(btnEl) {
+      if (!btnEl) return;
+      if (btnEl.dataset.armed !== 'true') {
+        btnEl.dataset.armed = 'true';
+        const span = btnEl.querySelector('span');
+        if (span) span.textContent = 'Click again to reset';
+        return;
+      }
+      btnEl.dataset.armed = 'false';
+      const span = btnEl.querySelector('span');
+      if (span) span.textContent = 'Reset Progress';
+      appState.studiedLectures = [];
+      renderStudiedUI();
+      await saveAppState();
+    }
+
+    function renderStudiedUI() {
+      const count = appState.studiedLectures.length;
+      const pct = Math.round((count / 10) * 100);
+
+      const countEl = document.getElementById('studied-count');
+      const pctEl = document.getElementById('studied-pct');
+      const fillEl = document.getElementById('mastery-fill');
+      const barEl = document.getElementById('mastery-progressbar');
+
+      if (countEl) countEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = String(pct) + '%';
+      if (fillEl) fillEl.style.width = String(pct) + '%';
+      if (barEl) barEl.setAttribute('aria-valuenow', String(count));
+
+      for (let i = 11; i <= 20; i++) {
+        const btn = document.querySelector('[data-lec-btn="' + i + '"]');
+        if (!btn) continue;
+        const isDone = appState.studiedLectures.indexOf(i) !== -1;
+        const span = btn.querySelector('span');
+        if (isDone) {
+          btn.classList.add('is-done');
+          if (span) span.textContent = 'Studied';
+        } else {
+          btn.classList.remove('is-done');
+          if (span) span.textContent = 'Mark Studied';
+        }
+      }
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE (Horizontal 5-Question MCQ, 1 at a time, 3 Options Each)
+    // =========================================================================
+
+    function computeQuizScore() {
+      let score = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const chosen = appState.quizAnswers[i];
+        if (typeof chosen === 'number' && QUIZ_DATA[i].options[chosen] && QUIZ_DATA[i].options[chosen].isCorrect) {
+          score++;
+        }
+      }
+      appState.quizScore = score;
+    }
+
+    function renderQuiz() {
+      computeQuizScore();
+      const idx = appState.quizIndex;
+      const qObj = QUIZ_DATA[idx];
+      if (!qObj) return;
+
+      const counterEl = document.getElementById('quiz-q-counter');
+      const scoreEl = document.getElementById('quiz-score-badge');
+      const textEl = document.getElementById('quiz-question-text');
+      const optsEl = document.getElementById('quiz-options-grid');
+      const fbEl = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const dotsEl = document.getElementById('quiz-dots');
+
+      if (counterEl) counterEl.textContent = 'Question ' + (idx + 1) + ' of ' + QUIZ_DATA.length;
+      if (scoreEl) scoreEl.textContent = 'Score: ' + appState.quizScore + ' / ' + QUIZ_DATA.length;
+      if (textEl) textEl.textContent = qObj.q;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        for (let d = 0; d < QUIZ_DATA.length; d++) {
+          const dot = document.createElement('span');
+          dot.className = 'quiz-dot';
+          const ans = appState.quizAnswers[d];
+          if (typeof ans === 'number') {
+            dot.classList.add(QUIZ_DATA[d].options[ans].isCorrect ? 'is-correct' : 'is-wrong');
+          } else if (d === idx) {
+            dot.classList.add('is-current');
+          }
+          dotsEl.appendChild(dot);
+        }
+      }
+
+      const selectedOpt = appState.quizAnswers[idx];
+      const hasAnswered = typeof selectedOpt === 'number';
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        qObj.options.forEach(function(opt, oIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option-btn';
+          btn.disabled = hasAnswered;
+          if (hasAnswered) {
+            if (opt.isCorrect) btn.classList.add('is-correct-choice');
+            else if (selectedOpt === oIdx) btn.classList.add('is-wrong-choice');
+          }
+          btn.innerHTML = `<span class="quiz-opt-letter">${opt.letter}</span><span>${opt.text}</span>`;
+          btn.onclick = function() { selectQuizOption(oIdx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        fbEl.innerHTML = '';
+        if (hasAnswered) {
+          qObj.options.forEach(function(opt, oIdx) {
+            const box = document.createElement('div');
+            box.className = 'quiz-feedback-item';
+            if (opt.isCorrect) box.classList.add('is-right');
+            else if (selectedOpt === oIdx) box.classList.add('is-selected-wrong');
+            const prefix = selectedOpt === oIdx ? ' (Your Choice)' : '';
+            box.innerHTML = `<strong>${opt.letter}${prefix}:</strong> ${opt.feedback}`;
+            fbEl.appendChild(box);
+          });
+        }
+      }
+
+      if (nextBtn) {
+        const nextSpan = nextBtn.querySelector('span');
+        if (idx >= QUIZ_DATA.length - 1) {
+          if (nextSpan) nextSpan.textContent = hasAnswered ? 'Completed (' + appState.quizScore + '/5)' : 'Final Question';
+          nextBtn.disabled = true;
+        } else {
+          if (nextSpan) nextSpan.textContent = 'Next Question';
+          nextBtn.disabled = !hasAnswered;
+        }
+      }
+    }
+
+    async function selectQuizOption(optIdx) {
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      await saveAppState();
+    }
+
+    async function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_DATA.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        await saveAppState();
+      }
+    }
+
+    async function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizScore = 0;
+      renderQuiz();
+      await saveAppState();
+    }
+
+    // =========================================================================
+    // RENDER DYNAMIC CARD GRIDS
+    // =========================================================================
+
+    function buildDynamicSections() {
+      const termGrid = document.getElementById('term-flipgrid');
+      if (termGrid) {
+        termGrid.innerHTML = '';
+        KEY_TERMS.forEach(function(item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flipcard';
+          btn.setAttribute('aria-pressed', 'false');
+          btn.onclick = function() { toggleFlipcard(btn); };
+          btn.innerHTML = `
+            <div class="flip-front">
+              <span class="pillar-tag">${item.lec}</span>
+              <h4 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">${item.term}</h4>
+            </div>
+            <div class="flip-back">
+              <span class="pillar-tag">${item.term} (${item.lec})</span>
+              <span>${item.desc}</span>
+            </div>
+            <div class="flip-hint"><span>Tap to flip</span><span>⇄</span></div>
+          `;
+          termGrid.appendChild(btn);
+        });
+      }
+
+      const ayahGrid = document.getElementById('ayah-plain-grid');
+      if (ayahGrid) {
+        ayahGrid.innerHTML = '';
+        AYAH_PLAIN_ITEMS.forEach(function(item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flipcard';
+          btn.dataset.cat = item.cat;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.onclick = function() { toggleFlipcard(btn); };
+          const arabicHtml = item.arabic !== '—' ? `<span class="arabic-script" style="font-size: 1.5rem;">${item.arabic}</span>` : '';
+          btn.innerHTML = `
+            <div class="flip-front">
+              <span class="pillar-tag">${item.surah}</span>
+              <h4 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); color: var(--secondary);">${item.title} ${arabicHtml}</h4>
+            </div>
+            <div class="flip-back">
+              <span class="pillar-tag">${item.surah}</span>
+              <span>${item.detail}</span>
+            </div>
+            <div class="flip-hint"><span>Tap to inspect reference</span><span>⇄</span></div>
+          `;
+          ayahGrid.appendChild(btn);
+        });
+      }
+
+      const anecGrid = document.getElementById('anecdotes-grid');
+      if (anecGrid) {
+        anecGrid.innerHTML = '';
+        ANECDOTES.forEach(function(item) {
+          const card = document.createElement('article');
+          card.className = 'anecdote-card';
+          card.dataset.acat = item.cat;
+          card.innerHTML = `
+            <div class="pill-row" style="justify-content: space-between;">
+              <span class="badge-num">${item.lec}</span>
+              <span class="pillar-tag">${item.cat === 'nations' ? 'Prophetic & Nations' : item.cat === 'history' ? 'History & Scholars' : 'Parable / Incident'}</span>
+            </div>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.05rem; color: var(--secondary);">${item.title}</h3>
+            <button type="button" class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Read Source Detail</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel nested-callout">
+              <p style="margin: 0;">${item.detail}</p>
+            </div>
+          `;
+          anecGrid.appendChild(card);
+        });
+      }
+    }
+
+    // =========================================================================
+    // PERSISTENCE & INITIALISATION (notebookAppApi)
+    // =========================================================================
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            studiedLectures: appState.studiedLectures,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            quizScore: appState.quizScore
+          });
+        } catch (err) {
+          // Ignore transient host persistence errors silently
+        }
+      }
+    }
+
+    async function initApp() {
+      buildDynamicSections();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.studiedLectures)) appState.studiedLectures = saved.studiedLectures;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Proceed with default empty state
+        }
+      }
+
+      renderStudiedUI();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

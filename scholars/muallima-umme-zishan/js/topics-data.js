@@ -35,6 +35,7 @@ const scholarTopicsConfig = {
           {
             partName: "Part 2-Next 10 Lecture",
             pages: [
+              { partPrefix: "Part 2", title: "Part 2 intro", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20ENtro%20English.html" },
               { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
             ],
@@ -64,6 +65,7 @@ const scholarTopicsConfig = {
           {
             partName: "Part 2-Next 10 Lecture",
             pages: [
+              { partPrefix: "Part 2", title: "Part 2 intro", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Intro.html" },
               { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
             ],
@@ -93,6 +95,7 @@ const scholarTopicsConfig = {
           {
             partName: "Part 2-Next 10 Lecture",
             pages: [
+              { partPrefix: "Part 2", title: "Part 2 intro", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Intro.html" },
               { partPrefix: "Part 2", title: "Surah Qaf (Part IV)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2011.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part I)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2012.html" }
             ],
