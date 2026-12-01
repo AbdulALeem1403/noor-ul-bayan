@@ -6,7 +6,7 @@
 const scholarTopicsConfig = {
   layer1: [
     {
-      topic: "Qisas-ul-Anbiya: Stories of Prophets",
+      topic: "Qisas-ul-Anbiya",
       languages: [
         { label: "English", href: "archive.html?topic=Qisas-ul-Anbiya&lang=English" },
         { label: "Arabic", href: "archive.html?topic=Qisas-ul-Anbiya&lang=Arabic" },
