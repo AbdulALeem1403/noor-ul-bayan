@@ -2,7 +2,7 @@
  * NoorUlBayan Master Text-to-Speech (TTS) Reader
  * Supports: English, Arabic, Urdu, Malayalam
  * Modes: Full Page text or Selected text
- * Includes automatic Urdu -> Devanagari/Roman transliteration when native 'ur' voice is absent.
+ * Automatic fallback so users always get audio without changing device settings.
  */
 (function () {
   if (window.__noorTtsInitialized) return;
@@ -19,6 +19,56 @@
   let speechQueue = [];
   let cachedVoices = [];
   let activeLangKey = detectPageLanguage();
+
+
+  function getBackupVoice(excludeVoice) {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
+
+    const candidates = [
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("en")),
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("ar")),
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("hi")),
+      voices.find((v) => v !== excludeVoice)
+    ];
+
+    return candidates.find(Boolean) || excludeVoice || null;
+  }
+
+  function speakChunkWithVoice(textChunk, langKey, voice, isRetry) {
+    const utterance = new SpeechSynthesisUtterance(textChunk);
+    const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
+
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = langInfo.codes[0];
+    }
+
+    utterance.onend = () => {
+      if (isSpeaking) speakNextChunk(langKey);
+    };
+
+    utterance.onerror = (event) => {
+      if (!isSpeaking) return;
+      if (!isRetry) {
+        const backup = getBackupVoice(voice);
+        if (backup) {
+          updateStatus(`${langKey} retry -> ${backup.lang}`);
+          speakChunkWithVoice(textChunk, langKey, backup, true);
+          return;
+        }
+      }
+      updateStatus(`Audio error (${event.error || "synthesis"}); skipping chunk`);
+      speakNextChunk(langKey);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+
+
 
   function refreshVoices() {
     if ("speechSynthesis" in window) {
@@ -45,7 +95,7 @@
     return "English";
   }
 
-  function pickVoice(langKey) {
+ function pickVoice(langKey) {
     const voices = refreshVoices();
     if (!voices.length) {
       return { voice: null, matchedLang: false };
@@ -70,8 +120,15 @@
       if (prefixMatch) return { voice: prefixMatch, matchedLang: true };
     }
 
+    // Language-aware fallback when native voice is not installed on the user's device
     let fallback = null;
-    if (langKey === "Malayalam" || langKey === "Urdu") {
+    if (langKey === "Malayalam") {
+      fallback =
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("hi")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
+        voices[0];
+    } else if (langKey === "Urdu") {
       fallback =
         voices.find((v) => (v.lang || "").toLowerCase().startsWith("hi")) ||
         voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
@@ -85,60 +142,6 @@
     }
 
     return { voice: fallback || null, matchedLang: false };
-  }
-
-  // Transliterate Urdu Perso-Arabic script to Devanagari so hi-IN voices pronounce it
-  function urduToDevanagari(text) {
-    const map = {
-      "آ": "आ", "ا": "अ", "أ": "अ", "إ": "इ", "ب": "ब", "پ": "प",
-      "ت": "त", "ٹ": "ट", "ث": "स", "ج": "ज", "چ": "च", "ح": "ह",
-      "خ": "ख़", "د": "द", "ڈ": "ड", "ذ": "ज़", "ر": "र", "ڑ": "ड़",
-      "ز": "ज़", "ژ": "झ़", "س": "स", "ش": "श", "ص": "स", "ض": "ज़",
-      "ط": "त", "ظ": "ज़", "ع": "अ", "غ": "ग़", "ف": "फ़", "ق": "क़",
-      "ک": "क", "ك": "क", "گ": "ग", "ل": "ल", "م": "म", "ن": "न",
-      "ں": "ं", "و": "व", "ؤ": "ओ", "ہ": "ह", "ھ": "ह", "ۂ": "ह",
-      "ء": "", "ی": "य", "ي": "य", "ئ": "इ", "ے": "े", "۔": "।", "،": ","
-    };
-    const stripDiacritics = /[\u064B-\u065F\u0670]/g;
-    let out = "";
-    const cleaned = text.replace(stripDiacritics, "");
-    for (const ch of cleaned) {
-      out += Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch;
-    }
-    return out.replace(/\s+/g, " ").trim();
-  }
-
-  // Transliterate Urdu Perso-Arabic script to Roman Urdu if only English voice is available
-  function urduToRoman(text) {
-    const map = {
-      "آ": "aa", "ا": "a", "أ": "a", "إ": "i", "ب": "b", "پ": "p",
-      "ت": "t", "ٹ": "t", "ث": "s", "ج": "j", "چ": "ch", "ح": "h",
-      "خ": "kh", "د": "d", "ڈ": "d", "ذ": "z", "ر": "r", "ڑ": "r",
-      "ز": "z", "ژ": "zh", "س": "s", "ش": "sh", "ص": "s", "ض": "z",
-      "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q",
-      "ک": "k", "ك": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n",
-      "ں": "n", "و": "o", "ؤ": "o", "ہ": "h", "ھ": "h", "ۂ": "h",
-      "ء": "", "ی": "i", "ي": "i", "ئ": "i", "ے": "e", "۔": ".", "،": ","
-    };
-    const stripDiacritics = /[\u064B-\u065F\u0670]/g;
-    let out = "";
-    const cleaned = text.replace(stripDiacritics, "");
-    for (const ch of cleaned) {
-      out += Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch;
-    }
-    return out.replace(/\s+/g, " ").trim();
-  }
-
-  function prepareChunkForVoice(chunk, langKey, voice, matchedLang) {
-    if (langKey !== "Urdu" || matchedLang || !voice) return chunk;
-    const vLang = (voice.lang || "").toLowerCase();
-    if (vLang.startsWith("hi")) {
-      return urduToDevanagari(chunk);
-    }
-    if (vLang.startsWith("en")) {
-      return urduToRoman(chunk);
-    }
-    return chunk;
   }
 
   function splitIntoChunks(text, maxLen = 200) {
@@ -212,33 +215,14 @@
       return;
     }
 
-    const rawChunk = speechQueue.shift();
+    const textChunk = speechQueue.shift();
     const { voice, matchedLang } = pickVoice(langKey);
-    const speakableText = prepareChunkForVoice(rawChunk, langKey, voice, matchedLang);
-
-    const utterance = new SpeechSynthesisUtterance(speakableText);
-    const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
-
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    } else {
-      utterance.lang = langInfo.codes[0];
-    }
-
-    utterance.onend = () => {
-      if (isSpeaking) speakNextChunk(langKey);
-    };
-
-    utterance.onerror = () => {
-      if (isSpeaking) speakNextChunk(langKey);
-    };
-
-    window.speechSynthesis.speak(utterance);
 
     if (!matchedLang && voice) {
       updateStatus(`${langKey} -> ${voice.lang} fallback`);
     }
+
+    speakChunkWithVoice(textChunk, langKey, voice, false);
   }
 
   function startSpeakingText(text, modeLabel) {
@@ -265,7 +249,7 @@
     updateStatus(
       matchedLang
         ? `Reading ${modeLabel} (${activeLangKey})...`
-        : `Reading ${modeLabel} (${activeLangKey} · fallback)...`
+        : `Reading ${modeLabel} (${activeLangKey} · fallback voice)...`
     );
 
     speakNextChunk(activeLangKey);
