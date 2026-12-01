@@ -1,120 +1,88 @@
 /**
- * Topics, Languages & Hyperlinks for Makki Al Hijazi
- * - Layer 1 (Inner): 7 topic circles placed at steps of (360 / 7) deg.
- * - Layer 2 (Outer): 7 topic circles offset by (360 / 14) deg so consecutive
- *   layers never align radially.
+ * Topics, Languages & Per-Language Parts Configuration
+ * Self-contained renderer in topics-data.js so index.html and scholar-theme.css
+ * do not require any edits.
  */
 const scholarTopicsConfig = {
   layer1: [
     {
-      topic: "Kasasul Ambiya",
+      topic: "Qisas-ul-Anbiya: Stories of Prophets",
       languages: [
-        { label: "English", href: "languages/kasasul-ambiya-en.html" },
-        { label: "Urdu", href: "languages/kasasul-ambiya-ur.html" },
-        { label: "Arabic", href: "languages/kasasul-ambiya-ar.html" }
-      ]
-    },
-    {
-      topic: "Seerat un Nabi",
-      languages: [
-        { label: "English", href: "languages/seerat-en.html" },
-        { label: "Urdu", href: "languages/seerat-ur.html" }
-      ]
-    },
-    {
-      topic: "Shaba Shabiyat",
-      languages: [
-        { label: "English", href: "languages/shaba-shabiyat-en.html" },
-        { label: "Urdu", href: "languages/shaba-shabiyat-ur.html" }
-      ]
-    },
-    {
-      topic: "Prophetic Trials",
-      languages: [
-        { label: "English", href: "languages/prophetic-trials-en.html" },
-        { label: "Urdu", href: "languages/prophetic-trials-ur.html" }
-      ]
-    },
-    {
-      topic: "Stories of Companions",
-      languages: [
-        { label: "English", href: "languages/companions-stories-en.html" },
-        { label: "Urdu", href: "languages/companions-stories-ur.html" }
-      ]
-    },
-    {
-      topic: "Makkah & Madinah",
-      languages: [
-        { label: "English", href: "languages/makkah-madinah-en.html" },
-        { label: "Arabic", href: "languages/makkah-madinah-ar.html" }
-      ]
-    },
-    {
-      topic: "Faith & Conviction",
-      languages: [
-        { label: "English", href: "languages/faith-conviction-en.html" },
-        { label: "Urdu", href: "languages/faith-conviction-ur.html" }
-      ]
+        { label: "English", href: "archive.html?topic=Qisas-ul-Anbiya&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Qisas-ul-Anbiya&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Qisas-ul-Anbiya&lang=Urdu" }
+      ],
+      partsByLanguage: {
+        English: [
+          {
+            partName: "Part 1",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/Part1/English/Qisas-ul-Anbiya__Stories_of_Prophets%20Intro%20English.html" },
+              { partPrefix: "Part 1", title: "Part 1' Framework", href: "HTM-Files/Part1/English/Qisas-ul-Anbiya__Stories_of_Prophets%20Part%201%20English.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/EngliashBook1.png"
+          }
+        ],
+        Arabic: [
+          {
+            partName: "Part 1",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/Part1/Arabic/Qisas-ul-Anbiya__Stories_of_Prophets%20Intro%20Arabic.html" },
+              { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/Part1/Arabic/Qisas-ul-Anbiya__Stories_of_Prophets%20Part%201%20Arabic.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Book1.png"
+          }
+        ],
+        Urdu: [
+          {
+            partName: "Part 1",
+            pages: [
+              { partPrefix: "Part 1", title: "Intro page", href: "HTM-Files/Part1/Urdu/Qisas-ul-Anbiya__Stories_of_Prophets%20Intro%20Urdu.html" },
+              { partPrefix: "Part 1", title: "The 'Qalbi' Framework", href: "HTM-Files/Part1/Urdu/Qisas-ul-Anbiya__Stories_of_Prophets%20Part%201%20Urdu.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Malayalam-Book1.png"
+          }
+        ]
+      }
     }
   ],
-  layer2: [
-    {
-      topic: "Nabi Adam (AS)",
-      languages: [
-        { label: "English", href: "languages/adam-en.html" },
-        { label: "Urdu", href: "languages/adam-ur.html" }
-      ]
-    },
-    {
-      topic: "Nabi Nuh (AS)",
-      languages: [
-        { label: "English", href: "languages/nuh-en.html" },
-        { label: "Urdu", href: "languages/nuh-ur.html" }
-      ]
-    },
-    {
-      topic: "Nabi Ibrahim (AS)",
-      languages: [
-        { label: "English", href: "languages/ibrahim-en.html" },
-        { label: "Urdu", href: "languages/ibrahim-ur.html" }
-      ]
-    },
-    {
-      topic: "Nabi Yusuf (AS)",
-      languages: [
-        { label: "English", href: "languages/yusuf-en.html" },
-        { label: "Urdu", href: "languages/yusuf-ur.html" }
-      ]
-    },
-    {
-      topic: "Nabi Musa (AS)",
-      languages: [
-        { label: "English", href: "languages/musa-en.html" },
-        { label: "Urdu", href: "languages/musa-ur.html" }
-      ]
-    },
-    {
-      topic: "Hikmah in Stories",
-      languages: [
-        { label: "English", href: "languages/hikmah-stories-en.html" },
-        { label: "Urdu", href: "languages/hikmah-stories-ur.html" }
-      ]
-    },
-    {
-      topic: "Night Reflections",
-      languages: [
-        { label: "English", href: "languages/night-reflections-en.html" },
-        { label: "Urdu", href: "languages/night-reflections-ur.html" }
-      ]
-    }
-  ]
+  layer2: []
 };
 
-function createTopicCircle(item, angleDeg, radiusPct, svgRadius, isOuterLayer) {
-  const center = 430; // SVG viewBox center (860x860)
+function resolveTopicsContainer() {
+  return (
+    document.getElementById("topicsLayer") ||
+    document.querySelector(".topics-layer") ||
+    document.getElementById("hubStage") ||
+    document.querySelector(".hub-stage") ||
+    document.querySelector(".circular-workspace") ||
+    null
+  );
+}
+
+function resolveConnectorGroup() {
+  const group = document.getElementById("connectorLines");
+  if (group) return group;
+
+  const svg =
+    document.getElementById("hubSvg") ||
+    document.querySelector(".hub-svg") ||
+    document.querySelector("svg");
+  if (!svg) return null;
+
+  const created = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  created.setAttribute("id", "connectorLines");
+  svg.appendChild(created);
+  return created;
+}
+
+function createTopicCircle(item, angleDeg, radiusPct, svgRadius, isOuterLayer, connectorLines) {
+  const center = 430;
   const angleRad = (angleDeg * Math.PI) / 180;
 
-  const connectorLines = document.getElementById("connectorLines");
   if (connectorLines) {
     const x2 = center + svgRadius * Math.cos(angleRad);
     const y2 = center + svgRadius * Math.sin(angleRad);
@@ -135,8 +103,12 @@ function createTopicCircle(item, angleDeg, radiusPct, svgRadius, isOuterLayer) {
 
   const leftPct = 50 + radiusPct * Math.cos(angleRad);
   const topPct = 50 + radiusPct * Math.sin(angleRad);
+
+  circleEl.style.position = "absolute";
   circleEl.style.left = `${leftPct}%`;
   circleEl.style.top = `${topPct}%`;
+  circleEl.style.transform = "translate(-50%, -50%)";
+  circleEl.style.zIndex = isOuterLayer ? "12" : "11";
 
   const linksHtml = item.languages
     .map((lang) => `<li><a href="${lang.href}">${lang.label}</a></li>`)
@@ -155,30 +127,43 @@ function createTopicCircle(item, angleDeg, radiusPct, svgRadius, isOuterLayer) {
 }
 
 function renderScholarTopicLayers() {
-  const topicsLayer = document.getElementById("topicsLayer");
-  const connectorLines = document.getElementById("connectorLines");
-  if (!topicsLayer) return;
+  const topicsLayer = resolveTopicsContainer();
+  if (!topicsLayer) return false;
 
-  topicsLayer.innerHTML = "";
+  const connectorLines = resolveConnectorGroup();
+
+  topicsLayer.querySelectorAll(".topic-circle").forEach((el) => el.remove());
   if (connectorLines) connectorLines.innerHTML = "";
 
   const countPerLayer = 7;
-  const stepDeg = 360 / countPerLayer; // 51.4285... deg
-  const staggerOffsetDeg = 360 / (countPerLayer * 2); // 25.7142... deg offset for Layer 2
+  const stepDeg = 360 / countPerLayer;
+  const staggerOffsetDeg = 360 / (countPerLayer * 2);
 
-  // Layer 1 (Inner Circle): 7 topics
   scholarTopicsConfig.layer1.slice(0, countPerLayer).forEach((item, idx) => {
     const angle = -90 + idx * stepDeg;
-    const node = createTopicCircle(item, angle, 28.5, 245, false);
+    const node = createTopicCircle(item, angle, 28.5, 245, false, connectorLines);
     topicsLayer.appendChild(node);
   });
 
-  // Layer 2 (Outer Circle): 7 topics offset by half a step so consecutive layers never align
   scholarTopicsConfig.layer2.slice(0, countPerLayer).forEach((item, idx) => {
     const angle = -90 + staggerOffsetDeg + idx * stepDeg;
-    const node = createTopicCircle(item, angle, 42.4, 365, true);
+    const node = createTopicCircle(item, angle, 42.4, 365, true, connectorLines);
     topicsLayer.appendChild(node);
   });
+
+  return true;
 }
 
-renderScholarTopicLayers();
+(function bootScholarTopics() {
+  if (renderScholarTopicLayers()) return;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      renderScholarTopicLayers();
+    });
+  }
+
+  window.addEventListener("load", () => {
+    renderScholarTopicLayers();
+  });
+})();

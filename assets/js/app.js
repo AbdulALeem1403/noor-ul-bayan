@@ -47,7 +47,7 @@ const scholarsData = [
     topic: "Stories of kasasul ambiya, seerat un nabi and shaba shabiyat",
     initials: "MH",
     avatar: "scholars/makki-al-hijazi/assets/makki-al-hijazi.jpg",
-    url: null //"scholars/makki-al-hijazi/index.html"
+    url: "scholars/makki-al-hijazi/index.html"
   },
   {
     name: "Qazi-e-Shahar Bhopal Mushtaq Ali Nadwi Sahib DB",

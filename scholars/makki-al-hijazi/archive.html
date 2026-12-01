@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topic &amp; Language Archive | NoorUlBayan.org</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/scholar-theme.css" />
+  <style>
+    .archive-shell {
+      width: 100%;
+      max-width: 1220px;
+      margin: 16px auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 22px;
+      align-items: start;
+      z-index: 10;
+    }
+
+    .coin-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .coin-panel .center-coin {
+      width: 148px;
+      height: 148px;
+    }
+
+    .coin-panel-note {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    .archive-main {
+      padding: 20px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-title);
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb-bar a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .breadcrumb-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .active-meta {
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .active-meta h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      color: var(--gold-bright);
+    }
+
+    .active-meta p {
+      margin-top: 4px;
+      font-size: 1.05rem;
+      color: var(--text-soft);
+    }
+
+    .lang-switcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .section-heading {
+      font-family: var(--font-title);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      margin: 16px 0 10px;
+    }
+
+    .pill-link {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--ivory, #f8f4e8);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-link:hover,
+    .pill-link.active-pill {
+      background: var(--gold);
+      color: #05120c;
+    }
+
+    /* Inner split: main content on left, PDFs on right when no sub-topics */
+    .inner-content-split {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .right-pdf-inner-block {
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .right-pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .right-pdf-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 10px;
+    }
+
+    .right-pdf-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .right-pdf-title {
+      font-family: var(--font-title);
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .right-pdf-desc {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    /* Parts Cards */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .part-card {
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .part-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 6px;
+    }
+
+    .part-card-head h4 {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+    }
+
+    .lang-tag {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .part-pages-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .page-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.88rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page-chip-link:hover {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .part-book-box {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .part-cover-frame {
+      width: 100%;
+      padding: 1px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+    }
+
+    .part-cover-img {
+      display: block;
+      width: 100%;
+      height: 120px;
+      margin: 0;
+      border-radius: 2px;
+      object-fit: cover;
+      border: none;
+    }
+
+    .book-path-hint {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      word-break: break-all;
+    }
+
+    /* HTM-Files Link Cards */
+    .htm-links-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .htm-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .htm-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .htm-card-title {
+      font-family: var(--font-title);
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+    }
+
+    .htm-card-desc {
+      font-size: 0.94rem;
+      color: var(--text-soft);
+    }
+
+    .htm-card-path {
+      font-size: 0.82rem;
+      color: var(--gold);
+    }
+
+    .empty-note {
+      padding: 16px;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 960px) {
+      .archive-shell {
+        grid-template-columns: 1fr;
+      }
+      .inner-content-split {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scholar-page">
+    <header class="scholar-header">
+      <a href="../../index.html" class="back-link">&larr; NoorUlBayan.org Hub</a>
+      <div class="scholar-heading">
+        <h1>Makki Al Hijazi</h1>
+        <p class="subtitle">TOPIC &amp; LANGUAGE LECTURE ARCHIVE</p>
+      </div>
+      <a href="index.html" class="back-link">Topic Circles</a>
+    </header>
+
+    <main class="archive-shell">
+      <aside class="coin-panel">
+        <div class="center-coin" title="Hover to pause rotation">
+          <div class="coin-rotator">
+            <div class="coin-side coin-front">
+              <img src="assets/makki-al-hijazi.jpg" alt="Mufti Syed Hisham Al-Maghrabi Emblem" />
+            </div>
+            <div class="coin-side coin-back">
+              <img
+                src="assets/Logo.png"
+                alt="Secondary Emblem"
+                onerror="this.onerror=null; this.src='../../assets/images/logo-front.jpg';"
+              />
+            </div>
+          </div>
+        </div>
+        <p class="coin-panel-note">
+          Switch languages above or select a page under <strong>HTM-Files/</strong>.
+        </p>
+      </aside>
+
+      <section class="archive-main">
+        <div class="breadcrumb-bar" id="breadcrumbBar"></div>
+        <div class="active-meta" id="activeMeta"></div>
+        <div id="dynamicSections"></div>
+      </section>
+    </main>
+
+    <footer class="scholar-footer">
+      <span>Dynamic Parts &amp; HTM-Files Viewer</span>
+      <span>NoorUlBayan.org</span>
+    </footer>
+  </div>
+
+  <script src="js/topics-data.js"></script>
+  <script src="js/archive-loader.js"></script>
+</body>
+</html>

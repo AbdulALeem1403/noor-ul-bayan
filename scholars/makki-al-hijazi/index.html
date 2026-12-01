@@ -11,20 +11,17 @@
 </head>
 <body>
   <div class="scholar-page">
-    <!-- Top Header Bar -->
     <header class="scholar-header">
       <a href="../../index.html" class="back-link">&larr; NoorUlBayan.org Hub</a>
       <div class="scholar-heading">
-        <h1>MAKKI AL HIJAZI</h1>
-        <p class="subtitle">STORIES OF KASASUL AMBIYA &bull; SEERAT UN NABI &bull; SHABA SHABIYAT</p>
+        <h1>Makki Al Hijazi</h1>
+        <p class="subtitle">HOVER A TOPIC CIRCLE TO SELECT LANGUAGE</p>
       </div>
       <span class="layer-badge">2 LAYERS &bull; 7 TOPICS / LAYER</span>
     </header>
 
-    <!-- Center Circular Hub: Spinning Coin + Inner & Outer Topic Layers -->
     <main class="circular-workspace">
       <div class="hub-stage" id="hubStage">
-        <!-- Concentric Rings & Radial Connector Lines -->
         <svg class="hub-svg" id="hubSvg" viewBox="0 0 860 860" preserveAspectRatio="xMidYMid meet">
           <circle cx="430" cy="430" r="145" class="ring inner-track" />
           <circle cx="430" cy="430" r="245" class="ring layer1-track" />
@@ -32,40 +29,59 @@
           <g id="connectorLines"></g>
         </svg>
 
-        <!-- Center Clockwise Rotating Double-Sided Medallion -->
         <div class="center-coin" title="Hover to pause rotation">
           <div class="coin-rotator">
-            <!-- Front Face: Makki Al Hijazi Emblem -->
             <div class="coin-side coin-front">
               <img
                 src="assets/makki-al-hijazi.jpg"
-                alt="Makki Al Hijazi Stories Emblem"
-                onerror="this.onerror=null; this.src='../../assets/images/makki-al-hijazi.jpg';"
+                alt="Mufti Syed Hisham Al-Maghrabi Front Emblem"
+                onerror="this.onerror=null; this.src='../../assets/images/logo-front.jpg';"
               />
             </div>
-            <!-- Back Face: Site Icon from noor-ul-bayan/assets/images -->
             <div class="coin-side coin-back">
               <img
                 src="../../assets/images/logo-front.jpg"
-                alt="Noor Ul Bayan Site Icon"
+                alt="Noor Ul Bayan Back Icon"
                 onerror="this.onerror=null; this.src='../../assets/images/logo-back.jpg';"
               />
             </div>
           </div>
         </div>
 
-        <!-- Topic Circles Injected by topics-data.js -->
         <div class="topics-layer" id="topicsLayer"></div>
       </div>
     </main>
 
-    <!-- Footer Note -->
     <footer class="scholar-footer">
       <span>Hover any topic circle to view available language hyperlinks</span>
-      <span>NoorUlBayan.org &bull; Makki Al Hijazi Archive</span>
+      <span>NoorUlBayan.org &bull; Mufti Syed Hisham Al-Maghrabi (DB) Archive</span>
     </footer>
   </div>
 
   <script src="js/topics-data.js"></script>
+  <script>
+  (function () {
+    const layer = document.getElementById("topicsLayer");
+    const count = layer ? layer.querySelectorAll(".topic-circle").length : 0;
+    console.log("topicsLayer found:", Boolean(layer), "topic-circle count:", count);
+
+    if (!layer) {
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        "<div style='background:#b91c1c;color:#fff;padding:10px;font-family:sans-serif;z-index:9999;position:relative;'>DEBUG: #topicsLayer is missing in index.html</div>"
+      );
+      return;
+    }
+
+    if (count === 0) {
+      const badge = document.createElement("div");
+      badge.style.cssText =
+        "position:fixed;bottom:12px;left:12px;background:#92400e;color:#fef3c7;padding:8px 12px;border-radius:6px;font-family:sans-serif;font-size:13px;z-index:9999;";
+      badge.textContent =
+        "DEBUG: renderScholarTopicLayers() did not populate #topicsLayer (likely a syntax/path error in js/topics-data.js or css/scholar-theme.css).";
+      document.body.appendChild(badge);
+    }
+  })();
+</script>
 </body>
 </html>
