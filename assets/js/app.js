@@ -36,11 +36,11 @@ const scholarsData = [
     url: "scholars/mufti-syed-hisham-al-maghrabi/index.html"
   },
   {
-    name: "Muallima Umme Zishan",
+    name: "Muallima Umme Zeeshan",
     topic: "Heart Model and Aham naseehaten",
     initials: "UZ",
-    avatar: "scholars/muallima-umme-zishan/assets/mullima-appa.jpg",
-    url: "scholars/muallima-umme-zishan/index.html"
+    avatar: "scholars/muallima-umme-zeeshan/assets/mullima-appa.jpg",
+    url: "scholars/muallima-umme-zeeshan/index.html"
   },
   {
     name: "Makki Al Hijazi",
