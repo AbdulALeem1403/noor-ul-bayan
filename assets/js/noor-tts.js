@@ -45,7 +45,7 @@
     return "English";
   }
 
-  function pickVoice(langKey) {
+ function pickVoice(langKey) {
     const voices = refreshVoices();
     if (!voices.length) {
       return { voice: null, matchedLang: false };
@@ -63,18 +63,32 @@
 
     for (const code of preferredCodes) {
       const prefix = code.toLowerCase().split("-")[0];
-      const prefixMatch = voices.find((v) =>
-        (v.lang || "").toLowerCase().replace("_", "-").startsWith(prefix + "-") ||
-        (v.lang || "").toLowerCase().replace("_", "-") === prefix
-      );
+      const prefixMatch = voices.find((v) => {
+        const vLang = (v.lang || "").toLowerCase().replace("_", "-");
+        return vLang === prefix || vLang.startsWith(prefix + "-");
+      });
       if (prefixMatch) return { voice: prefixMatch, matchedLang: true };
     }
 
-    // Fallback: pick Arabic, English, or first available voice so audio still plays
-    const fallback =
-      voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
-      voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
-      voices[0];
+    // Language-aware fallback when native voice is not installed on the user's device
+    let fallback = null;
+    if (langKey === "Malayalam") {
+      fallback =
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("hi")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
+        voices[0];
+    } else if (langKey === "Urdu") {
+      fallback =
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
+        voices[0];
+    } else {
+      fallback =
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
+        voices[0];
+    }
 
     return { voice: fallback || null, matchedLang: false };
   }
@@ -172,10 +186,11 @@
 
     window.speechSynthesis.speak(utterance);
 
-    if (!matchedLang) {
-      updateStatus(`Playing ${langKey} (default voice)`);
+    if (!matchedLang && voice) {
+      updateStatus(`${langKey} -> ${voice.lang} fallback`);
     }
   }
+
 
   function startSpeakingText(text, modeLabel) {
     if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
