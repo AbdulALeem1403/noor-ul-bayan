@@ -2,6 +2,7 @@
  * NoorUlBayan Master Text-to-Speech (TTS) Reader
  * Supports: English, Arabic, Urdu, Malayalam
  * Modes: Full Page text or Selected text
+ * Automatic fallback so users always get audio without changing device settings.
  */
 (function () {
   if (window.__noorTtsInitialized) return;
@@ -16,7 +17,18 @@
 
   let isSpeaking = false;
   let speechQueue = [];
+  let cachedVoices = [];
   let activeLangKey = detectPageLanguage();
+
+  function refreshVoices() {
+    if ("speechSynthesis" in window) {
+      const list = window.speechSynthesis.getVoices();
+      if (Array.isArray(list) && list.length > 0) {
+        cachedVoices = list;
+      }
+    }
+    return cachedVoices;
+  }
 
   function detectPageLanguage() {
     const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
@@ -34,25 +46,45 @@
   }
 
   function pickVoice(langKey) {
-    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-    if (!voices.length) return null;
+    const voices = refreshVoices();
+    if (!voices.length) {
+      return { voice: null, matchedLang: false };
+    }
 
     const preferredCodes = (LANG_MAP[langKey] && LANG_MAP[langKey].codes) || ["en"];
+
     for (const code of preferredCodes) {
-      const lower = code.toLowerCase();
-      const exact = voices.find((v) => v.lang.toLowerCase() === lower);
-      if (exact) return exact;
-      const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(lower.split("-")[0]));
-      if (prefix) return prefix;
+      const normalizedTarget = code.toLowerCase().replace("_", "-");
+      const exact = voices.find(
+        (v) => (v.lang || "").toLowerCase().replace("_", "-") === normalizedTarget
+      );
+      if (exact) return { voice: exact, matchedLang: true };
     }
-    return null;
+
+    for (const code of preferredCodes) {
+      const prefix = code.toLowerCase().split("-")[0];
+      const prefixMatch = voices.find((v) =>
+        (v.lang || "").toLowerCase().replace("_", "-").startsWith(prefix + "-") ||
+        (v.lang || "").toLowerCase().replace("_", "-") === prefix
+      );
+      if (prefixMatch) return { voice: prefixMatch, matchedLang: true };
+    }
+
+    // Fallback: pick Arabic, English, or first available voice so audio still plays
+    const fallback =
+      voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
+      voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
+      voices[0];
+
+    return { voice: fallback || null, matchedLang: false };
   }
 
-  function splitIntoChunks(text, maxLen = 220) {
+  function splitIntoChunks(text, maxLen = 200) {
     const cleaned = text.replace(/\s+/g, " ").trim();
     if (!cleaned) return [];
 
-    const sentences = cleaned.match(/[^.!?؟۔\n]+[.!?؟۔\n]*|[^.!?؟۔\n]+$/g) || [cleaned];
+    const sentences =
+      cleaned.match(/[^.!?؟۔\n]+[.!?؟۔\n]*|[^.!?؟۔\n]+$/g) || [cleaned];
     const chunks = [];
     let current = "";
 
@@ -97,17 +129,18 @@
     return sel.replace(/\s+/g, " ").trim();
   }
 
-  function stopSpeaking(setStatusText) {
+  function updateStatus(msg) {
+    const el = document.getElementById("noor-tts-status");
+    if (el) el.textContent = msg;
+  }
+
+  function stopSpeaking(statusMessage = "Stopped") {
     speechQueue = [];
     isSpeaking = false;
-    if (window.speechSynthesis) {
+    if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
-    if (setStatusText) {
-      updateStatus(setStatusText);
-    } else {
-      updateStatus("Stopped");
-    }
+    updateStatus(statusMessage);
   }
 
   function speakNextChunk(langKey) {
@@ -120,10 +153,14 @@
     const textChunk = speechQueue.shift();
     const utterance = new SpeechSynthesisUtterance(textChunk);
     const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
-    const voice = pickVoice(langKey);
+    const { voice, matchedLang } = pickVoice(langKey);
 
-    utterance.lang = voice ? voice.lang : langInfo.codes[0];
-    if (voice) utterance.voice = voice;
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = langInfo.codes[0];
+    }
 
     utterance.onend = () => {
       if (isSpeaking) speakNextChunk(langKey);
@@ -134,11 +171,15 @@
     };
 
     window.speechSynthesis.speak(utterance);
+
+    if (!matchedLang) {
+      updateStatus(`Playing ${langKey} (default voice)`);
+    }
   }
 
   function startSpeakingText(text, modeLabel) {
-    if (!("speechSynthesis" in window)) {
-      updateStatus("Speech not supported in this browser");
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      updateStatus("Audio reader not supported on this browser");
       return;
     }
 
@@ -146,22 +187,24 @@
     if (!cleanText) {
       updateStatus(
         modeLabel === "Selected"
-          ? "Highlight text on the page first"
-          : "No readable text found on page"
+          ? "Select some text first"
+          : "No text found to read"
       );
       return;
     }
 
     stopSpeaking();
+    const { matchedLang } = pickVoice(activeLangKey);
     speechQueue = splitIntoChunks(cleanText);
     isSpeaking = true;
-    updateStatus(`Reading ${modeLabel} (${activeLangKey})...`);
-    speakNextChunk(activeLangKey);
-  }
 
-  function updateStatus(msg) {
-    const el = document.getElementById("noor-tts-status");
-    if (el) el.textContent = msg;
+    updateStatus(
+      matchedLang
+        ? `Reading ${modeLabel} (${activeLangKey})...`
+        : `Reading ${modeLabel} (${activeLangKey} · fallback voice)...`
+    );
+
+    speakNextChunk(activeLangKey);
   }
 
   function injectStyles() {
@@ -169,28 +212,25 @@
     const style = document.createElement("style");
     style.id = "noor-tts-style";
     style.textContent = `
-      .title-band #noor-tts-bar {
-        grid-column: 1 / -1;
-        justify-self: start;
-        margin-top: 8px;
-      }
       #noor-tts-bar {
-        position: fixed;
-        bottom: 16px;
-        right: 16px;
-        z-index: 99999;
-        display: flex;
+        display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
-        padding: 10px 14px;
-        border-radius: 12px;
+        padding: 8px 12px;
+        border-radius: 10px;
         background: #0b241b;
         color: #f8f4e8;
         border: 1px solid #d4af37;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         font-family: system-ui, -apple-system, sans-serif;
         font-size: 13px;
+        line-height: 1.3;
+        z-index: 99999;
+      }
+      .title-band #noor-tts-bar {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-top: 6px;
       }
       #noor-tts-bar select,
       #noor-tts-bar button {
@@ -219,7 +259,7 @@
       #noor-tts-status {
         font-size: 12px;
         color: #e6d59c;
-        padding-left: 4px;
+        padding-inline: 4px;
       }
     `;
     document.head.appendChild(style);
@@ -228,6 +268,7 @@
   function injectToolbar() {
     if (document.getElementById("noor-tts-bar")) return;
     injectStyles();
+    refreshVoices();
 
     const headerTarget =
       document.querySelector("header .title-inner") ||
@@ -236,7 +277,13 @@
     const bar = document.createElement("div");
     bar.id = "noor-tts-bar";
     bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Text to Speech Controls");
+    bar.setAttribute("aria-label", "Audio Reader Controls");
+
+    if (!headerTarget) {
+      bar.style.position = "fixed";
+      bar.style.top = "12px";
+      bar.style.right = "16px";
+    }
 
     const optionsHtml = Object.keys(LANG_MAP)
       .map(
@@ -246,20 +293,20 @@
       .join("");
 
     bar.innerHTML = `
-      <select id="noor-tts-lang" title="Select Language">${optionsHtml}</select>
+      <select id="noor-tts-lang" title="Choose Language">${optionsHtml}</select>
       <button type="button" id="noor-tts-full">Listen Full Page</button>
       <button type="button" id="noor-tts-selected">Listen Selected Text</button>
       <button type="button" id="noor-tts-stop" class="noor-tts-stop">Stop</button>
       <span id="noor-tts-status">Ready</span>
     `;
 
-    document.body.appendChild(bar);
+    (headerTarget || document.body).appendChild(bar);
 
     document.getElementById("noor-tts-lang").addEventListener("change", (e) => {
       activeLangKey = e.target.value;
       if (isSpeaking) {
-        const currentText = speechQueue.join(" ");
-        startSpeakingText(currentText, "Continued");
+        const remainingText = speechQueue.join(" ");
+        startSpeakingText(remainingText, "Continued");
       }
     });
 
@@ -275,8 +322,8 @@
       stopSpeaking("Stopped");
     });
 
-    if (window.speechSynthesis && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-      window.speechSynthesis.onvoiceschanged = () => {};
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
     }
   }
 
