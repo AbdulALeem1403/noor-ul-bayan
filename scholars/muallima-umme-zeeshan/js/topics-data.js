@@ -27,7 +27,8 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%207%20·%20Surah%20Qaf.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%208.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%209.html" },
-              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%2010th%20Lecture.html" }
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/English/Divine_Judgment_and_Resurrection_Explained%2010th%20Lecture.html" },
+              { partPrefix: "Part 1", title: "Learnings from Lectures", href: "HTM-Files/HeartModal%20first%2010/English/Learning%20from%20first%2010%20Lecture%20English.html" }
             ],
             pdfFile: "",
             coverImage: "assets/EngliashBook1.png"
@@ -57,7 +58,8 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%207.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%20Eight.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%20Nine.html" },
-              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Arabic/وحدة_القلب_للمعلّمة_-_موقع_تفاعلي%20tenth%20lecture.html" }
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Arabic/وحدة_القلب_للمعلّمة_-_موقع_تفاعلي%20tenth%20lecture.html" },
+              { partPrefix: "Part 1", title: "Learnings from Lectures", href: "HTM-Files/HeartModal%20first%2010/Arabic/Learning%20from%20first%2010%20Lecture%20Arabic.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Book1.png"
@@ -87,7 +89,8 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 1", title: "Surah Qaf (Part I)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%207.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part II)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20lecture%208.html" },
               { partPrefix: "Part 1", title: "Surah Qaf (Part III)", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%209.html" },
-              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2010.html" }
+              { partPrefix: "Part 1", title: "Surah Al-Qalam", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2010.html" },
+              { partPrefix: "Part 1", title: "Learnings from Lectures", href: "HTM-Files/HeartModal%20first%2010/Malayalam/Learning%20from%20first%2010%20Lecture%20Malyalam.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Malayalam-Book1.png"

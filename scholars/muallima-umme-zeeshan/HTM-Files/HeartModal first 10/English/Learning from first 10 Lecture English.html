@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Heart Module (Qalbi Framework) — Lectures 1–10 | Muallima Umme Zishan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Requested Palette & Surfaces */
+      --background: #F5F1E6;             /* Warm parchment-ivory */
+      --surface-container-low: #FAF8F2;  /* Off-white ivory nested callouts */
+      --surface-container: #EFE5CE;      /* Soft gold-ivory inner cards */
+      --surface-container-sage: #DCE5DF; /* Muted sage-slate inner cards */
+      --surface-container-high: #E5DAC0; /* Table header / active band */
+
+      /* Ink */
+      --on-surface: #112236;             /* Deep midnight navy */
+      --on-surface-variant: #2D443B;     /* Deep emerald-slate secondary text */
+      --on-surface-muted: #4A5A54;       /* Muted captions */
+
+      /* Rules & Borders */
+      --outline: #C59B3B;                /* Antique gold foil */
+      --outline-variant: #D3C5A3;        /* Hairline warm gold-parchment border */
+      --outline-sage: #B8C8BE;           /* Hairline sage border */
+
+      /* Accents */
+      --primary: #143B2A;                /* Forest emerald green */
+      --on-primary: #FAF8F2;
+      --primary-container: #DCE5DF;
+      --on-primary-container: #143B2A;
+      --secondary: #112236;              /* Deep midnight navy */
+      --on-secondary: #FAF8F2;
+      --tertiary: #B3882B;               /* Interactive gold accent */
+      --tertiary-dark: #7A5B14;          /* Accessible dark gold text on light ivory */
+      --error: #8E2828;
+      --error-container: #F6E6E6;
+      --on-error: #FAF8F2;
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #143B2A;
+      --warning: #8C6312;
+      --focus: #B3882B;
+
+      /* Typography */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Borders */
+      --rounded-diagonal: 20px 0 20px 0;
+      --rounded-diagonal-sm: 12px 0 12px 0;
+      --rounded-pill: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline);
+      --hairline-emerald: 1px solid var(--outline-sage);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Subtle Geometric Border Motifs */
+    .geo-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--tertiary-dark);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .geo-divider::before,
+    .geo-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--outline), transparent);
+    }
+
+    /* Hero Title Band */
+    .title-band {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-bottom: 3px solid var(--outline);
+      position: relative;
+      overflow: hidden;
+    }
+    .title-band-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      color: var(--outline);
+      pointer-events: none;
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      position: relative;
+      z-index: 1;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-secondary);
+    }
+    .title-band h1 .gold-word {
+      color: var(--outline);
+    }
+    .title-lede {
+      max-width: 68ch;
+      color: var(--surface-container);
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Hero Metrics Strip */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .hero-metric-card {
+      background-color: var(--primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hero-metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--outline);
+    }
+    .hero-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-metric-sub {
+      font-size: 0.875rem;
+      color: var(--surface-container-sage);
+    }
+
+    /* Main Layout Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar Navigation */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg) var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary-dark);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--rounded-diagonal-sm);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 38px;
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-sage);
+      color: var(--primary);
+    }
+    .toc-link.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .toc-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Progress Bar in Sidebar */
+    .study-tracker-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile Quick Nav */
+    .mobile-nav-bar {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      overflow-x: auto;
+      gap: var(--space-xs);
+    }
+
+    /* Section Styling */
+    .content-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .study-section {
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      border-top: 2px solid var(--outline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary-dark);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--secondary);
+    }
+    .section-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Modular Containers (Diagonally Opposite Rounded Corners) */
+    .mod-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .mod-card--sage {
+      background-color: var(--surface-container-sage);
+      border-color: var(--outline-sage);
+    }
+    .mod-card--gold {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Arabic Typography */
+    .arabic-block {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      text-align: right;
+      font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+      line-height: 2;
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.18em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Capsule Pill Tabs & Filter Buttons */
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 1.05rem;
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .pill-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-btn--navy.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .action-btn:hover { opacity: 0.92; }
+    .action-btn--secondary {
+      background-color: transparent;
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .action-btn--secondary:hover {
+      background-color: var(--surface-container-sage);
+    }
+    .action-btn--gold {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Card Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Lecture & Category Tags */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-pill);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .tag-chip--emerald {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Qalbi 5-Letter Interactive Framework */
+    .qalbi-letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .qalbi-tile {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+      text-align: center;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .qalbi-tile:hover, .qalbi-tile.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-2px);
+    }
+    .qalbi-tile.is-active .qalbi-ar,
+    .qalbi-tile:hover .qalbi-ar { color: var(--outline); }
+    .qalbi-ar {
+      font-family: var(--font-arabic);
+      font-size: 2rem;
+      line-height: 1.3;
+      color: var(--primary);
+      display: block;
+    }
+
+    /* Flipcards */
+    .flip-card {
+      background: transparent;
+      perspective: 1000px;
+      min-height: 230px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      transition: transform var(--dur-long) var(--ease-in-out);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg);
+      border: var(--hairline-gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-front {
+      background-color: var(--surface-container);
+      min-height: 230px;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .acc-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diagonal-sm);
+      overflow: hidden;
+    }
+    .acc-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: none;
+      text-align: left;
+      color: var(--secondary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .acc-trigger:hover { background-color: var(--surface-container); }
+    .acc-trigger[aria-expanded="true"] {
+      background-color: var(--surface-container-sage);
+      border-bottom: var(--hairline-emerald);
+    }
+    .acc-panel {
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+    }
+    .acc-panel.is-open { display: block; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-diagonal-sm);
+      background-color: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive Wird-e-Sa'adah Tracker */
+    .wird-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .wird-slot {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .wird-count {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Checkboxes in Directives */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-diagonal-sm);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Morphology / Breakdown Chips */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .morph-token {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+    }
+    .morph-term {
+      font-family: var(--font-arabic);
+      font-size: 1.375rem;
+      color: var(--primary);
+      font-weight: 700;
+      display: block;
+    }
+    .morph-pos {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-xl);
+    }
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-step-dots {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .quiz-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--rounded-pill);
+      background-color: var(--surface-container-high);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-dot.is-current { background-color: var(--tertiary); }
+    .quiz-dot.is-correct { background-color: var(--primary); }
+    .quiz-dot.is-wrong { background-color: var(--error); }
+
+    .quiz-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-opt-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 110px;
+      border-radius: var(--rounded-diagonal-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-card:hover:not(:disabled) {
+      background-color: var(--surface-container-sage);
+      transform: translateY(-2px);
+    }
+    .quiz-opt-card.is-selected-correct {
+      background-color: var(--surface-container-sage);
+      border: 2px solid var(--primary);
+    }
+    .quiz-opt-card.is-selected-wrong {
+      background-color: var(--error-container);
+      border: 2px solid var(--error);
+    }
+    .quiz-feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-fb-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-diagonal-sm);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      background-color: var(--background);
+    }
+    .quiz-fb-box.is-correct {
+      border-left: 4px solid var(--primary);
+      background-color: var(--surface-container-sage);
+    }
+    .quiz-fb-box.is-distractor {
+      border-left: 4px solid var(--tertiary);
+    }
+
+    /* Utility & Visibility */
+    .hidden-item { display: none !important; }
+    .sub-bullets {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+    }
+    .sub-bullets li { margin-bottom: 0.35rem; }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--secondary);
+      color: var(--surface-container);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid { grid-template-columns: 1fr; }
+      aside.toc-rail { display: none; }
+      .mobile-nav-bar { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .quiz-options-row { grid-template-columns: 1fr; }
+      .title-band-inner { padding: var(--space-xl) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER BAND -->
+  <header class="title-band">
+    <svg class="title-band-pattern" width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="qalbi-geo" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="30" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#qalbi-geo)"/>
+    </svg>
+    <div class="title-band-inner">
+      <div class="kicker-row">
+        <span class="kicker-tag">Heart Module · Qalbi Framework (Lectures 1–10)</span>
+        <span class="kicker-tag">Jamia Amina · Muallima Umme Zishan (Muallima Zubeda Baji)</span>
+      </div>
+      <h1>Heart Module By <span class="gold-word">Muallima</span> of Jamia Amina Principal</h1>
+      <p class="title-lede">
+        Key learning from the sacred educational journey designed by <strong>Muallima Umme Zishan (Muallima Zubeda Baji)</strong> across Lectures 1 to 10. Built around 19 selected Surahs corresponding to the letters of <span class="arabic-inline" lang="ar" dir="rtl">قَلْبِي</span> (<em>Qalbi</em> — My Heart: Qaf, Lam, Ba, Ya, plus Surah Al-Fatihah), its core purpose is to revive the human soul, heal inner spiritual ailments, and transform Quranic information into permanent daily habits (<em>Ma'loomaat to Ma'moolaat</em>), turning the believer into a “walking Quran” (<em>chalta phirta Quran</em>).
+      </p>
+
+      <div class="hero-metrics">
+        <div class="hero-metric-card">
+          <span class="hero-metric-label">Curriculum Scope</span>
+          <span class="hero-metric-val">Lectures 1–10</span>
+          <span class="hero-metric-sub">Six exhaustive statement taxonomies</span>
+        </div>
+        <div class="hero-metric-card">
+          <span class="hero-metric-label">Structural Spine</span>
+          <span class="hero-metric-val">19 Selected Surahs</span>
+          <span class="hero-metric-sub">Qaf · Lam · Ba · Ya + Al-Fatihah</span>
+        </div>
+        <div class="hero-metric-card">
+          <span class="hero-metric-label">Pedagogical Telos</span>
+          <span class="hero-metric-val">Ma'loomaat → Ma'moolaat</span>
+          <span class="hero-metric-sub">Becoming a <em>Chalta Phirta Quran</em></span>
+        </div>
+        <div class="hero-metric-card">
+          <span class="hero-metric-label">Daily Wird Target</span>
+          <span class="hero-metric-val" id="hero-wird-readout">0 / 100</span>
+          <span class="hero-metric-sub">Wird-e-Sa'adah (Al-Fatihah across 5 prayers)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE QUICK NAV -->
+  <nav class="mobile-nav-bar" aria-label="Quick section navigation">
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-overview')">Overview</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-1')">1. Supplications</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-2')">2. Directives</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-3')">3. Analogies</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-4')">4. Admonitions</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-5')">5. Prescriptions</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-6')">6. Aphorisms</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-ayah-plain')">Ayah (Text)</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-ayah-grammar')">Ayah (Grammar)</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-hadith')">Hadith</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-stories')">Stories</button>
+    <button type="button" class="pill-btn" onclick="jumpTo('sec-quiz')">MCQ Quiz</button>
+  </nav>
+
+  <!-- MAIN PAGE GRID -->
+  <div class="page-grid">
+
+    <!-- STICKY TABLE OF CONTENTS & PROGRESS -->
+    <aside class="toc-rail" aria-label="Study navigation">
+      <p class="toc-title">Compendium Contents</p>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link is-active" data-target="sec-overview" onclick="jumpTo('sec-overview')"><span>Introduction &amp; Qalbi</span><span class="toc-badge">19</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-1" onclick="jumpTo('sec-1')"><span>1. Supplications</span><span class="toc-badge">13</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-2" onclick="jumpTo('sec-2')"><span>2. Directives</span><span class="toc-badge">08</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-3" onclick="jumpTo('sec-3')"><span>3. Analogies</span><span class="toc-badge">10</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-4" onclick="jumpTo('sec-4')"><span>4. Admonitions</span><span class="toc-badge">09</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-5" onclick="jumpTo('sec-5')"><span>5. Prescriptions</span><span class="toc-badge">09</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-6" onclick="jumpTo('sec-6')"><span>6. Aphorisms</span><span class="toc-badge">11</span></button></li>
+      </ul>
+
+      <p class="toc-title" style="margin-top: var(--space-md);">Scriptural &amp; Narrative Modules</p>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link" data-target="sec-ayah-plain" onclick="jumpTo('sec-ayah-plain')"><span>Qurani Ayah (Unclarified)</span><span class="toc-badge">09</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-ayah-grammar" onclick="jumpTo('sec-ayah-grammar')"><span>Ayah: Meaning &amp; Grammar</span><span class="toc-badge">08</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-hadith" onclick="jumpTo('sec-hadith')"><span>Hadith with Meaning</span><span class="toc-badge">10</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-stories" onclick="jumpTo('sec-stories')"><span>Stories &amp; Anecdotes</span><span class="toc-badge">06</span></button></li>
+        <li><button type="button" class="toc-link" data-target="sec-quiz" onclick="jumpTo('sec-quiz')"><span>5-Question Assessment</span><span class="toc-badge" id="sidebar-quiz-badge">0/5</span></button></li>
+      </ul>
+
+      <div class="study-tracker-box">
+        <div class="meta-row">
+          <span class="toc-title" style="border:none;margin:0;padding:0;">Study Progress</span>
+          <span class="tag-chip" id="study-pct-label">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="study-progress-fill"></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--on-surface-muted);margin:var(--space-xs) 0 0 0;" id="study-summary-text">
+          Mark supplications recited, Adaab items practised, and complete the 5-question quiz.
+        </p>
+        <button type="button" class="action-btn action-btn--secondary" style="width:100%;justify-content:center;margin-top:var(--space-sm);min-height:38px;" onclick="resetAllProgress(this)">Reset Study Progress</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <main class="content-column">
+
+      <!-- OVERVIEW SECTION -->
+      <section id="sec-overview" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Foundational Architecture · Lectures 1 to 10</span>
+            <h2>Introduction &amp; Key Learning Overview</h2>
+            <p class="section-sub">The Heart Module (<em>Qalbi Framework</em>) by Muallima Umme Zishan (Muallima Zubeda Baji)</p>
+          </div>
+        </div>
+
+        <div class="mod-card mod-card--gold">
+          <p style="margin-top:0;">
+            This compendium presents the <strong>Key Learning from the lectures of Muallima Umme Zishan of the Heart Module</strong> (Lectures 1 to 10). The <strong>Heart Module (<em>Qalbi Framework</em>)</strong> is a sacred educational journey designed by Muallima Umme Zishan (Muallima Zubeda Baji). Built around <strong>19 selected Surahs</strong> corresponding to the letters of the Arabic word <em>Qalbi</em> (<span class="arabic-inline" lang="ar" dir="rtl">قَلْبِي</span> — <em>My Heart</em>: <strong>Qaf</strong>, <strong>Lam</strong>, <strong>Ba</strong>, <strong>Ya</strong>, plus <strong>Surah Al-Fatihah</strong>), the core purpose of this study is to revive the human soul, heal inner spiritual ailments, and transform Quranic information into permanent daily habits (<em>Ma'loomaat to Ma'moolaat</em>), ultimately turning the believer into a “walking Quran” (<em>chalta phirta Quran</em>).
+          </p>
+
+          <p style="font-weight:600;color:var(--secondary);margin-bottom:var(--space-xs);">Interactive Explorer — Select a Pillar of the <span class="arabic-inline" lang="ar" dir="rtl">قَلْبِي</span> Framework:</p>
+          <div class="qalbi-letters-grid" id="qalbi-letter-selector">
+            <button type="button" class="qalbi-tile is-active" onclick="selectQalbiPillar('fatihah', this)">
+              <span class="qalbi-ar" lang="ar" dir="rtl">الفاتحة</span>
+              <strong>Surah Al-Fatihah</strong>
+              <div style="font-size:0.8rem;opacity:0.85;">The Opening &amp; Cure</div>
+            </button>
+            <button type="button" class="qalbi-tile" onclick="selectQalbiPillar('qaf', this)">
+              <span class="qalbi-ar" lang="ar" dir="rtl">ق</span>
+              <strong>Qaf (ق)</strong>
+              <div style="font-size:0.8rem;opacity:0.85;">Letter 1 of Qalbi</div>
+            </button>
+            <button type="button" class="qalbi-tile" onclick="selectQalbiPillar('lam', this)">
+              <span class="qalbi-ar" lang="ar" dir="rtl">ل</span>
+              <strong>Lam (ل)</strong>
+              <div style="font-size:0.8rem;opacity:0.85;">Letter 2 of Qalbi</div>
+            </button>
+            <button type="button" class="qalbi-tile" onclick="selectQalbiPillar('ba', this)">
+              <span class="qalbi-ar" lang="ar" dir="rtl">ب</span>
+              <strong>Ba (ب)</strong>
+              <div style="font-size:0.8rem;opacity:0.85;">Letter 3 of Qalbi</div>
+            </button>
+            <button type="button" class="qalbi-tile" onclick="selectQalbiPillar('ya', this)">
+              <span class="qalbi-ar" lang="ar" dir="rtl">ي</span>
+              <strong>Ya (ي)</strong>
+              <div style="font-size:0.8rem;opacity:0.85;">Letter 4 of Qalbi</div>
+            </button>
+          </div>
+
+          <div class="nested-callout" id="qalbi-pillar-detail" style="margin-top:var(--space-md);">
+            <strong>Surah Al-Fatihah — Anchor of the 19-Surah Qalbi Architecture:</strong> Serves as the spiritual foundation alongside the Surahs anchored by the four letters of <em>Qalbi</em> (<span class="arabic-inline" lang="ar" dir="rtl">قَلْبِي</span>). Together, the 19 Surahs mirror the 19 letters of <em>Bismillah</em> and act as a spiritual shield against the 19 Zabaniyah angels guarding Hellfire, guiding the heart from informational study (<em>Ma'loomaat</em>) to lived practice (<em>Ma'moolaat</em>).
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: SUPPLICATIONS — INVOCATIONS -->
+      <section id="sec-1" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 1 · Invocations, Prayers &amp; Formulas</span>
+            <h2>1. Supplications — Invocations</h2>
+            <p class="section-sub">Invocations, prayers, and formulas taught, recited, or prescribed across Lectures 1 to 10.</p>
+          </div>
+          <span class="tag-chip tag-chip--emerald" id="dua-practised-count">0 / 13 Practised</span>
+        </div>
+
+        <div class="pill-bar" role="group" aria-label="Filter supplications by lecture">
+          <button type="button" class="pill-btn is-active" onclick="filterSupplications('all', this)">All Lectures (13)</button>
+          <button type="button" class="pill-btn" onclick="filterSupplications('1-2', this)">Lectures 1–2</button>
+          <button type="button" class="pill-btn" onclick="filterSupplications('4-5', this)">Lectures 4–5</button>
+          <button type="button" class="pill-btn" onclick="filterSupplications('8-10', this)">Lectures 8–10</button>
+          <button type="button" class="pill-btn pill-btn--navy" onclick="toggleAllDuaArabic()">Toggle Arabic / Translation Focus</button>
+        </div>
+
+        <div class="card-grid-2" id="supplications-grid"></div>
+      </section>
+
+      <!-- SECTION 2: DIRECTIVES — INSTRUCTIONS -->
+      <section id="sec-2" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 2 · Operational Rules &amp; Spiritual Guidelines</span>
+            <h2>2. Directives — Instructions</h2>
+            <p class="section-sub">Operational rules, classroom instructions, daily tasks, and spiritual guidelines.</p>
+          </div>
+          <span class="tag-chip tag-chip--emerald" id="directive-checked-count">0 / 8 Practised</span>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="switchDirectiveView('all', this)">Full Directives List (8)</button>
+          <button type="button" class="pill-btn" onclick="switchDirectiveView('adaab', this)">Classroom Adaab &amp; Prerequisites</button>
+          <button type="button" class="pill-btn" onclick="switchDirectiveView('weekly', this)">Tasks &amp; Conduct Protocols</button>
+        </div>
+
+        <div class="card-grid-2" id="directives-container"></div>
+
+        <!-- Interactive 2nd element in Section 2: Three-Stage Sunnah Response & Fa-Alqeehi Lab -->
+        <div class="mod-card mod-card--sage" style="margin-top:var(--space-lg);">
+          <div class="meta-row">
+            <span class="tag-chip">Interactive Protocol · Lectures 3 &amp; 6</span>
+            <span class="tag-chip tag-chip--emerald">Applied Behaviour Lab</span>
+          </div>
+          <h3 style="margin:0 0 var(--space-sm) 0;font-family:var(--font-headline);color:var(--secondary);">Three-Stage Sunnah Response to Insults &amp; Weekly “Fa-Alqeehi” Commitment</h3>
+          <div class="pill-bar" style="margin-bottom:var(--space-md);">
+            <button type="button" class="pill-btn is-active" onclick="selectInsultStage(1, this)">Stage 1: Khamooshi</button>
+            <button type="button" class="pill-btn" onclick="selectInsultStage(2, this)">Stage 2: Ma'af karna</button>
+            <button type="button" class="pill-btn" onclick="selectInsultStage(3, this)">Stage 3: Bhalaai &amp; Dua</button>
+          </div>
+          <div class="nested-callout" id="insult-stage-box">
+            <strong>Stage 1 — Complete Silence (<em>Khamooshi</em>) [Lecture 6]:</strong> When confronted with verbal abuse or insults, immediately withhold reactive speech, applying the Lecture 8–9 golden rule of speech: <em>“Pehle tolo, phir bolo”</em> (Think before you speak) to protect daily good deeds from being ruined.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ANALOGIES — COMPARISONS -->
+      <section id="sec-3" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 3 · Illuminating Metaphors &amp; Comparative Frameworks</span>
+            <h2>3. Analogies — Comparisons</h2>
+            <p class="section-sub">Ten structural analogies and comparative frameworks from Lectures 1 to 10. Click any card to flip between the image and its spiritual mapping, or inspect the structural matrix.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="toggleAnalogyMode('cards', this)">Interactive Flipcards (10)</button>
+          <button type="button" class="pill-btn" onclick="toggleAnalogyMode('table', this)">Comparative Structure Matrix</button>
+        </div>
+
+        <div class="card-grid-2" id="analogies-cards-view"></div>
+
+        <div class="table-wrap hidden-item" id="analogies-table-view">
+          <table>
+            <thead>
+              <tr>
+                <th>Analogy / Metaphor</th>
+                <th>Lecture</th>
+                <th>Concrete Image</th>
+                <th>Spiritual / Quranic Reality</th>
+              </tr>
+            </thead>
+            <tbody id="analogies-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ADMONITIONS — WARNINGS -->
+      <section id="sec-4" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 4 · Spiritual Traps, Character Defects &amp; Divine Warnings</span>
+            <h2>4. Admonitions — Warnings</h2>
+            <p class="section-sub">Warnings regarding spiritual traps, sinful character traits, divine punishments, and destroyed nations.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="filterAdmonitions('all', this)">All Warnings (9)</button>
+          <button type="button" class="pill-btn" onclick="filterAdmonitions('character', this)">Character &amp; Speech Traps</button>
+          <button type="button" class="pill-btn" onclick="filterAdmonitions('nations', this)">Historical &amp; Eschatological Warnings</button>
+        </div>
+
+        <div class="accordion-list" id="admonitions-accordion"></div>
+
+        <!-- Interactive 2nd element in Section 4: Side-by-Side Explorer for Walid's 9 Defects & 8 Destroyed Nations -->
+        <div class="mod-card mod-card--gold" style="margin-top:var(--space-lg);">
+          <div class="meta-row">
+            <span class="tag-chip">Detailed Taxonomies · Lectures 7–10</span>
+            <div class="pill-bar" style="margin:0;">
+              <button type="button" class="pill-btn is-active" onclick="switchWarningMatrix('walid', this)">9 Defects of Walid ibn al-Mughirah</button>
+              <button type="button" class="pill-btn" onclick="switchWarningMatrix('nations', this)">8 Destroyed Ancient Nations</button>
+            </div>
+          </div>
+          <div id="warning-matrix-body" class="card-grid-3" style="margin-top:var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PRESCRIPTIONS — REMEDIES -->
+      <section id="sec-5" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 5 · Spiritual Remedies &amp; Daily Practices</span>
+            <h2>5. Prescriptions — Remedies</h2>
+            <p class="section-sub">Spiritual remedies, daily practices, and cures for spiritual and physical ailments.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 1 in Section 5: Wird-e-Sa'adah 100-Times Daily Counter -->
+        <div class="mod-card mod-card--sage">
+          <div class="meta-row">
+            <span class="tag-chip tag-chip--emerald">Lecture 2 · Wird-e-Sa'adah</span>
+            <span class="tag-chip" id="wird-total-badge">Total: 0 / 100</span>
+          </div>
+          <h3 style="margin:0 0 var(--space-xs) 0;font-family:var(--font-headline);color:var(--secondary);">The 100-Times Daily Practice (<em>Wird-e-Sa'adah</em>)</h3>
+          <p style="margin:0 0 var(--space-sm) 0;">
+            Reciting Surah Al-Fatihah 100 times daily distributed across the 5 prayers: <strong>Fajr (30x)</strong>, <strong>Zuhr (25x)</strong>, <strong>Asr (20x)</strong>, <strong>Maghrib (15x)</strong>, and <strong>Isha (10x)</strong>. A proven spiritual remedy for persistent sins, debts, severe illness, grief, and enemy oppression.
+          </p>
+          <div class="wird-grid" id="wird-slots-grid"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm);">
+            <button type="button" class="action-btn" onclick="markAllWirdComplete()">Mark All 100 Complete</button>
+            <button type="button" class="action-btn action-btn--secondary" onclick="resetWirdCounts()">Reset Daily Wird</button>
+          </div>
+        </div>
+
+        <!-- Interactive 2 in Section 5: Tabbed Explorers for 7 Verses, 5-Step Qalbi Journey, 5 Stages of Thoughts, Muttaqeen & Remaining Remedies -->
+        <div class="pill-bar" style="margin-top:var(--space-lg);">
+          <button type="button" class="pill-btn is-active" onclick="selectPrescriptionTab('all', this)">All 9 Prescriptions</button>
+          <button type="button" class="pill-btn" onclick="selectPrescriptionTab('fatihah', this)">7 Verses Cures</button>
+          <button type="button" class="pill-btn" onclick="selectPrescriptionTab('journey', this)">5-Step Qalbi Journey</button>
+          <button type="button" class="pill-btn" onclick="selectPrescriptionTab('thoughts', this)">5 Stages of Thoughts</button>
+        </div>
+
+        <div id="prescriptions-display" class="card-grid-2"></div>
+      </section>
+
+      <!-- SECTION 6: APHORISMS — MAXIMS -->
+      <section id="sec-6" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Section 6 · Scholarly Maxims &amp; Golden Principles</span>
+            <h2>6. Aphorisms — Maxims</h2>
+            <p class="section-sub">Memorable spiritual rules, golden principles, and scholarly maxims across Lectures 1 to 10.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="filterAphorisms('all', this)">All Maxims (11)</button>
+          <button type="button" class="pill-btn" onclick="filterAphorisms('scholarly', this)">Named Scholarly Attributions</button>
+          <button type="button" class="pill-btn" onclick="filterAphorisms('character', this)">Character, Service &amp; Silence</button>
+        </div>
+
+        <div class="card-grid-2" id="aphorisms-grid"></div>
+      </section>
+
+      <div class="geo-divider">Dedicated Scriptural &amp; Narrative Analyses</div>
+
+      <!-- DEDICATED SECTION A: QURANI AYAH WITHOUT CLARIFICATION -->
+      <section id="sec-ayah-plain" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Dedicated Scriptural Module A</span>
+            <h2>Qurani Ayah Without Clarification</h2>
+            <p class="section-sub">Quranic verses and scriptural phrases cited directly in the source notes without extended linguistic or expository clarification.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="filterPlainAyahs('all', this)">All Cited Verses (9)</button>
+          <button type="button" class="pill-btn" onclick="filterPlainAyahs('supplication', this)">In Supplications</button>
+          <button type="button" class="pill-btn" onclick="filterPlainAyahs('warning', this)">In Warnings &amp; Directives</button>
+        </div>
+
+        <div class="card-grid-2" id="plain-ayah-grid"></div>
+      </section>
+
+      <!-- DEDICATED SECTION B: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+      <section id="sec-ayah-grammar" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Dedicated Scriptural Module B</span>
+            <h2>Qurani Ayah with Meaning &amp; Grammatical Breakdown</h2>
+            <p class="section-sub">Scriptural passages accompanied by verbatim meaning, word-by-word syntax, lexical roots, morphology, and rhetorical notes strictly drawn from the source.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="grammar-selector-bar"></div>
+        <div id="grammar-detail-panel" class="mod-card mod-card--gold"></div>
+      </section>
+
+      <!-- DEDICATED SECTION C: HADITH WITH MEANING -->
+      <section id="sec-hadith" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Dedicated Prophetic Tradition Module C</span>
+            <h2>Hadith with Meaning</h2>
+            <p class="section-sub">Prophetic traditions, Qudsi responses, and classical Hadith assignments referenced across Lectures 1 to 10.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="filterHadiths('all', this)">All Narrations (10)</button>
+          <button type="button" class="pill-btn" onclick="filterHadiths('dua', this)">Prophetic Supplications</button>
+          <button type="button" class="pill-btn" onclick="filterHadiths('parable', this)">Parables, Eschatology &amp; Ethics</button>
+        </div>
+
+        <div class="card-grid-2" id="hadith-grid"></div>
+      </section>
+
+      <!-- DEDICATED SECTION D: STORIES & HISTORICAL ANECDOTES -->
+      <section id="sec-stories" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Dedicated Historical &amp; Parabolic Module D</span>
+            <h2>Stories &amp; Historical Anecdotes</h2>
+            <p class="section-sub">Historical accounts, Prophetic episodes, and classical parables taught across Lectures 1 to 10.</p>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="story-filter-bar">
+          <button type="button" class="pill-btn is-active" onclick="filterStories('all', this)">All Narratives (6)</button>
+          <button type="button" class="pill-btn" onclick="filterStories('prophetic', this)">Prophetic &amp; Quranic History</button>
+          <button type="button" class="pill-btn" onclick="filterStories('parable', this)">Classical Parables &amp; Lessons</button>
+        </div>
+
+        <div class="accordion-list" id="stories-accordion"></div>
+      </section>
+
+      <!-- ASSESSMENT SECTION: 5-QUESTION HORIZONTAL MCQ QUIZ -->
+      <section id="sec-quiz" class="study-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Self-Assessment · Rigorous Conceptual Review</span>
+            <h2>Heart Module Assessment Quiz</h2>
+            <p class="section-sub">Five horizontal questions revealed one at a time via Next, featuring a live score indicator and analytical feedback for every option.</p>
+          </div>
+        </div>
+
+        <div class="quiz-shell" id="quiz-container">
+          <div class="quiz-top-bar">
+            <div>
+              <span class="tag-chip tag-chip--emerald" id="quiz-q-counter">Question 1 of 5</span>
+              <span class="tag-chip" id="quiz-score-pill" style="margin-left:var(--space-xs);">Score: 0 / 5</span>
+            </div>
+            <div class="quiz-step-dots" id="quiz-dots"></div>
+          </div>
+
+          <div id="quiz-stage"></div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);margin-top:var(--space-lg);padding-top:var(--space-md);border-top:var(--hairline);">
+            <button type="button" class="action-btn action-btn--secondary" id="quiz-restart-btn" onclick="restartQuiz()">Restart Assessment</button>
+            <button type="button" class="action-btn" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Heart Module (Qalbi Framework) — Lectures 1 to 10</strong><br>
+        <span>Compiled from the teachings of Muallima Umme Zishan (Muallima Zubeda Baji), Principal, Jamia Amina.</span>
+      </div>
+      <div>
+        <span>All Quranic verses, Hadiths, Urdu maxims, and structured categories preserved verbatim from the study notebook.</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // COMPLETE GROUNDED DATA FROM SOURCE NOTEBOOK (BACKTICK TEMPLATE LITERALS)
+    // =========================================================================
+
+    const QALBI_PILLARS = {
+      fatihah: {
+        title: `Surah Al-Fatihah — The Opening & Universal Cure`,
+        text: `Anchor Surah alongside the 18 Surahs corresponding to the letters of Qalbi (making 19 selected Surahs in total). Contains the supreme guidance prayer "Ihdinas-Sirat al-Mustaqeem", embedded cures across its 7 verses (Shirk, Mayoosi, Dahriyat/Nifaq, Riya-kari/Takabbur, Gumrahi, and Dastoor-e-'Amal), and the 100-times daily Wird-e-Sa'adah.`
+      },
+      qaf: {
+        title: `Letter Qaf (ق) — First Letter of Qalbi (قَلْبِي)`,
+        text: `Represents the Surah cluster anchored by Qaf in the 19-Surah framework. Surah Qaf (37) supplies the Three Prerequisites for Quranic Admonition: Presence of Heart (Huzoor-e-Qalb), An Attentive Ear (Alqa as-Sam'a), and A Present Mind (Huwa Shaheed), alongside the warnings of the 8 destroyed nations, Driver & Witness angels (Sā'iq wa Shaheed), and Jahannam's "Hal min mazeed".`
+      },
+      lam: {
+        title: `Letter Lam (ل) — Second Letter of Qalbi (قَلْبِي)`,
+        text: `Represents the Surah cluster anchored by Lam in the 19-Surah Qalbi sequence, cultivating disciplined obedience, reverence for sacred space and scripture, and turning Quranic knowledge (Ma'loomaat) into steadfast practice (Ma'moolaat).`
+      },
+      ba: {
+        title: `Letter Ba (ب) — Third Letter of Qalbi (قَلْبِي)`,
+        text: `Represents the Surah cluster anchored by Ba in the 19-Surah framework, echoing the opening key of Bismillah (19 letters guarding against the 19 Zabaniyah angels) and deepening trust (Tawakkul) in Allah's direct help.`
+      },
+      ya: {
+        title: `Letter Ya (ي) — Fourth Letter of Qalbi (قَلْبِي)`,
+        text: `Completes the spelling of Qalbi (My Heart), bringing together inner purification from hypocrisy and showing off, guarding the tongue ("Pehle tolo, phir bolo"), and arriving before Allah with a Qalbin Muneeb (a heart devoted to Allah).`
+      }
+    };
+
+    const SUPPLICATIONS = [
+      {
+        id: `dua-1`,
+        lecture: `Lecture 1`,
+        group: `1-2`,
+        title: `Course Intention Supplication`,
+        arabic: `يَا رَبِّ! يَا رَبِّ! يَا رَبِّ! — لَبَّيْكَ عَبْدِي، لَبَّيْكَ عَبْدِي`,
+        translit: `"Ya Rabb! Ya Rabb! Ya Rabb!" → "Labbayka 'abdi, Labbayka 'abdi"`,
+        translation: `Formulated based on classical scholarly wisdom: “O Allah, by Your Grace and Mercy, we begin this blessed journey with the intention that You dwell in our hearts, so that on the Day of Judgment we present before You a heart filled with Your love. For this, we ask You for intense love for Your Book/Speech.”`,
+        notes: `Calling out "Ya Rabb! Ya Rabb! Ya Rabb!" three times with sincerity draws Allah's direct response: "Labbayka 'abdi, Labbayka 'abdi" (I am present, O My servant!).`
+      },
+      {
+        id: `dua-2`,
+        lecture: `Lectures 1 & 2`,
+        group: `1-2`,
+        title: `Prophetic Supplication for Quranic Revival & Heart's Spring`,
+        arabic: `اللَّهُمَّ إِنِّي أَمَتُكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ...`,
+        translit: `Adapted for female reciters`,
+        translation: `“O Allah, I am Your female servant, daughter of Your female servant. My forelock is in Your Hand. Your judgment over me is binding, Your decree concerning me is just. I ask You by every Name that belongs to You... to make the Quran the spring of my heart, the light of my chest, the banisher of my grief, and the reliever of my anxiety.”`,
+        notes: `Explicitly adapted in the Heart Module for female reciters.`
+      },
+      {
+        id: `dua-3`,
+        lecture: `Lecture 1`,
+        group: `1-2`,
+        title: `Supplication for the Grave`,
+        arabic: ``,
+        translit: `"Allahummarhamnee bil-Qur'anil 'Azeem..."`,
+        translation: `Reciting the prayer asking Allah to make the Holy Quran an illuminating companion in the darkness of the grave.`,
+        notes: `Prescribed in Lecture 1 as a continuous spiritual anchor.`
+      },
+      {
+        id: `dua-4`,
+        lecture: `Lecture 2`,
+        group: `1-2`,
+        title: `Opening Recitations & Prayer for Ease`,
+        arabic: `رَبِّ يَسِّرْ وَلاَ تُعَسِّرْ وَتَمِّمْ بِالْخَيْرِ وَبِكَ نَسْتَعِينُ يَا فَتَّاحُ يَا عَلِيمُ يَا رَبَّ الْعَالَمِينَ`,
+        translit: `Rabbi yassir wa la tu'assir wa tammim bil-khair`,
+        translation: `“My Lord, make things easy and do not make them difficult, complete this endeavor with goodness, and from You alone we seek help, O Opener, O All-Knowing, O Lord of the worlds”.`,
+        notes: `Repeated before study.`
+      },
+      {
+        id: `dua-5`,
+        lecture: `Lecture 2`,
+        group: `1-2`,
+        title: `Closing & Sight Illumination Supplication`,
+        arabic: `اللَّهُمَّ نَوِّرْ بِالْكِتَابِ بَصَرِي وَاشْرَحْ بِهِ صَدْرِي وَأَطْلِقْ بِهِ لِسَانِي وَقَوِّ بِهِ عَظْمِي وَإِيمَانِي`,
+        translit: `Allahumma nawwir bil-kitabi basari...`,
+        translation: `“O Allah, illuminate my sight through the Book, expand my chest with it, loosen my tongue with it, and strengthen my resolve and faith through it!”`,
+        notes: `Recited at the close of study in Lecture 2.`
+      },
+      {
+        id: `dua-6`,
+        lecture: `Lecture 2`,
+        group: `1-2`,
+        title: `The Universal Guidance Prayer in Surah Al-Fatihah`,
+        arabic: `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        translit: `Ihdinas-Sirat al-Mustaqeem`,
+        translation: `“Guide us to the Straight Path”`,
+        notes: `The supreme prayer seeking both Ira'atut-Tareeq (showing the path) and Eesal ilal-Matloob (escorting directly to the destination) across every detail of life.`
+      },
+      {
+        id: `dua-7`,
+        lecture: `Lectures 4 & 5`,
+        group: `4-5`,
+        title: `Heart Fortification Supplication`,
+        arabic: `يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ وَعَلَى طَاعَتِكَ`,
+        translit: `Ya Muqallibal-Quloob thabbit quloobana 'ala deenika wa 'ala ta'atika`,
+        translation: `“O Turner of hearts, make our hearts firm upon Your religion and Your obedience”`,
+        notes: `Prescribed for fortifying the heart against fear, anxiety, and moral slip-ups, drawing from Allah fortifying the heart of Musa's mother (Rabatnaa 'alaa qalbihaa).`
+      },
+      {
+        id: `dua-8`,
+        lecture: `Lectures 4 & 5`,
+        group: `4-5`,
+        title: `Prophet Musa's Historical Supplications in Madyan`,
+        arabic: ``,
+        translit: `1) "Rabbi innee limaaa anzalta ilayya min khairin faqeer" | 2) "Rabbi innee zalamtu nafsee faghfir lee fa-ghafara lah"`,
+        translation: `1) “My Lord, indeed I am in desperate need of whatever good You send down to me!” — prayed under the shade at Madyan. 2) “My Lord, I have wronged myself, so forgive me” — Musa’s immediate prayer of repentance following the accidental killing of the Coptic man.`,
+        notes: `Two historic prayers of Prophet Musa demonstrating desperate humility and instant repentance.`
+      },
+      {
+        id: `dua-9`,
+        lecture: `Lecture 5`,
+        group: `4-5`,
+        title: `Protection & Disposer of Affairs Invocations`,
+        arabic: ``,
+        translit: `1) "Bismillahi tawakkaltu 'alallahi wa la hawla wa la quwwata illa billah" | 2) "Wa kafa billahi wakeela"`,
+        translation: `1) Daily leaving-the-home invocation. 2) Invoking Allah as the ultimate Disposer of Affairs: “And sufficient is Allah as a Disposer of affairs”.`,
+        notes: `Cultivates practical daily Tawakkul.`
+      },
+      {
+        id: `dua-10`,
+        lecture: `Lectures 8 & 9`,
+        group: `8-10`,
+        title: `Heart Purification Invocation`,
+        arabic: `اللَّهُمَّ طَاهِرْ قُلُوبَنَا مِنَ النِّفَاقِ، وَأَعْمَالَنَا مِنَ الرِّيَاءِ، وَأَلْسِنَتَنَا مِنَ الْكَذِبِ، وَأَعْيُنَنَا مِنَ الْخِيَانَةِ`,
+        translit: `Allahumma tahir quloobana minan-nifaq...`,
+        translation: `“O Allah, purify our hearts from hypocrisy, our deeds from showing off, our tongues from lying, and our eyes from treachery!”`,
+        notes: `Addresses four inward and outward spiritual ailments simultaneously.`
+      },
+      {
+        id: `dua-11`,
+        lecture: `Lecture 9`,
+        group: `8-10`,
+        title: `Sunnah Agony of Death Supplication`,
+        arabic: `اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ`,
+        translit: `Allahumma a'innee 'ala sakaraatil-mawti wa ghamaraatil-mawt`,
+        translation: `“O Allah, help me endure the stupors and agonies of death”.`,
+        notes: `Sunnah supplication for the final moments of worldly life.`
+      },
+      {
+        id: `dua-12`,
+        lecture: `Lecture 9`,
+        group: `8-10`,
+        title: `Invocation for Jannat al-Firdaus & Divine Vision`,
+        arabic: ``,
+        translit: `"Allahumma innee as'alukal-Jannah / Jannat al-Firdaus"`,
+        translation: `Prophetic instruction to ask Allah specifically for the highest station of Paradise.`,
+        notes: `Tied directly to the supreme reward (Mazeed / Deedar-e-Ilahi).`
+      },
+      {
+        id: `dua-13`,
+        lecture: `Lectures 1 to 10`,
+        group: `8-10`,
+        title: `Sunnah Gathering Expiation Supplication`,
+        arabic: `سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ`,
+        translit: `Subhanakallahumma wa bihamdika...`,
+        translation: `Recited at the close of every gathering across Lectures 1 to 10.`,
+        notes: `Closing expiation (Kaffarat al-Majlis) closing each session.`
+      }
+    ];
+
+    const DIRECTIVES = [
+      {
+        id: `dir-1`,
+        category: `adaab`,
+        lecture: `Lectures 2 & 7`,
+        title: `Two Prerequisites Before Quranic Recitation`,
+        bullets: [
+          `<strong>Ta'awwuz (<em>A'uzu billahi minash-shaitanir-rajeem</em>):</strong> Mandatory before reciting any portion of scripture, representing <em>Ijlāl al-Quran</em> (utmost reverence and honor) per Surah An-Nahl (98).`,
+          `<strong>Tasmiyah (<em>Bismillah-ir-Rahman-ir-Raheem</em>):</strong> Opening every recitation with Bismillah, which serves as the indispensable key unlocking Quranic treasures.`
+        ]
+      },
+      {
+        id: `dir-2`,
+        category: `adaab`,
+        lecture: `Lecture 1`,
+        title: `Classroom Rules & Etiquettes (Adaab)`,
+        bullets: [
+          `<strong>Purity &amp; Posture:</strong> Sit in a continuous state of Wudu (ablution), seated upright and attentive; avoid lying down or leaning lazily on beds.`,
+          `<strong>Single-Minded Focus:</strong> Refrain strictly from multi-tasking or checking phone messages during live sessions.`,
+          `<strong>Live Attendance Priority:</strong> Prioritize live attendance for its distinct spiritual blessings (<em>barakah</em>); recordings are provided for review and repetition (<em>takraar</em>) to anchor knowledge (<em>'Ilm-e-Raasikh</em>), not as a substitute.`,
+          `<strong>Absence Etiquette:</strong> Notify the class monitor (<strong>Farzana Ahsan</strong>) beforehand if missing a class due to a genuine emergency.`,
+          `<strong>Dedicated Note-Taking:</strong> Maintain a dedicated notebook/register and pen to record key insights during lectures.`
+        ]
+      },
+      {
+        id: `dir-3`,
+        category: `adaab`,
+        lecture: `Lectures 1 & 7`,
+        title: `The Three Prerequisites for Quranic Admonition`,
+        bullets: [
+          `Based on <strong>Surah Qaf (37)</strong>, receiving true admonition requires: (1) <strong>Presence of Heart (<em>Huzoor-e-Qalb</em>)</strong>, (2) <strong>An Attentive Ear (<em>Alqa as-Sam'a</em>)</strong>, and (3) <strong>A Present Mind (<em>Huwa Shaheed</em>)</strong> — without losing even a single blink of an eye in heedlessness.`
+        ]
+      },
+      {
+        id: `dir-4`,
+        category: `weekly`,
+        lecture: `Lecture 1`,
+        title: `Weekly Hadith Assignment`,
+        bullets: [
+          `Read and reflect weekly on one Hadith from the <strong>40 Hadiths</strong> compiled by <strong>Sheikh-ul-Hadith Maulana Muhammad Zakariyya Kandhlawi (RA)</strong> in <em>Fada'il-e-Quran</em>.`
+        ]
+      },
+      {
+        id: `dir-5`,
+        category: `weekly`,
+        lecture: `Lecture 3`,
+        title: `The “Fa-Alqeehi” Weekly Action Task`,
+        bullets: [
+          `Identify one outward or inward sin (<em>Gunah-e-Zahiri aw Batini</em>) or toxic attachment, and firmly cast it away into the river for at least one full week solely out of trust in Allah's command and promises.`
+        ]
+      },
+      {
+        id: `dir-6`,
+        category: `weekly`,
+        lecture: `Lectures 8 & 9`,
+        title: `Golden Rule of Speech & Guarding the Tongue`,
+        bullets: [
+          `Practice the golden rule: <strong>“Pehle tolo, phir bolo”</strong> (<em>Think before you speak</em>), controlling the tongue to protect daily good deeds from being ruined.`
+        ]
+      },
+      {
+        id: `dir-7`,
+        category: `adaab`,
+        lecture: `Lectures 5 & 10`,
+        title: `Etiquette of the Pen & Sacred Places`,
+        bullets: [
+          `Treat pens and ink with immense respect (<em>adab</em>); never step on them, drop them, or handle them disrespectfully.`,
+          `Show utmost reverence in sacred places (such as mosques) by removing dirty footwear, as commanded to Musa in the valley of Tuwa (<em>Fakhla' na'laik</em>).`
+        ]
+      },
+      {
+        id: `dir-8`,
+        category: `weekly`,
+        lecture: `Lecture 6`,
+        title: `Three-Stage Sunnah Response to Insults`,
+        bullets: [
+          `When confronted with verbal abuse or insults, apply: (1) Complete silence (<em>Khamooshi</em>), (2) Internal forgiveness (<em>Ma'af karna</em>), and (3) Doing good and praying for their guidance (<em>Bhalaai aur Hidayat ki dua</em>).`
+        ]
+      }
+    ];
+
+    const ANALOGIES = [
+      {
+        title: `The Door & Key Analogy`,
+        lecture: `Lecture 2`,
+        image: `A door is large and its lock is smaller, while the key is tiny in comparison. Yet, without that small key, the massive door cannot open.`,
+        meaning: `Tasmiyah (Bismillah) is the tiny key without which the vast treasures of the Quran will not open before the reader.`
+      },
+      {
+        title: `The “Walking Quran” (Chalta Phirta Quran)`,
+        lecture: `Lecture 1`,
+        image: `Molding a material into a specific physical mold (qaalab).`,
+        meaning: `Molding the human heart into the mold (qaalab) of the Quran transforms the entire physical body and character, making the individual a walking Quran.`
+      },
+      {
+        title: `The Two Shoes Analogy (Masaaleel)`,
+        lecture: `Lectures 3 & 4`,
+        image: `Two shoes of a pair (Do joote ke do pair) matching identically step-for-step.`,
+        meaning: `The historical trajectory, choices, and errors of Bani Isra'il mirror the trajectory of this Muslim Ummah like "two shoes of a pair" — following the exact same path step-by-step.`
+      },
+      {
+        title: `Pot and Ladle Metaphor (Handi aur Chamcha)`,
+        lecture: `Lectures 4 & 5`,
+        image: `A pot and a ladle — the ladle can only scoop out what is contained inside the pot.`,
+        meaning: `The heart and tongue operate like a pot and a ladle. Protecting speech requires fortifying the heart.`
+      },
+      {
+        title: `Registered Beggars (Registered Faqeer)`,
+        lecture: `Lecture 2`,
+        image: `A beggar boasting about a pearl given to him as charity.`,
+        meaning: `All humans are "registered beggars" before Allah (Antumul fuqara'u ilallah). Having eyesight, speech, or wealth is a divine alms/gift (bheek), not a personal achievement; praising oneself is as absurd as a beggar boasting about a pearl given to him.`
+      },
+      {
+        title: `Maulana Rumi’s Parable of the Thieves`,
+        lecture: `Lecture 4`,
+        image: `A wealthy house owner locked his front door securely against thieves, unaware that a thief was already hiding inside his bedroom.`,
+        meaning: `Similarly, Pharaoh slaughtered 12,000 newborn babies outside his palace to secure his throne, while the very child (Musa) destined to overthrow him was being cradled inside his own bedroom.`
+      },
+      {
+        title: `The Tangled Pasture Metaphor (Amrin Mareej)`,
+        lecture: `Lectures 7 & 8`,
+        image: `Derived from Maraj, describing a dense, tangled forest/pasture where plants are wildly intertwined, causing complete disorientation.`,
+        meaning: `Denying the Truth cast the disbelievers into total mental confusion and contradictory claims.`
+      },
+      {
+        title: `Human Architecture vs. Flawless Sky`,
+        lecture: `Lectures 7 & 8`,
+        image: `Human buildings crack, decay, and require constant renovation over time.`,
+        meaning: `Allah's cosmic canopy has stood for millennia without a single crack or rift (Wa ma laha min furooj).`
+      },
+      {
+        title: `The Date-Palm Tree Believer`,
+        lecture: `Lectures 7 & 8`,
+        image: `The date-palm tree: evergreen, holding firm roots, producing sweet fruit, and benefiting all around it.`,
+        meaning: `The Prophet (ﷺ) compared the date-palm tree to a true believer (Mumin) — evergreen, holding firm roots, producing sweet fruit, and benefiting all around it.`
+      },
+      {
+        title: `Driver and Witness Angels (Sā’iq wa Shaheed)`,
+        lecture: `Lectures 7 & 9`,
+        image: `An escort officer bringing a person and a prosecutor/witness presenting the charge sheet.`,
+        meaning: `On Judgment Day, every soul arrives accompanied by two angels: a Sā’iq (escort officer bringing the person) and a Shaheed (prosecutor/witness presenting the charge sheet of deeds).`
+      }
+    ];
+
+    const ADMONITIONS = [
+      {
+        id: `adm-1`,
+        cat: `nations`,
+        lecture: `Lectures 1 & 2`,
+        title: `The 19 Zabaniyah Angels of Hell`,
+        body: `Warning that 19 stern angels guard Hellfire; reciting the 19 letters of Bismillah and connecting with the 19 Surahs of the Qalbi framework serves as a spiritual shield against them.`
+      },
+      {
+        id: `adm-2`,
+        cat: `character`,
+        lecture: `Lecture 2`,
+        title: `The Four Condemned/Deviated Types in Surah Al-Fatihah`,
+        body: `Warning against becoming among <em>Maghdoobi 'alayhim</em> (those who possessed knowledge but lacked action, like rebellious scholars) or <em>Daalleen</em> (those who acted without divine knowledge, straying into misguidance).`
+      },
+      {
+        id: `adm-3`,
+        cat: `nations`,
+        lecture: `Lectures 3 & 4`,
+        title: `Pharaoh’s Tyranny & Divide-and-Rule Policy`,
+        body: `Warning against arrogance (<em>takabbur</em>) and social stratification (<em>shiya'an</em>). Pharaoh claimed divinity (<em>"Ana rabbukumul a'la"</em>), slaughtered 12,000 newborn boys, and financially exploited slaves (<em>Begaar</em>), earning the title <em>Zul-Awtad</em> (Owner of Stakes) for torturing dissenters before facing total drowning.`
+      },
+      {
+        id: `adm-4`,
+        cat: `character`,
+        lecture: `Lecture 10`,
+        title: `The Nine Vile Character Defects of Walid ibn al-Mughirah`,
+        body: `Stern warning against cultivating the 9 condemned traits of Walid ibn al-Mughirah: <em>Hallāf</em> (habitual swearer), <em>Mahīn</em> (worthless/despicable), <em>Hammāz</em> (slanderer/backbiter), <em>Mashshā'in bi-Nameem</em> (gossip spreader), <em>Mannā'in lil-Khair</em> (stingy preventer of good), <em>Mu'tad</em> (transgressor), <em>Atheem</em> (entrenched sinner), <em>'Utull</em> (harsh/cruel), and <em>Zaneem</em> (spurious/illegitimate). Threatened with snout branding (<em>Sanasimuhu 'alal khurtoom</em>).`
+      },
+      {
+        id: `adm-5`,
+        cat: `character`,
+        lecture: `Lecture 10`,
+        title: `The Parable of the Owners of the Garden (Ashab al-Jannah)`,
+        body: `Warning against stinginess (<em>bakhil</em>) and greedy hoarding. The sons in Zarwan (Yemen) swore to harvest their garden at night to deprive the poor; a midnight fire (<em>kas-sareem</em>) reduced the lush orchard to black ashes.`
+      },
+      {
+        id: `adm-6`,
+        cat: `character`,
+        lecture: `Lecture 10`,
+        title: `Prohibition of Soft Compromise (Mudahanat)`,
+        body: `Strict prohibition against showing soft indulgence or cozying up to open sinners (<em>fasikeen</em>) or religious innovators (<em>Ahl-e-Bid'at</em>). Showing softness to an innovator strips the sweetness of the Sunnah and the light of faith (<em>Noor-e-Eeman</em>).`
+      },
+      {
+        id: `adm-7`,
+        cat: `nations`,
+        lecture: `Lectures 7, 8 & 9`,
+        title: `Accounts of the Eight Destroyed Ancient Nations`,
+        body: `Warning from the total destruction of 8 past civilizations that rejected their prophets: (1) People of Nuh, (2) Ashab al-Rass (well-dwellers), (3) Thamud, (4) 'Aad (destroyed by a roaring wind for 7 nights and 8 days), (5) Pharaoh, (6) People of Lut (city overturned upside down), (7) Ashab al-Aykah (woodland dwellers), and (8) People of Tubba'.`
+      },
+      {
+        id: `adm-8`,
+        cat: `character`,
+        lecture: `Lecture 9`,
+        title: `Harvest of the Tongue Warning`,
+        body: `Warning that nothing throws people headlong into Hellfire more than the reckless harvest of their tongues (<em>"Is there anything that throws people headlong into Hellfire more than the harvest of their tongues?"</em>).`
+      },
+      {
+        id: `adm-9`,
+        cat: `nations`,
+        lecture: `Lectures 7 & 9`,
+        title: `Jahannam’s Demand (Hal Min Mazeed)`,
+        body: `Hellfire will continuously ask <em>"Are there any more?"</em> (<em>Hal min mazeed</em>) until Allah places His decree upon it.`
+      }
+    ];
+
+    const WALID_DEFECTS = [
+      { term: `Hallāf`, meaning: `Habitual swearer` },
+      { term: `Mahīn`, meaning: `Worthless / despicable` },
+      { term: `Hammāz`, meaning: `Slanderer / backbiter` },
+      { term: `Mashshā'in bi-Nameem`, meaning: `Gossip spreader` },
+      { term: `Mannā'in lil-Khair`, meaning: `Stingy preventer of good` },
+      { term: `Mu'tad`, meaning: `Transgressor` },
+      { term: `Atheem`, meaning: `Entrenched sinner` },
+      { term: `'Utull`, meaning: `Harsh / cruel` },
+      { term: `Zaneem`, meaning: `Spurious / illegitimate (Threatened with snout branding: Sanasimuhu 'alal khurtoom)` }
+    ];
+
+    const DESTROYED_NATIONS = [
+      { term: `1. People of Nuh`, meaning: `Destroyed after rejecting Prophet Nuh` },
+      { term: `2. Ashab al-Rass`, meaning: `Well-dwellers destroyed for rejecting their prophet` },
+      { term: `3. Thamud`, meaning: `Ancient civilization destroyed for rejecting their prophet` },
+      { term: `4. 'Aad`, meaning: `Destroyed by a roaring wind for 7 nights and 8 days` },
+      { term: `5. Pharaoh`, meaning: `Drowned along with his forces after tyranny & arrogance` },
+      { term: `6. People of Lut`, meaning: `City overturned upside down` },
+      { term: `7. Ashab al-Aykah`, meaning: `Woodland dwellers destroyed for rejection` },
+      { term: `8. People of Tubba'`, meaning: `Ancient nation destroyed for rejecting their prophet` }
+    ];
+
+    const WIRD_PRAYERS = [
+      { id: `fajr`, name: `Fajr`, target: 30 },
+      { id: `zuhr`, name: `Zuhr`, target: 25 },
+      { id: `asr`, name: `Asr`, target: 20 },
+      { id: `maghrib`, name: `Maghrib`, target: 15 },
+      { id: `isha`, name: `Isha`, target: 10 }
+    ];
+
+    const PRESCRIPTIONS = [
+      {
+        id: `pres-1`,
+        tab: `fatihah`,
+        lecture: `Lecture 2`,
+        title: `Cures Embedded in the 7 Verses of Surah Al-Fatihah`,
+        items: [
+          `<strong>1. Alhamdulillahi Rabbil 'Alameen:</strong> Cure for Polytheism (<em>Shirk</em>).`,
+          `<strong>2. Ar-Rahman ir-Raheem:</strong> Cure for Despair/Hopelessness (<em>Mayoosi</em>).`,
+          `<strong>3. Maliki Yaum id-Deen:</strong> Cure for Atheism, Materialism, and Hypocrisy (<em>Dahriyat, Nifaq</em>).`,
+          `<strong>4. Iyyaka Na'budu wa Iyyaka Nasta'een:</strong> Cure for Showing off, Arrogance, and Greed (<em>Riya-kari, Takabbur</em>).`,
+          `<strong>5. Ihdinas-Sirat al-Mustaqeem:</strong> Cure for Misguidance (<em>Gumrahi</em>).`,
+          `<strong>6. Sirat allazeena an'amta 'alayhim...:</strong> Practical code of life (<em>Dastoor-e-'Amal</em>).`
+        ]
+      },
+      {
+        id: `pres-2`,
+        tab: `fatihah`,
+        lecture: `Lecture 2`,
+        title: `Remedy for Lethargy in Worship`,
+        items: [
+          `<strong>Dr. Abdul Hai's prescription:</strong> Abundant recitation of <em>Iyyaka na'budu wa iyyaka nasta'een</em> to cure laziness in Salah and spiritual sluggishness.`
+        ]
+      },
+      {
+        id: `pres-3`,
+        tab: `journey`,
+        lecture: `Lecture 2`,
+        title: `The 5-Step Heart Journey (Qalbi Journey)`,
+        items: [
+          `<strong>1. Qalb → Hamd:</strong> Shift from complaints (<em>shikayat</em>) to active gratitude (<em>shukr</em>), incorporating a 3-minute daily practice of contemplating specific divine favors.`,
+          `<strong>2. Eeman → Sifat:</strong> Balance hope (<em>Raja</em>) and fear (<em>Khauf</em>) through divine names.`,
+          `<strong>3. Ibadah → Iyyaka Na'budu:</strong> Perform deeds purely for Allah.`,
+          `<strong>4. Dua → Ihdinas-Sirat:</strong> Make Dua central to daily choices.`,
+          `<strong>5. Taqwa → An'amta 'Alayhim:</strong> Choose righteous companionship.`
+        ]
+      },
+      {
+        id: `pres-4`,
+        tab: `journey`,
+        lecture: `Lecture 5`,
+        title: `Three-Step Framework to Attain Tawakkul`,
+        items: [
+          `<strong>(1)</strong> Maintain persistent prayer asking Allah for Tawakkul.`,
+          `<strong>(2)</strong> Study and internalize all Quranic verses commanding Tawakkul.`,
+          `<strong>(3)</strong> Read historical accounts of elite practitioners of Tawakkul (such as Ummi Musa and Prophet Musa).`
+        ]
+      },
+      {
+        id: `pres-5`,
+        tab: `all`,
+        lecture: `Lectures 7 & 8`,
+        title: `The Tailbone Particle ('Ajb ad-Dhanab) Re-creation Mechanics`,
+        items: [
+          `Spiritual-scientific reality that the human body decays entirely except for a tiny seed-like particle in the tailbone (<em>'Ajb ad-Dhanab</em>), from which Allah will reconstruct the body upon the descent of blessed rain on Judgment Day.`
+        ]
+      },
+      {
+        id: `pres-6`,
+        tab: `thoughts`,
+        lecture: `Lecture 9`,
+        title: `Accountability Framework for the 5 Stages of Inner Thoughts`,
+        items: [
+          `<strong>1. Khādis</strong> (fleeting), <strong>2. Khātir</strong> (brief pause), and <strong>3. Hadith al-Nafs</strong> (lingering thought) are forgiven automatically.`,
+          `<strong>4. Hammam</strong> (subtle mental pleasure) is low intent.`,
+          `<strong>5. 'Azm</strong> (firm, settled determination) is accountable, but erased by immediate <em>Taubah</em> before execution.`
+        ]
+      },
+      {
+        id: `pres-7`,
+        tab: `journey`,
+        lecture: `Lectures 7 & 9`,
+        title: `Four Qualities of the Muttaqeen for Paradise Entry`,
+        items: [
+          `<strong>(1) Awwab:</strong> Constantly turning back to Allah in repentance.`,
+          `<strong>(2) Hafeez:</strong> Guarding covenants, eyes, tongue, and personal conduct.`,
+          `<strong>(3) Khashiya ar-Rahmana bil-Ghaib:</strong> Fearing Allah in secret/unseen.`,
+          `<strong>(4) Ja'a bi-qalbin muneeb:</strong> Arriving with a heart devoted to Allah.`
+        ]
+      },
+      {
+        id: `pres-8`,
+        tab: `all`,
+        lecture: `Lecture 9`,
+        title: `Prescription for the Supreme Reward (Mazeed)`,
+        items: [
+          `Seeing Allah Almighty (<em>Deedar-e-Ilahi</em>) without a veil, granted <strong>weekly</strong> to general believers and <strong>twice daily</strong> to the <em>Muqarrabeen</em>.`
+        ]
+      }
+    ];
+
+    const APHORISMS = [
+      {
+        cat: `character`,
+        lecture: `Core Principle`,
+        author: `Heart Module Core`,
+        quote: `“Transforming information into permanent daily habits (Ma'loomaat to Ma'moolaat) is the ultimate goal of Quranic study.”`
+      },
+      {
+        cat: `scholarly`,
+        lecture: `Lecture 1`,
+        author: `Maulana Fazl-e-Rahman Ganj Muradabadi`,
+        quote: `“Read the Holy Quran and Hadith Mubarak, for Allah Almighty comes to reside in the heart!”`
+      },
+      {
+        cat: `scholarly`,
+        lecture: `Lecture 1`,
+        author: `Hazrat Abdullah Ibn Mas'ud`,
+        quote: `“Do not ask Allah directly for His love, but ask Allah for the intense love of His Speech (the Quran).”`
+      },
+      {
+        cat: `character`,
+        lecture: `Lectures 4 & 5`,
+        author: `Maxim on Character and Circumstances`,
+        quote: `“Circumstances do not control us—our character (Kirdar) controls our circumstances and constructs our destiny.” • “Small, two-minute character decisions dictate decades of human destiny.”`
+      },
+      {
+        cat: `character`,
+        lecture: `Lectures 4 & 5`,
+        author: `Worship vs. Selfless Service (Khidmat)`,
+        quote: `“Worship (Ibadat) leads to Paradise, but selfless service (Khidmat) leads directly to God!”`
+      },
+      {
+        cat: `character`,
+        lecture: `Lecture 3`,
+        author: `Personality vs. Character Rule`,
+        quote: `“Personality (Shakhsiyat) is what we present outwardly in public; Character (Kirdar) is who we truly are when no one is watching.”`
+      },
+      {
+        cat: `character`,
+        lecture: `Lecture 6`,
+        author: `Maxim on Intentions and Outcomes`,
+        quote: `“A person's intentions and actions dictate their outcome. Performing evil actions while expecting a good result is sheer foolishness.”`
+      },
+      {
+        cat: `scholarly`,
+        lecture: `Lecture 10`,
+        author: `Khawaja Abdullah Ansari`,
+        quote: `“Everyone fears the Day of Judgment (Roz-e-Aakhir), but Abdullah fears the First Day (Roz-e-Awwal—the pre-eternal decree). Everyone fears You, O Allah, but Abdullah fears himself, because from You I have experienced only goodness, and from myself only shortcomings.”`
+      },
+      {
+        cat: `scholarly`,
+        lecture: `Lecture 10`,
+        author: `Dervish Code of Silence & Humility`,
+        quote: `“Be silent as the fish (matsli ki tarah khamoosh), and keep the heart broken and humbled as the pen (qalam ki tarah shikasta-qalb), so that it becomes a receptive vessel for divine secrets.”`
+      },
+      {
+        cat: `scholarly`,
+        lecture: `Lectures 7 & 8`,
+        author: `Universal Rule of Reaping What You Sow`,
+        quote: `“Kama tadeenu tudan” — As you sow, so shall you reap under Allah's Qiyam bil-Qist.`
+      },
+      {
+        cat: `character`,
+        lecture: `Lectures 9 & 10`,
+        author: `Public Opinion vs. Divine Evaluation`,
+        quote: `Human praise or insults carry zero weight before Allah; true worth is measured solely by the purity of the heart and compliance with Shariah.`
+      }
+    ];
+
+    const PLAIN_AYAHS = [
+      { cat: `supplication`, lecture: `Lectures 2 & 7`, text: `A'uzu billahi minash-shaitanir-rajeem`, arabic: `أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ`, context: `Mandatory Ta'awwuz before reciting any portion of scripture per Surah An-Nahl (98), representing Ijlāl al-Quran.` },
+      { cat: `supplication`, lecture: `Lectures 1, 2 & 7`, text: `Bismillah-ir-Rahman-ir-Raheem`, arabic: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ`, context: `The 19-letter opening key of Tasmiyah cited directly as prerequisite and shield against the 19 Zabaniyah angels.` },
+      { cat: `supplication`, lecture: `Lectures 4 & 5`, text: `Rabbi innee limaaa anzalta ilayya min khairin faqeer`, arabic: `رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ`, context: `Prophet Musa's supplication prayed under the shade at Madyan.` },
+      { cat: `supplication`, lecture: `Lectures 4 & 5`, text: `Rabbi innee zalamtu nafsee faghfir lee fa-ghafara lah`, arabic: `رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَغَفَرَ لَهُ`, context: `Prophet Musa's immediate repentance following the accidental killing of the Coptic man.` },
+      { cat: `supplication`, lecture: `Lecture 5`, text: `Wa kafa billahi wakeela`, arabic: `وَكَفَىٰ بِاللَّهِ وَكِيلًا`, context: `Cited directly as an invocation acknowledging Allah as the ultimate Disposer of affairs.` },
+      { cat: `warning`, lecture: `Lectures 5 & 10`, text: `Fakhla' na'laik`, arabic: `فَاخْلَعْ نَعْلَيْكَ`, context: `Commanded to Prophet Musa in the valley of Tuwa, cited for reverence in sacred places.` },
+      { cat: `warning`, lecture: `Lectures 3 & 4`, text: `Ana rabbukumul a'la`, arabic: `أَنَا رَبُّكُمُ الْأَعْلَىٰ`, context: `Pharaoh's tyrannical claim of divinity leading to his drowning.` },
+      { cat: `warning`, lecture: `Lectures 7 & 8`, text: `Wa ma laha min furooj`, arabic: `وَمَا لَهَا مِن فُرُوجٍ`, context: `Cited to contrast human architecture (which cracks and decays) with Allah's flawless cosmic canopy.` },
+      { cat: `warning`, lecture: `Lectures 7 & 9`, text: `Hal min mazeed`, arabic: `هَلْ مِن مَّزِيدٍ`, context: `Hellfire's continuous demand cited directly in Warnings from Lectures 7 & 9.` }
+    ];
+
+    const GRAMMAR_AYAHS = [
+      {
+        id: `gram-1`,
+        title: `Ihdinas-Sirat al-Mustaqeem (Surah Al-Fatihah)`,
+        arabic: `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        lecture: `Lecture 2`,
+        meaning: `“Guide us to the Straight Path.”`,
+        breakdown: [
+          { term: `اهْدِنَا (Ihdina)`, pos: `Imperative Verb (Dua) + Pronoun`, note: `Supreme prayer seeking guidance across every detail of life.` },
+          { term: `إراءة الطريق (Ira'atut-Tareeq)`, pos: `Semantic Dimension 1`, note: `Showing the right path clearly.` },
+          { term: `إيصال إلى المطلوب (Eesal ilal-Matloob)`, pos: `Semantic Dimension 2`, note: `Escorting the seeker directly to the destination.` }
+        ],
+        rhetorical: `Listed as Cure 5 in Surah Al-Fatihah: the specific spiritual remedy for Misguidance (Gumrahi), and Step 4 of the Qalbi Journey (Dua → Ihdinas-Sirat).`
+      },
+      {
+        id: `gram-2`,
+        title: `7-Verse Cure Taxonomy of Surah Al-Fatihah`,
+        arabic: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`,
+        lecture: `Lecture 2`,
+        meaning: `Praise belongs to Allah, Lord of the Worlds; the Most Compassionate, Most Merciful; Master of the Day of Judgment; You alone we worship and You alone we ask for help.`,
+        breakdown: [
+          { term: `Alhamdulillahi Rabbil 'Alameen`, pos: `Verse Cluster 1`, note: `Cure for Polytheism (Shirk); Qalb → Hamd (complaints to active gratitude).` },
+          { term: `Ar-Rahman ir-Raheem`, pos: `Verse Cluster 2`, note: `Cure for Despair/Hopelessness (Mayoosi); Eeman → Sifat (hope & fear).` },
+          { term: `Maliki Yaum id-Deen`, pos: `Verse Cluster 3`, note: `Cure for Atheism, Materialism, and Hypocrisy (Dahriyat, Nifaq).` },
+          { term: `Iyyaka Na'budu wa Iyyaka Nasta'een`, pos: `Verse Cluster 4`, note: `Cure for Showing off, Arrogance, Greed (Riya-kari, Takabbur) & lethargy in Salah (Dr. Abdul Hai).` },
+          { term: `Sirat allazeena an'amta 'alayhim...`, pos: `Verse Cluster 5`, note: `Practical code of life (Dastoor-e-'Amal); choosing righteous companionship.` }
+        ],
+        rhetorical: `Also distinguishes two condemned syntactic/behavioral categories: Maghdoobi 'alayhim (knowledge without action) and Daalleen (action without divine knowledge).`
+      },
+      {
+        id: `gram-3`,
+        title: `Surah Qaf (37) — Three Prerequisites for Admonition`,
+        arabic: `أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ`,
+        lecture: `Lectures 1 & 7`,
+        meaning: `Receiving true admonition requires a heart, an attentive ear, and an actively present witness-mind.`,
+        breakdown: [
+          { term: `Huzoor-e-Qalb`, pos: `Condition 1 (Heart)`, note: `Presence of Heart — inward receptivity.` },
+          { term: `Alqa as-Sam'a`, pos: `Condition 2 (Verb + Object)`, note: `An Attentive Ear — casting one's hearing completely toward revelation.` },
+          { term: `Huwa Shaheed`, pos: `Condition 3 (Pronoun + Predicate)`, note: `A Present Mind — without losing even a single blink of an eye in heedlessness.` }
+        ],
+        rhetorical: `Frames auditory attention and cognitive presence as inseparable conditions for spiritual transformation.`
+      },
+      {
+        id: `gram-4`,
+        title: `Amrin Mareej (Surah Qaf)`,
+        arabic: `أَمْرٍ مَّرِيجٍ`,
+        lecture: `Lectures 7 & 8`,
+        meaning: `A confused, tangled affair / disordered state.`,
+        breakdown: [
+          { term: `مَرِيج (Mareej)`, pos: `Adjective (Fa'eel pattern)`, note: `Derived from the root Maraj.` },
+          { term: `Root Image (Maraj)`, pos: `Lexical Metaphor`, note: `Describes a dense, tangled forest/pasture where plants are wildly intertwined, causing complete disorientation.` }
+        ],
+        rhetorical: `Illustrates how denying the Truth casts disbelievers into total mental confusion and contradictory claims.`
+      },
+      {
+        id: `gram-5`,
+        title: `Sā'iq wa Shaheed (Surah Qaf)`,
+        arabic: `سَائِقٌ وَشَهِيدٌ`,
+        lecture: `Lectures 7 & 9`,
+        meaning: `A Driver and a Witness accompanying every soul on Judgment Day.`,
+        breakdown: [
+          { term: `سَائِق (Sā'iq)`, pos: `Active Participle (Driver)`, note: `Escort officer bringing the person forward on Judgment Day.` },
+          { term: `شَهِيد (Shaheed)`, pos: `Intensive Adjective (Witness)`, note: `Prosecutor/witness presenting the charge sheet of deeds.` }
+        ],
+        rhetorical: `Judicial pairing of escort and prosecutorial witness underscores inescapable personal accountability.`
+      },
+      {
+        id: `gram-6`,
+        title: `Antumul Fuqara'u Ilallah`,
+        arabic: `أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ`,
+        lecture: `Lecture 2`,
+        meaning: `You are the ones in utter need (beggars) before Allah.`,
+        breakdown: [
+          { term: `أَنتُمُ (Antum)`, pos: `Subject Pronoun`, note: `Addresses all humanity universally.` },
+          { term: `الْفُقَرَاءُ (Al-Fuqara')`, pos: `Definite Plural Noun`, note: `All humans are "registered beggars" (Registered Faqeer); eyesight, speech, and wealth are divine alms (bheek), not personal achievement.` }
+        ],
+        rhetorical: `Definite predicate structure demolishes self-praise: praising oneself is as absurd as a beggar boasting about a pearl given to him.`
+      },
+      {
+        id: `gram-7`,
+        title: `Nine Epithets of Walid ibn al-Mughirah & Snout Branding`,
+        arabic: `سَنَسِمُهُ عَلَى الْخُرْطُومِ`,
+        lecture: `Lecture 10`,
+        meaning: `Nine condemned traits ending with: “We will brand him upon the snout.”`,
+        breakdown: [
+          { term: `Hallāf / Mahīn / Hammāz`, pos: `Intensive Forms (1–3)`, note: `Habitual swearer · worthless/despicable · slanderer/backbiter.` },
+          { term: `Mashshā'in bi-Nameem / Mannā'in lil-Khair`, pos: `Intensive Forms (4–5)`, note: `Gossip spreader · stingy preventer of good.` },
+          { term: `Mu'tad / Atheem / 'Utull / Zaneem`, pos: `Epithets (6–9)`, note: `Transgressor · entrenched sinner · harsh/cruel · spurious/illegitimate.` },
+          { term: `Sanasimuhu 'alal khurtoom`, pos: `Future Threat Clause`, note: `Threatened with snout branding.` }
+        ],
+        rhetorical: `Intensive Arabic morphological patterns (Fa''āl, Fa'eel) emphasise entrenched, habitual moral corruption.`
+      },
+      {
+        id: `gram-8`,
+        title: `Four Epithets of the Muttaqeen`,
+        arabic: `أَوَّابٍ حَفِيظٍ ... بِقَلْبٍ مُّنِيبٍ`,
+        lecture: `Lectures 7 & 9`,
+        meaning: `Every oft-returning, watchful person who feared the Most Merciful in the unseen and came with a devoted heart.`,
+        breakdown: [
+          { term: `أَوَّاب (Awwab)`, pos: `Intensive Noun`, note: `Constantly turning back to Allah in repentance.` },
+          { term: `حَفِيظ (Hafeez)`, pos: `Intensive Adjective`, note: `Guarding covenants, eyes, tongue, and personal conduct.` },
+          { term: `خَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ`, pos: `Verb + Prepositional Phrase`, note: `Fearing Allah in secret/unseen.` },
+          { term: `جَاءَ بِقَلْبٍ مُّنِيبٍ`, pos: `Verb + Prepositional Phrase`, note: `Arriving with a heart devoted to Allah.` }
+        ],
+        rhetorical: `Defines the four inward and outward prerequisites for Paradise entry.`
+      }
+    ];
+
+    const HADITHS = [
+      {
+        cat: `dua`,
+        lecture: `Lectures 1 & 2`,
+        title: `Prophetic Supplication for Heart's Spring (Female Reciter Adaptation)`,
+        arabic: `اللَّهُمَّ إِنِّي أَمَتُكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ...`,
+        meaning: `“O Allah, I am Your female servant, daughter of Your female servant. My forelock is in Your Hand. Your judgment over me is binding, Your decree concerning me is just. I ask You by every Name that belongs to You... to make the Quran the spring of my heart, the light of my chest, the banisher of my grief, and the reliever of my anxiety.”`
+      },
+      {
+        cat: `dua`,
+        lecture: `Lecture 1`,
+        title: `Divine Response to Sincere Invocation`,
+        arabic: `لَبَّيْكَ عَبْدِي، لَبَّيْكَ عَبْدِي`,
+        meaning: `Calling out "Ya Rabb! Ya Rabb! Ya Rabb!" three times with sincerity draws Allah's direct response: "Labbayka 'abdi, Labbayka 'abdi" (I am present, O My servant!).`
+      },
+      {
+        cat: `parable`,
+        lecture: `Lectures 7 & 8`,
+        title: `The Date-Palm Tree Believer`,
+        arabic: ``,
+        meaning: `The Prophet (ﷺ) compared the date-palm tree to a true believer (Mumin) — evergreen, holding firm roots, producing sweet fruit, and benefiting all around it.`
+      },
+      {
+        cat: `parable`,
+        lecture: `Lecture 9`,
+        title: `Harvest of the Tongue`,
+        arabic: ``,
+        meaning: `“Is there anything that throws people headlong into Hellfire more than the harvest of their tongues?” — warning to practice "Pehle tolo, phir bolo".`
+      },
+      {
+        cat: `parable`,
+        lecture: `Lectures 7 & 8`,
+        title: `The Tailbone Particle ('Ajb ad-Dhanab) Re-creation`,
+        arabic: ``,
+        meaning: `The human body decays entirely except for a tiny seed-like particle in the tailbone ('Ajb ad-Dhanab), from which Allah will reconstruct the body upon the descent of blessed rain on Judgment Day.`
+      },
+      {
+        cat: `dua`,
+        lecture: `Lecture 9`,
+        title: `Agony of Death Supplication`,
+        arabic: `اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ`,
+        meaning: `“O Allah, help me endure the stupors and agonies of death.”`
+      },
+      {
+        cat: `dua`,
+        lecture: `Lecture 9`,
+        title: `Asking Specifically for Jannat al-Firdaus & Mazeed`,
+        arabic: ``,
+        meaning: `Prophetic instruction to ask Allah specifically for the highest station of Paradise ("Allahumma innee as'alukal-Jannah / Jannat al-Firdaus"), culminating in Mazeed: seeing Allah Almighty (Deedar-e-Ilahi) without a veil, granted weekly to general believers and twice daily to the Muqarrabeen.`
+      },
+      {
+        cat: `dua`,
+        lecture: `Lectures 1 to 10`,
+        title: `Gathering Expiation Supplication`,
+        arabic: `سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ`,
+        meaning: `Sunnah supplication recited at the close of every gathering across Lectures 1 to 10.`
+      },
+      {
+        cat: `parable`,
+        lecture: `Lectures 7 & 8`,
+        title: `Kama Tadeenu Tudan (Universal Rule of Reciprocity)`,
+        arabic: ``,
+        meaning: `“Kama tadeenu tudan” — As you sow, so shall you reap under Allah's Qiyam bil-Qist.`
+      },
+      {
+        cat: `parable`,
+        lecture: `Lecture 1`,
+        title: `Weekly Hadith Study Assignment — Fada'il-e-Quran`,
+        arabic: ``,
+        meaning: `Directive to read and reflect weekly on one Hadith from the 40 Hadiths compiled by Sheikh-ul-Hadith Maulana Muhammad Zakariyya Kandhlawi (RA) in Fada'il-e-Quran.`
+      }
+    ];
+
+    const STORIES = [
+      {
+        id: `story-1`,
+        cat: `prophetic`,
+        lecture: `Lectures 3, 4 & 5`,
+        title: `Pharaoh's Tyranny, Ummi Musa, and the Fortified Heart`,
+        summary: `Pharaoh practiced arrogance (takabbur) and divide-and-rule stratification (shiya'an), claimed divinity ("Ana rabbukumul a'la"), slaughtered 12,000 newborn boys, and financially exploited slaves (Begaar), earning the title Zul-Awtad (Owner of Stakes) for torturing dissenters before facing total drowning. Meanwhile, Allah fortified the heart of Musa's mother (Rabatnaa 'alaa qalbihaa), and Ummi Musa became an elite practitioner of Tawakkul.`
+      },
+      {
+        id: `story-2`,
+        cat: `prophetic`,
+        lecture: `Lectures 4, 5 & 10`,
+        title: `Prophet Musa: Repentance, Madyan Shade & Valley of Tuwa`,
+        summary: `Following the accidental killing of the Coptic man, Prophet Musa immediately turned in repentance ("Rabbi innee zalamtu nafsee faghfir lee fa-ghafara lah"). Under the shade at Madyan, in desperate humility he prayed "Rabbi innee limaaa anzalta ilayya min khairin faqeer". Later, in the sacred valley of Tuwa, Allah commanded him "Fakhla' na'laik" (remove your footwear) to teach utmost reverence in sacred places.`
+      },
+      {
+        id: `story-3`,
+        cat: `parable`,
+        lecture: `Lecture 4`,
+        title: `Maulana Rumi’s Parable of the Thieves`,
+        summary: `A wealthy house owner locked his front door securely against thieves, unaware that a thief was already hiding inside his bedroom. Similarly, Pharaoh slaughtered 12,000 newborn babies outside his palace to secure his throne, while the very child (Musa) destined to overthrow him was being cradled inside his own bedroom.`
+      },
+      {
+        id: `story-4`,
+        cat: `prophetic`,
+        lecture: `Lecture 10`,
+        title: `The Owners of the Garden (Ashab al-Jannah) in Zarwan, Yemen`,
+        summary: `A stern warning against stinginess (bakhil) and greedy hoarding: the sons in Zarwan (Yemen) swore to harvest their garden at night to deprive the poor; a midnight fire (kas-sareem) reduced the lush orchard to black ashes.`
+      },
+      {
+        id: `story-5`,
+        cat: `prophetic`,
+        lecture: `Lectures 7, 8 & 9`,
+        title: `The Eight Destroyed Ancient Nations`,
+        summary: `Historical warnings from the total destruction of 8 past civilizations that rejected their prophets: (1) People of Nuh, (2) Ashab al-Rass (well-dwellers), (3) Thamud, (4) 'Aad (destroyed by a roaring wind for 7 nights and 8 days), (5) Pharaoh, (6) People of Lut (city overturned upside down), (7) Ashab al-Aykah (woodland dwellers), and (8) People of Tubba'.`
+      },
+      {
+        id: `story-6`,
+        cat: `parable`,
+        lecture: `Lecture 10`,
+        title: `Walid ibn al-Mughirah & The Warning Against Mudahanat`,
+        summary: `Walid ibn al-Mughirah exemplified 9 condemned character defects (Hallāf, Mahīn, Hammāz, Mashshā'in bi-Nameem, Mannā'in lil-Khair, Mu'tad, Atheem, 'Utull, Zaneem) and was threatened with snout branding (Sanasimuhu 'alal khurtoom). Paired with the strict prohibition of soft compromise (Mudahanat) toward open sinners (fasikeen) or innovators (Ahl-e-Bid'at).`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: `How are the 19 selected Surahs of the Heart Module (Qalbi Framework) structured, and what is the core pedagogical transformation they target?`,
+        options: [
+          {
+            label: `The letters of Qalbi (Qaf, Lam, Ba, Ya) plus Surah Al-Fatihah, shifting Ma'loomaat to Ma'moolaat.`,
+            isCorrect: true,
+            feedback: `Correct. The 19 Surahs correspond to the Arabic letters of Qalbi (قَلْبِي: Qaf, Lam, Ba, Ya) plus Surah Al-Fatihah, aiming to transform Quranic information into permanent daily habits (Ma'loomaat to Ma'moolaat) so the believer becomes a "walking Quran" (chalta phirta Quran).`
+          },
+          {
+            label: `Nineteen Surahs chosen from Juz Amma alone to memorise Arabic grammar rules for classroom repetition.`,
+            isCorrect: false,
+            feedback: `Partially accurate in noting 19 Surahs and classroom repetition (takraar), but incorrect on the structure: the 19 Surahs are anchored by the letters of Qalbi plus Surah Al-Fatihah, and their goal is heart revival and lived practice (Ma'moolaat), not mere grammar memorisation.`
+          },
+          {
+            label: `Ten Surahs aligned with Lectures 1–10 alongside nine Hadiths from Fada'il-e-Quran to guard against Hellfire.`,
+            isCorrect: false,
+            feedback: `Partially draws on real elements (Lectures 1–10, Fada'il-e-Quran's 40 Hadiths assignment, and protection from the 19 Zabaniyah angels), yet confuses the weekly Hadith reading with the 19-Surah Qalbi composition.`
+          }
+        ]
+      },
+      {
+        prompt: `In Lecture 2, what are the two distinct dimensions of guidance sought in "Ihdinas-Sirat al-Mustaqeem", and how is the 100-times daily Wird-e-Sa'adah distributed?`,
+        options: [
+          {
+            label: `Ira'atut-Tareeq & Eesal ilal-Matloob; distributed equally as 20 recitations after each of the 5 daily prayers.`,
+            isCorrect: false,
+            feedback: `Partially correct on the two guidance dimensions (Ira'atut-Tareeq and Eesal ilal-Matloob), but inaccurate on the distribution: Wird-e-Sa'adah tapers sequentially rather than remaining flat at 20x per prayer.`
+          },
+          {
+            label: `Ira'atut-Tareeq (showing the path) & Eesal ilal-Matloob (escorting to the destination); Fajr 30x, Zuhr 25x, Asr 20x, Maghrib 15x, Isha 10x.`,
+            isCorrect: true,
+            feedback: `Correct. Ihdinas-Sirat al-Mustaqeem seeks both Ira'atut-Tareeq and Eesal ilal-Matloob, and Wird-e-Sa'adah totals 100 daily recitations of Surah Al-Fatihah stepped down across Fajr (30x), Zuhr (25x), Asr (20x), Maghrib (15x), and Isha (10x).`
+          },
+          {
+            label: `Huzoor-e-Qalb & Alqa as-Sam'a; recited 100 times before Fajr using the opening key of Tasmiyah.`,
+            isCorrect: false,
+            feedback: `Partially accurate in recalling Lecture 1 & 7 prerequisites from Surah Qaf (Huzoor-e-Qalb and Alqa as-Sam'a) and the Tasmiyah key, but misattributes them to the two dimensions of Ihdinas-Sirat and the 5-prayer distribution.`
+          }
+        ]
+      },
+      {
+        prompt: `According to Lectures 1, 7, and 9, which set correctly distinguishes the Three Prerequisites for Quranic Admonition (Surah Qaf: 37) from the accountable stage of Inner Thoughts?`,
+        options: [
+          {
+            label: `Prerequisites: Huzoor-e-Qalb, Alqa as-Sam'a, Huwa Shaheed; Accountable stage: 'Azm (firm determination), erased by Taubah before execution.`,
+            isCorrect: true,
+            feedback: `Correct. Surah Qaf (37) requires Presence of Heart (Huzoor-e-Qalb), An Attentive Ear (Alqa as-Sam'a), and A Present Mind (Huwa Shaheed); among the 5 stages of inner thoughts, Khādis, Khātir, and Hadith al-Nafs are forgiven automatically, Hammam is low intent, and 'Azm is accountable unless erased by immediate Taubah before execution.`
+          },
+          {
+            label: `Prerequisites: Huzoor-e-Qalb, Awwab, Hafeez; Accountable stage: Hammam, which requires a full week of Fa-Alqeehi fasting.`,
+            isCorrect: false,
+            feedback: `Partially recalls real terms (Huzoor-e-Qalb, Awwab, Hafeez, Hammam, Fa-Alqeehi), but mixes the qualities of the Muttaqeen (Awwab, Hafeez) into Surah Qaf's prerequisites and overstates Hammam (subtle mental pleasure / low intent) relative to 'Azm.`
+          },
+          {
+            label: `Prerequisites: Ta'awwuz, Tasmiyah, and sitting in Wudu; Accountable stage: Khātir and Hadith al-Nafs equally.`,
+            isCorrect: false,
+            feedback: `Partially draws from Lecture 1–2 recitation etiquettes (Ta'awwuz, Tasmiyah, Wudu), yet confuses classroom Adaab with Surah Qaf (37) and misstates the status of Khātir and Hadith al-Nafs, which are forgiven automatically.`
+          }
+        ]
+      },
+      {
+        prompt: `Which pairing accurately reflects the metaphors and warnings in Lectures 4, 5, and 10 regarding heart-speech connection, character decisions, and soft compromise?`,
+        options: [
+          {
+            label: `Pot & Ladle shows speech empties what is in the heart; "Mudahanat" is encouraged to win over Ahl-e-Bid'at.`,
+            isCorrect: false,
+            feedback: `Partially accurate on the Pot & Ladle (Handi aur Chamcha) metaphor, but completely reverses Lecture 10's warning on Mudahanat: soft compromise with fasikeen or Ahl-e-Bid'at is strictly prohibited and strips Noor-e-Eeman.`
+          },
+          {
+            label: `Pot & Ladle (Handi aur Chamcha) binds tongue to heart; small two-minute character decisions dictate decades; Mudahanat strips the sweetness of Sunnah and Noor-e-Eeman.`,
+            isCorrect: true,
+            feedback: `Correct. The ladle can only scoop what is inside the pot; small two-minute Kirdar decisions construct decades of destiny; and soft compromise (Mudahanat) toward open sinners or innovators strips the sweetness of the Sunnah and the light of faith.`
+          },
+          {
+            label: `Rumi's Thieves parable represents the 9 defects of Walid ibn al-Mughirah; Shakhsiyat is what we are when nobody is watching.`,
+            isCorrect: false,
+            feedback: `Partially cites real concepts from the lectures, but swaps Rumi's parable (which mirrors Pharaoh killing 12,000 boys outside while Musa was inside his bedroom) and reverses Personality (Shakhsiyat — outward public image) with Character (Kirdar — who we are when no one is watching).`
+          }
+        ]
+      },
+      {
+        prompt: `In Lectures 7 to 10, how are the Four Qualities of the Muttaqeen, the supreme reward (Mazeed), and Khawaja Abdullah Ansari's maxim on fear described?`,
+        options: [
+          {
+            label: `Awwab, Hafeez, Khashiya ar-Rahmana bil-Ghaib, Ja'a bi-qalbin muneeb; Mazeed is Deedar-e-Ilahi (weekly for general believers, twice daily for Muqarrabeen); Ansari fears Roz-e-Awwal and himself.`,
+            isCorrect: true,
+            feedback: `Correct. All four Muttaqeen qualities lead to Paradise, Mazeed grants unveiling Deedar-e-Ilahi (weekly generally, twice daily for Muqarrabeen), and Khawaja Abdullah Ansari fears the pre-eternal First Day (Roz-e-Awwal) and himself, having seen only goodness from Allah and shortcomings from himself.`
+          },
+          {
+            label: `Awwab, Hafeez, Hallāf, and Zaneem; Mazeed is the roaring wind of 'Aad; Ansari fears only Roz-e-Aakhir.`,
+            isCorrect: false,
+            feedback: `Partially identifies Awwab and Hafeez, but mixes in two vile defects of Walid ibn al-Mughirah (Hallāf and Zaneem), confuses Mazeed with 'Aad's punishment, and reverses Khawaja Abdullah Ansari's statement ("Everyone fears Roz-e-Aakhir, but Abdullah fears Roz-e-Awwal").`
+          },
+          {
+            label: `Khamooshi, Ma'af karna, Bhalaai, and Qiyam bil-Qist; Mazeed is granted once annually to scholars only.`,
+            isCorrect: false,
+            feedback: `Partially recalls real terms from Lecture 6 (Three-Stage Response to Insults) and Lecture 7–8 (Qiyam bil-Qist), but misidentifies the four Muttaqeen qualities and the frequency/recipients of Mazeed (Deedar-e-Ilahi).`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APP STATE (via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      practisedDuas: [],
+      checkedDirectives: [],
+      wirdCounts: { fajr: 0, zuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+      quizIndex: 0,
+      quizAnswers: {},
+      duaArabicOnly: false
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback inside sandbox
+      }
+      updateOverallProgress();
+    }
+
+    // =========================================================================
+    // NAVIGATION & SCROLL HELPERS
+    // =========================================================================
+    function jumpTo(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.querySelectorAll('.toc-link').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.target === id);
+      });
+    }
+
+    function selectQalbiPillar(key, btnEl) {
+      document.querySelectorAll('#qalbi-letter-selector .qalbi-tile').forEach(t => t.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+      const data = QALBI_PILLARS[key];
+      const box = document.getElementById('qalbi-pillar-detail');
+      if (box && data) {
+        box.innerHTML = `<strong>${data.title}:</strong> ${data.text}`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: SUPPLICATIONS
+    // =========================================================================
+    let currentDuaFilter = 'all';
+
+    function renderSupplications() {
+      const grid = document.getElementById('supplications-grid');
+      if (!grid) return;
+      const filtered = SUPPLICATIONS.filter(d => currentDuaFilter === 'all' || d.group === currentDuaFilter);
+      grid.innerHTML = filtered.map(d => {
+        const isDone = appState.practisedDuas.includes(d.id);
+        return `
+          <article class="mod-card ${isDone ? 'mod-card--sage' : ''}">
+            <div class="meta-row">
+              <span class="tag-chip">${d.lecture}</span>
+              <button type="button" class="pill-btn ${isDone ? 'is-active' : ''}" style="min-height:36px;padding:0.25rem 0.75rem;font-size:0.8rem;" onclick="toggleDuaPractised('${d.id}')">
+                ${isDone ? 'Practised ✓' : 'Mark Practised'}
+              </button>
+            </div>
+            <h3 style="margin:0 0 var(--space-xs) 0;font-family:var(--font-headline);font-size:1.125rem;color:var(--secondary);">${d.title}</h3>
+            ${d.arabic ? `<div class="arabic-block" lang="ar" dir="rtl">${d.arabic}</div>` : ''}
+            ${d.translit ? `<p style="font-size:0.875rem;color:var(--tertiary-dark);font-weight:600;margin:var(--space-xs) 0;">${d.translit}</p>` : ''}
+            <div class="${appState.duaArabicOnly ? 'hidden-item' : ''}">
+              <p style="margin:var(--space-xs) 0;">${d.translation}</p>
+              <div class="nested-callout" style="font-size:0.875rem;">${d.notes}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      const badge = document.getElementById('dua-practised-count');
+      if (badge) badge.textContent = `${appState.practisedDuas.length} / ${SUPPLICATIONS.length} Practised`;
+    }
+
+    function filterSupplications(group, btnEl) {
+      currentDuaFilter = group;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn:not(.pill-btn--navy)').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderSupplications();
+    }
+
+    function toggleAllDuaArabic() {
+      appState.duaArabicOnly = !appState.duaArabicOnly;
+      renderSupplications();
+      persistState();
+    }
+
+    function toggleDuaPractised(id) {
+      const idx = appState.practisedDuas.indexOf(id);
+      if (idx === -1) appState.practisedDuas.push(id);
+      else appState.practisedDuas.splice(idx, 1);
+      renderSupplications();
+      persistState();
+    }
+
+    // =========================================================================
+    // SECTION 2: DIRECTIVES
+    // =========================================================================
+    let currentDirectiveFilter = 'all';
+
+    function renderDirectives() {
+      const wrap = document.getElementById('directives-container');
+      if (!wrap) return;
+      const items = DIRECTIVES.filter(d => currentDirectiveFilter === 'all' || d.category === currentDirectiveFilter);
+      wrap.innerHTML = items.map(d => {
+        const checked = appState.checkedDirectives.includes(d.id);
+        return `
+          <article class="mod-card ${checked ? 'mod-card--sage' : ''}">
+            <div class="meta-row">
+              <span class="tag-chip">${d.lecture}</span>
+              <span class="tag-chip">${d.category === 'adaab' ? 'Adaab & Prerequisites' : 'Tasks & Conduct'}</span>
+            </div>
+            <label class="check-row" style="background:transparent;border:none;padding:0;margin-bottom:var(--space-sm);">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDirectiveCheck('${d.id}')">
+              <span style="font-family:var(--font-headline);font-weight:700;font-size:1.0625rem;color:var(--secondary);">${d.title}</span>
+            </label>
+            <ul class="sub-bullets">
+              ${d.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+      const badge = document.getElementById('directive-checked-count');
+      if (badge) badge.textContent = `${appState.checkedDirectives.length} / ${DIRECTIVES.length} Practised`;
+    }
+
+    function switchDirectiveView(cat, btnEl) {
+      currentDirectiveFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderDirectives();
+    }
+
+    function toggleDirectiveCheck(id) {
+      const idx = appState.checkedDirectives.indexOf(id);
+      if (idx === -1) appState.checkedDirectives.push(id);
+      else appState.checkedDirectives.splice(idx, 1);
+      renderDirectives();
+      persistState();
+    }
+
+    function selectInsultStage(stage, btnEl) {
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      const box = document.getElementById('insult-stage-box');
+      if (!box) return;
+      if (stage === 1) {
+        box.innerHTML = `<strong>Stage 1 — Complete Silence (<em>Khamooshi</em>) [Lecture 6]:</strong> When confronted with verbal abuse or insults, immediately withhold reactive speech, applying the Lecture 8–9 golden rule of speech: <em>“Pehle tolo, phir bolo”</em> (Think before you speak) to protect daily good deeds from being ruined.`;
+      } else if (stage === 2) {
+        box.innerHTML = `<strong>Stage 2 — Internal Forgiveness (<em>Ma'af karna</em>) [Lecture 6]:</strong> Clear the heart internally of resentment, applying the Lecture 3 <em>Fa-Alqeehi</em> weekly action task by casting away inward bitterness solely out of trust in Allah's command and promises.`;
+      } else {
+        box.innerHTML = `<strong>Stage 3 — Doing Good &amp; Praying for Guidance (<em>Bhalaai aur Hidayat ki dua</em>) [Lecture 6]:</strong> Respond to ill-treatment with benevolence and sincere prayer for the offender's guidance, reflecting the character (<em>Kirdar</em>) of a “walking Quran”.`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: ANALOGIES
+    // =========================================================================
+    function renderAnalogies() {
+      const cardsEl = document.getElementById('analogies-cards-view');
+      const tbodyEl = document.getElementById('analogies-table-body');
+      if (cardsEl) {
+        cardsEl.innerHTML = ANALOGIES.map((a, idx) => `
+          <div class="flip-card" id="analogy-card-${idx}">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div>
+                  <div class="meta-row">
+                    <span class="tag-chip">${a.lecture}</span>
+                    <span class="tag-chip">Analogy ${idx + 1}</span>
+                  </div>
+                  <h3 style="margin:var(--space-xs) 0;font-family:var(--font-headline);font-size:1.125rem;color:var(--secondary);">${a.title}</h3>
+                  <p style="margin:var(--space-xs) 0;">${a.image}</p>
+                </div>
+                <button type="button" class="action-btn action-btn--secondary" style="align-self:flex-start;" onclick="flipCard('analogy-card-${idx}')">Reveal Spiritual Mapping</button>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <div class="meta-row">
+                    <span class="tag-chip tag-chip--emerald">Spiritual Reality</span>
+                    <span class="tag-chip">${a.lecture}</span>
+                  </div>
+                  <h4 style="margin:var(--space-xs) 0;font-family:var(--font-headline);color:var(--primary);">${a.title}</h4>
+                  <p style="margin:0;">${a.meaning}</p>
+                </div>
+                <button type="button" class="action-btn" style="align-self:flex-start;margin-top:var(--space-sm);" onclick="flipCard('analogy-card-${idx}')">Return to Metaphor</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (tbodyEl) {
+        tbodyEl.innerHTML = ANALOGIES.map(a => `
+          <tr>
+            <td><strong>${a.title}</strong></td>
+            <td><span class="tag-chip">${a.lecture}</span></td>
+            <td>${a.image}</td>
+            <td>${a.meaning}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function flipCard(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('is-flipped');
+    }
+
+    function toggleAnalogyMode(mode, btnEl) {
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      const cards = document.getElementById('analogies-cards-view');
+      const table = document.getElementById('analogies-table-view');
+      if (cards && table) {
+        cards.classList.toggle('hidden-item', mode !== 'cards');
+        table.classList.toggle('hidden-item', mode !== 'table');
+      }
+    }
+
+    // =========================================================================
+    // SECTION 4: ADMONITIONS
+    // =========================================================================
+    let currentAdmFilter = 'all';
+
+    function renderAdmonitions() {
+      const acc = document.getElementById('admonitions-accordion');
+      if (!acc) return;
+      const list = ADMONITIONS.filter(a => currentAdmFilter === 'all' || a.cat === currentAdmFilter);
+      acc.innerHTML = list.map((a, i) => `
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="${i === 0 ? 'true' : 'false'}" onclick="toggleAccordion(this)">
+            <span><strong>${a.title}</strong> <span class="tag-chip" style="margin-left:0.4rem;">${a.lecture}</span></span>
+            <span aria-hidden="true">${i === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="acc-panel ${i === 0 ? 'is-open' : ''}">
+            <p style="margin:0;">${a.body}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterAdmonitions(cat, btnEl) {
+      currentAdmFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderAdmonitions();
+    }
+
+    function toggleAccordion(btn) {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const iconSpan = btn.querySelector('span[aria-hidden="true"]');
+      if (iconSpan) iconSpan.textContent = expanded ? '+' : '−';
+      const panel = btn.nextElementSibling;
+      if (panel) panel.classList.toggle('is-open', !expanded);
+    }
+
+    function switchWarningMatrix(which, btnEl) {
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      const box = document.getElementById('warning-matrix-body');
+      if (!box) return;
+      const dataset = which === 'walid' ? WALID_DEFECTS : DESTROYED_NATIONS;
+      box.innerHTML = dataset.map(item => `
+        <div class="nested-callout" style="margin:0;">
+          <strong style="color:var(--primary);display:block;margin-bottom:2px;">${item.term}</strong>
+          <span style="font-size:0.875rem;">${item.meaning}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // SECTION 5: PRESCRIPTIONS & WIRD TRACKER
+    // =========================================================================
+    let currentPresTab = 'all';
+
+    function renderWirdSlots() {
+      const grid = document.getElementById('wird-slots-grid');
+      if (!grid) return;
+      let total = 0;
+      grid.innerHTML = WIRD_PRAYERS.map(p => {
+        const val = appState.wirdCounts[p.id] || 0;
+        total += val;
+        return `
+          <div class="wird-slot">
+            <span class="tag-chip">${p.name} (${p.target}x)</span>
+            <div class="wird-count">${val} / ${p.target}</div>
+            <div style="display:flex;gap:4px;justify-content:center;">
+              <button type="button" class="pill-btn" style="min-height:36px;padding:0.2rem 0.65rem;" onclick="adjustWird('${p.id}', 5, ${p.target})">+5</button>
+              <button type="button" class="pill-btn" style="min-height:36px;padding:0.2rem 0.65rem;" onclick="adjustWird('${p.id}', ${p.target}, ${p.target})">Full</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const badge = document.getElementById('wird-total-badge');
+      const heroReadout = document.getElementById('hero-wird-readout');
+      if (badge) badge.textContent = `Total: ${total} / 100`;
+      if (heroReadout) heroReadout.textContent = `${total} / 100`;
+    }
+
+    function adjustWird(prayerId, delta, maxTarget) {
+      const cur = appState.wirdCounts[prayerId] || 0;
+      appState.wirdCounts[prayerId] = Math.min(maxTarget, cur + delta);
+      renderWirdSlots();
+      persistState();
+    }
+
+    function markAllWirdComplete() {
+      WIRD_PRAYERS.forEach(p => { appState.wirdCounts[p.id] = p.target; });
+      renderWirdSlots();
+      persistState();
+    }
+
+    function resetWirdCounts() {
+      WIRD_PRAYERS.forEach(p => { appState.wirdCounts[p.id] = 0; });
+      renderWirdSlots();
+      persistState();
+    }
+
+    function renderPrescriptions() {
+      const wrap = document.getElementById('prescriptions-display');
+      if (!wrap) return;
+      const list = PRESCRIPTIONS.filter(p => currentPresTab === 'all' || p.tab === currentPresTab);
+      wrap.innerHTML = list.map(p => `
+        <article class="mod-card">
+          <div class="meta-row">
+            <span class="tag-chip">${p.lecture}</span>
+          </div>
+          <h3 style="margin:0 0 var(--space-sm) 0;font-family:var(--font-headline);color:var(--secondary);font-size:1.125rem;">${p.title}</h3>
+          <ul class="sub-bullets">
+            ${p.items.map(it => `<li>${it}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function selectPrescriptionTab(tab, btnEl) {
+      currentPresTab = tab;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderPrescriptions();
+    }
+
+    // =========================================================================
+    // SECTION 6: APHORISMS
+    // =========================================================================
+    let currentAphorismFilter = 'all';
+
+    function renderAphorisms() {
+      const grid = document.getElementById('aphorisms-grid');
+      if (!grid) return;
+      const list = APHORISMS.filter(a => currentAphorismFilter === 'all' || a.cat === currentAphorismFilter);
+      grid.innerHTML = list.map((a, idx) => `
+        <article class="mod-card ${idx % 2 === 0 ? 'mod-card--gold' : ''}">
+          <div class="meta-row">
+            <span class="tag-chip">${a.lecture}</span>
+            <span class="tag-chip">${a.author}</span>
+          </div>
+          <blockquote style="margin:var(--space-xs) 0 0 0;font-size:1.05rem;font-weight:500;color:var(--secondary);">
+            ${a.quote}
+          </blockquote>
+        </article>
+      `).join('');
+    }
+
+    function filterAphorisms(cat, btnEl) {
+      currentAphorismFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderAphorisms();
+    }
+
+    // =========================================================================
+    // DEDICATED MODULE A: QURANI AYAH WITHOUT CLARIFICATION
+    // =========================================================================
+    let currentPlainAyahFilter = 'all';
+
+    function renderPlainAyahs() {
+      const grid = document.getElementById('plain-ayah-grid');
+      if (!grid) return;
+      const list = PLAIN_AYAHS.filter(a => currentPlainAyahFilter === 'all' || a.cat === currentPlainAyahFilter);
+      grid.innerHTML = list.map(a => `
+        <article class="mod-card">
+          <div class="meta-row">
+            <span class="tag-chip">${a.lecture}</span>
+            <span class="tag-chip">${a.cat === 'supplication' ? 'Invocation Context' : 'Admonition / Directive'}</span>
+          </div>
+          <div class="arabic-block" lang="ar" dir="rtl">${a.arabic}</div>
+          <p style="font-weight:600;color:var(--secondary);margin:var(--space-xs) 0;"><em>${a.text}</em></p>
+          <p style="font-size:0.9rem;color:var(--on-surface-variant);margin:0;">${a.context}</p>
+        </article>
+      `).join('');
+    }
+
+    function filterPlainAyahs(cat, btnEl) {
+      currentPlainAyahFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderPlainAyahs();
+    }
+
+    // =========================================================================
+    // DEDICATED MODULE B: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN
+    // =========================================================================
+    let activeGrammarId = 'gram-1';
+
+    function renderGrammarModule() {
+      const bar = document.getElementById('grammar-selector-bar');
+      const panel = document.getElementById('grammar-detail-panel');
+      if (!bar || !panel) return;
+      bar.innerHTML = GRAMMAR_AYAHS.map((g, i) => `
+        <button type="button" class="pill-btn ${g.id === activeGrammarId ? 'is-active' : ''}" onclick="selectGrammarItem('${g.id}')">
+          ${i + 1}. ${g.title.split('(')[0].trim()}
+        </button>
+      `).join('');
+      const item = GRAMMAR_AYAHS.find(g => g.id === activeGrammarId) || GRAMMAR_AYAHS[0];
+      panel.innerHTML = `
+        <div class="meta-row">
+          <span class="tag-chip tag-chip--emerald">${item.lecture}</span>
+          <span class="tag-chip">Word-by-Word Syntax &amp; Morphology</span>
+        </div>
+        <h3 style="margin:0 0 var(--space-sm) 0;font-family:var(--font-headline);color:var(--secondary);">${item.title}</h3>
+        <div class="arabic-block" lang="ar" dir="rtl">${item.arabic}</div>
+        <p style="margin:var(--space-sm) 0;"><strong>Source Meaning:</strong> ${item.meaning}</p>
+        <div class="morph-grid">
+          ${item.breakdown.map(b => `
+            <div class="morph-token">
+              <span class="morph-pos">${b.pos}</span>
+              <span class="morph-term">${b.term}</span>
+              <p style="margin:var(--space-xs) 0 0 0;font-size:0.875rem;">${b.note}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="nested-callout" style="margin-top:var(--space-md);">
+          <strong>Rhetorical &amp; Thematic Note:</strong> ${item.rhetorical}
+        </div>
+      `;
+    }
+
+    function selectGrammarItem(id) {
+      activeGrammarId = id;
+      renderGrammarModule();
+    }
+
+    // =========================================================================
+    // DEDICATED MODULE C: HADITH WITH MEANING
+    // =========================================================================
+    let currentHadithFilter = 'all';
+
+    function renderHadiths() {
+      const grid = document.getElementById('hadith-grid');
+      if (!grid) return;
+      const list = HADITHS.filter(h => currentHadithFilter === 'all' || h.cat === currentHadithFilter);
+      grid.innerHTML = list.map((h, i) => `
+        <div class="flip-card" id="hadith-card-${i}">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front" style="background-color:var(--surface-container-sage);border-color:var(--outline-sage);">
+              <div>
+                <div class="meta-row">
+                  <span class="tag-chip">${h.lecture}</span>
+                  <span class="tag-chip">${h.cat === 'dua' ? 'Prophetic Invocation' : 'Narration / Parable'}</span>
+                </div>
+                <h3 style="margin:var(--space-xs) 0;font-family:var(--font-headline);font-size:1.0625rem;color:var(--secondary);">${h.title}</h3>
+                ${h.arabic ? `<div class="arabic-block" lang="ar" dir="rtl" style="font-size:1.25rem;padding:var(--space-sm);">${h.arabic}</div>` : `<p style="font-size:0.9rem;color:var(--on-surface-variant);">Transmitted in Urdu/English lecture discourse.</p>`}
+              </div>
+              <button type="button" class="action-btn" style="align-self:flex-start;" onclick="flipCard('hadith-card-${i}')">View Meaning</button>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="meta-row">
+                  <span class="tag-chip tag-chip--emerald">Hadith Meaning</span>
+                  <span class="tag-chip">${h.lecture}</span>
+                </div>
+                <h4 style="margin:var(--space-xs) 0;font-family:var(--font-headline);color:var(--primary);">${h.title}</h4>
+                <p style="margin:0;font-size:0.9375rem;">${h.meaning}</p>
+              </div>
+              <button type="button" class="action-btn action-btn--secondary" style="align-self:flex-start;margin-top:var(--space-sm);" onclick="flipCard('hadith-card-${i}')">Back to Text</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterHadiths(cat, btnEl) {
+      currentHadithFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderHadiths();
+    }
+
+    // =========================================================================
+    // DEDICATED MODULE D: STORIES & HISTORICAL ANECDOTES
+    // =========================================================================
+    let currentStoryFilter = 'all';
+
+    function renderStories() {
+      const acc = document.getElementById('stories-accordion');
+      if (!acc) return;
+      const list = STORIES.filter(s => currentStoryFilter === 'all' || s.cat === currentStoryFilter);
+      acc.innerHTML = list.map((s, i) => `
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="${i === 0 ? 'true' : 'false'}" onclick="toggleAccordion(this)">
+            <span><strong>${s.title}</strong> <span class="tag-chip" style="margin-left:0.4rem;">${s.lecture}</span></span>
+            <span aria-hidden="true">${i === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="acc-panel ${i === 0 ? 'is-open' : ''}">
+            <p style="margin:0;">${s.summary}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterStories(cat, btnEl) {
+      currentStoryFilter = cat;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btnEl.classList.add('is-active');
+      }
+      renderStories();
+    }
+
+    // =========================================================================
+    // HORIZONTAL 5-QUESTION ASSESSMENT QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const counter = document.getElementById('quiz-q-counter');
+      const scorePill = document.getElementById('quiz-score-pill');
+      const dots = document.getElementById('quiz-dots');
+      const stage = document.getElementById('quiz-stage');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const sideBadge = document.getElementById('sidebar-quiz-badge');
+
+      const total = QUIZ_QUESTIONS.length;
+      const score = QUIZ_QUESTIONS.reduce((acc, q, idx) => {
+        const chosen = appState.quizAnswers[idx];
+        return acc + (chosen !== undefined && q.options[chosen] && q.options[chosen].isCorrect ? 1 : 0);
+      }, 0);
+
+      if (scorePill) scorePill.textContent = `Score: ${score} / ${total}`;
+      if (sideBadge) sideBadge.textContent = `${score}/${total}`;
+
+      if (dots) {
+        dots.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+          const chosen = appState.quizAnswers[idx];
+          let cls = 'quiz-dot';
+          if (idx === appState.quizIndex) cls += ' is-current';
+          else if (chosen !== undefined) cls += q.options[chosen].isCorrect ? ' is-correct' : ' is-wrong';
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+
+      if (appState.quizIndex >= total) {
+        if (counter) counter.textContent = `Assessment Complete`;
+        if (nextBtn) nextBtn.disabled = true;
+        if (stage) {
+          stage.innerHTML = `
+            <div class="mod-card mod-card--sage" style="text-align:center;">
+              <h3 style="margin-top:0;font-family:var(--font-headline);color:var(--primary);">Assessment Completed — Final Score: ${score} / ${total}</h3>
+              <p style="margin-bottom:0;">Review any module above or click <strong>Restart Assessment</strong> to attempt the 5 questions again.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const chosenIdx = appState.quizAnswers[qIdx];
+      const answered = chosenIdx !== undefined;
+
+      if (counter) counter.textContent = `Question ${qIdx + 1} of ${total}`;
+      if (nextBtn) {
+        nextBtn.disabled = !answered;
+        nextBtn.textContent = qIdx === total - 1 ? `Finish Quiz` : `Next Question`;
+      }
+
+      if (stage) {
+        stage.innerHTML = `
+          <h3 style="margin:0;font-family:var(--font-headline);font-size:1.1875rem;color:var(--secondary);">${q.prompt}</h3>
+          <div class="quiz-options-row">
+            ${q.options.map((opt, oIdx) => {
+              let cls = 'quiz-opt-card';
+              if (answered && oIdx === chosenIdx) {
+                cls += opt.isCorrect ? ' is-selected-correct' : ' is-selected-wrong';
+              } else if (answered && opt.isCorrect) {
+                cls += ' is-selected-correct';
+              }
+              return `
+                <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="selectQuizOption(${qIdx}, ${oIdx})">
+                  <span style="font-family:var(--font-label);font-size:0.75rem;text-transform:uppercase;color:var(--tertiary-dark);">Option ${String.fromCharCode(65 + oIdx)}</span>
+                  <span style="font-weight:600;margin-top:var(--space-xs);">${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="quiz-feedback-grid">
+              ${q.options.map((opt, oIdx) => `
+                <div class="quiz-fb-box ${opt.isCorrect ? 'is-correct' : 'is-distractor'}">
+                  <strong style="display:block;margin-bottom:4px;">Option ${String.fromCharCode(65 + oIdx)} ${oIdx === chosenIdx ? '(Your Choice)' : ''} — ${opt.isCorrect ? 'Correct' : 'Partially Correct Distractor'}:</strong>
+                  <span>${opt.feedback}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p style="font-size:0.875rem;color:var(--on-surface-muted);margin:0;">Select one of the three options above to reveal explanatory feedback for every choice and unlock Next.</p>`}
+        `;
+      }
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKER & RESET
+    // =========================================================================
+    function updateOverallProgress() {
+      const totalItems = SUPPLICATIONS.length + DIRECTIVES.length + QUIZ_QUESTIONS.length;
+      const answeredQuiz = Object.keys(appState.quizAnswers).length;
+      const done = appState.practisedDuas.length + appState.checkedDirectives.length + answeredQuiz;
+      const pct = Math.min(100, Math.round((done / totalItems) * 100));
+
+      const fill = document.getElementById('study-progress-fill');
+      const label = document.getElementById('study-pct-label');
+      if (fill) fill.style.width = `${pct}%`;
+      if (label) label.textContent = `${pct}%`;
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Study Progress';
+      }
+      appState = {
+        practisedDuas: [],
+        checkedDirectives: [],
+        wirdCounts: { fajr: 0, zuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+        quizIndex: 0,
+        quizAnswers: {},
+        duaArabicOnly: false
+      };
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      renderSupplications();
+      renderDirectives();
+      renderAnalogies();
+      renderAdmonitions();
+      switchWarningMatrix('walid', document.querySelector('#sec-4 .mod-card--gold .pill-btn'));
+      renderWirdSlots();
+      renderPrescriptions();
+      renderAphorisms();
+      renderPlainAyahs();
+      renderGrammarModule();
+      renderHadiths();
+      renderStories();
+      renderQuiz();
+      updateOverallProgress();
+    }
+
+    // =========================================================================
+    // INITIALISATION WITH SHIM API
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              practisedDuas: Array.isArray(saved.practisedDuas) ? saved.practisedDuas : [],
+              checkedDirectives: Array.isArray(saved.checkedDirectives) ? saved.checkedDirectives : [],
+              wirdCounts: saved.wirdCounts || { fajr: 0, zuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+              quizIndex: typeof saved.quizIndex === 'number' ? saved.quizIndex : 0,
+              quizAnswers: saved.quizAnswers || {},
+              duaArabicOnly: Boolean(saved.duaArabicOnly)
+            };
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
