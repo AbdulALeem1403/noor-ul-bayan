@@ -20,6 +20,38 @@
   let cachedVoices = [];
   let activeLangKey = detectPageLanguage();
 
+  const urduHindiCache = new Map();
+
+  async function translateUrduToHindi(text) {
+    const cleaned = (text || "").trim();
+    if (!cleaned) return "";
+    if (urduHindiCache.has(cleaned)) {
+      return urduHindiCache.get(cleaned);
+    }
+
+    try {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleaned)}&langpair=ur|hi`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const translated =
+        data && data.responseData && typeof data.responseData.translatedText === "string"
+          ? data.responseData.translatedText.trim()
+          : "";
+
+      if (translated) {
+        urduHindiCache.set(cleaned, translated);
+        return translated;
+      }
+    } catch (_) {
+      // Fall back to transliteration if offline, rate-limited, or blocked
+    }
+
+    const fallbackText = urduToDevanagari(cleaned);
+    urduHindiCache.set(cleaned, fallbackText);
+    return fallbackText;
+  }
+
 
   function getBackupVoice(excludeVoice) {
     const voices = refreshVoices();
@@ -208,21 +240,45 @@
     updateStatus(statusMessage);
   }
 
-  function speakNextChunk(langKey) {
+  async function speakNextChunk(langKey) {
     if (!isSpeaking || speechQueue.length === 0) {
       isSpeaking = false;
       updateStatus("Finished");
       return;
     }
 
-    const textChunk = speechQueue.shift();
+    const rawChunk = speechQueue.shift();
     const { voice, matchedLang } = pickVoice(langKey);
+    let speakableText = prepareChunkForVoice(rawChunk, langKey, voice, matchedLang);
 
-    if (!matchedLang && voice) {
+    if (langKey === "Urdu" && !matchedLang && voice && (voice.lang || "").toLowerCase().startsWith("hi")) {
+      updateStatus("Translating Urdu -> Hindi...");
+      speakableText = await translateUrduToHindi(rawChunk);
+      if (!isSpeaking) return;
+      updateStatus(`Urdu (via Hindi) -> ${voice.lang}`);
+    } else if (!matchedLang && voice) {
       updateStatus(`${langKey} -> ${voice.lang} fallback`);
     }
 
-    speakChunkWithVoice(textChunk, langKey, voice, false);
+    const utterance = new SpeechSynthesisUtterance(speakableText);
+    const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
+
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = langInfo.codes[0];
+    }
+
+    utterance.onend = () => {
+      if (isSpeaking) speakNextChunk(langKey);
+    };
+
+    utterance.onerror = () => {
+      if (isSpeaking) speakNextChunk(langKey);
+    };
+
+    window.speechSynthesis.speak(utterance);
   }
 
   function startSpeakingText(text, modeLabel) {
