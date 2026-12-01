@@ -20,6 +20,56 @@
   let cachedVoices = [];
   let activeLangKey = detectPageLanguage();
 
+
+  function getBackupVoice(excludeVoice) {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
+
+    const candidates = [
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("en")),
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("ar")),
+      voices.find((v) => v !== excludeVoice && (v.lang || "").toLowerCase().startsWith("hi")),
+      voices.find((v) => v !== excludeVoice)
+    ];
+
+    return candidates.find(Boolean) || excludeVoice || null;
+  }
+
+  function speakChunkWithVoice(textChunk, langKey, voice, isRetry) {
+    const utterance = new SpeechSynthesisUtterance(textChunk);
+    const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
+
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = langInfo.codes[0];
+    }
+
+    utterance.onend = () => {
+      if (isSpeaking) speakNextChunk(langKey);
+    };
+
+    utterance.onerror = (event) => {
+      if (!isSpeaking) return;
+      if (!isRetry) {
+        const backup = getBackupVoice(voice);
+        if (backup) {
+          updateStatus(`${langKey} retry -> ${backup.lang}`);
+          speakChunkWithVoice(textChunk, langKey, backup, true);
+          return;
+        }
+      }
+      updateStatus(`Audio error (${event.error || "synthesis"}); skipping chunk`);
+      speakNextChunk(langKey);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+
+
+
   function refreshVoices() {
     if ("speechSynthesis" in window) {
       const list = window.speechSynthesis.getVoices();
@@ -166,32 +216,14 @@
     }
 
     const textChunk = speechQueue.shift();
-    const utterance = new SpeechSynthesisUtterance(textChunk);
-    const langInfo = LANG_MAP[langKey] || LANG_MAP.English;
     const { voice, matchedLang } = pickVoice(langKey);
-
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    } else {
-      utterance.lang = langInfo.codes[0];
-    }
-
-    utterance.onend = () => {
-      if (isSpeaking) speakNextChunk(langKey);
-    };
-
-    utterance.onerror = () => {
-      if (isSpeaking) speakNextChunk(langKey);
-    };
-
-    window.speechSynthesis.speak(utterance);
 
     if (!matchedLang && voice) {
       updateStatus(`${langKey} -> ${voice.lang} fallback`);
     }
-  }
 
+    speakChunkWithVoice(textChunk, langKey, voice, false);
+  }
 
   function startSpeakingText(text, modeLabel) {
     if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
