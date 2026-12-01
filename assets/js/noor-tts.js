@@ -80,6 +80,7 @@
         voices[0];
     } else if (langKey === "Urdu") {
       fallback =
+        voices.find((v) => (v.lang || "").toLowerCase().startsWith("hi")) ||
         voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) ||
         voices.find((v) => (v.lang || "").toLowerCase().startsWith("ar")) ||
         voices[0];
