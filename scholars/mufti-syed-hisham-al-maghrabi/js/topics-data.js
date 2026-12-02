@@ -100,11 +100,49 @@ const scholarTopicsConfig = {
       }
     },
     {
-      topic: "Arabic",
+      topic: "Tafseer-Stories",
       languages: [
-        { label: "English", href: "archive.html?topic=Arabic&lang=English" },
-        { label: "Arabic", href: "archive.html?topic=Arabic&lang=Arabic" }
-      ]
+        { label: "English", href: "archive.html?topic=Tafseer-Stories&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Tafseer-Stories&lang=Arabic" }
+      ],
+      partsByLanguage: {
+          English: [
+            {
+            partName: "Sories",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Stories/English/Daura_E_Tafseer_(2020–2026)_—_The_12_Dimensions_of_Quranic.html" },
+              { partPrefix: "Part 1", title: "Part 2", href: "HTM-Files/Stories/English/Stories_2.html" },
+              { partPrefix: "Part 1", title: "Part 3", href: "HTM-Files/Stories/English/Stories_-3.html" },
+              { partPrefix: "Part 1", title: "Part 4", href: "HTM-Files/Stories/English/Set-4.html" },
+              { partPrefix: "Part 1", title: "Part 5", href: "HTM-Files/Stories/English/stories_5.html" },
+              { partPrefix: "Part 1", title: "Part 6", href: "HTM-Files/Stories/English/Stories_6.html" },
+              { partPrefix: "Part 1", title: "Part 7", href: "HTM-Files/Stories/English/Stories_7.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+
+          ],
+          Arabic: [
+            
+            {
+            partName: "Sories",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Stories/Arabic/Stries1.html" },
+              { partPrefix: "Part 1", title: "Part 2", href: "HTM-Files/Stories/Arabic/STories%202.html" },
+              { partPrefix: "Part 1", title: "Part 3", href: "HTM-Files/Stories/Arabic/Stories%203.html" },
+              { partPrefix: "Part 1", title: "Part 4", href: "HTM-Files/Stories/Arabic/STories%204.html" },
+              { partPrefix: "Part 1", title: "Part 5", href: "HTM-Files/Stories/Arabic/Stories%205.html" },
+              { partPrefix: "Part 1", title: "Part 6", href: "HTM-Files/Stories/Arabic/STories%206.html" },
+              { partPrefix: "Part 1", title: "Part 7", href: "HTM-Files/Stories/Arabic/STories%207.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ]
+      }
     }
   ],
   layer2: [
