@@ -108,7 +108,7 @@ const scholarTopicsConfig = {
       partsByLanguage: {
           English: [
             {
-            partName: "Sories",
+            partName: "Stories",
             pages: [
               
               { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Stories/English/Daura_E_Tafseer_(2020–2026)_—_The_12_Dimensions_of_Quranic.html" },
@@ -127,7 +127,7 @@ const scholarTopicsConfig = {
           Arabic: [
             
             {
-            partName: "Sories",
+            partName: "Stories",
             pages: [
               
               { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Stories/Arabic/Stries1.html" },
@@ -137,6 +137,52 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 1", title: "Part 5", href: "HTM-Files/Stories/Arabic/Stories%205.html" },
               { partPrefix: "Part 1", title: "Part 6", href: "HTM-Files/Stories/Arabic/STories%206.html" },
               { partPrefix: "Part 1", title: "Part 7", href: "HTM-Files/Stories/Arabic/STories%207.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ]
+      }
+    },
+    {
+      topic: "Tafseer-Classical-Arabic-Terminology",
+      languages: [
+        { label: "English", href: "archive.html?topic=Tafseer-Classical-Arabic-Terminology&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Tafseer-Classical-Arabic-Terminology&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Tafseer-Classical-Arabic-Terminology&lang=Urdu" }
+      ],
+      partsByLanguage: {
+          English: [
+            {
+            partName: "Arabic-Terminology",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Classical-Arabic-Terminology/English/English.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+
+          ],
+          Arabic: [
+            
+            {
+            partName: "Arabic-Terminology",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Classical-Arabic-Terminology/Arabic/Arabic.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ],
+          Urdu: [
+            
+            {
+            partName: "Arabic-Terminology",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Classical-Arabic-Terminology/Urdu/Urdu.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"

@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2020–2026) — Classical Arabic &amp; Theological Compendium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-requested Charter Palette: Midnight Navy, Antique Gold, Pale Parchment, Slate-Navy & Warm Gold-Ivory */
+      --background: #F4F6F9;                 /* pale parchment */
+      --surface-container-low: #FAFBFD;      /* bright parchment leaf */
+      --surface-slate: #DCE5EE;              /* slate-navy inner cards */
+      --surface-ivory: #EFE5CE;              /* warm gold-ivory inner cards */
+      --surface-container: #EFE5CE;          /* deeper ivory band */
+      --surface-container-high: #DCE5EE;     /* slate-navy table header & hover */
+
+      /* Ink */
+      --on-surface: #0E2238;                 /* midnight navy primary ink */
+      --on-surface-variant: #3D4F63;         /* slate graphite secondary ink */
+
+      /* Rules & Gold Accents */
+      --outline: #C8A24A;                    /* antique gold: rules, borders, text on navy */
+      --outline-variant: #D3C8AE;            /* muted antique hairline */
+      --slate-border: #B8C7D6;               /* subtle border for slate-navy cards */
+      --ivory-border: #D9C9A3;               /* subtle border for gold-ivory cards */
+
+      /* Primary & Semantic */
+      --primary: #0E2238;                    /* midnight navy */
+      --on-primary: #F4F6F9;                 /* pale parchment on navy */
+      --primary-container: #DCE5EE;          /* slate-navy wash */
+      --on-primary-container: #0E2238;
+      --secondary: #1E5643;                  /* deep emerald green */
+      --tertiary: #7A5B18;                   /* dark readable antique gold on light surfaces */
+      --positive: #1E5643;
+      --positive-bg: #E1EFE9;
+      --warning: #8A5A12;
+      --warning-bg: #F6ECD8;
+      --error: #9B2C2C;
+      --error-bg: #F9E5E5;
+      --on-error: #FAFBFD;
+      --focus: #0E2238;
+
+      /* Data Series */
+      --data-1: #0E2238;
+      --data-2: #7A5B18;
+      --data-3: #1E5643;
+      --data-4: #46688A;
+      --data-context: #B8C2CE;
+
+      /* Typography */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-arabic: 'Noto Naskh Arabic', 'Libre Caslon Text', serif;
+
+      /* Dashboard Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --arabic-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+
+      /* Shape (Charter 2px squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style Effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: var(--surface-slate);
+      max-width: 68ch;
+      margin: 0;
+    }
+    .session-panel {
+      background-color: var(--primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-width: 240px;
+    }
+    .session-metrics {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: baseline;
+    }
+    .session-stat-label {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--outline);
+      display: block;
+    }
+    .session-stat-val {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+    }
+    .btn-ghost-gold {
+      background-color: transparent;
+      color: var(--outline);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost-gold:hover {
+      background-color: var(--outline);
+      color: var(--primary);
+    }
+    .btn-ghost-gold:focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top-Line KPI Figure Row (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-card.tint-slate {
+      background-color: var(--surface-slate);
+      border-right-color: var(--slate-border);
+      border-bottom-color: var(--slate-border);
+      border-left-color: var(--slate-border);
+    }
+    .figure-card.tint-ivory {
+      background-color: var(--surface-ivory);
+      border-right-color: var(--ivory-border);
+      border-bottom-color: var(--ivory-border);
+      border-left-color: var(--ivory-border);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headings (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Primary Tab Bar */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-slate);
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 0 var(--outline);
+    }
+
+    /* Filter & Search Controls */
+    .controls-bar {
+      background-color: var(--surface-ivory);
+      border: 1px solid var(--ivory-border);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .control-input,
+    .control-select {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .control-select {
+      padding-right: var(--space-xl);
+    }
+    .control-input:focus,
+    .control-select:focus {
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-slate);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Filter Chips Row */
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip-btn {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-slate);
+    }
+    .chip-btn.active {
+      background-color: var(--surface-slate);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+
+    /* Results Count & Status Bar */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tag Stamp (Charter squared stamp, no pills) */
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: transparent;
+      border-radius: var(--rounded);
+      padding: 0.125rem var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-navy {
+      display: inline-block;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background-color: var(--surface-slate);
+      border-radius: var(--rounded);
+      padding: 0.125rem var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Arabic Typography */
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-size);
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.15em;
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Card Grids & Inner Cards (Slate-Navy #DCE5EE & Warm Gold-Ivory #EFE5CE) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .study-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+    }
+    .study-card.variant-slate {
+      background-color: var(--surface-slate);
+      border-right-color: var(--slate-border);
+      border-bottom-color: var(--slate-border);
+      border-left-color: var(--slate-border);
+    }
+    .study-card.variant-ivory {
+      background-color: var(--surface-ivory);
+      border-right-color: var(--ivory-border);
+      border-bottom-color: var(--ivory-border);
+      border-left-color: var(--ivory-border);
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .ayah-pure-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .ayah-pure-notice {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Word-by-Word Grammatical Breakdown View */
+    .grammar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .grammar-phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .grammar-phrase-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .word-tokens-row {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .word-token-btn {
+      background-color: var(--surface-slate);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .word-token-btn:hover {
+      background-color: var(--surface-ivory);
+      border-color: var(--outline);
+    }
+    .word-token-btn.selected {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--outline);
+    }
+    .word-token-btn .wt-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      line-height: 1.5;
+      direction: rtl;
+    }
+    .word-token-btn .wt-tr {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      opacity: 0.9;
+    }
+    .grammar-inspector {
+      background-color: var(--surface-ivory);
+      border: 1px solid var(--ivory-border);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .inspector-arabic {
+      font-family: var(--font-arabic);
+      font-size: 2rem;
+      line-height: 1.7;
+      direction: rtl;
+      text-align: right;
+      color: var(--primary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .inspector-row {
+      margin-bottom: var(--space-md);
+    }
+    .inspector-row-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Classical Terminology Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+    table.compendium-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.compendium-table thead th {
+      background-color: var(--surface-slate);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.compendium-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    table.compendium-table tbody tr:hover {
+      background-color: var(--surface-ivory);
+    }
+    .term-cell-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Accordions */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+    }
+    .accordion-trigger {
+      width: 100%;
+      background-color: transparent;
+      color: var(--on-surface);
+      border: none;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-slate);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      background-color: var(--surface-slate);
+      border-bottom: var(--hairline);
+    }
+    .accordion-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .accordion-body {
+      padding: var(--space-lg);
+      display: none;
+    }
+    .accordion-body.open {
+      display: block;
+    }
+    .acc-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .acc-inner-box {
+      background-color: var(--surface-ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .acc-inner-box.slate {
+      background-color: var(--surface-slate);
+      border-color: var(--slate-border);
+    }
+    .acc-inner-box h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .acc-inner-box ul {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+    }
+    .acc-inner-box li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Flipcards Section */
+    .flip-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .flipcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      background-color: transparent;
+      min-height: 275px;
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 275px;
+      transition: transform var(--dur-long) var(--ease-in-out);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: var(--brass-rule);
+      overflow-y: auto;
+    }
+    .flip-front {
+      background-color: var(--surface-slate);
+      border-right: 1px solid var(--slate-border);
+      border-bottom: 1px solid var(--slate-border);
+      border-left: 1px solid var(--slate-border);
+    }
+    .flip-back {
+      background-color: var(--surface-ivory);
+      border-right: 1px solid var(--ivory-border);
+      border-bottom: 1px solid var(--ivory-border);
+      border-left: 1px solid var(--ivory-border);
+      transform: rotateY(180deg);
+    }
+    .flip-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-xs) 0;
+    }
+    .flip-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .btn-flip-toggle {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-flip-toggle:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-master {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-master.mastered {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* 5-Question Horizontal MCQ Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-score-pill {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Horizontal 5-Question Strip */
+    .quiz-horizontal-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-step-btn {
+      background-color: var(--surface-slate);
+      color: var(--on-surface);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--rounded);
+      min-height: 56px;
+      padding: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-step-btn:hover {
+      border-color: var(--primary);
+    }
+    .quiz-step-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 0 var(--outline);
+    }
+    .quiz-step-btn.answered-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-step-btn.answered-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .quiz-step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .quiz-step-topic {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .quiz-active-question {
+      background-color: var(--surface-ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quiz-q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+    /* Horizontal options grid */
+    .quiz-options-horizontal {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-opt-btn {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 64px;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-slate);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.opt-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .quiz-feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border-left: 4px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-feedback-box.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+    .quiz-feedback-box.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--error-bg);
+    }
+    .quiz-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background-color: var(--surface-ivory);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    @container (min-width: 440px) {
+      .story-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+      .grammar-layout {
+        grid-template-columns: 1fr;
+      }
+      .grammar-inspector {
+        position: static;
+      }
+      .quiz-horizontal-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-options-horizontal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band-inner {
+        grid-template-columns: 1fr;
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-horizontal-strip {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options-horizontal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">
+          <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+          Daura E Tafseer (2020–2026) · Classical Exegesis, Arabic Lexicon &amp; Fiqh Archive
+        </p>
+        <h1>Daura E Tafseer: Classical Arabic &amp; Theological Compendium</h1>
+        <p class="lede">
+          Structured study dashboard grounded strictly in the Daura-e-Tafseer notebook compendium — spanning foundational <em>Aqā'id</em>, <em>Uṣūl-e-Tafseer</em>, rhetorical word-by-word parsing, Hadith distinctions, historical anecdotes, and Paras 4–10 jurisprudence (<em>An-Nisa</em>, <em>Al-Ma'idah</em>, <em>Al-Anfal</em>, and <em>At-Tawbah</em>).
+        </p>
+      </div>
+      <div class="session-panel" aria-label="Study session summary">
+        <div class="session-metrics">
+          <div>
+            <span class="session-stat-label">Mastered Cards</span>
+            <span class="session-stat-val" id="hdr-mastered">0 / 16</span>
+          </div>
+          <div>
+            <span class="session-stat-label">Quiz Score</span>
+            <span class="session-stat-val" id="hdr-quiz">0 / 5</span>
+          </div>
+        </div>
+        <button type="button" class="btn-ghost-gold" id="btn-reset-all" onclick="handleResetAll(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="14" height="14"></i>
+          Reset Study Progress
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Top-Line KPI Figure Row -->
+    <section aria-label="Compendium overview metrics">
+      <div class="kpi-grid">
+        <div class="figure-card tint-slate">
+          <span class="figure-label">Comparative Term Pairs</span>
+          <span class="figure-value">48</span>
+          <span class="figure-delta">Taqleedī to Al-Furqān contrasts</span>
+        </div>
+        <div class="figure-card tint-ivory">
+          <span class="figure-label">Scriptural &amp; Grammar Entries</span>
+          <span class="figure-value">13</span>
+          <span class="figure-delta">Pure Ayahs + Word-by-Word Parsing</span>
+        </div>
+        <div class="figure-card tint-slate">
+          <span class="figure-label">Hadith &amp; Sunnah Rulings</span>
+          <span class="figure-value">6</span>
+          <span class="figure-delta">Waḥī Ghair Maṭlūvv &amp; legal hierarchy</span>
+        </div>
+        <div class="figure-card tint-ivory">
+          <span class="figure-label">Stories &amp; Historical Episodes</span>
+          <span class="figure-value">10</span>
+          <span class="figure-delta">Miracles, Tabuk, Barā'ah &amp; Jāhiliyyah</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Interactive Explorer -->
+    <section aria-labelledby="explorer-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="explorer-heading">Interactive Scriptural &amp; Terminology Explorer</h2>
+          <p class="section-sub">Switch dedicated study views, filter by Surah/Para or category, and search Arabic, Urdu, or English terms verbatim.</p>
+        </div>
+      </div>
+
+      <!-- View Tabs -->
+      <div class="tab-bar" role="tablist" aria-label="Compendium study views">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" id="tab-ayah-clean" onclick="switchTab('ayah-clean')">
+          <i data-lucide="scroll-text" aria-hidden="true" width="16" height="16"></i>
+          Ayah (Without Clarification)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-ayah-grammar" onclick="switchTab('ayah-grammar')">
+          <i data-lucide="split" aria-hidden="true" width="16" height="16"></i>
+          Ayah (Word-by-Word Grammar)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-hadith" onclick="switchTab('hadith')">
+          <i data-lucide="bookmark-check" aria-hidden="true" width="16" height="16"></i>
+          Hadith (With Meaning)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-stories" onclick="switchTab('stories')">
+          <i data-lucide="landmark" aria-hidden="true" width="16" height="16"></i>
+          Stories &amp; Historical Anecdotes
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-lexicon" onclick="switchTab('lexicon')">
+          <i data-lucide="table-2" aria-hidden="true" width="16" height="16"></i>
+          Terminology Matrix (48 Pairs)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-jurisprudence" onclick="switchTab('jurisprudence')">
+          <i data-lucide="scale" aria-hidden="true" width="16" height="16"></i>
+          Paras 4–10 &amp; Aqā'id Accordions
+        </button>
+      </div>
+
+      <!-- Unified Search & Category Controls -->
+      <div class="controls-bar" id="controls-bar">
+        <div class="control-field">
+          <label class="control-label" for="search-input">Search Terms, Arabic Scripture, or Urdu Concepts</label>
+          <input type="search" id="search-input" class="control-input" placeholder="e.g., Nushuz, Khamr, Tabuk, إِيَّاكَ, مَانْنَا, Qisas…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="control-field">
+          <label class="control-label" for="category-select">Filter by Surah / Thematic Domain</label>
+          <select id="category-select" class="control-select" onchange="handleCategoryChange(this.value)">
+            <option value="all">All Compendium Domains</option>
+          </select>
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearFilters()">
+          <i data-lucide="x" aria-hidden="true" width="16" height="16"></i>
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Dynamic Quick Filter Chips -->
+      <div class="filter-chips" id="quick-chips" aria-label="Quick category filters"></div>
+
+      <!-- Results Metadata -->
+      <div class="results-meta" id="results-meta">
+        <span id="results-count">Showing all entries</span>
+        <span id="view-scope-note"></span>
+      </div>
+
+      <!-- Active View Container -->
+      <div id="view-container" aria-live="polite"></div>
+    </section>
+
+    <!-- Interactive Flipcards Deck -->
+    <section aria-labelledby="flipcards-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="flipcards-heading">Active Recall Flipcards — Classical Contrasts &amp; Paras 4–10 Fiqh</h2>
+          <p class="section-sub">Tap or press Enter on any card to reveal its Arabic/Urdu nuance, legal distinction, and source anchor.</p>
+        </div>
+      </div>
+
+      <div class="flip-controls-row">
+        <div class="filter-chips" id="flip-filter-chips" aria-label="Flipcard deck filters">
+          <button type="button" class="chip-btn active" onclick="filterFlipcards('all', this)">All 16 Cards</button>
+          <button type="button" class="chip-btn" onclick="filterFlipcards('Aqaid', this)">Aqā'id &amp; Epistemology</button>
+          <button type="button" class="chip-btn" onclick="filterFlipcards('Balaghah', this)">Arabic Lexicon &amp; Balāghah</button>
+          <button type="button" class="chip-btn" onclick="filterFlipcards('Paras4_10', this)">Paras 4–10 Jurisprudence</button>
+          <button type="button" class="chip-btn" onclick="filterFlipcards('Tazkiyah', this)">Spiritual Psychology</button>
+        </div>
+        <button type="button" class="btn-secondary" onclick="flipAllVisible()">
+          <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+          Flip Visible Deck
+        </button>
+      </div>
+
+      <div class="flipcards-grid" id="flipcards-grid"></div>
+    </section>
+
+    <!-- 5-Question Horizontal MCQ Quiz -->
+    <section aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="quiz-heading">5-Question Horizontal Mastery Quiz</h2>
+          <p class="section-sub">Evaluate your grasp of Daura-e-Tafseer epistemology, Paras 4–10 Fiqh, and Arabic grammatical principles with live scoring.</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div>
+            <span class="tag-navy">Horizontal Assessment</span>
+            <span id="quiz-progress-text" style="margin-left: var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">0 of 5 answered</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+            <span class="quiz-score-pill" id="quiz-live-score">Live Score: 0 / 5 (0%)</span>
+            <button type="button" class="btn-secondary" onclick="resetQuiz(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="15" height="15"></i>
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal 5-Question Stepper -->
+        <div class="quiz-horizontal-strip" id="quiz-horizontal-strip" role="tablist" aria-label="Quiz questions 1 to 5"></div>
+
+        <!-- Active Question Card -->
+        <div class="quiz-active-question" id="quiz-active-panel"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Source Attribution:</strong> All entries, Arabic scriptural phrases, Urdu speaker terms (<em>mānnā</em>, <em>jānnā</em>, <em>Gnah-e-Kabirah</em>, <em>Taqleedī / Mīrāthī</em>), Hadith summaries, historical anecdotes, and Paras 4–10 jurisprudential classifications (Surah An-Nisa, Al-Ma'idah, Al-Anfal, and At-Tawbah) are drawn strictly from the <em>Daura-e-Tafseer: Classical Arabic &amp; Theological Terminology Compendium</em> notebook source. Where the compendium summarizes a Surah theme without quoting a full verse verbatim, only the documented source phrases and verified breakdowns are presented.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATASETS (Strictly from the Daura-e-Tafseer Compendium)
+    // =========================================================================
+
+    const AYAH_CLEAN_DATA = [
+      {
+        id: `ac-1`,
+        arabic: `بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ`,
+        reference: `Surah Al-Fatihah (1:1) · Tasmiyah`,
+        domain: `Al-Fatihah`
+      },
+      {
+        id: `ac-2`,
+        arabic: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ`,
+        reference: `Surah Al-Fatihah (1:2) · Al-Hamd & Rabb`,
+        domain: `Al-Fatihah`
+      },
+      {
+        id: `ac-3`,
+        arabic: `إِيَّاكَ نَعْبُدُ`,
+        reference: `Surah Al-Fatihah (1:5) · Exclusive Servitude`,
+        domain: `Al-Fatihah`
+      },
+      {
+        id: `ac-4`,
+        arabic: `وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ`,
+        reference: `Surah Al-Baqarah (2:179) · Qisas`,
+        domain: `Al-Baqarah`
+      },
+      {
+        id: `ac-5`,
+        arabic: `لَا يُضَارَّ كَاتِبٌ وَلَا شَهِيدٌ`,
+        reference: `Surah Al-Baqarah (2:282) · Āyat al-Mudāyanah`,
+        domain: `Al-Baqarah`
+      },
+      {
+        id: `ac-6`,
+        arabic: `وَجَحَدُوا بِهَا وَاسْتَيْقَنَتْهَا أَنفُسُهُمْ ظُلْمًا وَعُلُوًّا`,
+        reference: `Surah An-Naml (27:14) · Kufr Juhud`,
+        domain: `Other Surahs`
+      },
+      {
+        id: `ac-7`,
+        arabic: `مُذَبْذَبِينَ بَيْنَ ذَٰلِكَ`,
+        reference: `Surah An-Nisa (4:143) · Para 5 · Kufr Shakk`,
+        domain: `An-Nisa`
+      },
+      {
+        id: `ac-8`,
+        arabic: `وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ`,
+        reference: `Surah Al-Baqarah (2:78) · Kufr Jahalat`,
+        domain: `Al-Baqarah`
+      },
+      {
+        id: `ac-9`,
+        arabic: `ذَٰلِكَ بِأَنَّهُمْ كَرِهُوا مَا أَنزَلَ اللَّهُ`,
+        reference: `Surah Muhammad (47:9) · Kufr Karahat`,
+        domain: `Other Surahs`
+      },
+      {
+        id: `ac-10`,
+        arabic: `يَدُ اللَّهِ · إِسْتَوَىٰ عَلَى الْعَرْشِ`,
+        reference: `Surah Aal-e-Imran Context · Mutashābihāt Examples`,
+        domain: `Other Surahs`
+      },
+      {
+        id: `ac-11`,
+        arabic: `حُبُّ الشَّهَوَاتِ`,
+        reference: `Surah Aal-e-Imran (3:14) · Innate Human Desires`,
+        domain: `Other Surahs`
+      },
+      {
+        id: `ac-12`,
+        arabic: `عَلَقَة`,
+        reference: `Surah Al-Mu'minun (23:14) · Embryological Term`,
+        domain: `Other Surahs`
+      },
+      {
+        id: `ac-13`,
+        arabic: `بَحِيرَة · سَائِبَة · وَصِيلَة · حَام`,
+        reference: `Surah Al-Ma'idah (5:103) · Para 7 · Invalidated Dedications`,
+        domain: `Al-Ma'idah`
+      }
+    ];
+
+    const AYAH_GRAMMAR_DATA = [
+      {
+        id: `ag-1`,
+        arabic: `إِيَّاكَ نَعْبُدُ`,
+        reference: `Surah Al-Fatihah (1:5) · Balāghah: Taqdeem al-Ma'mool & Iltifāt`,
+        domain: `Al-Fatihah`,
+        summary: `Fronting the object pronoun before the verb shifts the sentence from 3rd-person praise (الْحَمْدُ لِلَّهِ) into direct 2nd-person invocation, generating exclusivity (Ḥaṣr) and emphasis (Ta'keed).`,
+        words: [
+          {
+            ar: `إِيَّاكَ`,
+            tr: `Iyyāka`,
+            pos: `Fronted Dependent Object (Taqdeem al-Ma'mool)`,
+            meaning: `You Alone`,
+            grammarNote: `In standard Arabic syntax the verb precedes its object; fronting إِيَّاكَ before نَعْبُدُ produces grammatical exclusivity (Ḥaṣr) — meaning "You alone we worship, and none other" — and emphasis (Ta'keed).`
+          },
+          {
+            ar: `نَعْبُدُ`,
+            tr: `Na'budu`,
+            pos: `1st-Person Plural Present Verb ('Ibādah)`,
+            meaning: `We worship / submit totally`,
+            grammarNote: `Rooted in 'Ibādah (Bandagī): total, unconditional 24-hour submission built on five pillars — internal humility, outward submission (تَسْلِيمُ النَّفْس), unconditional obedience (غَيْرِ مَشْرُوطِ إِطَاعَت), divine love (Ma'rifah), and sincerity (Ikhlas). Also exhibits Iltifāt (shift from 3rd person الْحَمْدُ لِلَّهِ to 2nd person).`
+          }
+        ]
+      },
+      {
+        id: `ag-2`,
+        arabic: `بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ`,
+        reference: `Surah Al-Fatihah (1:1) · Morphology (Ṣarf) & Prepositional Semantics`,
+        domain: `Al-Fatihah`,
+        summary: `Demonstrates the triple semantics of the prefix Bā' alongside the morphological contrast between Fa'lān (intense universal mercy) and Fa'eel (continuous specialized mercy).`,
+        words: [
+          {
+            ar: `بِـ`,
+            tr: `Bā' (Prefix)`,
+            pos: `Preposition (Ḥarf Jarr)`,
+            meaning: `With / By / Through`,
+            grammarNote: `Carries three distinct meanings in Tasmiyah: (1) Ilsāq (الصاق) — attachment and connection to Allah's name; (2) Isti'ānah (استعانة) — seeking unmediated divine help; (3) Barakah (بركة) — invoking divine blessing and abundance.`
+          },
+          {
+            ar: `اسْمِ اللَّهِ`,
+            tr: `Ismi Allāh`,
+            pos: `Construct Phrase (Iḍāfah)`,
+            meaning: `The Name of Allah`,
+            grammarNote: `Attaches the believer's action directly to the Supreme Creator (Wājib-ul-Wujūd).`
+          },
+          {
+            ar: `الرَّحْمٰنِ`,
+            tr: `Ar-Raḥmān`,
+            pos: `Intensive Scale Fa'lān (فَعْلَان)`,
+            meaning: `The Intense Universal Merciful`,
+            grammarNote: `Built on morphological scale Fa'lān, conveying intense, overwhelming universal mercy (Raḥmat-e-'Āmmah) encompassing all creation — believer and disbeliever alike — in this temporary world.`
+          },
+          {
+            ar: `الرَّحِيمِ`,
+            tr: `Ar-Raḥīm`,
+            pos: `Permanent Scale Fa'eel (فَعِيل)`,
+            meaning: `The Perpetually & Specially Merciful`,
+            grammarNote: `Built on morphological scale Fa'eel, conveying permanence and continuity: specialized mercy (Raḥmat-e-Khāṣṣah) reserved for believers in spiritual guidance and the Hereafter.`
+          }
+        ]
+      },
+      {
+        id: `ag-3`,
+        arabic: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ`,
+        reference: `Surah Al-Fatihah (1:2) · Lexical Nuance of Praise, Lordship & Creation`,
+        domain: `Al-Fatihah`,
+        summary: `Establishes exclusive praise for Allah's voluntary attributes (Ṣifāt Ikhtiyāriyyah), five-fold Lordship (Rabb), and creation as a visible sign ('Ālam) of the Creator.`,
+        words: [
+          {
+            ar: `الْحَمْدُ`,
+            tr: `Al-Ḥamd`,
+            pos: `Definite Noun (Al-Istighrāq)`,
+            meaning: `All Supreme Praise`,
+            grammarNote: `Contrasted with Madḥ (praise for involuntary traits like height/complexion, which can be flattering) and Shukr (gratitude for a specific received favor). Al-Ḥamd is universal praise exclusively for Allah's intrinsic voluntary attributes.`
+          },
+          {
+            ar: `لِلَّهِ`,
+            tr: `Lillāhi`,
+            pos: `Preposition Lām + Proper Noun`,
+            meaning: `Belongs exclusively to Allah`,
+            grammarNote: `3rd-person statement of praise prior to the rhetorical shift (Iltifāt) in verse 5.`
+          },
+          {
+            ar: `رَبِّ`,
+            tr: `Rabb`,
+            pos: `Noun of Lordship`,
+            meaning: `Lord, Owner & Nurturer`,
+            grammarNote: `Encompasses 5 dimensions: (1) Khāliq (Creator from non-existence), (2) Mālik (Absolute Owner), (3) Parwardigār / Tarbiyah (Sustainer nurturing step-by-step unto perfection), (4) Ḥājat-rawā (Fulfiller of needs), and (5) Ḥākim-e-Ḥaqīqī (Absolute Sovereign Lawgiver).`
+          },
+          {
+            ar: `الْعَالَمِينَ`,
+            tr: `Al-'Ālamīn`,
+            pos: `Plural Noun (from 'Ilm / Mark)`,
+            meaning: `All Realms / Worlds`,
+            grammarNote: `'Ālam is derived from 'Ilm (mark/sign), indicating that every realm of creation is a visible sign pointing directly to the knowledge (Ma'rifah) of Allah.`
+          }
+        ]
+      },
+      {
+        id: `ag-4`,
+        arabic: `وَجَحَدُوا بِهَا وَاسْتَيْقَنَتْهَا أَنفُسُهُمْ ظُلْمًا وَعُلُوًّا`,
+        reference: `Surah An-Naml (27:14) · Proof of Kufr Juhud`,
+        domain: `Other Surahs`,
+        summary: `Illustrates the psychological split in Kufr Juhud: outward verbal denial paired with inward heart certainty driven by injustice and arrogance.`,
+        words: [
+          {
+            ar: `وَجَحَدُوا بِهَا`,
+            tr: `Wa jaḥadū bihā`,
+            pos: `Past Verb + Prepositional Object`,
+            meaning: `And they rejected them (outwardly)`,
+            grammarNote: `From Juhud — deliberate, stubborn outward denial despite possessing knowledge of truth.`
+          },
+          {
+            ar: `وَاسْتَيْقَنَتْهَا أَنفُسُهُمْ`,
+            tr: `Wastayqanathā anfusuhum`,
+            pos: `Form X Verb (Yaqeen) + Subject`,
+            meaning: `While their inner selves were certain of them`,
+            grammarNote: `Form X (Istif'āl) from Yaqeen (absolute certainty with zero doubt). Proves Kufr can occur even when intellectual certainty exists without submission (Mānnā).`
+          },
+          {
+            ar: `ظُلْمًا وَعُلُوًّا`,
+            tr: `Ẓulman wa 'uluwwan`,
+            pos: `Adverbial Accusatives of Cause (Maf'ūl li-ajlih)`,
+            meaning: `Out of injustice and arrogance`,
+            grammarNote: `Zulm is defined in the compendium as وَضْعُ الشَّيْءِ فِي غَيْرِ مَحَلِّهِ (placing a thing out of its proper position).`
+          }
+        ]
+      },
+      {
+        id: `ag-5`,
+        arabic: `وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ`,
+        reference: `Surah Al-Baqarah (2:179) · Rhetorical Conciseness & Legal Philosophy`,
+        domain: `Al-Baqarah`,
+        summary: `Encapsulates Islamic penal philosophy: judicial equality and retributive justice act as the very guarantor of societal life.`,
+        words: [
+          {
+            ar: `وَلَكُمْ`,
+            tr: `Wa lakum`,
+            pos: `Fronted Predicate (Khabar Muqaddam)`,
+            meaning: `And for you (collectively)`,
+            grammarNote: `Addresses the community at large, establishing societal preservation rather than personal vengeance.`
+          },
+          {
+            ar: `فِي الْقِصَاصِ`,
+            tr: `Fil-Qiṣāṣi`,
+            pos: `Prepositional Phrase`,
+            meaning: `In judicial retribution / equality`,
+            grammarNote: `Qiṣāṣ denotes judicial equality and prescribed legal retaliation (for intentional capital/bodily crimes) that deters future bloodshed.`
+          },
+          {
+            ar: `حَيَاةٌ`,
+            tr: `Ḥayātun`,
+            pos: `Indefinite Subject (Mubtada' Mu'akhkhar)`,
+            meaning: `Life (abundant security)`,
+            grammarNote: `The indefiniteness conveys greatness: a profound, enduring preservation of societal life through deterrence.`
+          }
+        ]
+      },
+      {
+        id: `ag-6`,
+        arabic: `الم`,
+        reference: `Surah Openings · Ḥurūf Muqaṭṭa'āt (Disjoined Letters)`,
+        domain: `Other Surahs`,
+        summary: `Parsed as disjoined individual letter names at Surah openings, carrying five classical scholarly perspectives including grammatically implied (Mahzoof) syntax.`,
+        words: [
+          {
+            ar: `ا (أَلِف)`,
+            tr: `Alif`,
+            pos: `Disjoined Letter Name`,
+            meaning: `Alif (Abbreviation view: Anā / I am)`,
+            grammarNote: `Five perspectives: (1) 'Alā Wajh al-Taḥaddī (literary challenge to Arabs using their own alphabet); (2) Surah titles with omitted Mahzoof subject (هَٰذِهِ سُورَةُ...); (3) Divine attribute abbreviations (Alif = Anā); (4) Tanbeeh (alerting particle); (5) Sha'rawi's insight: exact letter names spoken by an unlettered (Ummī) Prophet.`
+          },
+          {
+            ar: `ل (لَام)`,
+            tr: `Lām`,
+            pos: `Disjoined Letter Name`,
+            meaning: `Lām (Abbreviation view: Allāh)`,
+            grammarNote: `Recited individually rather than joined as a phonetic word, underscoring oral transmission and Prophetic authenticity.`
+          },
+          {
+            ar: `م (مِيم)`,
+            tr: `Mīm`,
+            pos: `Disjoined Letter Name`,
+            meaning: `Mīm (Abbreviation view: A'lam / Most Knowing)`,
+            grammarNote: `Together, Alif-Lām-Mīm illustrates how Mahzoof (grammatically implied / جَرَامَيٹِكَلِي أَنڈرْسُٹوڈ) structures preserve conciseness in Quranic syntax.`
+          }
+        ]
+      }
+    ];
+
+    const HADITH_DATA = [
+      {
+        id: `hd-1`,
+        title: `Signs of Practical Hypocrisy (Nifāq 'Amalī)`,
+        domain: `Aqā'id & Ethics`,
+        arabicTerm: `نِفَاق عَمَلِي`,
+        summary: `Four behavioral traits of hypocrites in an individual who retains true faith in the heart.`,
+        meaning: `Unlike Nifāq I'tiqādī (outward Islam with inward Kufr, which expels from Islam into the lowest Hellfire), Nifāq 'Amalī refers to severe moral faults while baseline faith remains: (1) lying when speaking, (2) breaking promises, (3) betraying trusts, and (4) shamelessness/foulness in disputes (as well as laziness in prayer).`,
+        distinction: `Expels from faith? No — remains a believer committing severe sins requiring repentance, unlike doctrinal hypocrisy.`
+      },
+      {
+        id: `hd-2`,
+        title: `Precedence of Parents: Khidmah (3:1) vs. Iṭā'at`,
+        domain: `Social & Family Rights`,
+        arabicTerm: `خِدْمَة vs. إِطَاعَة`,
+        summary: `Prophetic hierarchy balancing compassionate service to the mother with governance authority of the father.`,
+        meaning: `In Husn-e-Sulook / Khidmah (compassionate care, kindness, and physical service), the mother takes precedence over the father in a 3:1 ratio as established in Hadith. In Iṭā'at (structural obedience regarding household governance), the father takes precedence — provided neither commands disobedience to Allah.`,
+        distinction: `Distinguishes affectionate care (Khidmah) from administrative authority (Iṭā'at) without diminishing either parent's honor.`
+      },
+      {
+        id: `hd-3`,
+        title: `Afḍal al-Jihād — Speaking Truth Before a Tyrant`,
+        domain: `Para 9–10 & Governance`,
+        arabicTerm: `أَفْضَلُ الْجِهَادِ · كَلِمَةُ الْحَقِّ`,
+        summary: `The highest tier in the progressive hierarchy of Islamic struggle.`,
+        meaning: `Proclaiming a word of truth (Kalimat al-Haqq) before an oppressive ruler (Sultan-e-Ja'ir) is ranked as Afḍal al-Jihād — crowning the 5-tier hierarchy alongside Jihād al-Nafs, Jihād al-Shaitān, Jihād against un-Islamic societal pressures, and Jihād bi-al-Quran (Jihād-e-Kabīr).`,
+        distinction: `Clarifies that Jihād is fundamentally moral, intellectual, and principled resistance against oppression.`
+      },
+      {
+        id: `hd-4`,
+        title: `Waḥī Ghair Maṭlūvv (Unrecited Divine Revelation)`,
+        domain: `Uṣūl-e-Tafseer`,
+        arabicTerm: `وَحْي غَيْر مَتْلُوّ`,
+        summary: `The epistemological status of Prophetic Sunnah and Hadith alongside the recited Quran.`,
+        meaning: `While Waḥī Maṭlūvv (the Quran) has both its exact Arabic words and meanings directly from Allah and is recited in prayer, Waḥī Ghair Maṭlūvv encompasses the Prophetic Sunnah and Hadith — where the meanings are divinely inspired by Allah and phrased in the Prophet's ﷺ own words.`,
+        distinction: `Serves as the second foundational source of Tafseer (Tafseer by Sunnah & Hadith) and refutes Inkar-e-Hadith (classified under Kufr Ta'weel/Ilhad).`
+      },
+      {
+        id: `hd-5`,
+        title: `Sensory Miracles (Ḥissī Mu'jizāt) of the Prophet ﷺ`,
+        domain: `Prophethood & Miracles`,
+        arabicTerm: `مُعْجِزَة حِسِّيَّة`,
+        summary: `Physical, eyewitness miracles breaking natural law (Khāriq-e-'Ādat) recorded in Prophetic reports.`,
+        meaning: `Examples cited in the compendium include water gushing forth from the Prophet's ﷺ fingers and the splitting of the moon. These were physical sensory miracles witnessed by contemporary onlookers in a specific time and place, complementing the eternal intellectual miracle ('Ilmī Mu'jizah) of the Holy Quran.`,
+        distinction: `Contrasted with Sihr (illusion via hidden causes) and Karāmah (marvel via a pious saint without claiming prophethood).`
+      },
+      {
+        id: `hd-6`,
+        title: `Naskh of Text with Ruling Retained (Stoning Verse)`,
+        domain: `Uṣūl-e-Tafseer`,
+        arabicTerm: `نَسْخُ التِّلَاوَةِ دُونَ الْحُكْمِ`,
+        summary: `One of the three classical modes of scriptural abrogation preserved in Prophetic practice.`,
+        meaning: `In classical Uṣūl, abrogation (Naskh) takes three forms: (1) abrogation of ruling with text retained (e.g., gradual alcohol prohibition, Qiblah shift); (2) abrogation of text with ruling retained — exemplified by the stoning penalty preserved in authentic Sunnah practice; and (3) abrogation of both text and ruling.`,
+        distinction: `Demonstrates how Sunnah preserves binding legal rulings even after textual recitation is lifted.`
+      }
+    ];
+
+    const STORIES_DATA = [
+      {
+        id: `st-1`,
+        title: `Prophet Musa's (AS) Staff vs. Pharaoh's Magicians`,
+        category: `Prophetic Miracles`,
+        paraRef: `Miracles & Phenomenology`,
+        summary: `Real physical transformation (Mu'jizah) versus optical/psychological deception (Sihr).`,
+        detail: `Prophet Musa's (AS) staff transformed into a real, living snake via divine Khāriq-e-'Ādat (breaking natural physical laws) to prove prophethood. By contrast, Pharaoh's sorcerers practiced Sihr — using hidden physical or demonic means (Asbāb Makhfiyyah) to generate optical and psychological illusions without altering physical reality.`
+      },
+      {
+        id: `st-2`,
+        title: `Expedition of Tabuk & General Mobilization (Nafīr-e-'Ām)`,
+        category: `Treaties & Campaigns (Paras 9–10)`,
+        paraRef: `Para 10 · Surah At-Tawbah`,
+        summary: `Emergency prophetic mobilization shifting military duty from communal to individual obligation.`,
+        detail: `During the Expedition of Tabuk, an imperative emergency call to military duty (Nafīr-e-'Ām) was issued by leadership. Legally, this elevated defense from Farḍ Kifāyah (requiring only a sufficient subgroup) into Farḍ 'Ayn (an individual personal obligation upon every eligible believer).`
+      },
+      {
+        id: `st-3`,
+        title: `Proclamation of Barā'ah (Dissolution of Treaties)`,
+        category: `Treaties & Campaigns (Paras 9–10)`,
+        paraRef: `Para 10 · Surah At-Tawbah`,
+        summary: `Formal revocation of covenants with tribes who repeatedly broke peace agreements.`,
+        detail: `In Surah At-Tawbah, the formal proclamation of Barā'ah (immunity/dissolution) publicly revoked treaties with polytheist tribes that had repeatedly violated their peace pacts, while honoring agreements with non-belligerent treaty partners (Mu'āhid) who remained faithful.`
+      },
+      {
+        id: `st-4`,
+        title: `Pre-Islamic Animal Dedications Invalidated`,
+        category: `Pre-Islamic Customs (Para 6–7)`,
+        paraRef: `Para 7 · Surah Al-Ma'idah (5:103)`,
+        summary: `Four pagan livestock superstitions dismantled by Quranic legislation.`,
+        detail: `Islam abolished four Jāhiliyyah superstitions tied to idolatrous vows: Baḥīrah (a female camel whose ear was slit and freed from milking), Sā'ibah (livestock freed for deities pursuant to a vow), Waṣīlah (a ewe/goat birthing twin male and female kids reserved for pagan altars), and Ḥām (a breeding male camel freed from service after siring a set number of offspring).`
+      },
+      {
+        id: `st-5`,
+        title: `Iblis's Refusal to Prostrate (Kufr Istikbār)`,
+        category: `Creedal Stances`,
+        paraRef: `Foundational Aqā'id`,
+        summary: `Arrogant rejection of a direct divine command out of perceived superiority.`,
+        detail: `Iblis did not deny Allah's existence; rather, he committed Kufr Istikbār — viewing himself as superior to and exempt from a clear divine command to prostrate, illustrating how pride transforms disobedience into disbelief.`
+      },
+      {
+        id: `st-6`,
+        title: `Iṣṭifā: Divine Selection & Maryam as Muḥarrar`,
+        category: `Creedal Stances`,
+        paraRef: `Surah Aal-e-Imran Context`,
+        summary: `Chosen prophetic lineages and exclusive dedication to divine sanctuary service.`,
+        detail: `The Quran highlights Iṣṭifā (divine selection) across human history — choosing Adam, Nuh, the Family of Ibrahim, the Family of Imran, and Maryam. Dedicated as Muḥarrar, she was freed from all worldly pursuits exclusively for divine sanctuary service.`
+      },
+      {
+        id: `st-7`,
+        title: `Historical Cases of Kufr 'Inād & I'rāḍ (Abu Talib, Caesar & Others)`,
+        category: `Creedal Stances`,
+        paraRef: `Categories of Kufr`,
+        summary: `Recognizing Islam's truth or praising its beauty while refusing personal submission.`,
+        detail: `The compendium distinguishes intellectual admiration (Jānnā) from personal submission (Mānnā): figures such as Abu Talib, Caesar, Bernard Shaw, and Gandhi praised or recognized truths of Islam intellectually while refusing personal commitment, submission, or disassociation from false beliefs (Kufr 'Inād / I'rāḍ).`
+      },
+      {
+        id: `st-8`,
+        title: `Isrā & Mi'rāj — Amr Mustab'ad vs. Amr Muḥāl`,
+        category: `Prophetic Miracles`,
+        paraRef: `Ontology & Miracles`,
+        summary: `Distinguishing what breaks natural habit from what is logically impossible.`,
+        detail: `Skeptics confuse Amr Mustab'ad (contrary to customary natural habit, like the nocturnal journey of Isrā & Mi'rāj or miracles) with Amr Muḥāl (rationally impossible contradictions like 2+2=5 or 1+1+1=1). Breaking custom is entirely possible under Divine Omnipotence.`
+      },
+      {
+        id: `st-9`,
+        title: `Gradual Prohibition of Alcohol & Shift of the Qiblah`,
+        category: `Pre-Islamic Customs (Para 6–7)`,
+        paraRef: `Uṣūl-e-Tafseer · Naskh`,
+        summary: `Gradual legislative wisdom where earlier rulings were lifted while the Quranic text remained.`,
+        detail: `As prime examples of Naskh (abrogation of ruling with text retained), the Quran gradually weaned early society off intoxicants (culminating in Surah Al-Ma'idah's total prohibition of Khamr) and shifted the Qiblah, demonstrating phased divine pedagogy.`
+      },
+      {
+        id: `st-10`,
+        title: `Sha'rawi's Insight on Ḥurūf Muqaṭṭa'āt & an Ummī Prophet`,
+        category: `Prophetic Miracles`,
+        paraRef: `Quranic Rhetoric`,
+        summary: `Pronouncing formal alphabet letter names without schooling as a prophetic miracle.`,
+        detail: `Only someone formally schooled normally learns to pronounce alphabet letter names individually (Alif, Lām, Mīm) rather than phonetic syllables. That an unlettered Prophet (Ummī) who never attended school recited the exact letter names at Surah openings stands as an intellectual miracle.`
+      }
+    ];
+
+    const LEXICON_PAIRS = [
+      { pair: `Taqleedī vs. Taḥqīqī Īmān`, cat: `Epistemology & Proofs`, meaning: `Inherited passive faith vs. Verified investigative conviction`, contrast: `Inherited faith (Mīrāthī) relies on family/culture; investigative faith is built on scriptural proofs and rational certainty.` },
+      { pair: `Daleel vs. Naẓeer`, cat: `Epistemology & Proofs`, meaning: `Rational/textual proof vs. Physical duplicate`, contrast: `Daleel proves the truth of a claim; Naẓeer is an empirical duplicate. Demanding Naẓeer instead of Daleel is a category error.` },
+      { pair: `Daleel Qaṭ'ī vs. Daleel Ẓannī`, cat: `Epistemology & Proofs`, meaning: `Absolute proof vs. Conjectural/probabilistic proof`, contrast: `Qaṭ'ī leaves zero room for doubt (explicit Quran/Mutawātir); Ẓannī is open to revision or probability (scientific theories, Aḥād narrations).` },
+      { pair: `'Adam-e-'Ilm vs. 'Ilm-e-'Adam`, cat: `Epistemology & Proofs`, meaning: `Absence of knowledge vs. Knowledge of non-existence`, contrast: `Absence of evidence ('Adam-e-'Ilm) does NOT prove non-existence ('Ilm-e-'Adam).` },
+      { pair: `Amr Muḥāl vs. Amr Mustab'ad`, cat: `Epistemology & Proofs`, meaning: `Rationally impossible vs. Contrary to natural habit`, contrast: `Muḥāl can never exist logically (2+2=5); Mustab'ad breaks habit/custom (Khāriq-e-'Ādat) but is logically possible (miracles).` },
+      { pair: `Hissī vs. 'Ilmī Mu'jizah`, cat: `Epistemology & Proofs`, meaning: `Physical sensory miracle vs. Intellectual eternal miracle`, contrast: `Sensory miracles are bound to time/place witnessed by onlookers; intellectual miracles (Quran) endure forever.` },
+      { pair: `Waḥī Maṭlūvv vs. Ghair Maṭlūvv`, cat: `Uṣūl & Balāghah`, meaning: `Recited revelation (Quran) vs. Unrecited revelation (Hadith)`, contrast: `Maṭlūvv has words and meaning directly from Allah; Ghair Maṭlūvv has meaning inspired by Allah and phrased by the Prophet ﷺ.` },
+      { pair: `Ar-Raḥmān vs. Ar-Raḥīm`, cat: `Uṣūl & Balāghah`, meaning: `Intense universal mercy (Fa'lān) vs. Continuous specialized mercy (Fa'eel)`, contrast: `Raḥmān encompasses all creation in this world; Raḥīm is perpetual, specialized mercy reserved for believers in this life and the Hereafter.` },
+      { pair: `Al-Ḥamd vs. Shukr (vs. Madḥ)`, cat: `Uṣūl & Balāghah`, meaning: `Universal praise for voluntary traits vs. Gratitude for a favor`, contrast: `Ḥamd is unconditioned praise for intrinsic divine perfection; Shukr is gratitude for a received benefit; Madḥ covers involuntary traits.` },
+      { pair: `Waḥdat-ush-Shuhūd vs. Waḥdat-ul-Wujūd`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Unity of witnessing vs. Unity of existence`, contrast: `Shuhūd sees divine wisdom reflected in creation; distorted Wujūd merges Creator with creation (Ḥulūl / Pantheism — rejected).` },
+      { pair: `إِيمَان (Īmān) vs. كُفْر (Kufr)`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Heart conviction & submission (مَانْنَا) vs. Concealing truth & rejection (إِنْكَار)`, contrast: `Īmān requires active submission (Tasdeeq & Iqrār); Kufr occurs if even a single essential divine truth is denied.` },
+      { pair: `مُعْجِزَة (Mu'jizah) vs. سِحْر (Sihr)`, cat: `Epistemology & Proofs`, meaning: `Real breakdown of natural law via Prophet vs. Deception via hidden means`, contrast: `Mu'jizah transforms reality (Musa's staff becoming a real snake); Sihr creates optical/psychological illusions via Asbāb Makhfiyyah.` },
+      { pair: `مُحْكَمَات (Muḥkamāt) vs. مُتَشَابِهَات (Mutashābihāt)`, cat: `Uṣūl & Balāghah`, meaning: `Explicit foundational verses (Umm al-Kitāb) vs. Allegorical/veiled verses`, contrast: `Muḥkamāt give direct, non-abrogated legal/doctrinal rules; Mutashābihāt require faith without probing ungraspable modality.` },
+      { pair: `نِفَاق إِعْتِقَادِي vs. نِفَاق عَمَلِي`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Doctrinal hypocrisy (inward Kufr) vs. Practical hypocrisy (sinful habits)`, contrast: `Nifāq I'tiqādī expels a person into the lowest Hellfire; Nifāq 'Amalī is a severe moral sin within a believer.` },
+      { pair: `كُفْر جُحُود vs. كُفْر عِنَاد`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Inward certainty with arrogant denial vs. Admiring Islam while refusing commitment`, contrast: `Juhud is stubborn denial despite inner certainty (وَاسْتَيْقَنَتْهَا أَنفُسُهُمْ); 'Inād praises Islam's beauty yet refuses submission.` },
+      { pair: `Izālah (إِزَالَة) vs. Imālah (إِمَالَة)`, cat: `Spiritual Psychology & Lexicon`, meaning: `Total eradication of desires vs. Redirection of innate desires`, contrast: `Izālah of innate desires (Ḥubb al-Shahawāt) is impossible and against Fiṭrah; Imālah channels desires into Ḥalāl avenues.` },
+      { pair: `Ikhtilāf-e-Firqah vs. Ikhtilāf-e-Maslak`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Creedal divergence (Aqā'id) vs. Jurisprudential variation (Furū')`, contrast: `Firqah departs on foundational creed leading to heresy; Maslak is valid scholarly Ijtihād within shared creed.` },
+      { pair: `Da'wat ilā al-Khair vs. Amr bil-Ma'rūf`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `General call to overall virtue vs. Directing a specific duty at its due time`, contrast: `Da'wat ilā al-Khair is continuous and unrestricted; Amr bil-Ma'rūf addresses an immediate active obligation (e.g., closing shops at Adhan).` },
+      { pair: `Shūrā (شُورَى) vs. Jamhooriyyat`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Islamic consultation under Ḥākimiyyah of Allah vs. Majority sovereignty`, contrast: `Shūrā operates strictly within Quran/Sunnah boundaries via pious experts; Jamhooriyyat treats majority vote as absolute authority.` },
+      { pair: `Dain (دَيْن) vs. Qarż (قَرْض)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Commercial debt obligation vs. Benevolent gratuitous loan`, contrast: `Dain arises from sales, rentals, or deferred contracts; Qarż is a goodwill loan without commercial exchange.` },
+      { pair: `Ribā (رِبَا) vs. Bay' (بَيْع)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Prohibited unearned interest/usury vs. Permissible trade`, contrast: `Ribā exploits debt without risk; Bay' involves legitimate asset transfer, risk, and mutual economic value.` },
+      { pair: `Gnah-e-Kabirah vs. Gnah-e-Saghirah`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Major Sin vs. Minor Sin`, contrast: `Kabirah involves explicit prohibitions, Ḥudūd, Hellfire threats, or persistence; Saghirah is a preliminary pathway (Muqaddamāt) expiated by good deeds.` },
+      { pair: `Wife's Nushuz vs. Husband's Nushuz`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Wife's hostility (An-Nisa 4:34) vs. Husband's neglect (An-Nisa 4:128)`, contrast: `Wife's Nushuz follows a 4-step protocol ending in Ḥakamayn; Husband's Nushuz resolves via Ṣulḥ (voluntary waiver of rights by wife).` },
+      { pair: `Khamr (خَمْر) vs. Muskirāt (مُسْكِرَات)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Raw grape intoxicant vs. Non-grape/date intoxicants`, contrast: `Khamr is inherently Najis and illegal in any drop; Muskirāt (synthetic/medical alcohol) permits industrial/topical uses in Hanafi Fiqh.` },
+      { pair: `Ghanīmah (غَنِيمَة) vs. Fai'`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Combat battle spoils (Anfal 8:41) vs. Non-combat state acquisition`, contrast: `Ghanīmah is divided 80% combatants / 20% Khums; Fai' is acquired without combat and goes 100% to public state welfare.` },
+      { pair: `Farḍ Kifāyah vs. Nafīr-e-'Ām`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Collective obligation vs. General emergency mobilization (At-Tawbah)`, contrast: `Farḍ Kifāyah needs a sufficient subgroup; Nafīr-e-'Ām (e.g., Tabuk) converts duty into Farḍ 'Ayn upon all eligible believers.` },
+      { pair: `'Adl vs. Ṣulḥ`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Strict legal justice vs. Amicable settlement`, contrast: `'Adl enforces exact legal rights; Ṣulḥ involves voluntary relinquishment (Isqāṭ) of claims to preserve marital unity.` },
+      { pair: `Ṣabr Shar'ī vs. Ṣabr Ṭab'ī`, cat: `Spiritual Psychology & Lexicon`, meaning: `Prescribed religious patience vs. Natural/forced endurance`, contrast: `Ṣabr Shar'ī is for Allah's pleasure and earns reward; Ṣabr Ṭab'ī is helpless endurance (e.g., in Hell) with zero reward.` },
+      { pair: `Fisq 'Amalī vs. Fisq I'tiqādī`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Practical transgression vs. Doctrinal deviation`, contrast: `Fisq 'Amalī retains faith despite major sins; Fisq I'tiqādī corrupts core belief and nullifies good deeds.` },
+      { pair: `Taqdīr Mubram vs. Taqdīr Mu'allaq`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Irrevocable decree vs. Conditional decree`, contrast: `Taqdīr Mubram in Lauḥ Maḥfūẓ never alters; Taqdīr Mu'allaq in angels' records can change via Du'ā or good deeds.` },
+      { pair: `Samā' Nāfi' vs. Samā' Ghayr Nāfi'`, cat: `Spiritual Psychology & Lexicon`, meaning: `Beneficial hearing vs. Non-beneficial audio perception`, contrast: `Samā' Nāfi' yields faith and guidance; Samā' Ghayr Nāfi' is mere physical sound followed by aversion.` },
+      { pair: `Dhimmī (ذِمِّي) vs. Ḥarbī (حَرْبِي)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Protected non-Muslim resident vs. Belligerent enemy`, contrast: `Dhimmī enjoys full state protection of life, property, and honor; Ḥarbī actively fights or schemes against Muslims.` },
+      { pair: `Khashyah (خَشْيَة) vs. Taqwā (تَقْوَى)`, cat: `Spiritual Psychology & Lexicon`, meaning: `Awe rooted in love/Ma'rifah vs. Protective fear of punishment`, contrast: `Khashyah dreads losing divine favor (Zawāl-e-Ni'mah); Taqwā guards against sin and punishment (Wāqi'at al-'Adhāb).` },
+      { pair: `Khidmah (خِدْمَة) vs. Iṭā'at (إِطَاعَة)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Compassionate service vs. Structural obedience`, contrast: `In Khidmah the mother takes 3:1 precedence; in Iṭā'at regarding household hierarchy the father takes precedence.` },
+      { pair: `Tawriyah (تَوْرِيَة) vs. Kizb (كَذِب)`, cat: `Spiritual Psychology & Lexicon`, meaning: `Ambiguous double-meaning speech vs. Outright falsehood`, contrast: `Tawriyah intends a valid hidden true meaning without uttering a lie; Kizb is a pure fabrication.` },
+      { pair: `Jalbāb (جِلْبَاب) vs. Khimār (خِمَار)`, cat: `Fiqh & Governance (Paras 4–10)`, meaning: `Outer full-body cloak/sheet vs. Head-and-chest covering`, contrast: `Khimār covers head, neck, and chest; Jalbāb drapes from top to bottom over the entire body and attire.` },
+      { pair: `Khāliq vs. Fāṭir vs. Badī'`, cat: `Uṣūl & Balāghah`, meaning: `Three divine attributes of creation`, contrast: `Khāliq: pre-determined measure/planning; Fāṭir: initiating creation for the first time; Badī': originating out of nothing without blueprint.` },
+      { pair: `Shakk (شَكّ) vs. Raib (رَيْب)`, cat: `Spiritual Psychology & Lexicon`, meaning: `50/50 intellectual balance vs. Psychological turmoil from doubt`, contrast: `Shakk is equal hesitation between two options; Raib is the inner anxiety and agitation (Qalaq wa Iḍṭirāb) caused by doubt.` },
+      { pair: `Sabeel (سَبِيل) vs. Ṭareeq (طَرِيق)`, cat: `Uṣūl & Balāghah`, meaning: `Abstract spiritual methodology vs. Physical tangible road`, contrast: `Sabeel denotes spiritual/moral paths (Sabeel Allah); Ṭareeq denotes physical roads trodden by feet.` },
+      { pair: `Kayd (كَيْد) vs. Makr (مَكْر)`, cat: `Uṣūl & Balāghah`, meaning: `General strategy vs. Deceptive plotting`, contrast: `Kayd can be positive, neutral, or negative planning; Makr hides concealed harm behind an outward show of goodwill.` },
+      { pair: `Deen (دِين) vs. Sharī'ah (شَرِيعَة)`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Immutable shared creed vs. Era-specific practical laws`, contrast: `Deen is the unified core faith shared by all Prophets; Sharī'ah comprises detailed practical codes tailored per prophetic era.` },
+      { pair: `Al-Qur'ān vs. Al-Furqān`, cat: `Uṣūl & Balāghah`, meaning: `Two names of the Divine Scripture`, contrast: `Al-Qur'ān manifests Divine Grace (Jamāl) by gathering knowledge; Al-Furqān manifests Divine Majesty (Jalāl) by separating truth from falsehood.` },
+      { pair: `Mu'min vs. Munākir vs. Mutashakkik`, cat: `Epistemology & Proofs`, meaning: `Believer vs. Atheist (Dehariya) vs. Agnostic`, contrast: `Three stances on Divine Existence: Affirming the Creator, denying any Creator, or claiming uncertain non-knowledge.` },
+      { pair: `Tafseer vs. Ta'weel`, cat: `Uṣūl & Balāghah`, meaning: `Exegesis vs. Interpretive preference`, contrast: `Four opinions: (1) Synonymous; (2) Ta'weel restricted to Scriptures; (3) Tafseer conclusive vs. Ta'weel Tarjeeḥ; (4) Riwāyah vs. Dirāyah.` },
+      { pair: `Ra'y Maḥmūd vs. Ra'y Maḍmūm`, cat: `Uṣūl & Balāghah`, meaning: `Praiseworthy deduction vs. Blameworthy speculation`, contrast: `Maḥmūd conforms strictly to the 5 Tafseer sources; Maḍmūm is arbitrary opinion ignoring scholarly principles.` },
+      { pair: `Yaqeen vs. Ẓann Ghālib vs. Wahm`, cat: `Epistemology & Proofs`, meaning: `100% certainty vs. Strong probability vs. Weak possibility`, contrast: `Yaqeen leaves zero doubt; Ẓann Ghālib outweighs the subordinate alternative (Wahm).` },
+      { pair: `Mānnā (مَانْنَا) vs. Jānnā`, cat: `Aqā'id & Kufr/Nifaq`, meaning: `Heart submission & acceptance vs. Mere intellectual awareness`, contrast: `True Īmān is Mānnā (personal submission); knowing facts intellectually without commitment (Jānnā) is insufficient.` },
+      { pair: `Karāmah vs. Istidrāj`, cat: `Epistemology & Proofs`, meaning: `Saintly marvel vs. Gradual deception of tyrants`, contrast: `Karāmah honors a pious Walī without proving prophethood; Istidrāj lures unrepentant sinners prior to divine punishment.` }
+    ];
+
+    const ACCORDION_DATA = [
+      {
+        id: `acc-nisa`,
+        title: `Paras 4–5 (Surah An-Nisa): Domestic Law, Kalālah & Classification of Sins`,
+        badge: `Surah An-Nisa · Fiqh al-Usrah`,
+        blocks: [
+          {
+            heading: `Wife's Nushuz — 4-Step Protocol (Verse 34)`,
+            style: `ivory`,
+            items: [
+              `<strong>1. Wa'aẓ / Naṣīḥat:</strong> Gentle, private counseling delivered with affection.`,
+              `<strong>2. Hijr fil-Maḍāji':</strong> Bed separation within the same room to preserve privacy.`,
+              `<strong>3. Ḍarb (Symbolic Correction):</strong> Non-injurious deterrent (face strictly forbidden, no mark/bruise).`,
+              `<strong>4. Ḥakamayn (Arbitration):</strong> Two arbiters — one from each family — aiming sincerely for Iṣlāḥ.`
+            ]
+          },
+          {
+            heading: `Husband's Nushuz (Verse 128) & Kalālah (Verse 12)`,
+            style: `slate`,
+            items: [
+              `<strong>Husband's I'rāḍ / Nushuz:</strong> Neglect of maintenance (Nafaqah) or emotional indifference resolved via <strong>Ṣulḥ</strong> (voluntary waiver/Isqāṭ of some rights by wife alongside Iḥsān by husband).`,
+              `<strong>Kalālah Inheritance:</strong> Deceased leaving neither primary ascendants nor descendants; maternal siblings receive 1/6th (single) or share 1/3rd equally regardless of gender.`
+            ]
+          },
+          {
+            heading: `Gnah-e-Kabirah (گُنَاہِ کَبِیرَہ) vs. Gnah-e-Saghirah`,
+            style: `ivory`,
+            items: [
+              `<strong>5 Criteria of Kabirah:</strong> (1) Abandoning Farḍ/Wājib; (2) Explicit Ḥarām text; (3) Explicit threat of Hellfire (Wa'īd-e-Jahannam); (4) Prescribed Ḥadd or Qiṣāṣ; (5) Persistence (Iṣrār) on a minor sin.`,
+              `<strong>Saghirah:</strong> Preliminary pathways (Muqaddamāt, e.g., unlawful Naẓar/Khalwat toward Ziná); expiated by A'māl-e-Ṣāliḥah, avoiding Kabā'ir, or Tawbah.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `acc-maidah`,
+        title: `Paras 6–7 (Surah Al-Ma'idah): Intoxicants (Khamr vs. Muskirāt) & Animal Dedications`,
+        badge: `Surah Al-Ma'idah · Dietary & Creedal Fiqh`,
+        blocks: [
+          {
+            heading: `Three Legal Tiers of Intoxicants`,
+            style: `slate`,
+            items: [
+              `<strong>Khamr (خَمْر):</strong> Unboiled raw fermented grape juice; inherently Najis, Ḥarām in even a single drop. Denying its prohibition is Kufr.`,
+              `<strong>Shibh al-Khamr / Ṭilā (طِلَاء):</strong> Grape/date juice boiled under one-third that ferments; same impurity and operational prohibition (denial is Gumrāhī).`,
+              `<strong>Muskirāt (مُسْكِرَات):</strong> Non-grape/date intoxicants (grains, roots, synthetic alcohol). Ḥarām to consume to intoxication; Hanafi Fiqh permits industrial, topical, and medical uses (sanitizers).`
+            ]
+          },
+          {
+            heading: `Invalidated Pre-Islamic Animal Dedications (Verse 103)`,
+            style: `ivory`,
+            items: [
+              `<strong>Baḥīrah (بَحِيرَة):</strong> Female camel with slit ear dedicated to idols, freed from milking.`,
+              `<strong>Sā'ibah (سَائِبَة):</strong> Livestock animal freed for pagan deities pursuant to a vow.`,
+              `<strong>Waṣīlah (وَصِيلَة):</strong> Ewe/goat birthing twin male & female kids reserved for pagan altars.`,
+              `<strong>Ḥām (حَام):</strong> Breeding male camel freed from service after siring a set number of offspring.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `acc-anfal-tawbah`,
+        title: `Paras 9–10 (Surah Al-Anfal & At-Tawbah): Spoils, Mobilization & Non-Muslim Categories`,
+        badge: `Anfal & At-Tawbah · Siyar & Finance`,
+        blocks: [
+          {
+            heading: `War Economics & Mobilization`,
+            style: `ivory`,
+            items: [
+              `<strong>Ghanīmah (Verse 41):</strong> Combat spoils divided 20% Khums (Allah, Messenger, Banu Hashim, orphans, needy, travelers) and 80% to active combatants.`,
+              `<strong>Fai':</strong> Acquired without active combat; goes 100% to public state welfare.`,
+              `<strong>Nafīr-e-'Ām (Tabuk) & Barā'ah:</strong> General emergency call shifting duty from Farḍ Kifāyah to Farḍ 'Ayn; Barā'ah revoked violated treaties.`
+            ]
+          },
+          {
+            heading: `Five Jurisprudential Categories of Non-Muslims`,
+            style: `slate`,
+            items: [
+              `<strong>1. Dhimmī (ذِمِّي):</strong> Protected non-Muslim citizens with full protection of life, property, and honor.`,
+              `<strong>2. Musta'min (مُسْتَأْمِن):</strong> Foreign non-Muslims entering with official permission/visa.`,
+              `<strong>3. Mu'āhid (مُعَاهَد):</strong> Bound by formal peace treaties.`,
+              `<strong>4. Non-Belligerent Neutral:</strong> No treaty and no hostility — treated with fairness and kindness.`,
+              `<strong>5. Ḥarbī / Mu'ānid:</strong> Actively fighting or scheming against Muslims.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `acc-epistemology`,
+        title: `Epistemology: Nine Proofs for Divine Existence & Three Ontological Categories`,
+        badge: `Aqsām-e-Dalā'il & Wujūd`,
+        blocks: [
+          {
+            heading: `Nine Proofs for Divine Existence (Dalā'il)`,
+            style: `slate`,
+            items: [
+              `<strong>Fiṭrī / Badeehī:</strong> Innate intuitive evidence (Āfāqī universal, cross-cultural, uninstructed).`,
+              `<strong>'Aqlī & Naqlī:</strong> Rational deduction (e.g., dead earth reviving after rain) & scriptural transmission.`,
+              `<strong>Akhlāqī & Qānoonī:</strong> Objective moral conscience & need for a Lawgiver with Complete Knowledge, Mercy, Power, and Non-Partisanship.`,
+              `<strong>Baqā'ī, Ghiḍā'ī, Noorī & Ḥubbī/Ittibā'ī:</strong> Desire for eternity, spiritual food (Ghiḍā'-er-Rūḥ) matching physical food, inner Furqān, and devotion.`
+            ]
+          },
+          {
+            heading: `Ontological Categories (Aqsām-e-Wujūd) & Epistemic States`,
+            style: `ivory`,
+            items: [
+              `<strong>Mumtani'-ul-Wujūd:</strong> Rationally impossible (2+2=5, 1+1+1=1).`,
+              `<strong>Mumkin-ul-Wujūd:</strong> Contingent existence (humans, physical cosmos).`,
+              `<strong>Wājib-ul-Wujūd:</strong> Necessary Existence (Allah).`,
+              `<strong>Certainty Spectrum:</strong> Yaqeen (100%) → Ẓann Ghālib (strong edge) → Shakk (50/50) → Raib (emotional distress) → Wahm (weak edge).`
+            ]
+          }
+        ]
+      },
+      {
+        id: `acc-creed-nafs`,
+        title: `Creed & Spiritual Psychology: 9 Types of Kufr, 4 Stages of Taqwā, 5 Levels of Nafs & Decline`,
+        badge: `Aqā'id & Tazkiyah`,
+        blocks: [
+          {
+            heading: `Nine Sub-Types of Kufr`,
+            style: `ivory`,
+            items: [
+              `<strong>Inkār / Takdheeb:</strong> Heart and tongue denial.`,
+              `<strong>Juhud:</strong> Inward certainty with arrogant outward denial.`,
+              `<strong>'Inād / I'rāḍ:</strong> Intellectual praise without personal submission.`,
+              `<strong>Nifāq (I'tiqādī), Shakk (Agnosticism), Jahālat:</strong> Concealed disbelief, unsettled doubt, or baseline ignorance.`,
+              `<strong>Ta'weel / Ilḥād (Zandaqah), Istikbār, Karāhat:</strong> Esoteric subversion (Qadianism, Inkar-e-Hadith, Aga Khanism), pride (Iblis), or aversion to Shariah.`
+            ]
+          },
+          {
+            heading: `Stages of Taqwā, Nafs & Spiritual Decline`,
+            style: `slate`,
+            items: [
+              `<strong>4 Stages of Taqwā:</strong> (1) Ṭalab-e-Hidāyat, (2) Leaving Kufr & Shirk, (3) Avoiding Kabā'ir, (4) Iḥsān.`,
+              `<strong>5 Levels of Nafs:</strong> Ammārah → Lawwāmah → Muṭma'innah → Rāḍiyah → Marḍiyyah.`,
+              `<strong>5 Stages of Decline (Marāḥil al-Dhunūb):</strong> (1) Dā'iyah vs. Ḍameer → (2) Hichkichāhaṭ & Malāmat → (3) Istiwā (indifference) → (4) Raghbah (desiring sin) → (5) Dā'ee al-Sinn (recruiter for sin).`
+            ]
+          }
+        ]
+      },
+      {
+        id: `acc-usul`,
+        title: `Uṣūl-e-Tafseer, Finance (Āyat al-Mudāyanah) & Prophetic Mission`,
+        badge: `Hermeneutics & Mu'āmalāt`,
+        blocks: [
+          {
+            heading: `Five Foundational Sources of Tafseer & Da'wah Tiers`,
+            style: `slate`,
+            items: [
+              `<strong>5 Sources:</strong> (1) Al-Qur'ān yufassiru al-Qur'ān, (2) Sunnah & Hadith, (3) Ṣaḥābah, (4) Ijmā'-ul-Ummah, (5) Arabic Language (Naḥw, Ṣarf, Balāghah).`,
+              `<strong>3 Da'wah Tiers:</strong> Ḥikmah (scholars/philosophers), Mau'iẓah Ḥasanah (heart-softening reminders), Mujādalah bil-Latī Hiya Aḥsan (dismantling doubts respectfully).`
+            ]
+          },
+          {
+            heading: `Āyat al-Mudāyanah (2:282), Bukhl & Prophetic Mission (3:164)`,
+            style: `ivory`,
+            items: [
+              `<strong>Āyat al-Mudāyanah:</strong> 27 principles including Kitābah, Kātib bil-'Adl, Wakālah, Shuhadā', and immunity (Lā yuḍāra kātibun wa lā shahīd).`,
+              `<strong>Levels of Bukhl:</strong> Ḥarām (withholding Zakāt, Nafaqah, inheritance, Hajj), Makrūh (emphasized Sunnah), Makrūh Tanzīhī (voluntary).`,
+              `<strong>4 Prophetic Dimensions (3:164):</strong> Tilāwat-e-Āyāt, Tazkiyah, Ta'līm-e-Kitāb, Ta'līm-e-Ḥikmah.`
+            ]
+          }
+        ]
+      }
+    ];
+
+    const FLIPCARDS_DATA = [
+      { id: `fc-1`, deck: `Aqaid`, front: `Taqleedī / Mīrāthī Īmān vs. Taḥqīqī Īmān`, ar: `ایمان تقلیدی بمقابلہ تحقیقی`, back: `Taqleedī is passive faith inherited through family/culture; Taḥqīqī is active investigative conviction grounded in scriptural proofs and rational certainty.` },
+      { id: `fc-2`, deck: `Aqaid`, front: `Daleel vs. Naẓeer`, ar: `دلیل vs. نظیر`, back: `Daleel is rational/textual proof establishing truth; Naẓeer is a physical empirical duplicate. Demanding Naẓeer in place of Daleel is a category error.` },
+      { id: `fc-3`, deck: `Aqaid`, front: `'Adam-e-'Ilm vs. 'Ilm-e-'Adam`, ar: `عدمِ علم vs. علمِ عدم`, back: `Absence of knowledge ('Adam-e-'Ilm) never proves knowledge of non-existence ('Ilm-e-'Adam).` },
+      { id: `fc-4`, deck: `Aqaid`, front: `Amr Muḥāl vs. Amr Mustab'ad`, ar: `امر محال vs. امر مستبعد`, back: `Muḥāl is logically impossible (2+2=5); Mustab'ad breaks natural custom (Khāriq-e-'Ādat) like Isrā & Mi'rāj yet remains rationally possible.` },
+      { id: `fc-5`, deck: `Balaghah`, front: `Taqdeem al-Ma'mool & Iltifāt`, ar: `إِيَّاكَ نَعْبُدُ`, back: `Fronting إِيَّاكَ before نَعْبُدُ creates exclusivity (Ḥaṣr) and emphasis (Ta'keed), shifting from 3rd-person praise (الْحَمْدُ لِلَّهِ) to direct 2nd-person address.` },
+      { id: `fc-6`, deck: `Balaghah`, front: `Ar-Raḥmān vs. Ar-Raḥīm`, ar: `الرَّحْمَن vs. الرَّحِيم`, back: `Ar-Raḥmān (scale Fa'lān) is intense universal mercy (Raḥmat 'Āmmah) for all creation in this world; Ar-Raḥīm (scale Fa'eel) is continuous specialized mercy for believers.` },
+      { id: `fc-7`, deck: `Balaghah`, front: `Khāliq vs. Fāṭir vs. Badī'`, ar: `خَالِق · فَاطِر · بَدِيع`, back: `Khāliq: creation via pre-determined measure; Fāṭir: initiating creation for the first time; Badī': originating out of nothing with no blueprint or raw material.` },
+      { id: `fc-8`, deck: `Balaghah`, front: `Shakk vs. Raib`, ar: `شَكّ vs. رَيْب`, back: `Shakk is a 50/50 intellectual balance between two options; Raib is the psychological distress and inner turmoil (Qalaq wa Iḍṭirāb) caused by doubt.` },
+      { id: `fc-9`, deck: `Paras4_10`, front: `Wife's Nushuz vs. Husband's Nushuz`, ar: `نُشُوز (An-Nisa 4:34 & 4:128)`, back: `Wife's Nushuz follows a 4-step protocol (Wa'aẓ, Hijr, symbolic Ḍarb, Ḥakamayn); Husband's Nushuz resolves via Ṣulḥ (voluntary waiver of rights by wife).` },
+      { id: `fc-10`, deck: `Paras4_10`, front: `Kalālah Inheritance Rule`, ar: `كَلَالَة (An-Nisa 4:12)`, back: `A deceased leaving neither primary ascendants nor primary descendants. Maternal siblings receive 1/6th (single) or share 1/3rd equally without gender difference.` },
+      { id: `fc-11`, deck: `Paras4_10`, front: `Khamr vs. Muskirāt (Hanafi Fiqh)`, ar: `خَمْر vs. مُسْكِرَات (Al-Ma'idah)`, back: `Khamr (raw fermented grape juice) is Najis and Ḥarām in any volume; Muskirāt (non-grape/date synthetic alcohol) permits topical, industrial, and medical uses.` },
+      { id: `fc-12`, deck: `Paras4_10`, front: `Ghanīmah vs. Fai'`, ar: `غَنِيمَة vs. فَيْء (Al-Anfal 8:41)`, back: `Ghanīmah is seized in combat and split 80% combatants / 20% Khums; Fai' is acquired without fighting and goes 100% to public state welfare.` },
+      { id: `fc-13`, deck: `Paras4_10`, front: `Nafīr-e-'Ām vs. Farḍ Kifāyah`, ar: `نَفِير عَام (At-Tawbah)`, back: `Farḍ Kifāyah requires a sufficient subgroup; Nafīr-e-'Ām (like Tabuk) converts military defense into an individual Farḍ 'Ayn upon all eligible believers.` },
+      { id: `fc-14`, deck: `Paras4_10`, front: `Shūrā vs. Jamhooriyyat`, ar: `شُورَى vs. جَمْهُورِيَّة`, back: `Shūrā operates strictly under Allah's Ḥākimiyyah via pious scholars (Ahl al-Ḥall wa al-'Aqd); Jamhooriyyat treats popular majority vote as absolute authority.` },
+      { id: `fc-15`, deck: `Tazkiyah`, front: `Izālah vs. Imālah`, ar: `إِزَالَة vs. إِمَالَة`, back: `Izālah (total eradication of innate desires) is impossible and against Fiṭrah; Imālah channels innate desires into lawful (Ḥalāl), sacred avenues.` },
+      { id: `fc-16`, deck: `Tazkiyah`, front: `Khashyah vs. Taqwā`, ar: `خَشْيَة vs. تَقْوَى`, back: `Khashyah is awe rooted in love and Ma'rifah dreading loss of divine favor (Zawāl-e-Ni'mah); Taqwā is protective restraint to avoid sin and punishment.` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q-1`,
+        topic: `Epistemology`,
+        prompt: `In classical Tafseer epistemology, why is demanding a "Naẓeer" when presented with a "Daleel" considered a logical category error?`,
+        options: [
+          `Because Naẓeer applies only to Hadith chains while Daleel applies to poetry`,
+          `Because Daleel is rational/textual proof of truth, whereas Naẓeer demands a physical empirical duplicate`,
+          `Because Naẓeer leaves zero doubt whereas Daleel is purely probabilistic`,
+          `Because Daleel belongs solely to Amr Muḥāl propositions`
+        ],
+        correctIdx: 1,
+        explanation: `Compendium Section 3: A Daleel is a rational or textual proof establishing a claim's truth, whereas a Naẓeer is an exact empirical duplicate. Demanding a physical duplicate (Naẓeer) when rational proof (Daleel) is offered is a logical category error.`
+      },
+      {
+        id: `q-2`,
+        topic: `Para 4–5 (An-Nisa)`,
+        prompt: `How does Surah An-Nisa distinguish the resolution of a Wife's Nushuz (Verse 34) from a Husband's Nushuz/I'rāḍ (Verse 128)?`,
+        options: [
+          `Both are resolved exclusively by automatic judicial divorce without arbitration`,
+          `Verse 34 mandates a 4-step protocol ending in Ḥakamayn, while Verse 128 prescribes Ṣulḥ (amicable settlement)`,
+          `Verse 128 mandates bed separation while Verse 34 mandates financial forfeiture`,
+          `Both require equal inheritance division under Kalālah rules`
+        ],
+        correctIdx: 1,
+        explanation: `Surah An-Nisa Fiqh al-Usrah: Wife's Nushuz (Verse 34) follows a 4-step internal protocol (Wa'aẓ, Hijr fil-Maḍāji', symbolic Ḍarb, and family Ḥakamayn). Husband's neglect (Verse 128) is resolved via Ṣulḥ, where the wife voluntarily waives (Isqāṭ) certain claims alongside Iḥsān.`
+      },
+      {
+        id: `q-3`,
+        topic: `Para 6–7 (Al-Ma'idah)`,
+        prompt: `Under Hanafi jurisprudence outlined in the compendium, what distinguishes Khamr from Muskirāt?`,
+        options: [
+          `Khamr is lawful in small medical drops while Muskirāt is totally impure`,
+          `Both share identical rules permitting industrial and beverage consumption`,
+          `Khamr (raw grape wine) is inherently Najis in any drop, whereas Muskirāt (non-grape/date synthetic alcohol) permits topical and medical uses`,
+          `Muskirāt applies exclusively to boiled date juice (Ṭilā)`
+        ],
+        correctIdx: 2,
+        explanation: `Surah Al-Ma'idah Fiqh: Khamr (raw fermented grape juice) is inherently Najis and Ḥarām in any quantity. Muskirāt (intoxicants from non-grape/date sources like synthetic alcohol) are Ḥarām to ingest to intoxication, yet Hanafi jurisprudence permits non-beverage industrial, topical, and medical uses.`
+      },
+      {
+        id: `q-4`,
+        topic: `Para 9–10 (Anfal/Tawbah)`,
+        prompt: `What is the legal difference between Ghanīmah (Surah Al-Anfal 8:41) and Fai', and what happens during Nafīr-e-'Ām?`,
+        options: [
+          `Ghanīmah is split 80% combatants / 20% Khums, Fai' goes 100% to public welfare, and Nafīr-e-'Ām converts duty into Farḍ 'Ayn`,
+          `Fai' is split 80/20 among combatants while Ghanīmah goes to public welfare`,
+          `Nafīr-e-'Ām downgrades military service into a voluntary Mustaḥabb act`,
+          `Both Ghanīmah and Fai' are distributed only to Dhimmī residents`
+        ],
+        correctIdx: 0,
+        explanation: `Para 9–10 Warfare & Economics: Ghanīmah (active combat spoils) is split 80% combatants and 20% Khums (Verse 41). Fai' (non-combat acquisition) goes 100% to public state welfare. Nafīr-e-'Ām (general mobilization like Tabuk) shifts duty from Farḍ Kifāyah to Farḍ 'Ayn.`
+      },
+      {
+        id: `q-5`,
+        topic: `Arabic Balāghah`,
+        prompt: `Which two rhetorical devices operate in the transition from "الْحَمْدُ لِلَّهِ" (1:2) to "إِيَّاكَ نَعْبُدُ" (1:5)?`,
+        options: [
+          `Naskh (abrogation) and Ṣabr Ṭab'ī`,
+          `Taqdeem al-Ma'mool (generating Ḥaṣr exclusivity) and Iltifāt (3rd-person to 2nd-person shift)`,
+          `Tawriyah (double meaning) and Maḥḍūf omission`,
+          `Sihr and Ri'āyat Saja'`
+        ],
+        correctIdx: 1,
+        explanation: `Linguistic & Rhetorical Terminologies: Fronting the dependent object إِيَّاكَ before نَعْبُدُ is Taqdeem al-Ma'mool (producing exclusivity Ḥaṣr and emphasis Ta'keed), while shifting from 3rd-person praise (الْحَمْدُ لِلَّهِ) to 2nd-person direct invocation is Iltifāt.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      activeTab: `ayah-clean`,
+      searchQuery: ``,
+      selectedCategory: `all`,
+      selectedGrammarPhraseId: `ag-1`,
+      selectedGrammarWordIdx: 0,
+      openAccordions: [`acc-nisa`],
+      flipFilter: `all`,
+      flippedCards: [],
+      masteredCards: [],
+      activeQuizIdx: 0,
+      quizAnswers: {} // { 'q-1': 1, ... }
+    };
+
+    const TAB_CATEGORIES = {
+      'ayah-clean': [`Al-Fatihah`, `Al-Baqarah`, `An-Nisa`, `Al-Ma'idah`, `Other Surahs`],
+      'ayah-grammar': [`Al-Fatihah`, `Al-Baqarah`, `Other Surahs`],
+      'hadith': [`Aqā'id & Ethics`, `Social & Family Rights`, `Para 9–10 & Governance`, `Uṣūl-e-Tafseer`, `Prophethood & Miracles`],
+      'stories': [`Prophetic Miracles`, `Treaties & Campaigns (Paras 9–10)`, `Creedal Stances`, `Pre-Islamic Customs (Para 6–7)`],
+      'lexicon': [`Epistemology & Proofs`, `Aqā'id & Kufr/Nifaq`, `Uṣūl & Balāghah`, `Fiqh & Governance (Paras 4–10)`, `Spiritual Psychology & Lexicon`],
+      'jurisprudence': [`Surah An-Nisa`, `Surah Al-Ma'idah`, `Anfal & At-Tawbah`, `Epistemology`, `Aqā'id & Tazkiyah`, `Hermeneutics`]
+    };
+
+    const TAB_SCOPE_NOTES = {
+      'ayah-clean': `Pure scriptural text & reference only — commentary and grammatical glosses hidden.`,
+      'ayah-grammar': `Click any Arabic word token to inspect its morphological pattern (Ṣarf), syntax (Naḥw), and Balāghah.`,
+      'hadith': `Prophetic Sunnah (Waḥī Ghair Maṭlūvv) and legal hierarchies documented in the compendium.`,
+      'stories': `Historical events, prophetic miracles, and doctrinal case studies grounded in the source text.`,
+      'lexicon': `Side-by-side classical Arabic, Urdu speaker terminology, and definitional contrasts.`,
+      'jurisprudence': `Expandable deep-dives across Paras 4–10 Fiqh, Epistemology, Creed, and Uṣūl-e-Tafseer.`
+    };
+
+    // =========================================================================
+    // 3. PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            masteredCards: appState.masteredCards,
+            quizAnswers: appState.quizAnswers,
+            activeQuizIdx: appState.activeQuizIdx
+          });
+        }
+      } catch (e) {
+        // Safe fallback inside sandbox
+      }
+    }
+
+    function updateHeaderMetrics() {
+      const mEl = document.getElementById(`hdr-mastered`);
+      if (mEl) mEl.textContent = `${appState.masteredCards.length} / ${FLIPCARDS_DATA.length}`;
+
+      let score = 0;
+      QUIZ_DATA.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.correctIdx) score += 1;
+      });
+      const qEl = document.getElementById(`hdr-quiz`);
+      if (qEl) qEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+    }
+
+    // =========================================================================
+    // 4. EXPLORER TABS, FILTERS & RENDERING
+    // =========================================================================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      appState.selectedCategory = `all`;
+      appState.searchQuery = ``;
+
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+
+      document.querySelectorAll(`.tab-btn`).forEach((btn) => {
+        const isActive = btn.id === `tab-${tabId}`;
+        btn.classList.toggle(`active`, isActive);
+        btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+      });
+
+      populateCategoryControls();
+      renderActiveView();
+      persistState();
+    }
+
+    function populateCategoryControls() {
+      const cats = TAB_CATEGORIES[appState.activeTab] || [];
+      const selectEl = document.getElementById(`category-select`);
+      if (selectEl) {
+        let html = `<option value="all">All Domains (${cats.length} categories)</option>`;
+        cats.forEach((c) => {
+          html += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
+        });
+        selectEl.innerHTML = html;
+        selectEl.value = appState.selectedCategory;
+      }
+
+      const chipsEl = document.getElementById(`quick-chips`);
+      if (chipsEl) {
+        let chipsHtml = `<button type="button" class="chip-btn ${appState.selectedCategory === `all` ? `active` : ``}" onclick="handleCategoryChange('all')">All</button>`;
+        cats.forEach((c) => {
+          const activeClass = appState.selectedCategory === c ? `active` : ``;
+          chipsHtml += `<button type="button" class="chip-btn ${activeClass}" onclick="handleCategoryChange('${escapeAttr(c)}')">${escapeHtml(c)}</button>`;
+        });
+        chipsEl.innerHTML = chipsHtml;
+      }
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val.trim().toLowerCase();
+      renderActiveView();
+    }
+
+    function handleCategoryChange(cat) {
+      appState.selectedCategory = cat;
+      const selectEl = document.getElementById(`category-select`);
+      if (selectEl) selectEl.value = cat;
+
+      const chipsEl = document.getElementById(`quick-chips`);
+      if (chipsEl) {
+        chipsEl.querySelectorAll(`.chip-btn`).forEach((btn) => {
+          const label = btn.textContent.trim();
+          const match = (cat === `all` && label === `All`) || label === cat;
+          btn.classList.toggle(`active`, match);
+        });
+      }
+      renderActiveView();
+    }
+
+    function clearFilters() {
+      appState.searchQuery = ``;
+      appState.selectedCategory = `all`;
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      populateCategoryControls();
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      const container = document.getElementById(`view-container`);
+      const countEl = document.getElementById(`results-count`);
+      const noteEl = document.getElementById(`view-scope-note`);
+      if (!container) return;
+
+      if (noteEl) noteEl.textContent = TAB_SCOPE_NOTES[appState.activeTab] || ``;
+
+      const q = appState.searchQuery;
+      const cat = appState.selectedCategory;
+
+      if (appState.activeTab === `ayah-clean`) {
+        const filtered = AYAH_CLEAN_DATA.filter((item) => {
+          const matchCat = cat === `all` || item.domain === cat;
+          const matchQ = !q || item.arabic.toLowerCase().includes(q) || item.reference.toLowerCase().includes(q) || item.domain.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${AYAH_CLEAN_DATA.length} Ayahs / scriptural citations (without clarification)`;
+        container.innerHTML = renderAyahCleanView(filtered);
+      } else if (appState.activeTab === `ayah-grammar`) {
+        const filtered = AYAH_GRAMMAR_DATA.filter((item) => {
+          const matchCat = cat === `all` || item.domain === cat;
+          const matchWords = item.words.some((w) => w.ar.includes(q) || w.tr.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q) || w.grammarNote.toLowerCase().includes(q));
+          const matchQ = !q || item.arabic.includes(q) || item.reference.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || matchWords;
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${AYAH_GRAMMAR_DATA.length} parsed Quranic passages`;
+        container.innerHTML = renderAyahGrammarView(filtered);
+      } else if (appState.activeTab === `hadith`) {
+        const filtered = HADITH_DATA.filter((item) => {
+          const matchCat = cat === `all` || item.domain === cat;
+          const matchQ = !q || item.title.toLowerCase().includes(q) || item.arabicTerm.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q) || item.distinction.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${HADITH_DATA.length} Hadith & Sunnah rulings`;
+        container.innerHTML = renderHadithView(filtered);
+      } else if (appState.activeTab === `stories`) {
+        const filtered = STORIES_DATA.filter((item) => {
+          const matchCat = cat === `all` || item.category === cat;
+          const matchQ = !q || item.title.toLowerCase().includes(q) || item.paraRef.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${STORIES_DATA.length} historical anecdotes & episodes`;
+        container.innerHTML = renderStoriesView(filtered);
+      } else if (appState.activeTab === `lexicon`) {
+        const filtered = LEXICON_PAIRS.filter((item) => {
+          const matchCat = cat === `all` || item.cat === cat;
+          const matchQ = !q || item.pair.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q) || item.contrast.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${LEXICON_PAIRS.length} classical terminology pairs`;
+        container.innerHTML = renderLexiconView(filtered);
+      } else if (appState.activeTab === `jurisprudence`) {
+        const filtered = ACCORDION_DATA.filter((item) => {
+          const matchCat = cat === `all` || item.title.toLowerCase().includes(cat.toLowerCase()) || item.badge.toLowerCase().includes(cat.toLowerCase());
+          const matchBlocks = item.blocks.some((b) => b.heading.toLowerCase().includes(q) || b.items.some((i) => i.toLowerCase().includes(q)));
+          const matchQ = !q || item.title.toLowerCase().includes(q) || item.badge.toLowerCase().includes(q) || matchBlocks;
+          return matchCat && matchQ;
+        });
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${ACCORDION_DATA.length} thematic accordion modules`;
+        container.innerHTML = renderAccordionsView(filtered);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderEmptyState() {
+      return `
+        <div class="empty-state">
+          <p style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-sm) 0;">No matching entries in this view</p>
+          <p style="color: var(--on-surface-variant); margin: 0 0 var(--space-md) 0;">Your current search or category filter returned zero items from the compendium.</p>
+          <button type="button" class="btn-primary" onclick="clearFilters()">Reset View Filters</button>
+        </div>
+      `;
+    }
+
+    function renderAyahCleanView(items) {
+      if (!items.length) return renderEmptyState();
+      return `<div class="card-grid">` + items.map((item, idx) => {
+        const tint = idx % 2 === 0 ? `variant-slate` : `variant-ivory`;
+        return `
+          <div class="card-wrapper">
+            <article class="study-card ${tint}">
+              <div class="card-header-row">
+                <span class="tag-navy">${escapeHtml(item.domain)}</span>
+                <span class="tag-stamp">Text Only</span>
+              </div>
+              <div class="ayah-pure-box">
+                <p class="arabic-text" style="margin: 0;">${escapeHtml(item.arabic)}</p>
+              </div>
+              <div class="ayah-pure-notice">
+                <span>${escapeHtml(item.reference)}</span>
+                <span>No Clarification</span>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function renderAyahGrammarView(items) {
+      if (!items.length) return renderEmptyState();
+
+      // Ensure selected phrase is within filtered set
+      let activePhrase = items.find((p) => p.id === appState.selectedGrammarPhraseId);
+      if (!activePhrase) {
+        activePhrase = items[0];
+        appState.selectedGrammarPhraseId = activePhrase.id;
+        appState.selectedGrammarWordIdx = 0;
+      }
+      const wordIdx = Math.min(appState.selectedGrammarWordIdx, activePhrase.words.length - 1);
+      const activeWord = activePhrase.words[wordIdx];
+
+      const listHtml = items.map((phrase) => {
+        const isCurrent = phrase.id === activePhrase.id;
+        const wordBtns = phrase.words.map((w, wIdx) => {
+          const selected = isCurrent && wIdx === wordIdx ? `selected` : ``;
+          return `
+            <button type="button" class="word-token-btn ${selected}" onclick="selectGrammarWord('${phrase.id}', ${wIdx})">
+              <span class="wt-ar">${escapeHtml(w.ar)}</span>
+              <span class="wt-tr">${escapeHtml(w.tr)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="grammar-phrase-card">
+            <div class="card-header-row">
+              <span class="tag-navy">${escapeHtml(phrase.reference)}</span>
+              <span class="tag-stamp">${phrase.words.length} Morphemes / Words</span>
+            </div>
+            <div class="word-tokens-row" aria-label="Word-by-word tokens for ${escapeHtml(phrase.reference)}">
+              ${wordBtns}
+            </div>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">${escapeHtml(phrase.summary)}</p>
+          </div>
+        `;
+      }).join(``);
+
+      const inspectorHtml = `
+        <aside class="grammar-inspector" aria-label="Selected word grammatical breakdown">
+          <span class="tag-stamp">Word-by-Word Inspector</span>
+          <div class="inspector-arabic">${escapeHtml(activeWord.ar)}</div>
+          <div class="inspector-row">
+            <span class="inspector-row-label">Transliteration &amp; Source</span>
+            <strong>${escapeHtml(activeWord.tr)}</strong> — <span style="color: var(--on-surface-variant);">${escapeHtml(activePhrase.reference)}</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-row-label">Grammatical / Rhetorical Category</span>
+            <strong>${escapeHtml(activeWord.pos)}</strong>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-row-label">Exact Lexical Meaning</span>
+            <span>${escapeHtml(activeWord.meaning)}</span>
+          </div>
+          <div class="inspector-row" style="margin-bottom: 0;">
+            <span class="inspector-row-label">Tafseer &amp; Ṣarf / Naḥw Note</span>
+            <p style="margin: 0;">${escapeHtml(activeWord.grammarNote)}</p>
+          </div>
+        </aside>
+      `;
+
+      return `<div class="grammar-layout"><div class="grammar-phrase-list">${listHtml}</div>${inspectorHtml}</div>`;
+    }
+
+    function selectGrammarWord(phraseId, wordIdx) {
+      appState.selectedGrammarPhraseId = phraseId;
+      appState.selectedGrammarWordIdx = wordIdx;
+      renderActiveView();
+    }
+
+    function renderHadithView(items) {
+      if (!items.length) return renderEmptyState();
+      return `<div class="card-grid">` + items.map((item, idx) => {
+        const tint = idx % 2 === 0 ? `variant-ivory` : `variant-slate`;
+        return `
+          <div class="card-wrapper">
+            <article class="study-card ${tint}">
+              <div class="card-header-row">
+                <span class="tag-navy">${escapeHtml(item.domain)}</span>
+                <span class="tag-stamp arabic-inline">${escapeHtml(item.arabicTerm)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p style="margin: 0; font-weight: 600; color: var(--primary);">${escapeHtml(item.summary)}</p>
+              <div style="background-color: var(--surface-container-low); border: 1px solid var(--outline-variant); padding: var(--space-md); border-radius: var(--rounded);">
+                <span class="inspector-row-label">Meaning &amp; Compendium Teaching</span>
+                <p style="margin: 0;">${escapeHtml(item.meaning)}</p>
+              </div>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+                <strong>Legal / Theological Distinction:</strong> ${escapeHtml(item.distinction)}
+              </p>
+            </article>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function renderStoriesView(items) {
+      if (!items.length) return renderEmptyState();
+      return `<div class="card-grid">` + items.map((item, idx) => {
+        const tint = idx % 2 === 0 ? `variant-slate` : `variant-ivory`;
+        return `
+          <div class="card-wrapper">
+            <article class="study-card ${tint}">
+              <div class="card-header-row">
+                <span class="tag-navy">${escapeHtml(item.category)}</span>
+                <span class="tag-stamp">${escapeHtml(item.paraRef)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p style="margin: 0; font-weight: 600; color: var(--primary);">${escapeHtml(item.summary)}</p>
+              <p style="margin: 0; background-color: var(--surface-container-low); border: 1px solid var(--outline-variant); padding: var(--space-md); border-radius: var(--rounded);">
+                ${escapeHtml(item.detail)}
+              </p>
+            </article>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function renderLexiconView(items) {
+      if (!items.length) return renderEmptyState();
+      const rows = items.map((item) => `
+        <tr>
+          <td>
+            <span class="term-cell-title">${escapeHtml(item.pair)}</span>
+            <span class="tag-stamp">${escapeHtml(item.cat)}</span>
+          </td>
+          <td>${escapeHtml(item.meaning)}</td>
+          <td>${escapeHtml(item.contrast)}</td>
+        </tr>
+      `).join(``);
+
+      return `
+        <div class="table-wrap">
+          <table class="compendium-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Term / Classical Pair</th>
+                <th style="width: 28%;">Definition / Meaning</th>
+                <th style="width: 44%;">Contrast &amp; Jurisprudential Distinction</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAccordionsView(items) {
+      if (!items.length) return renderEmptyState();
+      return `<div class="accordion-stack">` + items.map((acc) => {
+        const isOpen = appState.openAccordions.includes(acc.id);
+        const blocksHtml = acc.blocks.map((b) => {
+          const boxClass = b.style === `slate` ? `acc-inner-box slate` : `acc-inner-box`;
+          return `
+            <div class="${boxClass}">
+              <h4>${escapeHtml(b.heading)}</h4>
+              <ul>${b.items.map((li) => `<li>${li}</li>`).join(``)}</ul>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${acc.id}')">
+              <div class="accordion-title-group">
+                <span class="tag-stamp" style="align-self: flex-start;">${escapeHtml(acc.badge)}</span>
+                <span class="accordion-title">${escapeHtml(acc.title)}</span>
+              </div>
+              <i data-lucide="${isOpen ? `chevron-up` : `chevron-down`}" aria-hidden="true" width="20" height="20"></i>
+            </button>
+            <div class="accordion-body ${isOpen ? `open` : ``}">
+              <div class="acc-subgrid">${blocksHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function toggleAccordion(accId) {
+      const idx = appState.openAccordions.indexOf(accId);
+      if (idx === -1) {
+        appState.openAccordions.push(accId);
+      } else {
+        appState.openAccordions.splice(idx, 1);
+      }
+      renderActiveView();
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE FLIPCARDS
+    // =========================================================================
+    function filterFlipcards(deck, btn) {
+      appState.flipFilter = deck;
+      document.querySelectorAll(`#flip-filter-chips .chip-btn`).forEach((b) => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+      renderFlipcards();
+    }
+
+    function renderFlipcards() {
+      const grid = document.getElementById(`flipcards-grid`);
+      if (!grid) return;
+
+      const cards = FLIPCARDS_DATA.filter((c) => appState.flipFilter === `all` || c.deck === appState.flipFilter);
+      grid.innerHTML = cards.map((card) => {
+        const isFlipped = appState.flippedCards.includes(card.id);
+        const isMastered = appState.masteredCards.includes(card.id);
+        return `
+          <div class="flip-card ${isFlipped ? `flipped` : ``}" id="fc-wrap-${card.id}">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div>
+                  <div class="card-header-row">
+                    <span class="tag-navy">${escapeHtml(card.deck)}</span>
+                    ${isMastered ? `<span class="tag-stamp" style="border-color: var(--positive); color: var(--positive);">Mastered</span>` : `<span class="tag-stamp">Front</span>`}
+                  </div>
+                  <h3 class="flip-term">${escapeHtml(card.front)}</h3>
+                  <p class="arabic-text" style="font-size: 1.25rem; margin: var(--space-xs) 0 0 0;">${escapeHtml(card.ar)}</p>
+                </div>
+                <div class="flip-actions">
+                  <button type="button" class="btn-flip-toggle" onclick="toggleFlip('${card.id}')">Reveal Distinction</button>
+                  <button type="button" class="btn-master ${isMastered ? `mastered` : ``}" onclick="toggleMastered('${card.id}')">
+                    ${isMastered ? `Mastered` : `Mark Mastered`}
+                  </button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div>
+                  <div class="card-header-row">
+                    <span class="tag-stamp">Compendium Answer</span>
+                  </div>
+                  <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9rem; line-height: 1.5;">${escapeHtml(card.back)}</p>
+                </div>
+                <div class="flip-actions">
+                  <button type="button" class="btn-flip-toggle" onclick="toggleFlip('${card.id}')">Show Term</button>
+                  <button type="button" class="btn-master ${isMastered ? `mastered` : ``}" onclick="toggleMastered('${card.id}')">
+                    ${isMastered ? `Mastered` : `Mark Mastered`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleFlip(cardId) {
+      const idx = appState.flippedCards.indexOf(cardId);
+      if (idx === -1) appState.flippedCards.push(cardId);
+      else appState.flippedCards.splice(idx, 1);
+
+      const el = document.getElementById(`fc-wrap-${cardId}`);
+      if (el) el.classList.toggle(`flipped`);
+    }
+
+    function flipAllVisible() {
+      const visible = FLIPCARDS_DATA.filter((c) => appState.flipFilter === `all` || c.deck === appState.flipFilter);
+      const allFlipped = visible.every((c) => appState.flippedCards.includes(c.id));
+      if (allFlipped) {
+        visible.forEach((c) => {
+          const i = appState.flippedCards.indexOf(c.id);
+          if (i !== -1) appState.flippedCards.splice(i, 1);
+        });
+      } else {
+        visible.forEach((c) => {
+          if (!appState.flippedCards.includes(c.id)) appState.flippedCards.push(c.id);
+        });
+      }
+      renderFlipcards();
+    }
+
+    function toggleMastered(cardId) {
+      const idx = appState.masteredCards.indexOf(cardId);
+      if (idx === -1) appState.masteredCards.push(cardId);
+      else appState.masteredCards.splice(idx, 1);
+
+      renderFlipcards();
+      updateHeaderMetrics();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. 5-QUESTION HORIZONTAL MCQ QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const stripEl = document.getElementById(`quiz-horizontal-strip`);
+      const panelEl = document.getElementById(`quiz-active-panel`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const progEl = document.getElementById(`quiz-progress-text`);
+      if (!stripEl || !panelEl) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      QUIZ_DATA.forEach((q) => {
+        if (typeof appState.quizAnswers[q.id] === `number`) {
+          answeredCount += 1;
+          if (appState.quizAnswers[q.id] === q.correctIdx) correctCount += 1;
+        }
+      });
+
+      const pct = Math.round((correctCount / QUIZ_DATA.length) * 100);
+      if (scoreEl) scoreEl.textContent = `Live Score: ${correctCount} / ${QUIZ_DATA.length} (${pct}%)`;
+      if (progEl) progEl.textContent = `${answeredCount} of ${QUIZ_DATA.length} answered`;
+
+      stripEl.innerHTML = QUIZ_DATA.map((q, idx) => {
+        const ans = appState.quizAnswers[q.id];
+        let stateClass = ``;
+        if (typeof ans === `number`) {
+          stateClass = ans === q.correctIdx ? `answered-correct` : `answered-wrong`;
+        }
+        const activeClass = idx === appState.activeQuizIdx ? `active` : ``;
+        return `
+          <button type="button" role="tab" aria-selected="${idx === appState.activeQuizIdx ? `true` : `false`}" class="quiz-step-btn ${activeClass} ${stateClass}" onclick="selectQuizQuestion(${idx})">
+            <span class="quiz-step-num">Q${idx + 1} / ${QUIZ_DATA.length}</span>
+            <span class="quiz-step-topic">${escapeHtml(q.topic)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const curQ = QUIZ_DATA[appState.activeQuizIdx];
+      const userChoice = appState.quizAnswers[curQ.id];
+      const isAnswered = typeof userChoice === `number`;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const optionsHtml = curQ.options.map((optText, oIdx) => {
+        let optClass = ``;
+        if (isAnswered) {
+          if (oIdx === curQ.correctIdx) optClass = `opt-correct`;
+          else if (oIdx === userChoice) optClass = `opt-wrong`;
+        }
+        return `
+          <button type="button" class="quiz-opt-btn ${optClass}" ${isAnswered ? `disabled` : ``} onclick="answerQuizQuestion('${curQ.id}', ${oIdx})">
+            <span class="quiz-opt-letter">Option ${letters[oIdx]}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        const isCorrect = userChoice === curQ.correctIdx;
+        feedbackHtml = `
+          <div class="quiz-feedback-box ${isCorrect ? `is-correct` : `is-wrong`}">
+            <strong style="display: block; margin-bottom: var(--space-xs);">
+              ${isCorrect ? `Correct — Verified Against Compendium` : `Incorrect — Correct Option: ${letters[curQ.correctIdx]}`}
+            </strong>
+            <p style="margin: 0;">${escapeHtml(curQ.explanation)}</p>
+          </div>
+        `;
+      }
+
+      const prevDisabled = appState.activeQuizIdx === 0 ? `disabled` : ``;
+      const nextDisabled = appState.activeQuizIdx === QUIZ_DATA.length - 1 ? `disabled` : ``;
+
+      panelEl.innerHTML = `
+        <span class="tag-stamp">Question ${appState.activeQuizIdx + 1} · ${escapeHtml(curQ.topic)}</span>
+        <h3 class="quiz-q-prompt">${escapeHtml(curQ.prompt)}</h3>
+        <div class="quiz-options-horizontal">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="quiz-nav-footer">
+          <button type="button" class="btn-secondary" ${prevDisabled} onclick="selectQuizQuestion(${Math.max(0, appState.activeQuizIdx - 1)})">
+            Previous Question
+          </button>
+          <button type="button" class="btn-primary" ${nextDisabled} onclick="selectQuizQuestion(${Math.min(QUIZ_DATA.length - 1, appState.activeQuizIdx + 1)})">
+            Next Question
+          </button>
+        </div>
+      `;
+
+      updateHeaderMetrics();
+    }
+
+    function selectQuizQuestion(idx) {
+      appState.activeQuizIdx = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function answerQuizQuestion(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Quiz Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="15" height="15"></i> Reset Quiz`;
+      }
+      appState.quizAnswers = {};
+      appState.activeQuizIdx = 0;
+      renderQuiz();
+      persistState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="14" height="14"></i> Reset Study Progress`;
+      }
+      appState.masteredCards = [];
+      appState.flippedCards = [];
+      appState.quizAnswers = {};
+      appState.activeQuizIdx = 0;
+      renderFlipcards();
+      renderQuiz();
+      updateHeaderMetrics();
+      persistState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 7. SANITIZATION & STARTUP
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, `\\\\`).replace(/'/g, `\\'`);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab && TAB_CATEGORIES[saved.activeTab]) {
+              appState.activeTab = saved.activeTab;
+            }
+            if (Array.isArray(saved.masteredCards)) {
+              appState.masteredCards = saved.masteredCards;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.activeQuizIdx === `number`) {
+              appState.activeQuizIdx = Math.max(0, Math.min(QUIZ_DATA.length - 1, saved.activeQuizIdx));
+            }
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      // Sync tab buttons
+      document.querySelectorAll(`.tab-btn`).forEach((btn) => {
+        const isActive = btn.id === `tab-${appState.activeTab}`;
+        btn.classList.toggle(`active`, isActive);
+        btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+      });
+
+      populateCategoryControls();
+      renderActiveView();
+      renderFlipcards();
+      renderQuiz();
+      updateHeaderMetrics();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
