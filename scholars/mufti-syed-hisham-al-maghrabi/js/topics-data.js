@@ -189,9 +189,55 @@ const scholarTopicsConfig = {
           }
           ]
       }
+    },
+    {
+      topic: "Syntactic-Compression-in-Single-Verses",
+      languages: [
+        { label: "English", href: "archive.html?topic=Syntactic-Compression-in-Single-Verses&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Syntactic-Compression-in-Single-Verses&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Syntactic-Compression-in-Single-Verses&lang=Urdu" }
+      ],
+      partsByLanguage: {
+          English: [
+            {
+            partName: "Syntactic-Compression-in-Single-Verses",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Syntactic-Compression-in-Single-Verses/English/Daura_E_Tafseer_(2020–2026)_—_Syntactic_Compression_in_Sin English.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+
+          ],
+          Arabic: [
+            
+            {
+            partName: "Syntactic-Compression-in-Single-Verses",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Syntactic-Compression-in-Single-Verses/Arabic/Daura_E_Tafseer(2020–2026)_—_Syntactic_Compression_in_Sing Arabic.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ],
+          Urdu: [
+            
+            {
+            partName: "Syntactic-Compression-in-Single-Verses",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/Syntactic-Compression-in-Single-Verses/Urdu/Daura_E_Tafseer(2020–2026)_—_Syntactic_Compression_in_Sing Urdu.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ]
+      }
     }
   ],
-  layer2: [
+  layer2: [ 
   ]
 };
 

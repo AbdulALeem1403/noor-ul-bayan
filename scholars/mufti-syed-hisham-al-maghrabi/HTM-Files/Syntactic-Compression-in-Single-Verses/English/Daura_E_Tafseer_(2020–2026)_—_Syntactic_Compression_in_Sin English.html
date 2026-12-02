@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2020–2026) — Syntactic Compression in Single Verses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Core Palette — Deep Midnight Navy & Antique Gold */
+      --background: #F4F6F9;               /* pale cool parchment */
+      --surface-container-low: #FAFBFD;    /* off-white ivory nested callouts & panels */
+      --surface-container: #DCE5EE;        /* muted slate-navy inner cards */
+      --surface-container-high: #EFE5CE;   /* soft warm gold-ivory inner cards */
+
+      /* Ink */
+      --on-surface: #0E2238;               /* deep midnight navy primary ink */
+      --on-surface-variant: #3D4F63;       /* muted slate-navy secondary ink */
+
+      /* Rules & Borders */
+      --outline: #C8A24A;                  /* antique gold rules, motifs, & text on navy */
+      --outline-variant: #B8C4D1;          /* cool slate hairline divider */
+      --gold-border: #B88E2D;              /* deep gold interactive border */
+
+      /* Accents */
+      --primary: #0E2238;                  /* deep midnight navy */
+      --on-primary: #FAFBFD;               /* off-white ivory on navy */
+      --primary-container: #DCE5EE;        /* muted slate-navy wash */
+      --on-primary-container: #0E2238;
+      --secondary: #1E4D40;                /* deep emerald-teal for reviewed/positive states */
+      --tertiary: #7A5A12;                 /* dark antique brass: AA-compliant gold text on light surfaces */
+      --error: #8F2626;
+      --on-error: #FAFBFD;
+
+      /* Semantic & Focus */
+      --positive: #1E4D40;
+      --positive-bg: #DCE9E4;
+      --warning: #7A5A12;
+      --warning-bg: #EFE5CE;
+      --error-bg: #F6E4E4;
+      --focus: #B88E2D;
+
+      /* Data Series */
+      --data-1: #0E2238;
+      --data-2: #B88E2D;
+      --data-3: #3D5B7A;
+      --data-4: #C8A24A;
+      --data-context: #DCE5EE;
+
+      /* Fonts */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Plus Jakarta Sans', monospace;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type Scale — Dashboard / Academic Explorer */
+      --display-size:  clamp(1.65rem, 1.3rem + 1.3vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size:  clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size:    0.75rem;
+
+      /* Radii — Two diagonally opposite rounded corners & two 90-degree corners */
+      --radius-diagonal: 16px 0 16px 0;
+      --radius-diagonal-sm: 10px 0 10px 0;
+      --rounded: 0.25rem;
+      --rounded-full: 9999px;
+
+      /* Flat Hairline Effects (Zero Drop Shadows) */
+      --elevation: none;
+      --hairline: 1px solid var(--outline-variant);
+      --gold-hairline: 1px solid var(--outline);
+      --gold-accent-rule: 2px solid var(--gold-border);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Institutional Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 2px solid var(--outline);
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .geometric-motif-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      color: var(--outline);
+    }
+
+    .motif-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--outline);
+      opacity: 0.55;
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+    }
+
+    .title-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--primary-container);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 72ch;
+    }
+
+    .author-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--gold-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--outline);
+    }
+
+    /* Main Container Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-accent-rule);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    .kpi-card.is-gold {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .kpi-card.is-slate {
+      background-color: var(--surface-container);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Control Deck: Progress Tracker & Capsule Section Navigation */
+    .control-deck {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .progress-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Capsule Pill Tabs */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .pill-tab {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-tab:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .pill-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-tab.is-gold-active.active {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--gold-border);
+    }
+
+    .btn-action {
+      appearance: none;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-diagonal-sm);
+      padding: 0.55rem 1.1rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-action:hover {
+      background-color: var(--on-surface-variant);
+    }
+
+    .btn-action.btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .btn-action.btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Section Containers */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+
+    .study-section.is-hidden {
+      display: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Nested Callout */
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-diagonal-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .nested-callout.gold-spine {
+      border-left-color: var(--gold-border);
+      background-color: var(--surface-container-high);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .callout-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Modular Cards with Diagonal Opposite Rounded Corners */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid-dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .modular-card {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--elevation);
+    }
+
+    .modular-card.tone-gold {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .modular-card.tone-ivory {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .surah-ref {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .count-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.65rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-tag.gold-tag {
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      border: 1px solid var(--gold-border);
+    }
+
+    .card-inner-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .term-arabic-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.15rem 0.6rem;
+      margin: 0.15rem 0.2rem 0.15rem 0;
+    }
+
+    .review-toggle-btn {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.85rem;
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      align-self: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .review-toggle-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-container-high);
+    }
+
+    .review-toggle-btn.is-reviewed {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Interactive Flipcards (Section 1) */
+    .flipcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flipcard {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-lg);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flipcard:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .flipcard.is-flipped {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .flipcard.is-flipped .flip-hint {
+      color: var(--outline);
+    }
+
+    .flipcard.is-flipped .flip-front-title {
+      color: var(--outline);
+    }
+
+    .flip-front-title {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .flip-back-body {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-primary);
+    }
+
+    .flip-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Interactive Accordions */
+    .accordion-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal-sm);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .accordion-trigger[aria-expanded="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .accordion-panel {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      display: none;
+    }
+
+    .accordion-panel.is-open {
+      display: block;
+    }
+
+    .sub-element-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Filter & Input Row */
+    .filter-toolbar {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-diagonal-sm);
+      padding: 0.6rem 0.85rem;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: 2.2rem;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background-color: var(--surface-container-high);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    .sort-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Chart Panel */
+    .chart-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-accent-rule);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    /* Terminology Cloud */
+    .term-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .term-chip {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.3rem 0.75rem;
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .term-chip:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .term-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Horizontal 5-Question Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .quiz-step-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-dot.is-current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .quiz-dot.is-correct {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .quiz-dot.is-wrong {
+      background-color: var(--surface-container-high);
+      color: var(--warning);
+      border-color: var(--gold-border);
+    }
+
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quiz-options-horizontal {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-option-card {
+      appearance: none;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-diagonal);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 120px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-card:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .quiz-option-card.selected-correct {
+      background-color: var(--positive-bg);
+      border: 2px solid var(--positive);
+    }
+
+    .quiz-option-card.selected-distractor {
+      background-color: var(--warning-bg);
+      border: 2px solid var(--gold-border);
+    }
+
+    .quiz-option-card.reveal-correct {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .option-label-text {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .feedback-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-diagonal-sm);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.is-correct-box {
+      border-left: 4px solid var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .feedback-box.is-distractor-box {
+      border-left: 4px solid var(--gold-border);
+      background-color: var(--surface-container-high);
+    }
+
+    .quiz-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline);
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-options-horizontal,
+      .quiz-feedback-grid { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .quiz-shell { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Institutional Midnight Navy Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="geometric-motif-bar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,1 14.9,9.1 23,12 14.9,14.9 12,23 9.1,14.9 1,12 9.1,9.1" stroke="currentColor" stroke-width="1.3"/>
+          <rect x="6.5" y="6.5" width="11" height="11" stroke="currentColor" stroke-width="1" transform="rotate(45 12 12)"/>
+        </svg>
+        <span class="kicker-label">Syntactic Compression Index · Quranic Structural Analysis</span>
+        <div class="motif-line"></div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 22,12 12,22 2,12" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <h1>Daura E Tafseer (2020–2026) — Syntactic Compression in Single Verses</h1>
+      <p class="title-subtitle">
+        A structured analytical reference indexing 87 Quranic verses where multiple commands, prohibitions, glad tidings, actions, attributes, or doctrinal contrasts are compressed into a single ayah.
+      </p>
+
+      <div class="author-meta-row">
+        <span>Lecturer &amp; Compiler: Sheikh Mufti Syed Hisham Maghrabi</span>
+        <span>·</span>
+        <span>Series Window: 2020–2026</span>
+        <span>·</span>
+        <span>Corpus Scope: 87 Indexed Verses across 31 Surahs (Surah Al-Fatiha – Surah Al-Kawthar)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Top KPI Cards -->
+    <section aria-label="Corpus Overview Metrics" class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Indexed Verses</div>
+        <div class="kpi-value">87</div>
+        <div class="kpi-note">Complete saved notebook ledger</div>
+      </div>
+      <div class="kpi-card is-gold">
+        <div class="kpi-label">Surahs Represented</div>
+        <div class="kpi-value">31</div>
+        <div class="kpi-note">Al-Fatiha (5) to Al-Kawthar (2)</div>
+      </div>
+      <div class="kpi-card is-slate">
+        <div class="kpi-label">Peak Single-Ayah Density</div>
+        <div class="kpi-value">27</div>
+        <div class="kpi-note">Principles in Surah Al-Baqarah - 282</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Spotlight Archetypes</div>
+        <div class="kpi-value">12</div>
+        <div class="kpi-note">Core triadic &amp; multi-element verses</div>
+      </div>
+    </section>
+
+    <!-- Study Progress Tracker & Section Navigation Deck -->
+    <section class="control-deck" aria-label="Study Controls and Section Switcher">
+      <div class="progress-header-row">
+        <div>
+          <div class="section-kicker">Scholarly Study Tracker &amp; View Focus</div>
+          <p class="callout-text">Track reviewed verses across the 87-verse corpus or switch focus between the four dedicated scriptural and narrative sections.</p>
+        </div>
+        <div class="progress-stats">
+          <span class="progress-badge" id="reviewed-counter">Reviewed: 0 / 87 (0%)</span>
+          <button type="button" class="btn-action btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill-bar"></div>
+      </div>
+
+      <div class="pill-row" role="tablist" aria-label="Dedicated Study Sections">
+        <button type="button" class="pill-tab active" data-view="all" onclick="setSectionView('all', this)">All Sections (Full Study View)</button>
+        <button type="button" class="pill-tab" data-view="sec-unclarified" onclick="setSectionView('sec-unclarified', this)">1. Qurani Ayah Without Clarification</button>
+        <button type="button" class="pill-tab" data-view="sec-grammatical" onclick="setSectionView('sec-grammatical', this)">2. Qurani Ayah with Meaning &amp; Grammatical Breakdown</button>
+        <button type="button" class="pill-tab" data-view="sec-hadith" onclick="setSectionView('sec-hadith', this)">3. Hadith with Meaning</button>
+        <button type="button" class="pill-tab" data-view="sec-stories" onclick="setSectionView('sec-stories', this)">4. Stories &amp; Historical Anecdotes</button>
+        <button type="button" class="pill-tab" data-view="sec-analytics" onclick="setSectionView('sec-analytics', this)">5. Distribution Chart</button>
+        <button type="button" class="pill-tab" data-view="sec-quiz" onclick="setSectionView('sec-quiz', this)">6. 5-Question Quiz</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: QURANI AYAH WITHOUT CLARIFICATION                          -->
+    <!-- ===================================================================== -->
+    <section id="sec-unclarified" class="study-section" data-section-group="sec-unclarified">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            Section 01 · Citation Ledger
+          </div>
+          <h2 class="section-title">Qurani Ayah Without Clarification</h2>
+          <p class="section-subtitle">
+            Raw Surah–Ayah index entries and self-testing citation cards drawn strictly from the saved notebook without external script interpolation.
+          </p>
+        </div>
+      </div>
+
+      <div class="nested-callout gold-spine">
+        <h3 class="callout-title">Source Grounding Note on Unclarified Quranic Script</h3>
+        <p class="callout-text">
+          The saved notebook material records Surah and Ayah citations paired with their syntactic compression outlines rather than standalone Arabic Quranic verses without clarification. To preserve strict fidelity to the source without adding unverified text, this section presents the exact verse citations from the notebook alongside interactive recall flipcards for self-testing prior to viewing structural breakdowns.
+        </p>
+      </div>
+
+      <!-- Interactive Element 1A: 12 Spotlight Recall Flipcards -->
+      <div>
+        <div class="progress-header-row" style="margin-bottom: var(--space-sm);">
+          <h3 class="surah-ref">Interactive Element 1A — Spotlight Citation Recall Flipcards (12 Core Verses)</h3>
+          <button type="button" class="btn-action btn-secondary" onclick="toggleAllFlipcards()">Flip / Reset All 12 Cards</button>
+        </div>
+        <div class="flipcard-grid" id="spotlight-flipcards"></div>
+      </div>
+
+      <!-- Interactive Element 1B: Bare Citation Index Filter by Juz/Surah Bracket -->
+      <div class="filter-toolbar">
+        <div class="progress-header-row">
+          <h3 class="surah-ref">Interactive Element 1B — Bare Citation Index by Surah Range (87 Citations)</h3>
+          <span class="kicker-label" id="bare-citation-count" style="color: var(--tertiary);">Showing 87 citations</span>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="pill-tab is-gold-active active" data-range="all" onclick="filterBareCitations('all', this)">All 31 Surahs (87)</button>
+          <button type="button" class="pill-tab is-gold-active" data-range="fatiha-baqarah" onclick="filterBareCitations('fatiha-baqarah', this)">Al-Fatiha – Al-Baqarah (24)</button>
+          <button type="button" class="pill-tab is-gold-active" data-range="imran-maidah" onclick="filterBareCitations('imran-maidah', this)">Aal-e-Imran – Al-Ma'idah (21)</button>
+          <button type="button" class="pill-tab is-gold-active" data-range="anam-kahf" onclick="filterBareCitations('anam-kahf', this)">Al-An'am – Al-Kahf (17)</button>
+          <button type="button" class="pill-tab is-gold-active" data-range="anbiya-kawthar" onclick="filterBareCitations('anbiya-kawthar', this)">Al-Anbiya – Al-Kawthar (25)</button>
+        </div>
+        <div class="card-grid-dense" id="bare-citations-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN           -->
+    <!-- ===================================================================== -->
+    <section id="sec-grammatical" class="study-section" data-section-group="sec-grammatical">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.3"/>
+              <polygon points="8,2 14,8 8,14 2,8" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+            Section 02 · Syntactic &amp; Structural Taxonomy
+          </div>
+          <h2 class="section-title">Qurani Ayah with Meaning &amp; Grammatical Breakdown</h2>
+          <p class="section-subtitle">
+            Complete syntactic compression ledger preserving every verse count, grammatical category (Amr, Nahy, Fi'l, Qaḍā', Kalimat, Faslein, Aḥkām), polarity contrast, and verbatim Arabic/Urdu terminology from the source.
+          </p>
+        </div>
+      </div>
+
+      <div class="nested-callout">
+        <h3 class="callout-title">Analytical Scope &amp; Terminology Preservation</h3>
+        <p class="callout-text">
+          In the source notes, grammatical and rhetorical compression is expressed through structural enumerations, syntactic polarities (commands vs. prohibitions, causes vs. remedies, worldly attachments vs. divine priorities), and verbatim classical Arabic/Urdu labels (such as <em>Amr</em>, <em>Nahy</em>, <em>Fi'l</em>, <em>Qaḍā'</em>, <em>Kalimat</em>, <em>Faslein</em>, <em>Arkān-e-Birr</em>, <em>Aqsām-e-Āzmā'ish</em>, <em>Bishārah</em>, and <em>Fiqhi Rules</em>). All 87 entries are presented verbatim below without inserting external inflectional parsing tables.
+        </p>
+      </div>
+
+      <!-- Interactive Element 2A: Spotlight Syntactic Comparison Table (Sortable) -->
+      <div>
+        <div class="progress-header-row" style="margin-bottom: var(--space-sm);">
+          <h3 class="surah-ref">Interactive Element 2A — 12 Spotlight Compression Verses (Sortable Structural Table)</h3>
+          <span class="kicker-label" style="color: var(--tertiary);">Click column headers to sort</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" onclick="sortSpotlightTable('order')">Canonical Order ↕</button></th>
+                <th><button type="button" class="sort-btn" onclick="sortSpotlightTable('ref')">Surah &amp; Ayah ↕</button></th>
+                <th style="text-align: right;"><button type="button" class="sort-btn" onclick="sortSpotlightTable('elements')">Compressed Units ↕</button></th>
+                <th>Syntactic Compression Structure (Verbatim Summary)</th>
+                <th>Grammatical / Rhetorical Labels</th>
+              </tr>
+            </thead>
+            <tbody id="spotlight-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Element 2B: Multi-Component Accordions for Complex Compressed Verses -->
+      <div>
+        <h3 class="surah-ref" style="margin-bottom: var(--space-sm);">Interactive Element 2B — Detailed Syntactic Deconstruction Accordions</h3>
+        <div class="accordion-list" id="grammatical-accordions"></div>
+      </div>
+
+      <!-- Interactive Element 2C: Full 87-Verse Search, Compression Density Slider, Category Pills & Terminology Index -->
+      <div class="filter-toolbar">
+        <div class="progress-header-row">
+          <h3 class="surah-ref">Interactive Element 2C — Complete 87-Verse Explorer &amp; Terminology Filter</h3>
+          <span class="progress-badge" id="ledger-match-count">Showing 87 of 87 verses</span>
+        </div>
+
+        <div class="input-row">
+          <div class="field-group">
+            <label for="verse-search-input" class="field-label">Search Surah, Ayah, Concept, or Arabic/Urdu Term</label>
+            <input type="text" id="verse-search-input" class="text-input" oninput="applyLedgerFilters()" placeholder="e.g., Yusuf, Tawḥīd, 282, Bishārah, Shura, Muttaqīn">
+          </div>
+
+          <div class="field-group">
+            <label for="surah-select-filter" class="field-label">Filter by Surah (31 Surahs)</label>
+            <select id="surah-select-filter" class="select-input" onchange="applyLedgerFilters()">
+              <option value="all">All Surahs (87 Verses)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <button type="button" class="btn-action btn-secondary" onclick="clearLedgerFilters()">Clear Filters</button>
+          </div>
+        </div>
+
+        <div class="input-row" style="grid-template-columns: minmax(0, 1fr) auto;">
+          <div class="field-group">
+            <label for="min-elements-slider" class="field-label">Minimum Compressed Elements in Verse: <span id="min-elements-display">1+</span></label>
+            <input type="range" id="min-elements-slider" class="range-slider" min="1" max="27" value="1" oninput="syncDensitySlider(this.value)">
+          </div>
+          <div class="field-group" style="width: 110px;">
+            <label for="min-elements-number" class="field-label">Exact Min</label>
+            <input type="number" id="min-elements-number" class="text-input" min="1" max="27" value="1" oninput="syncDensityNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Syntactic Pattern Category</span>
+          <div class="pill-row">
+            <button type="button" class="pill-tab active" data-pattern="all" onclick="setPatternFilter('all', this)">All Patterns (87)</button>
+            <button type="button" class="pill-tab" data-pattern="commands" onclick="setPatternFilter('commands', this)">Commands &amp; Prohibitions (Amr / Nahy / Aḥkām)</button>
+            <button type="button" class="pill-tab" data-pattern="contrast" onclick="setPatternFilter('contrast', this)">Contrasts &amp; Dualities (vs.)</button>
+            <button type="button" class="pill-tab" data-pattern="promises" onclick="setPatternFilter('promises', this)">Promises, Prophecies &amp; Glad Tidings</button>
+            <button type="button" class="pill-tab" data-pattern="attributes" onclick="setPatternFilter('attributes', this)">Attributes, Pillars &amp; Faith</button>
+            <button type="button" class="pill-tab" data-pattern="legal" onclick="setPatternFilter('legal', this)">Legal, Financial &amp; Social Directives</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Verbatim Arabic / Urdu Term Quick-Filter (Click any term to filter)</span>
+          <div class="term-chip-grid" id="terminology-chips"></div>
+        </div>
+      </div>
+
+      <!-- Full 87-Verse Cards Grid -->
+      <div class="card-grid" id="full-ledger-grid"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: HADITH WITH MEANING                                        -->
+    <!-- ===================================================================== -->
+    <section id="sec-hadith" class="study-section" data-section-group="sec-hadith">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            Section 03 · Prophetic Tradition &amp; Mission Check
+          </div>
+          <h2 class="section-title">Hadith with Meaning</h2>
+          <p class="section-subtitle">
+            Strict corpus boundary notice paired with interactive exploration of the Quranic verses in the source addressing Prophetic mission, obedience, and Messengers.
+          </p>
+        </div>
+      </div>
+
+      <div class="nested-callout gold-spine">
+        <h3 class="callout-title">Source Boundary Notice: No Standalone Hadith Narrations Recorded</h3>
+        <p class="callout-text">
+          The provided notebook excerpt does not contain standalone Hadith texts or Hadith translations. In strict adherence to source-only grounding, no external Hadith narrations are introduced. Instead, the interactive modules below isolate every verse in the saved note that explicitly delineates Prophetic leadership, <em>Maqasid-e-Nubuwwat</em>, <em>Manṣab-e-Risālat</em>, and obedience to the Messenger (<em>Itā'at-e-Rasūl</em>).
+        </p>
+      </div>
+
+      <!-- Interactive Element 3A: Prophetic-Mission Category Switcher -->
+      <div class="filter-toolbar">
+        <div class="progress-header-row">
+          <h3 class="surah-ref">Interactive Element 3A — Prophetic Leadership, Mission &amp; Obedience Filter</h3>
+          <span class="kicker-label" style="color: var(--tertiary);" id="prophetic-filter-status">Showing all 6 source entries</span>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="pill-tab active" data-prophetic="all" onclick="filterPropheticEntries('all', this)">All Prophetic Entries (6)</button>
+          <button type="button" class="pill-tab" data-prophetic="mission" onclick="filterPropheticEntries('mission', this)">Prophetic Mission &amp; Roles (2)</button>
+          <button type="button" class="pill-tab" data-prophetic="governance" onclick="filterPropheticEntries('governance', this)">Governance &amp; Obedience (2)</button>
+          <button type="button" class="pill-tab" data-prophetic="creed" onclick="filterPropheticEntries('creed', this)">Messengers in Creed &amp; Priority (2)</button>
+        </div>
+        <div class="card-grid" id="prophetic-entries-grid"></div>
+      </div>
+
+      <!-- Interactive Element 3B: Prophetic Roles & Obedience Matrix -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Surah &amp; Ayah</th>
+              <th>Source Category</th>
+              <th>Compressed Elements Recorded in Source</th>
+              <th>Verbatim Arabic/Urdu Terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Surah Al-Baqarah - 285</strong></td>
+              <td>Creed &amp; Messengers</td>
+              <td>4 Articles of Belief (Faith in Allah, Angels, Scriptures, Messengers) + 1 Oath of Non-Discrimination Among Messengers</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Surah Aal-e-Imran - 159</strong></td>
+              <td>Prophetic Governance</td>
+              <td>3 Directives for Prophetic Leadership &amp; Governance (Pardon, Seeking Forgiveness, Shura Consultation)</td>
+              <td><span class="term-arabic-badge">Shura</span></td>
+            </tr>
+            <tr>
+              <td><strong>Surah Aal-e-Imran - 164</strong></td>
+              <td>Prophetic Mission</td>
+              <td>4 Dimensions of Prophetic Mission</td>
+              <td><span class="term-arabic-badge">Maqasid-e-Nubuwwat</span></td>
+            </tr>
+            <tr>
+              <td><strong>Surah An-Nisa - 59</strong></td>
+              <td>Authority &amp; Dispute Rule</td>
+              <td>3 Levels of Obedience vs. 1 Dispute Resolution Rule</td>
+              <td><span class="term-arabic-badge">Itā'at-e-Ilāh</span> <span class="term-arabic-badge">Itā'at-e-Rasūl</span> <span class="term-arabic-badge">Itā'at-e-Ulī al-Amr</span> <span class="term-arabic-badge">Radd ilā Allāh wa al-Rasūl</span></td>
+            </tr>
+            <tr>
+              <td><strong>Surah At-Tawbah - 24</strong></td>
+              <td>Divine Priorities</td>
+              <td>8 Worldly Attachments vs. 3 Divine Priorities (Love of Allah, His Messenger, and Jihad)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Surah Al-Ahzab - 45</strong></td>
+              <td>Prophetic Roles</td>
+              <td>3 Prophetic Roles</td>
+              <td><span class="term-arabic-badge">Manṣab-e-Risālat</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: STORIES & HISTORICAL ANECDOTES                             -->
+    <!-- ===================================================================== -->
+    <section id="sec-stories" class="study-section" data-section-group="sec-stories">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8 L8 2 L14 8 L8 14 Z" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            Section 04 · Parables, Episodes &amp; Historical Covenants
+          </div>
+          <h2 class="section-title">Stories &amp; Historical Anecdotes</h2>
+          <p class="section-subtitle">
+            Strict source boundary notice paired with interactive exploration of the parables, historical covenants, past nations, and prophetic episodes indexed in the notebook.
+          </p>
+        </div>
+      </div>
+
+      <div class="nested-callout gold-spine">
+        <h3 class="callout-title">Source Boundary Notice: No Expanded Narrative Stories Included</h3>
+        <p class="callout-text">
+          The saved notebook consists of structural compression entries rather than expanded historical anecdotes or narrative tafseer prose. Without adding any narrative detail outside the source, this section isolates the 10 entries in the notebook that explicitly reference parables, past nations, prophetic episodes, theological polemics, or historical covenants.
+        </p>
+      </div>
+
+      <!-- Interactive Element 4A: Episode & Parable Filter -->
+      <div class="filter-toolbar">
+        <div class="progress-header-row">
+          <h3 class="surah-ref">Interactive Element 4A — Narrative-Linked &amp; Historical Compression Filter</h3>
+          <span class="kicker-label" style="color: var(--tertiary);" id="story-filter-status">Showing all 10 source entries</span>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="pill-tab is-gold-active active" data-story="all" onclick="filterStoryEntries('all', this)">All Narrative-Linked Entries (10)</button>
+          <button type="button" class="pill-tab is-gold-active" data-story="prophetic-episode" onclick="filterStoryEntries('prophetic-episode', this)">Prophetic Episodes (5)</button>
+          <button type="button" class="pill-tab is-gold-active" data-story="parable-polemic" onclick="filterStoryEntries('parable-polemic', this)">Parables &amp; Polemics (2)</button>
+          <button type="button" class="pill-tab is-gold-active" data-story="historical-covenant" onclick="filterStoryEntries('historical-covenant', this)">Past Nations, Demands &amp; Covenants (3)</button>
+        </div>
+        <div class="card-grid" id="story-entries-grid"></div>
+      </div>
+
+      <!-- Interactive Element 4B: Triadic & Dual Compression Episode Comparator -->
+      <div>
+        <h3 class="surah-ref" style="margin-bottom: var(--space-sm);">Interactive Element 4B — Symmetrical Compression Comparator (Click to Inspect Structural Formula)</h3>
+        <div class="accordion-list" id="story-comparator-accordions"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: CORPUS DISTRIBUTION & DENSITY VISUALIZATION                -->
+    <!-- ===================================================================== -->
+    <section id="sec-analytics" class="study-section" data-section-group="sec-analytics">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="8" width="3" height="6" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="6.5" y="4" width="3" height="10" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="11" y="2" width="3" height="12" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            Section 05 · Quantitative Corpus Profile
+          </div>
+          <h2 class="section-title">Corpus Distribution &amp; Compression Density Chart</h2>
+          <p class="section-subtitle">
+            Computed directly from the 87 entries in the saved notebook. Toggle between verses indexed per Surah and the highest single-verse element counts.
+          </p>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="pill-tab active" id="chart-mode-surah" onclick="switchChartMode('surah')">Top Surahs by Indexed Verses</button>
+          <button type="button" class="pill-tab" id="chart-mode-density" onclick="switchChartMode('density')">Top 10 Highest-Density Verses</button>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="progress-header-row">
+          <strong id="chart-panel-title" style="color: var(--on-surface);">Indexed Verses per Surah (Top 12 Surahs in Corpus)</strong>
+          <span class="kicker-label" style="color: var(--tertiary);">Source: 87-Verse Notebook Ledger</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="compressionChart" aria-label="Syntactic compression distribution chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: HORIZONTAL 5-QUESTION ASSESSMENT QUIZ                      -->
+    <!-- ===================================================================== -->
+    <section id="sec-quiz" class="study-section" data-section-group="sec-quiz">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <polygon points="8,1 10,6 15,6 11,9.5 12.5,14.5 8,11.5 3.5,14.5 5,9.5 1,6 6,6" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            Section 06 · Scholarly Assessment
+          </div>
+          <h2 class="section-title">5-Question Syntactic Compression Check</h2>
+          <p class="section-subtitle">
+            One question revealed at a time with a live score indicator. Each question features 3 horizontal options (1 correct answer and 2 partially correct distractors) with separate explanatory feedback for every option.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-hud">
+          <div class="quiz-step-dots" id="quiz-step-dots" aria-label="Question progress"></div>
+          <div class="progress-stats">
+            <span class="progress-badge" id="quiz-question-label">Question 1 of 5</span>
+            <span class="progress-badge" id="quiz-score-label">Live Score: 0 / 5</span>
+            <button type="button" class="btn-action btn-secondary" onclick="restartQuiz()">Restart Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-active-stage">
+          <p class="quiz-question-text" id="quiz-question-text"></p>
+          <div class="quiz-options-horizontal" id="quiz-options-row" style="margin-top: var(--space-md);"></div>
+          <div class="quiz-feedback-grid" id="quiz-feedback-row" style="margin-top: var(--space-md); display: none;"></div>
+        </div>
+
+        <div id="quiz-summary-stage" style="display: none;">
+          <div class="nested-callout gold-spine">
+            <h3 class="callout-title" id="quiz-final-heading">Assessment Complete</h3>
+            <p class="callout-text" id="quiz-final-summary"></p>
+          </div>
+        </div>
+
+        <div class="quiz-footer-row">
+          <span class="callout-text" id="quiz-instruction-hint">Select one of the three options above to reveal individual option explanations.</span>
+          <button type="button" class="btn-action" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>Source Basis:</strong> Daura E Tafseer (2020–2026) — Syntactic Compression in Single Verses (Saved Study Notes, Sheikh Mufti Syed Hisham Maghrabi).</span>
+      <span>Strict Source Grounding · Zero External Additions · 87 Indexed Verses</span>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // COMPLETE VERBATIM CORPUS (ALL 87 ENTRIES FROM SAVED NOTEBOOK)
+    // =========================================================================
+    const CORPUS = [
+      { id: 1, surah: `Surah Al-Fatiha`, ayah: `5`, range: `fatiha-baqarah`, elements: 7, patterns: [`attributes`], terms: [`'Ibādah`], spotlight: false, summary: `5 Elements of Servitude ('Ibādah) & 2 Invocations (Worship & Seeking Help)` },
+      { id: 2, surah: `Surah Al-Baqarah`, ayah: `3`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [`Muttaqīn`, `Iman bil-Ghaib`, `Iqamat-as-Salah`, `Infaq fi Sabilillah`], spotlight: false, summary: `3 Qualities of the Muttaqīn (Iman bil-Ghaib, Iqamat-as-Salah, Infaq fi Sabilillah)` },
+      { id: 3, surah: `Surah Al-Baqarah`, ayah: `4`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [], spotlight: false, summary: `3 Articles of Faith (Faith in Quran, Faith in Past Scriptures, Certainty in Hereafter)` },
+      { id: 4, surah: `Surah Al-Baqarah`, ayah: `19`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [`Zulumat`, `Ra'd`, `Barq`], spotlight: false, storyType: `parable-polemic`, summary: `3 Environmental Elements of Hypocrisy Parable (Zulumat/Darkness of Sins, Ra'd/Thunder of Demands, Barq/Lightning of Worldly Gains)` },
+      { id: 5, surah: `Surah Al-Baqarah`, ayah: `21`, range: `fatiha-baqarah`, elements: 2, patterns: [`attributes`], terms: [], spotlight: false, storyType: `historical-covenant`, summary: `2 Divine Proofs of Servitude (Creation of Present Humanity & Creation of Past Nations)` },
+      { id: 6, surah: `Surah Al-Baqarah`, ayah: `22`, range: `fatiha-baqarah`, elements: 5, patterns: [`contrast`, `commands`], terms: [], spotlight: false, summary: `4 Cosmic Bounties (Earth as Cradle, Sky as Canopy, Rain, Fruit Provision) vs. 1 Prohibition (Making Rivals to Allah)` },
+      { id: 7, surah: `Surah Al-Baqarah`, ayah: `27`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [], spotlight: false, summary: `3 Characteristics of Transgressors (Breaking Covenant, Severing Commandment Ties, Spreading Corruption)` },
+      { id: 8, surah: `Surah Al-Baqarah`, ayah: `40`, range: `fatiha-baqarah`, elements: 3, patterns: [`commands`], terms: [], spotlight: false, summary: `3 Divine Demands (Remembering Favors, Fulfilling Covenant, Fearing Allah Alone)` },
+      { id: 9, surah: `Surah Al-Baqarah`, ayah: `41`, range: `fatiha-baqarah`, elements: 4, patterns: [`commands`], terms: [], spotlight: false, summary: `4 Commands and Prohibitions (Believing in Quran, Not Being First Disbeliever, Not Selling Verses, Fearing Allah)` },
+      { id: 10, surah: `Surah Al-Baqarah`, ayah: `42`, range: `fatiha-baqarah`, elements: 2, patterns: [`commands`], terms: [], spotlight: false, summary: `2 Prohibitions (Mixing Truth with Falsehood, Concealing Truth Knowingly)` },
+      { id: 11, surah: `Surah Al-Baqarah`, ayah: `43`, range: `fatiha-baqarah`, elements: 3, patterns: [`commands`], terms: [], spotlight: false, summary: `3 Mandatory Commands (Establishing Salah, Paying Zakat, Bowing with the Community)` },
+      { id: 12, surah: `Surah Al-Baqarah`, ayah: `61`, range: `fatiha-baqarah`, elements: 7, patterns: [`contrast`], terms: [], spotlight: false, storyType: `historical-covenant`, summary: `5 Earthly Foods Demanded (Herbs, Cucumbers, Garlic, Lentils, Onions) vs. 2 Divine Consequences (Humiliation & Wrath)` },
+      { id: 13, surah: `Surah Al-Baqarah`, ayah: `62`, range: `fatiha-baqarah`, elements: 7, patterns: [`attributes`], terms: [], spotlight: false, summary: `4 Groups Addressed (Believers, Jews, Christians, Sabians) + 3 Salvation Criteria (Faith in Allah, Faith in Hereafter, Righteous Deeds)` },
+      { id: 14, surah: `Surah Al-Baqarah`, ayah: `155`, range: `fatiha-baqarah`, elements: 6, patterns: [`promises`, `attributes`], terms: [`Aqsām-e-Āzmā'ish`, `Bishārah`], spotlight: true, summary: `5 Trial Categories (Aqsām-e-Āzmā'ish) & 1 Glad Tiding (Bishārah)` },
+      { id: 15, surah: `Surah Al-Baqarah`, ayah: `164`, range: `fatiha-baqarah`, elements: 8, patterns: [`attributes`], terms: [], spotlight: false, summary: `8 Cosmic Signs of Intelligent Design (Creation of Heavens/Earth, Day/Night Alternation, Marine Navigation, Rainfall, Land Resuscitation, Biological Diversity, Wind Dynamics, Cloud Suspension)` },
+      { id: 16, surah: `Surah Al-Baqarah`, ayah: `177`, range: `fatiha-baqarah`, elements: 17, patterns: [`attributes`, `legal`], terms: [`Arkān-e-Birr`], spotlight: true, summary: `5 Foundational Pillars of True Righteousness (Arkān-e-Birr / 5 Articles of Faith, 6 Categories of Spending, 2 Financial/Ritual Duties, 1 Moral Duty of Covenants, 3 Situations of Patience)` },
+      { id: 17, surah: `Surah Al-Baqarah`, ayah: `204`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [], spotlight: false, summary: `3 Traits of the Deceitful Hypocrite (Enchanting Speech, Swearing by Allah, Inner Fierce Hostility)` },
+      { id: 18, surah: `Surah Al-Baqarah`, ayah: `205`, range: `fatiha-baqarah`, elements: 3, patterns: [`attributes`], terms: [], spotlight: false, summary: `3 Destructive Actions of Malicious Intent (Striving for Corruption, Destroying Crops, Destroying Livestock)` },
+      { id: 19, surah: `Surah Al-Baqarah`, ayah: `215`, range: `fatiha-baqarah`, elements: 5, patterns: [`legal`], terms: [], spotlight: false, summary: `5 Recipients of Charitable Infaq (Parents, Close Relatives, Orphans, Needy, Wayfarers)` },
+      { id: 20, surah: `Surah Al-Baqarah`, ayah: `219`, range: `fatiha-baqarah`, elements: 4, patterns: [`commands`, `contrast`, `legal`], terms: [], spotlight: false, summary: `2 Prohibited Items (Alcohol & Gambling) + 2 Contrasting Factors (Minor Worldly Benefits vs. Major Sin/Harm)` },
+      { id: 21, surah: `Surah Al-Baqarah`, ayah: `255`, range: `fatiha-baqarah`, elements: 10, patterns: [`attributes`], terms: [`Tawheed`, `10 Kalimat / 10 Faslein`], spotlight: true, summary: `10 Independent Statements of Divine Attributes / Balanced Declarations of Pure Tawheed (10 Kalimat / 10 Faslein)` },
+      { id: 22, surah: `Surah Al-Baqarah`, ayah: `282`, range: `fatiha-baqarah`, elements: 27, patterns: [`legal`], terms: [`Fiqhi Rules`], spotlight: false, summary: `27 Principles of Financial Legislation & Debt Regulation (Fiqhi Rules & Transparency Controls in Financial Transactions)` },
+      { id: 23, surah: `Surah Al-Baqarah`, ayah: `285`, range: `fatiha-baqarah`, elements: 5, patterns: [`attributes`], terms: [], spotlight: false, propheticType: `creed`, summary: `4 Articles of Belief (Faith in Allah, Angels, Scriptures, Messengers) + 1 Oath of Non-Discrimination Among Messengers` },
+      { id: 24, surah: `Surah Al-Baqarah`, ayah: `286`, range: `fatiha-baqarah`, elements: 7, patterns: [`promises`, `attributes`], terms: [`Da'awāt`], spotlight: true, summary: `7 Comprehensive Supplications (Da'awāt / Invocations) / 1 Universal Principle of Capacity + 6 Supplications of Divine Mercy` },
+      { id: 25, surah: `Surah Aal-e-Imran`, ayah: `14`, range: `imran-maidah`, elements: 6, patterns: [`attributes`], terms: [`Shahawat-e-Dunya`], spotlight: false, summary: `6 Innate Worldly Attractions / Desires (Shahawat-e-Dunya: Women, Children, Hoarded Gold/Silver, Branded Transport/Horses, Livestock, Real Estate)` },
+      { id: 26, surah: `Surah Aal-e-Imran`, ayah: `55`, range: `imran-maidah`, elements: 4, patterns: [`promises`], terms: [`Wa'ūd-e-Ilāhiyyah`], spotlight: true, storyType: `prophetic-episode`, summary: `4 Divine Promises (Wa'ūd-e-Ilāhiyyah)` },
+      { id: 27, surah: `Surah Aal-e-Imran`, ayah: `111`, range: `imran-maidah`, elements: 3, patterns: [`promises`], terms: [`Peshin-goiyan`], spotlight: false, summary: `3 Prophecies of Divine Protection (Peshin-goiyan)` },
+      { id: 28, surah: `Surah Aal-e-Imran`, ayah: `134`, range: `imran-maidah`, elements: 4, patterns: [`attributes`], terms: [`Sifat-e-Muttaqin`], spotlight: false, summary: `4 Core Attributes of the Righteous (Sifat-e-Muttaqin)` },
+      { id: 29, surah: `Surah Aal-e-Imran`, ayah: `151`, range: `imran-maidah`, elements: 2, patterns: [`promises`], terms: [`Ru'ab`], spotlight: false, summary: `2 Metaphysical Punishments for Shirk (Casting Ru'ab & Destination in Hellfire)` },
+      { id: 30, surah: `Surah Aal-e-Imran`, ayah: `159`, range: `imran-maidah`, elements: 3, patterns: [`commands`, `legal`], terms: [`Shura`], spotlight: false, propheticType: `governance`, summary: `3 Directives for Prophetic Leadership & Governance (Pardon, Seeking Forgiveness, Shura Consultation)` },
+      { id: 31, surah: `Surah Aal-e-Imran`, ayah: `164`, range: `imran-maidah`, elements: 4, patterns: [`attributes`], terms: [`Maqasid-e-Nubuwwat`], spotlight: false, propheticType: `mission`, summary: `4 Dimensions of Prophetic Mission (Maqasid-e-Nubuwwat)` },
+      { id: 32, surah: `Surah Aal-e-Imran`, ayah: `173`, range: `imran-maidah`, elements: 2, patterns: [`contrast`], terms: [`Hasbunallah`], spotlight: false, summary: `2 Contrasting Responses to Threat (Psychological Intimidation vs. Increased Faith & Hasbunallah)` },
+      { id: 33, surah: `Surah Aal-e-Imran`, ayah: `190`, range: `imran-maidah`, elements: 2, patterns: [`attributes`], terms: [], spotlight: false, summary: `2 Cosmic Observational Signs (Creation of Heavens/Earth & Alternation of Night/Day)` },
+      { id: 34, surah: `Surah Aal-e-Imran`, ayah: `191`, range: `imran-maidah`, elements: 3, patterns: [`attributes`], terms: [`Dhikr`, `Tafakkur`], spotlight: false, summary: `3 Physical States of Continuous Dhikr Coupled with Tafakkur (Standing, Sitting, Reclining)` },
+      { id: 35, surah: `Surah Aal-e-Imran`, ayah: `200`, range: `imran-maidah`, elements: 4, patterns: [`commands`], terms: [`Sabr`, `Musabarah`, `Ribat`, `Taqwa`], spotlight: false, summary: `4 Commands for Individual & Collective Spiritual Defense (Sabr, Musabarah, Ribat, Taqwa)` },
+      { id: 36, surah: `Surah An-Nisa`, ayah: `3`, range: `imran-maidah`, elements: 3, patterns: [`contrast`, `legal`], terms: [], spotlight: false, summary: `3 Legal Parameters for Polygyny & Social Protection (2, 3, or 4 Wives vs. Monogamy Constraint for Justice)` },
+      { id: 37, surah: `Surah An-Nisa`, ayah: `17`, range: `imran-maidah`, elements: 2, patterns: [`legal`], terms: [`Taubah`], spotlight: false, summary: `2 Conditions for Obligatory Acceptance of Repentance (Human Frailty/Ignorance & Immediate Taubah)` },
+      { id: 38, surah: `Surah An-Nisa`, ayah: `34`, range: `imran-maidah`, elements: 4, patterns: [`legal`], terms: [`Nushūz-e-Zawjah`], spotlight: false, summary: `4 Sequential Remedies for Marital Discord (Nushūz-e-Zawjah)` },
+      { id: 39, surah: `Surah An-Nisa`, ayah: `36`, range: `imran-maidah`, elements: 10, patterns: [`commands`, `legal`], terms: [`Tawḥīd`, `Ḥuqūq-ul-'Ibād`], spotlight: false, summary: `1 Primary Commandment of Tawḥīd + 9 Categories of Social Rights (Ḥuqūq-ul-'Ibād)` },
+      { id: 40, surah: `Surah An-Nisa`, ayah: `59`, range: `imran-maidah`, elements: 4, patterns: [`contrast`, `legal`], terms: [`Itā'at-e-Ilāh`, `Itā'at-e-Rasūl`, `Itā'at-e-Ulī al-Amr`, `Radd ilā Allāh wa al-Rasūl`], spotlight: false, propheticType: `governance`, summary: `3 Levels of Obedience (Itā'at-e-Ilāh, Itā'at-e-Rasūl, Itā'at-e-Ulī al-Amr) vs. 1 Dispute Resolution Rule (Radd ilā Allāh wa al-Rasūl)` },
+      { id: 41, surah: `Surah An-Nisa`, ayah: `135`, range: `imran-maidah`, elements: 5, patterns: [`commands`, `legal`], terms: [], spotlight: false, summary: `3 Directives for Absolute Justice (Justice against Self, Parents, Relatives) regardless of 2 Financial Statuses (Rich or Poor)` },
+      { id: 42, surah: `Surah An-Nisa`, ayah: `146`, range: `imran-maidah`, elements: 4, patterns: [`attributes`], terms: [`Tawbah`, `Iṣlāḥ`, `I'tiṣām billāh`, `Ikhlāṣ-e-Dīn`], spotlight: false, summary: `4 Conditions for Spiritual Salvation of Hypocrites (Tawbah, Iṣlāḥ, I'tiṣām billāh, Ikhlāṣ-e-Dīn)` },
+      { id: 43, surah: `Surah Al-Ma'idah`, ayah: `6`, range: `imran-maidah`, elements: 4, patterns: [`commands`, `legal`], terms: [`Farā'iḍ-e-Wuḍū`], spotlight: false, summary: `4 Mandatory Pillars of Ablution (Farā'iḍ-e-Wuḍū)` },
+      { id: 44, surah: `Surah Al-Ma'idah`, ayah: `89`, range: `imran-maidah`, elements: 4, patterns: [`contrast`, `legal`], terms: [`Kaffārat al-Yamīn`], spotlight: false, summary: `3 Primary Options of Oath Expiation (Kaffārat al-Yamīn) vs. 1 Alternative Fasting Remedy` },
+      { id: 45, surah: `Surah Al-Ma'idah`, ayah: `90`, range: `imran-maidah`, elements: 5, patterns: [`commands`], terms: [`Khamr`, `Maysir`, `Anṣāb`, `Azlām`, `Ijtināb`], spotlight: true, summary: `4 Prohibited Indecencies / Evil Practices (Khamr, Maysir, Anṣāb, Azlām) & 1 Universal Command (Ijtināb)` },
+      { id: 46, surah: `Surah Al-An'am`, ayah: `151`, range: `anam-kahf`, elements: 5, patterns: [`commands`], terms: [`Aḥkām-e-Khamsah`, `Iḥsān`, `Fawāḥish`], spotlight: true, summary: `5 Core Divine Commandments / Prohibitions (Aḥkām-e-Khamsah: No Shirk, Iḥsān to Parents, Prohibition of Infanticide, Avoid Fawāḥish, No Unlawful Killing)` },
+      { id: 47, surah: `Surah Al-An'am`, ayah: `152`, range: `anam-kahf`, elements: 4, patterns: [`commands`, `legal`], terms: [], spotlight: false, summary: `4 Ethical Directives (Protection of Orphan Wealth, Full Measure & Weight in Trade, Just Speech, Fulfillment of Divine Covenants)` },
+      { id: 48, surah: `Surah Al-An'am`, ayah: `162`, range: `anam-kahf`, elements: 4, patterns: [`attributes`], terms: [`Ṣalāh`, `Nusuk`, `Maḥyā`, `Mamāt`], spotlight: false, summary: `4 Life Dimensions Dedicated to Allah (Ṣalāh, Nusuk, Maḥyā, Mamāt)` },
+      { id: 49, surah: `Surah Al-A'raf`, ayah: `31`, range: `anam-kahf`, elements: 3, patterns: [`commands`], terms: [], spotlight: false, summary: `3 Directives for Personal Conduct (Dignified Adornment at Mosques, Permissible Eating & Drinking, Prohibition of Extravagance)` },
+      { id: 50, surah: `Surah Al-A'raf`, ayah: `33`, range: `anam-kahf`, elements: 5, patterns: [`commands`], terms: [], spotlight: false, summary: `5 Categories of Prohibited Abominations (Apparent & Hidden Indecencies, Sin, Unjust Oppression, Shirk, Unlearned Claims about Allah)` },
+      { id: 51, surah: `Surah Al-Anfal`, ayah: `2`, range: `anam-kahf`, elements: 3, patterns: [`attributes`], terms: [`Īmān`, `Tawakkul`], spotlight: false, summary: `3 Core Qualities of True Believers (Awe at Allah's Remembrance, Increase in Īmān through Recitation, Unwavering Tawakkul)` },
+      { id: 52, surah: `Surah Al-Anfal`, ayah: `24`, range: `anam-kahf`, elements: 3, patterns: [`commands`, `promises`], terms: [`Istiijābah`, `Ḥayāt-e-Rūḥāniyyah`, `Nūr`], spotlight: true, summary: `1 Divine Command (Istiijābah) & 2 Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr)` },
+      { id: 53, surah: `Surah Al-Anfal`, ayah: `45-46`, range: `anam-kahf`, elements: 5, patterns: [`commands`, `attributes`], terms: [`Dhikr`, `Sabr`], spotlight: false, summary: `5 Key Causes of Divine Victory (Steadfastness, Abundant Dhikr, Obedience to Leadership, Prohibition of Internal Disputes, Sabr)` },
+      { id: 54, surah: `Surah At-Tawbah`, ayah: `24`, range: `anam-kahf`, elements: 11, patterns: [`contrast`], terms: [], spotlight: false, propheticType: `creed`, summary: `8 Worldly Attachments vs. 3 Divine Priorities (Love of Allah, His Messenger, and Jihad)` },
+      { id: 55, surah: `Surah At-Tawbah`, ayah: `112`, range: `anam-kahf`, elements: 9, patterns: [`attributes`], terms: [`Ṣifāt-e-Mu'minīn`], spotlight: false, summary: `9 Qualities of Salvation / Attributes of Believers (Ṣifāt-e-Mu'minīn)` },
+      { id: 56, surah: `Surah Yunus`, ayah: `57`, range: `anam-kahf`, elements: 4, patterns: [`promises`, `attributes`], terms: [`Mau'izah`, `Shifa`, `Huda`, `Rahmat`], spotlight: false, summary: `4 Divine Blessings / Stages of Quranic Impact (Mau'izah, Shifa, Huda, Rahmat)` },
+      { id: 57, surah: `Surah Hud`, ayah: `44`, range: `anam-kahf`, elements: 6, patterns: [`commands`, `promises`], terms: [`Amr`, `Fi'l`, `Qaḍā'`], spotlight: true, storyType: `prophetic-episode`, summary: `2 Commands (Amr), 2 Physical Actions (Fi'l), and 2 Concluding Decrees (Qaḍā')` },
+      { id: 58, surah: `Surah Yusuf`, ayah: `23`, range: `anam-kahf`, elements: 6, patterns: [`contrast`], terms: [`Asbāb-e-Ma'āṣī`, `Asbāb-e-Ḥayā'`, `'Ilāj`], spotlight: true, storyType: `prophetic-episode`, summary: `3 Temptation Factors (Asbāb-e-Ma'āṣī) vs. 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj)` },
+      { id: 59, surah: `Surah An-Nahl`, ayah: `90`, range: `anam-kahf`, elements: 6, patterns: [`commands`, `contrast`], terms: [`Ma'mūrāt`, `Manhiyāt`], spotlight: false, summary: `3 Divine Commands (Ma'mūrāt) vs. 3 Divine Prohibitions (Manhiyāt)` },
+      { id: 60, surah: `Surah An-Nahl`, ayah: `125`, range: `anam-kahf`, elements: 3, patterns: [`commands`], terms: [`Ḥikmah`, `Mau'izah Ḥasanah`, `Mujādalah Aḥsan`], spotlight: false, summary: `3 Methodologies of Dawah (Ḥikmah, Mau'izah Ḥasanah, Mujādalah Aḥsan)` },
+      { id: 61, surah: `Surah Al-Isra`, ayah: `36`, range: `anam-kahf`, elements: 4, patterns: [`commands`, `contrast`, `legal`], terms: [], spotlight: false, summary: `4 Legal & Accountability Elements (1 General Prohibition vs. 3 Organs Held Accountable)` },
+      { id: 62, surah: `Surah Al-Kahf`, ayah: `110`, range: `anam-kahf`, elements: 2, patterns: [`attributes`], terms: [`'Amal-e-Ṣāliḥ`, `Ikhlāṣ`], spotlight: false, summary: `2 Essential Conditions for Acceptance of Deeds ('Amal-e-Ṣāliḥ & Ikhlāṣ)` },
+      { id: 63, surah: `Surah Al-Anbiya`, ayah: `87`, range: `anbiya-kawthar`, elements: 3, patterns: [`attributes`], terms: [`Tawḥeed`, `Tasbeeḥ`, `Istighfār`], spotlight: false, storyType: `prophetic-episode`, summary: `3 Elements of Supplication in Darkness (Tawḥeed, Tasbeeḥ, Istighfār)` },
+      { id: 64, surah: `Surah Al-Furqan`, ayah: `63`, range: `anbiya-kawthar`, elements: 2, patterns: [`attributes`], terms: [`'Ibād-ur-Raḥmān`], spotlight: false, summary: `2 Primary Characteristics of 'Ibād-ur-Raḥmān (Humility in Conduct & Peacefulness in Speech)` },
+      { id: 65, surah: `Surah An-Nur`, ayah: `52`, range: `anbiya-kawthar`, elements: 4, patterns: [`commands`, `attributes`], terms: [`A'māl-e-Bāṭinah`, `Ṭā'at`], spotlight: false, summary: `4 Commands / Spiritual Qualities (A'māl-e-Bāṭinah & Ṭā'at)` },
+      { id: 66, surah: `Surah An-Nur`, ayah: `55`, range: `anbiya-kawthar`, elements: 3, patterns: [`promises`], terms: [`Wa'ade-e-Ilāhī`], spotlight: false, summary: `3 Divine Promises (Wa'ade-e-Ilāhī)` },
+      { id: 67, surah: `Surah Al-Qasas`, ayah: `7`, range: `anbiya-kawthar`, elements: 6, patterns: [`commands`, `promises`], terms: [`Amr`, `Nahy`, `Bishārāt`], spotlight: true, storyType: `prophetic-episode`, summary: `2 Commands (Amr), 2 Prohibitions (Nahy), and 2 Glad Tidings (Bishārāt)` },
+      { id: 68, surah: `Surah Luqman`, ayah: `17`, range: `anbiya-kawthar`, elements: 4, patterns: [`commands`], terms: [`A'māl-e-Ṣāliḥah`, `Tarbiyat`], spotlight: false, summary: `4 Practical Commands (A'māl-e-Ṣāliḥah & Tarbiyat)` },
+      { id: 69, surah: `Surah Luqman`, ayah: `34`, range: `anbiya-kawthar`, elements: 5, patterns: [`attributes`], terms: [`Mafātīḥ al-Ghayb`], spotlight: false, summary: `5 Keys of the Unseen (Mafātīḥ al-Ghayb)` },
+      { id: 70, surah: `Surah Al-Ahzab`, ayah: `35`, range: `anbiya-kawthar`, elements: 12, patterns: [`contrast`, `promises`, `attributes`], terms: [`Maghfirah`, `Ajr-e-'Aẓīm`], spotlight: false, summary: `10 Spiritual Attributes vs. 2 Divine Rewards (Maghfirah & Ajr-e-'Aẓīm)` },
+      { id: 71, surah: `Surah Al-Ahzab`, ayah: `45`, range: `anbiya-kawthar`, elements: 3, patterns: [`attributes`], terms: [`Manṣab-e-Risālat`], spotlight: false, propheticType: `mission`, summary: `3 Prophetic Roles (Manṣab-e-Risālat)` },
+      { id: 72, surah: `Surah Al-Ahzab`, ayah: `59`, range: `anbiya-kawthar`, elements: 5, patterns: [`contrast`, `legal`], terms: [`Ḥijāb`, `Ḥimāyat`], spotlight: false, summary: `3 Categories of Women vs. 2 Protective Purposes (Ḥijāb & Ḥimāyat)` },
+      { id: 73, surah: `Surah Al-Ahzab`, ayah: `70`, range: `anbiya-kawthar`, elements: 2, patterns: [`commands`], terms: [`Taqwā`, `Qaul Sadīd`], spotlight: false, summary: `2 Commands (Taqwā & Qaul Sadīd)` },
+      { id: 74, surah: `Surah Al-Ahzab`, ayah: `71`, range: `anbiya-kawthar`, elements: 2, patterns: [`promises`], terms: [`Iṣlāḥ-e-A'māl`, `Maghfirah`], spotlight: false, summary: `2 Divine Promises (Iṣlāḥ-e-A'māl & Maghfirah)` },
+      { id: 75, surah: `Surah Fatir`, ayah: `29`, range: `anbiya-kawthar`, elements: 4, patterns: [`contrast`, `promises`], terms: [`Tijāratan Lan Tabūr`], spotlight: false, summary: `3 Righteous Actions vs. 1 Guaranteed Divine Trade (Tijāratan Lan Tabūr)` },
+      { id: 76, surah: `Surah Az-Zukhruf`, ayah: `18`, range: `anbiya-kawthar`, elements: 2, patterns: [`attributes`], terms: [], spotlight: false, storyType: `parable-polemic`, summary: `2 Deficiencies (Attributed to Feminine Nature by Pagans in Theological Polemic)` },
+      { id: 77, surah: `Surah Ash-Shura`, ayah: `15`, range: `anbiya-kawthar`, elements: 10, patterns: [`commands`, `legal`], terms: [`10 Kalimat / 10 Ahkam`], spotlight: false, summary: `10 Sentences / Directives (10 Kalimat / 10 Ahkam)` },
+      { id: 78, surah: `Surah Ash-Shura`, ayah: `37`, range: `anbiya-kawthar`, elements: 3, patterns: [`attributes`], terms: [], spotlight: false, summary: `3 Qualities of Believers (Avoiding Major Sins, Avoiding Indecencies, Forgiving in Anger)` },
+      { id: 79, surah: `Surah Ash-Shura`, ayah: `38`, range: `anbiya-kawthar`, elements: 4, patterns: [`attributes`], terms: [], spotlight: false, summary: `4 Qualities of Believers (Responding to Lord, Establishing Prayer, Mutual Consultation, Spending)` },
+      { id: 80, surah: `Surah Al-Hujurat`, ayah: `7`, range: `anbiya-kawthar`, elements: 4, patterns: [`contrast`, `attributes`], terms: [], spotlight: false, summary: `4 Spiritual States (1 Divine Favor of Faith vs. 3 Repulsed Sins)` },
+      { id: 81, surah: `Surah Al-Mujadila`, ayah: `3`, range: `anbiya-kawthar`, elements: 3, patterns: [`legal`], terms: [`Kaffarah Zihar`], spotlight: false, summary: `3 Sequential Expiations (Alternative Options for Kaffarah Zihar)` },
+      { id: 82, surah: `Surah Al-Mumtahanah`, ayah: `8`, range: `anbiya-kawthar`, elements: 4, patterns: [`contrast`, `legal`], terms: [], spotlight: false, summary: `4 Diplomatic & Social Directives (2 Conditions of Non-Aggression vs. 2 Duties of Good Conduct)` },
+      { id: 83, surah: `Surah Al-Mumtahanah`, ayah: `12`, range: `anbiya-kawthar`, elements: 6, patterns: [`commands`, `legal`], terms: [`Bai'at-e-Nisā'`], spotlight: false, storyType: `historical-covenant`, summary: `6 Pledges / Prohibitions in Covenant / Conditions of Allegiance (Bai'at-e-Nisā')` },
+      { id: 84, surah: `Surah Al-Hashr`, ayah: `7`, range: `anbiya-kawthar`, elements: 7, patterns: [`contrast`, `legal`], terms: [`Fay'`], spotlight: false, summary: `6 Categories of Fay' Recipients vs. 1 Economic Principle` },
+      { id: 85, surah: `Surah As-Saff`, ayah: `10-11`, range: `anbiya-kawthar`, elements: 2, patterns: [`attributes`, `promises`], terms: [], spotlight: false, summary: `2 Requirements for Saving Trade (Faith & Jihad with Wealth and Life)` },
+      { id: 86, surah: `Surah At-Taghabun`, ayah: `14`, range: `anbiya-kawthar`, elements: 4, patterns: [`contrast`, `legal`], terms: [], spotlight: false, summary: `4 Social Directives (1 Warning vs. 3 Remedial Actions of Forgiveness)` },
+      { id: 87, surah: `Surah Al-Kawthar`, ayah: `2`, range: `anbiya-kawthar`, elements: 2, patterns: [`commands`, `legal`], terms: [`Aḥkām`, `Ṣalāt`, `Naḥr`], spotlight: true, summary: `2 Legal Commands (Aḥkām: Ṣalāt & Naḥr)` }
+    ];
+
+    // Detailed structural sub-breakdowns strictly derived from the source strings
+    const SPOTLIGHT_ACCORDIONS = [
+      {
+        id: `acc-yusuf-23`,
+        ref: `Surah Yusuf - 23`,
+        badge: `6 Elements · Contrast`,
+        headline: `3 Temptation Factors (Asbāb-e-Ma'āṣī) vs. 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj)`,
+        parts: [
+          `Polarity Pole A: 3 Temptation Factors (Asbāb-e-Ma'āṣī)`,
+          `Polarity Pole B: 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj)`
+        ]
+      },
+      {
+        id: `acc-qasas-7`,
+        ref: `Surah Al-Qasas - 7`,
+        badge: `6 Elements · 2+2+2 Triad`,
+        headline: `2 Commands (Amr), 2 Prohibitions (Nahy), and 2 Glad Tidings (Bishārāt)`,
+        parts: [
+          `Clause Group 1: 2 Commands (Amr)`,
+          `Clause Group 2: 2 Prohibitions (Nahy)`,
+          `Clause Group 3: 2 Glad Tidings (Bishārāt)`
+        ]
+      },
+      {
+        id: `acc-hud-44`,
+        ref: `Surah Hud - 44`,
+        badge: `6 Elements · 2+2+2 Triad`,
+        headline: `2 Commands (Amr), 2 Physical Actions (Fi'l), and 2 Concluding Decrees (Qaḍā')`,
+        parts: [
+          `Clause Group 1: 2 Commands (Amr)`,
+          `Clause Group 2: 2 Physical Actions (Fi'l)`,
+          `Clause Group 3: 2 Concluding Decrees (Qaḍā')`
+        ]
+      },
+      {
+        id: `acc-imran-55`,
+        ref: `Surah Aal-e-Imran - 55`,
+        badge: `4 Elements · Promises`,
+        headline: `4 Divine Promises (Wa'ūd-e-Ilāhiyyah)`,
+        parts: [
+          `Compressed Promise Sequence: 4 Divine Promises (Wa'ūd-e-Ilāhiyyah)`
+        ]
+      },
+      {
+        id: `acc-kawthar-2`,
+        ref: `Surah Al-Kawthar - 2`,
+        badge: `2 Elements · Legal Aḥkām`,
+        headline: `2 Legal Commands (Aḥkām: Ṣalāt & Naḥr)`,
+        parts: [
+          `Command 1: Ṣalāt`,
+          `Command 2: Naḥr`
+        ]
+      },
+      {
+        id: `acc-maidah-90`,
+        ref: `Surah Al-Ma'idah - 90`,
+        badge: `5 Elements · 4+1`,
+        headline: `4 Prohibited Indecencies / Evil Practices (Khamr, Maysir, Anṣāb, Azlām) & 1 Universal Command (Ijtināb)`,
+        parts: [
+          `Prohibited Item 1: Khamr`,
+          `Prohibited Item 2: Maysir`,
+          `Prohibited Item 3: Anṣāb`,
+          `Prohibited Item 4: Azlām`,
+          `Universal Directive: 1 Universal Command (Ijtināb)`
+        ]
+      },
+      {
+        id: `acc-anam-151`,
+        ref: `Surah Al-An'am - 151`,
+        badge: `5 Elements · Aḥkām-e-Khamsah`,
+        headline: `5 Core Divine Commandments / Prohibitions (Aḥkām-e-Khamsah)`,
+        parts: [
+          `Directive 1: No Shirk`,
+          `Directive 2: Iḥsān to Parents`,
+          `Directive 3: Prohibition of Infanticide`,
+          `Directive 4: Avoid Fawāḥish`,
+          `Directive 5: No Unlawful Killing`
+        ]
+      },
+      {
+        id: `acc-baqarah-155`,
+        ref: `Surah Al-Baqarah - 155`,
+        badge: `6 Elements · 5+1`,
+        headline: `5 Trial Categories (Aqsām-e-Āzmā'ish) & 1 Glad Tiding (Bishārah)`,
+        parts: [
+          `Trial Enumeration: 5 Trial Categories (Aqsām-e-Āzmā'ish)`,
+          `Concluding Comfort: 1 Glad Tiding (Bishārah)`
+        ]
+      },
+      {
+        id: `acc-baqarah-286`,
+        ref: `Surah Al-Baqarah - 286`,
+        badge: `7 Elements · 1+6`,
+        headline: `7 Comprehensive Supplications (Da'awāt / Invocations) / 1 Universal Principle of Capacity + 6 Supplications of Divine Mercy`,
+        parts: [
+          `Foundational Principle: 1 Universal Principle of Capacity`,
+          `Petition Series: 6 Supplications of Divine Mercy (7 Comprehensive Supplications / Da'awāt / Invocations)`
+        ]
+      },
+      {
+        id: `acc-baqarah-255`,
+        ref: `Surah Al-Baqarah - 255`,
+        badge: `10 Elements · Kalimat`,
+        headline: `10 Independent Statements of Divine Attributes / Balanced Declarations of Pure Tawheed (10 Kalimat / 10 Faslein)`,
+        parts: [
+          `Syntactic Structure: 10 Independent Statements of Divine Attributes`,
+          `Rhetorical Label: Balanced Declarations of Pure Tawheed (10 Kalimat / 10 Faslein)`
+        ]
+      },
+      {
+        id: `acc-baqarah-177`,
+        ref: `Surah Al-Baqarah - 177`,
+        badge: `17 Sub-Units · 5 Pillars`,
+        headline: `5 Foundational Pillars of True Righteousness (Arkān-e-Birr)`,
+        parts: [
+          `Pillar 1: 5 Articles of Faith`,
+          `Pillar 2: 6 Categories of Spending`,
+          `Pillar 3: 2 Financial/Ritual Duties`,
+          `Pillar 4: 1 Moral Duty of Covenants`,
+          `Pillar 5: 3 Situations of Patience`
+        ]
+      },
+      {
+        id: `acc-anfal-24`,
+        ref: `Surah Al-Anfal - 24`,
+        badge: `3 Elements · 1+2`,
+        headline: `1 Divine Command (Istiijābah) & 2 Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr)`,
+        parts: [
+          `Command: 1 Divine Command (Istiijābah)`,
+          `Effect 1: Ḥayāt-e-Rūḥāniyyah`,
+          `Effect 2: Nūr`
+        ]
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        question: `1. Which verse in the notebook source compresses the highest number of principles—specifically 27 Principles of Financial Legislation & Debt Regulation (Fiqhi Rules & Transparency Controls in Financial Transactions)?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `Surah Al-Baqarah - 282`,
+            isCorrect: true,
+            feedback: `Correct. Surah Al-Baqarah - 282 is indexed with 27 Principles of Financial Legislation & Debt Regulation (Fiqhi Rules & Transparency Controls in Financial Transactions), the highest single-verse density in the notebook.`
+          },
+          {
+            letter: `Option B`,
+            text: `Surah Al-Baqarah - 177`,
+            isCorrect: false,
+            feedback: `Partially accurate: Surah Al-Baqarah - 177 is also a high-density verse in Surah Al-Baqarah, but it enumerates 5 Foundational Pillars of True Righteousness (Arkān-e-Birr: 5 Articles of Faith, 6 Categories of Spending, 2 Financial/Ritual Duties, 1 Moral Duty of Covenants, 3 Situations of Patience) rather than 27 debt-regulation principles.`
+          },
+          {
+            letter: `Option C`,
+            text: `Surah Al-Baqarah - 255`,
+            isCorrect: false,
+            feedback: `Partially accurate: Surah Al-Baqarah - 255 is likewise in Surah Al-Baqarah and uses numbered structural divisions, but it comprises 10 Independent Statements of Divine Attributes / Balanced Declarations of Pure Tawheed (10 Kalimat / 10 Faslein), not 27 financial rules.`
+          }
+        ]
+      },
+      {
+        question: `2. How is the syntactic compression of Surah Al-Qasas - 7 structured in the notebook source?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `2 Commands (Amr), 2 Physical Actions (Fi'l), and 2 Concluding Decrees (Qaḍā')`,
+            isCorrect: false,
+            feedback: `Partially accurate: this exact 2 + 2 + 2 symmetrical formula (2 Amr, 2 Fi'l, 2 Qaḍā') is recorded in the notebook, but it describes Surah Hud - 44 rather than Surah Al-Qasas - 7.`
+          },
+          {
+            letter: `Option B`,
+            text: `2 Commands (Amr), 2 Prohibitions (Nahy), and 2 Glad Tidings (Bishārāt)`,
+            isCorrect: true,
+            feedback: `Correct. Surah Al-Qasas - 7 compresses 2 Commands (Amr), 2 Prohibitions (Nahy), and 2 Glad Tidings (Bishārāt) into a single verse.`
+          },
+          {
+            letter: `Option C`,
+            text: `2 Commands (Amr), 2 Prohibitions (Nahy), and 1 Glad Tiding (Bishārah)`,
+            isCorrect: false,
+            feedback: `Partially accurate: Surah Al-Qasas - 7 does begin with 2 Commands (Amr) and 2 Prohibitions (Nahy), while 1 Glad Tiding (Bishārah) appears alongside 5 Trial Categories (Aqsām-e-Āzmā'ish) in Surah Al-Baqarah - 155; Surah Al-Qasas - 7 concludes with 2 Glad Tidings (Bishārāt).`
+          }
+        ]
+      },
+      {
+        question: `3. Which contrasting structure is explicitly recorded under Surah Yusuf - 23?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `3 Temptation Factors (Asbāb-e-Ma'āṣī) vs. 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj)`,
+            isCorrect: true,
+            feedback: `Correct. The notebook records Surah Yusuf - 23 as contrasting 3 Temptation Factors (Asbāb-e-Ma'āṣī) against 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj).`
+          },
+          {
+            letter: `Option B`,
+            text: `3 Temptation Factors (Asbāb-e-Ma'āṣī) vs. 3 Divine Prohibitions (Manhiyāt)`,
+            isCorrect: false,
+            feedback: `Partially accurate: 3 Temptation Factors (Asbāb-e-Ma'āṣī) belongs to Surah Yusuf - 23, whereas 3 Divine Prohibitions (Manhiyāt) is paired with 3 Divine Commands (Ma'mūrāt) under Surah An-Nahl - 90.`
+          },
+          {
+            letter: `Option C`,
+            text: `3 Elements of Supplication in Darkness (Tawḥeed, Tasbeeḥ, Istighfār) vs. 3 Spiritual Remedies (Asbāb-e-Ḥayā')`,
+            isCorrect: false,
+            feedback: `Partially accurate: 3 Spiritual Remedies (Asbāb-e-Ḥayā') belongs to Surah Yusuf - 23, while 3 Elements of Supplication in Darkness (Tawḥeed, Tasbeeḥ, Istighfār) belongs to Surah Al-Anbiya - 87.`
+          }
+        ]
+      },
+      {
+        question: `4. In Surah Al-Anfal - 24, what single Divine Command and two Spiritual Effects are compressed into the ayah?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `1 Universal Command (Ijtināb) & 2 Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr)`,
+            isCorrect: false,
+            feedback: `Partially accurate: the two Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr) are accurate for Surah Al-Anfal - 24, but 1 Universal Command (Ijtināb) belongs to Surah Al-Ma'idah - 90 alongside 4 Prohibited Indecencies.`
+          },
+          {
+            letter: `Option B`,
+            text: `1 Divine Command (Istiijābah) & 2 Legal Commands (Aḥkām: Ṣalāt & Naḥr)`,
+            isCorrect: false,
+            feedback: `Partially accurate: 1 Divine Command (Istiijābah) is indeed from Surah Al-Anfal - 24, whereas 2 Legal Commands (Aḥkām: Ṣalāt & Naḥr) is the entry for Surah Al-Kawthar - 2.`
+          },
+          {
+            letter: `Option C`,
+            text: `1 Divine Command (Istiijābah) & 2 Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr)`,
+            isCorrect: true,
+            feedback: `Correct. Surah Al-Anfal - 24 compresses 1 Divine Command (Istiijābah) paired with 2 Spiritual Effects (Ḥayāt-e-Rūḥāniyyah & Nūr).`
+          }
+        ]
+      },
+      {
+        question: `5. Which combination of prohibited practices and universal directive is recorded for Surah Al-Ma'idah - 90?`,
+        options: [
+          {
+            letter: `Option A`,
+            text: `4 Prohibited Indecencies / Evil Practices (Khamr, Maysir, Anṣāb, Azlām) & 1 Oath of Non-Discrimination`,
+            isCorrect: false,
+            feedback: `Partially accurate: the 4 Prohibited Indecencies (Khamr, Maysir, Anṣāb, Azlām) belong to Surah Al-Ma'idah - 90, but 1 Oath of Non-Discrimination Among Messengers belongs to Surah Al-Baqarah - 285.`
+          },
+          {
+            letter: `Option B`,
+            text: `4 Prohibited Indecencies / Evil Practices (Khamr, Maysir, Anṣāb, Azlām) & 1 Universal Command (Ijtināb)`,
+            isCorrect: true,
+            feedback: `Correct. Surah Al-Ma'idah - 90 pairs 4 Prohibited Indecencies / Evil Practices (Khamr, Maysir, Anṣāb, Azlām) with 1 Universal Command (Ijtināb).`
+          },
+          {
+            letter: `Option C`,
+            text: `5 Core Divine Commandments / Prohibitions (Aḥkām-e-Khamsah) & 1 Universal Command (Ijtināb)`,
+            isCorrect: false,
+            feedback: `Partially accurate: 1 Universal Command (Ijtināb) belongs to Surah Al-Ma'idah - 90, while 5 Core Divine Commandments / Prohibitions (Aḥkām-e-Khamsah) is the entry for Surah Al-An'am - 151.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // MUTABLE APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    let appState = {
+      reviewedIds: [],
+      quizIndex: 0,
+      quizAnswers: {}, // { questionIdx: selectedOptionIdx }
+      activeView: `all`,
+      bareRange: `all`,
+      patternFilter: `all`,
+      termFilter: ``,
+      minElements: 1,
+      spotlightSortKey: `order`,
+      spotlightSortAsc: true,
+      propheticFilter: `all`,
+      storyFilter: `all`,
+      chartMode: `surah`
+    };
+
+    let compressionChartInstance = null;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            reviewedIds: appState.reviewedIds,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Gracefully continue if host storage unavailable
+        }
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.reviewedIds)) {
+              appState.reviewedIds = saved.reviewedIds;
+            }
+            if (typeof saved.quizIndex === `number` && saved.quizIndex >= 0 && saved.quizIndex <= QUIZ_DATA.length) {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Ignore and use default state
+        }
+      }
+    }
+
+    // =========================================================================
+    // REVIEW TRACKER FUNCTIONS
+    // =========================================================================
+    function updateProgressHUD() {
+      const total = CORPUS.length;
+      const count = appState.reviewedIds.length;
+      const pct = Math.round((count / total) * 100);
+      const badge = document.getElementById(`reviewed-counter`);
+      const fill = document.getElementById(`progress-fill-bar`);
+      if (badge) badge.textContent = `Reviewed: ${count} / ${total} (${pct}%)`;
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    function toggleReviewed(id) {
+      const idx = appState.reviewedIds.indexOf(id);
+      if (idx === -1) {
+        appState.reviewedIds.push(id);
+      } else {
+        appState.reviewedIds.splice(idx, 1);
+      }
+      updateProgressHUD();
+      renderBareCitations();
+      renderFullLedger();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.reviewedIds = [];
+      updateProgressHUD();
+      renderBareCitations();
+      renderFullLedger();
+      saveState();
+    }
+
+    // =========================================================================
+    // SECTION SWITCHER
+    // =========================================================================
+    function setSectionView(viewId, tabEl) {
+      appState.activeView = viewId;
+      const tabs = document.querySelectorAll(`[data-view]`);
+      tabs.forEach(function (t) { t.classList.remove(`active`); });
+      if (tabEl) tabEl.classList.add(`active`);
+
+      const sections = document.querySelectorAll(`[data-section-group]`);
+      sections.forEach(function (sec) {
+        if (viewId === `all` || sec.getAttribute(`data-section-group`) === viewId) {
+          sec.classList.remove(`is-hidden`);
+        } else {
+          sec.classList.add(`is-hidden`);
+        }
+      });
+
+      if (viewId === `sec-analytics` || viewId === `all`) {
+        renderChart();
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: QURANI AYAH WITHOUT CLARIFICATION
+    // =========================================================================
+    function renderSpotlightFlipcards() {
+      const container = document.getElementById(`spotlight-flipcards`);
+      if (!container) return;
+      const spotlights = CORPUS.filter(function (item) { return item.spotlight; });
+      container.innerHTML = spotlights.map(function (item) {
+        return `
+          <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)" aria-pressed="false">
+            <span class="flip-hint">Ayah Citation · Click to Reveal Structure</span>
+            <span class="flip-front-title">${item.surah} - ${item.ayah}</span>
+            <span class="flip-back-body" style="display: none;">${item.summary}</span>
+            <span class="flip-hint" style="margin-top: auto;">Compressed Units: ${item.elements}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function toggleFlipcard(btn) {
+      if (!btn) return;
+      const isFlipped = btn.getAttribute(`data-flipped`) === `true`;
+      const next = !isFlipped;
+      btn.setAttribute(`data-flipped`, next ? `true` : `false`);
+      btn.setAttribute(`aria-pressed`, next ? `true` : `false`);
+      if (next) {
+        btn.classList.add(`is-flipped`);
+      } else {
+        btn.classList.remove(`is-flipped`);
+      }
+      const body = btn.querySelector(`.flip-back-body`);
+      const hints = btn.querySelectorAll(`.flip-hint`);
+      if (body) body.style.display = next ? `block` : `none`;
+      if (hints && hints.length > 0) {
+        hints[0].textContent = next ? `Syntactic Compression Revealed · Click to Hide` : `Ayah Citation · Click to Reveal Structure`;
+      }
+    }
+
+    function toggleAllFlipcards() {
+      const cards = document.querySelectorAll(`#spotlight-flipcards .flipcard`);
+      if (!cards.length) return;
+      const anyUnflipped = Array.from(cards).some(function (c) { return c.getAttribute(`data-flipped`) !== `true`; });
+      cards.forEach(function (c) {
+        const shouldFlip = anyUnflipped;
+        c.setAttribute(`data-flipped`, shouldFlip ? `true` : `false`);
+        c.setAttribute(`aria-pressed`, shouldFlip ? `true` : `false`);
+        if (shouldFlip) c.classList.add(`is-flipped`);
+        else c.classList.remove(`is-flipped`);
+        const body = c.querySelector(`.flip-back-body`);
+        const hints = c.querySelectorAll(`.flip-hint`);
+        if (body) body.style.display = shouldFlip ? `block` : `none`;
+        if (hints && hints.length > 0) {
+          hints[0].textContent = shouldFlip ? `Syntactic Compression Revealed · Click to Hide` : `Ayah Citation · Click to Reveal Structure`;
+        }
+      });
+    }
+
+    function filterBareCitations(rangeKey, tabEl) {
+      appState.bareRange = rangeKey;
+      const tabs = document.querySelectorAll(`[data-range]`);
+      tabs.forEach(function (t) { t.classList.remove(`active`); });
+      if (tabEl) tabEl.classList.add(`active`);
+      renderBareCitations();
+    }
+
+    function renderBareCitations() {
+      const grid = document.getElementById(`bare-citations-grid`);
+      const countEl = document.getElementById(`bare-citation-count`);
+      if (!grid) return;
+
+      const filtered = CORPUS.filter(function (item) {
+        return appState.bareRange === `all` || item.range === appState.bareRange;
+      });
+
+      if (countEl) countEl.textContent = `Showing ${filtered.length} citations`;
+
+      grid.innerHTML = filtered.map(function (item) {
+        const reviewed = appState.reviewedIds.indexOf(item.id) !== -1;
+        return `
+          <div class="modular-card tone-ivory" style="padding: var(--space-md);">
+            <div class="card-top-bar">
+              <span class="surah-ref" style="font-size: 0.95rem;">${item.surah} - ${item.ayah}</span>
+              <span class="count-tag gold-tag">#${item.id}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: auto;">
+              <button type="button" class="review-toggle-btn ${reviewed ? `is-reviewed` : ``}" onclick="toggleReviewed(${item.id})">
+                ${reviewed ? `✓ Reviewed` : `Mark Reviewed`}
+              </button>
+              <button type="button" class="review-toggle-btn" onclick="jumpToVerseDetail('${item.surah}', '${item.ayah}')">
+                Inspect Breakdown →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function jumpToVerseDetail(surah, ayah) {
+      setSectionView(`all`, document.querySelector(`[data-view="all"]`));
+      const searchInput = document.getElementById(`verse-search-input`);
+      if (searchInput) {
+        searchInput.value = `${surah} - ${ayah}`;
+        applyLedgerFilters();
+      }
+      const target = document.getElementById(`full-ledger-grid`);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    // =========================================================================
+    // SECTION 2: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN
+    // =========================================================================
+    function renderSpotlightTable() {
+      const tbody = document.getElementById(`spotlight-table-body`);
+      if (!tbody) return;
+      const items = CORPUS.filter(function (item) { return item.spotlight; }).slice();
+      const key = appState.spotlightSortKey;
+      const asc = appState.spotlightSortAsc;
+
+      items.sort(function (a, b) {
+        let cmp = 0;
+        if (key === `order`) cmp = a.id - b.id;
+        else if (key === `elements`) cmp = a.elements - b.elements;
+        else if (key === `ref`) cmp = `${a.surah} ${a.ayah}`.localeCompare(`${b.surah} ${b.ayah}`);
+        return asc ? cmp : -cmp;
+      });
+
+      tbody.innerHTML = items.map(function (item) {
+        const termsHtml = item.terms.length
+          ? item.terms.map(function (t) { return `<span class="term-arabic-badge">${t}</span>`; }).join(` `)
+          : `<span style="color: var(--on-surface-variant);">—</span>`;
+        return `
+          <tr>
+            <td class="num-cell">${item.id}</td>
+            <td><strong>${item.surah} - ${item.ayah}</strong></td>
+            <td class="num-cell">${item.elements}</td>
+            <td>${item.summary}</td>
+            <td>${termsHtml}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function sortSpotlightTable(key) {
+      if (appState.spotlightSortKey === key) {
+        appState.spotlightSortAsc = !appState.spotlightSortAsc;
+      } else {
+        appState.spotlightSortKey = key;
+        appState.spotlightSortAsc = true;
+      }
+      renderSpotlightTable();
+    }
+
+    function renderGrammaticalAccordions() {
+      const container = document.getElementById(`grammatical-accordions`);
+      if (!container) return;
+      container.innerHTML = SPOTLIGHT_ACCORDIONS.map(function (acc, index) {
+        const isFirst = index === 0;
+        const partsHtml = acc.parts.map(function (p) { return `<li>${p}</li>`; }).join(``);
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${isFirst ? `true` : `false`}" onclick="toggleAccordion(this)">
+              <span><strong>${acc.ref}</strong> — ${acc.headline}</span>
+              <span class="count-tag gold-tag">${acc.badge}</span>
+            </button>
+            <div class="accordion-panel ${isFirst ? `is-open` : ``}">
+              <div class="kicker-label" style="color: var(--tertiary);">Source Structural Sub-Units</div>
+              <ul class="sub-element-list">${partsHtml}</ul>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        if (expanded) panel.classList.remove(`is-open`);
+        else panel.classList.add(`is-open`);
+      }
+    }
+
+    function populateSurahDropdownAndTerms() {
+      const select = document.getElementById(`surah-select-filter`);
+      if (select) {
+        const uniqueSurahs = [];
+        CORPUS.forEach(function (item) {
+          if (uniqueSurahs.indexOf(item.surah) === -1) uniqueSurahs.push(item.surah);
+        });
+        uniqueSurahs.forEach(function (s) {
+          const count = CORPUS.filter(function (i) { return i.surah === s; }).length;
+          const opt = document.createElement(`option`);
+          opt.value = s;
+          opt.textContent = `${s} (${count})`;
+          select.appendChild(opt);
+        });
+      }
+
+      const termContainer = document.getElementById(`terminology-chips`);
+      if (termContainer) {
+        const allTerms = [];
+        CORPUS.forEach(function (item) {
+          item.terms.forEach(function (t) {
+            if (allTerms.indexOf(t) === -1) allTerms.push(t);
+          });
+        });
+        termContainer.innerHTML = allTerms.map(function (t) {
+          return `<button type="button" class="term-chip" data-term="${t}" onclick="toggleTermChip('${t.replace(/'/g, `\\'`)}', this)">${t}</button>`;
+        }).join(``);
+      }
+    }
+
+    function toggleTermChip(term, btn) {
+      if (appState.termFilter === term) {
+        appState.termFilter = ``;
+        if (btn) btn.classList.remove(`active`);
+      } else {
+        appState.termFilter = term;
+        document.querySelectorAll(`.term-chip`).forEach(function (c) { c.classList.remove(`active`); });
+        if (btn) btn.classList.add(`active`);
+      }
+      renderFullLedger();
+    }
+
+    function setPatternFilter(pattern, btn) {
+      appState.patternFilter = pattern;
+      document.querySelectorAll(`[data-pattern]`).forEach(function (p) { p.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderFullLedger();
+    }
+
+    function syncDensitySlider(val) {
+      const num = Math.max(1, Math.min(27, parseInt(val, 10) || 1));
+      appState.minElements = num;
+      const numInput = document.getElementById(`min-elements-number`);
+      const disp = document.getElementById(`min-elements-display`);
+      if (numInput) numInput.value = String(num);
+      if (disp) disp.textContent = `${num}+`;
+      renderFullLedger();
+    }
+
+    function syncDensityNumber(val) {
+      const num = Math.max(1, Math.min(27, parseInt(val, 10) || 1));
+      appState.minElements = num;
+      const slider = document.getElementById(`min-elements-slider`);
+      const disp = document.getElementById(`min-elements-display`);
+      if (slider) slider.value = String(num);
+      if (disp) disp.textContent = `${num}+`;
+      renderFullLedger();
+    }
+
+    function applyLedgerFilters() {
+      renderFullLedger();
+    }
+
+    function clearLedgerFilters() {
+      const searchEl = document.getElementById(`verse-search-input`);
+      const surahEl = document.getElementById(`surah-select-filter`);
+      const sliderEl = document.getElementById(`min-elements-slider`);
+      const numEl = document.getElementById(`min-elements-number`);
+      const dispEl = document.getElementById(`min-elements-display`);
+
+      if (searchEl) searchEl.value = ``;
+      if (surahEl) surahEl.value = `all`;
+      if (sliderEl) sliderEl.value = `1`;
+      if (numEl) numEl.value = `1`;
+      if (dispEl) dispEl.textContent = `1+`;
+
+      appState.patternFilter = `all`;
+      appState.termFilter = ``;
+      appState.minElements = 1;
+
+      document.querySelectorAll(`[data-pattern]`).forEach(function (p) {
+        p.classList.toggle(`active`, p.getAttribute(`data-pattern`) === `all`);
+      });
+      document.querySelectorAll(`.term-chip`).forEach(function (c) { c.classList.remove(`active`); });
+
+      renderFullLedger();
+    }
+
+    function renderFullLedger() {
+      const grid = document.getElementById(`full-ledger-grid`);
+      const matchBadge = document.getElementById(`ledger-match-count`);
+      if (!grid) return;
+
+      const searchEl = document.getElementById(`verse-search-input`);
+      const surahEl = document.getElementById(`surah-select-filter`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const selectedSurah = surahEl ? surahEl.value : `all`;
+
+      const filtered = CORPUS.filter(function (item) {
+        if (selectedSurah !== `all` && item.surah !== selectedSurah) return false;
+        if (item.elements < appState.minElements) return false;
+        if (appState.patternFilter !== `all` && item.patterns.indexOf(appState.patternFilter) === -1) return false;
+        if (appState.termFilter && item.terms.indexOf(appState.termFilter) === -1) return false;
+        if (query) {
+          const haystack = `${item.surah} - ${item.ayah} ${item.summary} ${item.terms.join(` `)}`.toLowerCase();
+          if (haystack.indexOf(query) === -1) return false;
+        }
+        return true;
+      });
+
+      if (matchBadge) matchBadge.textContent = `Showing ${filtered.length} of ${CORPUS.length} verses`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="nested-callout gold-spine" style="grid-column: 1 / -1;">
+            <h3 class="callout-title">No Matching Verses Found</h3>
+            <p class="callout-text">No entries match the current combination of search text, Surah, compression density, and terminology filters. Click "Clear Filters" above to restore all 87 verses.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item, idx) {
+        const reviewed = appState.reviewedIds.indexOf(item.id) !== -1;
+        const toneClass = item.spotlight ? `tone-gold` : (idx % 2 === 0 ? `` : `tone-ivory`);
+        const termsMarkup = item.terms.length
+          ? `<div style="margin-top: var(--space-xs);">${item.terms.map(function (t) { return `<span class="term-arabic-badge">${t}</span>`; }).join(``)}</div>`
+          : ``;
+        return `
+          <article class="modular-card ${toneClass}">
+            <div class="card-top-bar">
+              <div>
+                <div class="kicker-label" style="color: var(--tertiary); font-size: 0.7rem;">Entry #${item.id}${item.spotlight ? ` · Spotlight Verse` : ``}</div>
+                <h4 class="surah-ref">${item.surah} - ${item.ayah}</h4>
+              </div>
+              <span class="count-tag">${item.elements} Units</span>
+            </div>
+            <div class="card-inner-callout">
+              ${item.summary}
+              ${termsMarkup}
+            </div>
+            <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <button type="button" class="review-toggle-btn ${reviewed ? `is-reviewed` : ``}" onclick="toggleReviewed(${item.id})">
+                ${reviewed ? `✓ Reviewed` : `Mark Reviewed`}
+              </button>
+              <span class="kicker-label" style="color: var(--on-surface-variant);">${item.patterns.join(` / `)}</span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 3: HADITH WITH MEANING (PROPHETIC-MISSION ENTRIES IN SOURCE)
+    // =========================================================================
+    function filterPropheticEntries(category, btn) {
+      appState.propheticFilter = category;
+      document.querySelectorAll(`[data-prophetic]`).forEach(function (t) { t.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderPropheticEntries();
+    }
+
+    function renderPropheticEntries() {
+      const grid = document.getElementById(`prophetic-entries-grid`);
+      const status = document.getElementById(`prophetic-filter-status`);
+      if (!grid) return;
+
+      const propheticItems = CORPUS.filter(function (item) {
+        if (!item.propheticType) return false;
+        if (appState.propheticFilter !== `all` && item.propheticType !== appState.propheticFilter) return false;
+        return true;
+      });
+
+      if (status) status.textContent = `Showing ${propheticItems.length} source entries`;
+
+      grid.innerHTML = propheticItems.map(function (item) {
+        const termsMarkup = item.terms.length
+          ? `<div style="margin-top: var(--space-xs);">${item.terms.map(function (t) { return `<span class="term-arabic-badge">${t}</span>`; }).join(``)}</div>`
+          : ``;
+        return `
+          <div class="modular-card tone-ivory">
+            <div class="card-top-bar">
+              <h4 class="surah-ref">${item.surah} - ${item.ayah}</h4>
+              <span class="count-tag gold-tag">${item.elements} Units</span>
+            </div>
+            <div class="card-inner-callout">
+              ${item.summary}
+              ${termsMarkup}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 4: STORIES & HISTORICAL ANECDOTES (NARRATIVE-LINKED ENTRIES)
+    // =========================================================================
+    function filterStoryEntries(category, btn) {
+      appState.storyFilter = category;
+      document.querySelectorAll(`[data-story]`).forEach(function (t) { t.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderStoryEntries();
+    }
+
+    function renderStoryEntries() {
+      const grid = document.getElementById(`story-entries-grid`);
+      const status = document.getElementById(`story-filter-status`);
+      if (!grid) return;
+
+      const storyItems = CORPUS.filter(function (item) {
+        if (!item.storyType) return false;
+        if (appState.storyFilter !== `all` && item.storyType !== appState.storyFilter) return false;
+        return true;
+      });
+
+      if (status) status.textContent = `Showing ${storyItems.length} source entries`;
+
+      grid.innerHTML = storyItems.map(function (item) {
+        const termsMarkup = item.terms.length
+          ? `<div style="margin-top: var(--space-xs);">${item.terms.map(function (t) { return `<span class="term-arabic-badge">${t}</span>`; }).join(``)}</div>`
+          : ``;
+        return `
+          <div class="modular-card tone-gold">
+            <div class="card-top-bar">
+              <h4 class="surah-ref">${item.surah} - ${item.ayah}</h4>
+              <span class="count-tag">${item.elements} Units</span>
+            </div>
+            <div class="card-inner-callout">
+              ${item.summary}
+              ${termsMarkup}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderStoryComparatorAccordions() {
+      const container = document.getElementById(`story-comparator-accordions`);
+      if (!container) return;
+      const triads = [
+        {
+          title: `Surah Hud - 44 · Symmetrical Triadic Compression (2 + 2 + 2)`,
+          formula: `2 Commands (Amr) + 2 Physical Actions (Fi'l) + 2 Concluding Decrees (Qaḍā')`
+        },
+        {
+          title: `Surah Al-Qasas - 7 · Balanced Command-Prohibition-Promise Triad (2 + 2 + 2)`,
+          formula: `2 Commands (Amr) + 2 Prohibitions (Nahy) + 2 Glad Tidings (Bishārāt)`
+        },
+        {
+          title: `Surah Yusuf - 23 · Psychological Polarity Pair (3 vs. 3)`,
+          formula: `3 Temptation Factors (Asbāb-e-Ma'āṣī) vs. 3 Spiritual Remedies (Asbāb-e-Ḥayā' / 'Ilāj)`
+        },
+        {
+          title: `Surah Al-Baqarah - 61 · Demand vs. Consequence Contrast (5 vs. 2)`,
+          formula: `5 Earthly Foods Demanded (Herbs, Cucumbers, Garlic, Lentils, Onions) vs. 2 Divine Consequences (Humiliation & Wrath)`
+        }
+      ];
+
+      container.innerHTML = triads.map(function (row, idx) {
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion(this)">
+              <span>${row.title}</span>
+              <span class="count-tag gold-tag">Inspect</span>
+            </button>
+            <div class="accordion-panel ${idx === 0 ? `is-open` : ``}">
+              <p class="callout-text" style="color: var(--on-surface); font-weight: 600;">${row.formula}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 5: CHART.JS DATA VISUALIZATION
+    // =========================================================================
+    function switchChartMode(mode) {
+      appState.chartMode = mode;
+      const btnSurah = document.getElementById(`chart-mode-surah`);
+      const btnDensity = document.getElementById(`chart-mode-density`);
+      if (btnSurah) btnSurah.classList.toggle(`active`, mode === `surah`);
+      if (btnDensity) btnDensity.classList.toggle(`active`, mode === `density`);
+      renderChart();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById(`compressionChart`);
+      const titleEl = document.getElementById(`chart-panel-title`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      let labels = [];
+      let values = [];
+      let barColors = [];
+
+      const styles = getComputedStyle(document.documentElement);
+      const navyColor = styles.getPropertyValue(`--data-1`).trim();
+      const goldColor = styles.getPropertyValue(`--data-2`).trim();
+      const slateColor = styles.getPropertyValue(`--data-3`).trim();
+      const onPrimaryColor = styles.getPropertyValue(`--on-primary`).trim();
+      const goldIvoryColor = styles.getPropertyValue(`--surface-container-high`).trim();
+      const gridColor = styles.getPropertyValue(`--surface-container`).trim();
+      const tickMutedColor = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const tickPrimaryColor = styles.getPropertyValue(`--on-surface`).trim();
+
+      if (appState.chartMode === `surah`) {
+        if (titleEl) titleEl.textContent = `Indexed Verses per Surah (Top 12 Surahs in Corpus)`;
+        const countsMap = {};
+        CORPUS.forEach(function (item) {
+          countsMap[item.surah] = (countsMap[item.surah] || 0) + 1;
+        });
+        const sortedSurahs = Object.keys(countsMap)
+          .map(function (s) { return { surah: s, count: countsMap[s] }; })
+          .sort(function (a, b) { return b.count - a.count; })
+          .slice(0, 12);
+
+        labels = sortedSurahs.map(function (x) { return x.surah; });
+        values = sortedSurahs.map(function (x) { return x.count; });
+        barColors = sortedSurahs.map(function (x, i) { return i === 0 ? navyColor : (i < 4 ? goldColor : slateColor); });
+      } else {
+        if (titleEl) titleEl.textContent = `Top 10 Highest Single-Verse Compression Counts`;
+        const topVerses = CORPUS.slice()
+          .sort(function (a, b) { return b.elements - a.elements; })
+          .slice(0, 10);
+
+        labels = topVerses.map(function (v) { return `${v.surah} - ${v.ayah}`; });
+        values = topVerses.map(function (v) { return v.elements; });
+        barColors = topVerses.map(function (v, i) { return i === 0 ? navyColor : (i < 4 ? goldColor : slateColor); });
+      }
+
+      if (compressionChartInstance) {
+        compressionChartInstance.destroy();
+      }
+
+      compressionChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: appState.chartMode === `surah` ? `Indexed Verses` : `Compressed Elements`,
+            data: values,
+            backgroundColor: barColors,
+            borderRadius: 0,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: navyColor,
+              titleColor: onPrimaryColor,
+              bodyColor: goldIvoryColor
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: tickMutedColor, font: { family: `IBM Plex Mono` } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: tickPrimaryColor, font: { family: `Plus Jakarta Sans`, weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION 6: HORIZONTAL 5-QUESTION QUIZ (1 AT A TIME + PER-OPTION FEEDBACK)
+    // =========================================================================
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_DATA.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        if (typeof chosen === `number` && q.options[chosen] && q.options[chosen].isCorrect) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const dotsEl = document.getElementById(`quiz-step-dots`);
+      const qLabelEl = document.getElementById(`quiz-question-label`);
+      const scoreLabelEl = document.getElementById(`quiz-score-label`);
+      const activeStage = document.getElementById(`quiz-active-stage`);
+      const summaryStage = document.getElementById(`quiz-summary-stage`);
+      const qTextEl = document.getElementById(`quiz-question-text`);
+      const optionsRow = document.getElementById(`quiz-options-row`);
+      const feedbackRow = document.getElementById(`quiz-feedback-row`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const hintEl = document.getElementById(`quiz-instruction-hint`);
+
+      const currentScore = computeQuizScore();
+      if (scoreLabelEl) scoreLabelEl.textContent = `Live Score: ${currentScore} / ${QUIZ_DATA.length}`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = QUIZ_DATA.map(function (q, i) {
+          const ans = appState.quizAnswers[i];
+          let cls = `quiz-dot`;
+          if (i === appState.quizIndex) cls += ` is-current`;
+          else if (typeof ans === `number`) {
+            cls += q.options[ans].isCorrect ? ` is-correct` : ` is-wrong`;
+          }
+          return `<span class="${cls}">${i + 1}</span>`;
+        }).join(``);
+      }
+
+      if (appState.quizIndex >= QUIZ_DATA.length) {
+        if (activeStage) activeStage.style.display = `none`;
+        if (summaryStage) summaryStage.style.display = `block`;
+        if (qLabelEl) qLabelEl.textContent = `Completed (${QUIZ_DATA.length} / ${QUIZ_DATA.length})`;
+        const finalHeading = document.getElementById(`quiz-final-heading`);
+        const finalSummary = document.getElementById(`quiz-final-summary`);
+        if (finalHeading) finalHeading.textContent = `Assessment Complete — Final Score: ${currentScore} / ${QUIZ_DATA.length}`;
+        if (finalSummary) {
+          finalSummary.textContent = `You answered ${currentScore} out of ${QUIZ_DATA.length} syntactic compression questions accurately based on the Daura E Tafseer (2020–2026) notebook index. Use "Restart Quiz" to review all options again.`;
+        }
+        if (nextBtn) {
+          nextBtn.disabled = true;
+          nextBtn.textContent = `Completed`;
+        }
+        if (hintEl) hintEl.textContent = `All 5 questions answered.`;
+        return;
+      }
+
+      if (activeStage) activeStage.style.display = `block`;
+      if (summaryStage) summaryStage.style.display = `none`;
+
+      const qObj = QUIZ_DATA[appState.quizIndex];
+      const chosenIdx = appState.quizAnswers[appState.quizIndex];
+      const hasAnswered = typeof chosenIdx === `number`;
+
+      if (qLabelEl) qLabelEl.textContent = `Question ${appState.quizIndex + 1} of ${QUIZ_DATA.length}`;
+      if (qTextEl) qTextEl.textContent = qObj.question;
+
+      if (optionsRow) {
+        optionsRow.innerHTML = qObj.options.map(function (opt, idx) {
+          let cls = `quiz-option-card`;
+          if (hasAnswered) {
+            if (idx === chosenIdx) {
+              cls += opt.isCorrect ? ` selected-correct` : ` selected-distractor`;
+            } else if (opt.isCorrect) {
+              cls += ` reveal-correct`;
+            }
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${idx})">
+              <span class="option-letter">${opt.letter}</span>
+              <span class="option-label-text">${opt.text}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackRow) {
+        if (hasAnswered) {
+          feedbackRow.style.display = `grid`;
+          feedbackRow.innerHTML = qObj.options.map(function (opt) {
+            const boxClass = opt.isCorrect ? `feedback-box is-correct-box` : `feedback-box is-distractor-box`;
+            const statusLabel = opt.isCorrect ? `Correct Answer` : `Partially Correct Distractor`;
+            return `
+              <div class="${boxClass}">
+                <div class="option-letter" style="margin-bottom: var(--space-xs);">${opt.letter} · ${statusLabel}</div>
+                <div>${opt.feedback}</div>
+              </div>
+            `;
+          }).join(``);
+        } else {
+          feedbackRow.style.display = `none`;
+          feedbackRow.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = appState.quizIndex === QUIZ_DATA.length - 1 ? `Finish Assessment →` : `Next Question →`;
+      }
+      if (hintEl) {
+        hintEl.textContent = hasAnswered
+          ? `Review the separate explanation for each of the 3 options above, then continue.`
+          : `Select one of the three options above to reveal individual option explanations.`;
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      if (typeof appState.quizAnswers[appState.quizIndex] !== `number`) return;
+      appState.quizIndex += 1;
+      renderQuiz();
+      saveState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+      populateSurahDropdownAndTerms();
+      renderSpotlightFlipcards();
+      renderBareCitations();
+      renderSpotlightTable();
+      renderGrammaticalAccordions();
+      renderFullLedger();
+      renderPropheticEntries();
+      renderStoryEntries();
+      renderStoryComparatorAccordions();
+      updateProgressHUD();
+      renderChart();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
