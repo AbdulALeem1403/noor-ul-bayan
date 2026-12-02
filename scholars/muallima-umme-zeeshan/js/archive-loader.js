@@ -179,6 +179,7 @@ function initArchivePage() {
       return `<a class="pill-link ${isCurrent ? "active-pill" : ""}" href="${l.href}">${l.label}</a>`;
     })
     .join("");
+  const topicOverviewHtml = renderTopicOverviewLink(topicConfig);
 
   breadcrumbBar.innerHTML = `
     <a href="index.html">Scholar Hub</a>
@@ -188,10 +189,13 @@ function initArchivePage() {
     <span>${langParam}</span>
   `;
 
-  activeMeta.innerHTML = `
-    <h2>${topicParam} — ${langParam}</h2>
+  activeMeta.innerHTML = `<h2>${topicParam} — ${langParam}</h2>
     <p>${extraLang.summary || "Session parts, HTML pages, and part-specific PDFs."}</p>
-    ${langSwitcherHtml ? `<div class="lang-switcher-row">${langSwitcherHtml}</div>` : ""}
+    ${
+      langSwitcherHtml || topicOverviewHtml
+        ? `<div class="lang-switcher-row">${langSwitcherHtml}${topicOverviewHtml}</div>`
+        : ""
+    }
   `;
 
   const mainHtml = parts.length > 0
@@ -204,6 +208,20 @@ function initArchivePage() {
       ${renderPartOnlyPdfSidebar(parts)}
     </div>
   `;
+}
+
+function renderTopicOverviewLink(topicConfig) {
+  const overview = topicConfig && topicConfig.topicHref;
+  if (!overview || !overview.href) return "";
+
+  const safeHref = String(overview.href).trim().replace(/"/g, "&quot;");
+  const safeLabel = String(overview.label || "View Overview")
+    .trim()
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  return `<a class="pill-link topic-overview-link" href="${safeHref}">${safeLabel}</a>`;
 }
 
 initArchivePage();
