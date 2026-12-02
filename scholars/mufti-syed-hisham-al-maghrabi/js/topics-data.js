@@ -268,7 +268,7 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 1", title: "Group 1", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group1-Arabic.html" },
               { partPrefix: "Part 1", title: "Group 2", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group2-Arabic.html" },
               { partPrefix: "Part 1", title: "Group 3", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group3-Arabic.html" },
-              { partPrefix: "Part 1", title: "Group 4", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group4_Arabic.html" }
+              { partPrefix: "Part 1", title: "Group 4", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group4_arabic.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"
