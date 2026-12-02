@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2020–2026) — Dalīl e Moujza e Quran</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter adapted to Midnight Navy, Antique Gold & Cool Parchment) */
+      --background: #F4F6F9;               /* cool parchment */
+      --surface-container-low: #FAFBFD;    /* off-white callout & bright leaf */
+      --surface-container: #DCE5EE;        /* slate-navy inner cards */
+      --surface-container-high: #EFE5CE;   /* warm gold-ivory inner cards */
+
+      /* Ink */
+      --on-surface: #0E2238;               /* deep midnight navy ink */
+      --on-surface-variant: #3B4E63;       /* muted slate-navy secondary text */
+
+      /* Rules */
+      --outline: #C8A24A;                  /* antique gold: rules, borders, dark-bg text */
+      --outline-variant: #C4D0DD;          /* cool hairline 1px border */
+      --outline-gold-soft: #D6BE82;        /* hairline antique gold border on light */
+
+      /* Accents */
+      --primary: #0E2238;                  /* deep midnight navy */
+      --on-primary: #FAFBFD;               /* off-white on midnight navy */
+      --primary-container: #DCE5EE;        /* slate-navy active wash */
+      --on-primary-container: #0E2238;
+      --secondary: #1D4D4F;                /* deep scholar teal */
+      --tertiary: #7D5E16;                 /* dark antique gold (WCAG AA >= 4.5:1 on light) */
+      --error: #9B2C2C;
+      --on-error: #FAFBFD;
+      --error-wash: #F9EAEA;
+
+      /* Semantic */
+      --positive: #1F5E46;
+      --positive-wash: #E6F2EC;
+      --warning: #8C5B12;
+      --warning-wash: #FAF0DC;
+      --focus: #C8A24A;
+
+      /* Data series */
+      --data-1: #0E2238;
+      --data-2: #C8A24A;
+      --data-3: #1D4D4F;
+      --data-4: #4A6A8C;
+      --data-context: #9AA8B8;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-modular: 1.125rem 0 1.125rem 0;
+      --rounded-modular-mirror: 0 1.125rem 0 1.125rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline-gold-soft);
+      --hairline-navy: 1px solid var(--primary);
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --arabic-lg: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+      --arabic-md: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --touch-min: 2.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter signature) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+      margin: 0 0 var(--space-xs) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+    }
+
+    .title-band .title-accent {
+      color: var(--outline);
+      font-style: italic;
+    }
+
+    .title-band .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: color-mix(in srgb, var(--on-primary) 84%, var(--primary));
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    .author-meta-card {
+      background-color: color-mix(in srgb, var(--on-primary) 6%, var(--primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .author-meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+
+    .author-meta-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-primary);
+    }
+
+    .author-meta-sub {
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      font-family: var(--font-label);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Jump Navigation Bar */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .nav-pill.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-card.tint-ivory {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline-gold-soft);
+      border-top: var(--brass-rule);
+    }
+
+    .figure-card.tint-slate {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.35rem + 0.8vw, 2.1rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-head-text h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .section-head-text p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    .section-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      border: var(--hairline-gold);
+      background-color: var(--surface-container-high);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Arabic Typography */
+    .arabic-text {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.95;
+      color: var(--on-surface);
+      text-align: right;
+      margin: 0;
+    }
+
+    .arabic-ayah {
+      font-size: var(--arabic-lg);
+      font-weight: 400;
+    }
+
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 1.18em;
+      line-height: 1.5;
+      color: var(--primary);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Section 1: 13 Dimensions Matrix + Chart */
+    .framework-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dimensions-panel, .chart-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dimension-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .dim-btn {
+      text-align: left;
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .dim-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .dim-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .dim-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .dim-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .dim-btn.active .dim-num {
+      color: var(--outline);
+    }
+
+    .dim-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0 var(--space-xs);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dim-btn.active .dim-count {
+      background-color: color-mix(in srgb, var(--outline) 25%, var(--primary));
+      color: var(--outline);
+      border-color: var(--outline);
+    }
+
+    .dim-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+
+    .dim-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .dim-btn.active .dim-sub {
+      color: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+    }
+
+    .dimension-spotlight {
+      background-color: var(--surface-container-high);
+      border: var(--hairline-gold);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded-modular-mirror);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .spotlight-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .btn-primary, .btn-secondary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 85%, var(--outline));
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--hairline-navy);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    /* Capsule Toggle Group */
+    .capsule-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+    }
+
+    .capsule-tab {
+      min-height: 2.35rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .capsule-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .capsule-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section 2: Scriptural & Narrative Explorer */
+    .explorer-controls {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .view-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .filter-inputs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .slider-control-box {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    input[type="range"].gold-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 1.5rem;
+    }
+
+    .active-filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards Grid */
+    .entries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .entry-wrapper {
+      container-type: inline-size;
+    }
+
+    .entry-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .entry-card.mastered {
+      border-color: var(--positive);
+      border-top: 2px solid var(--positive);
+    }
+
+    .entry-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .surah-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mastery-btn {
+      min-height: 2.25rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mastery-btn.is-mastered {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .dim-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .dim-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--tertiary);
+      border: var(--hairline-gold);
+      background-color: var(--surface-container-high);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .arabic-box {
+      background-color: var(--surface-container-high);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-modular-mirror);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .slate-callout {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .callout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 440px) {
+      .grammar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grammar-cell {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .grammar-cell-title {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-trigger:hover {
+      background-color: color-mix(in srgb, var(--surface-container) 70%, var(--outline));
+    }
+
+    .accordion-body {
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-top: none;
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Section 3: Lexical Flipcards & Epistemic Comparison Matrix */
+    .flipcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flipcard-btn {
+      width: 100%;
+      min-height: 12.5rem;
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-modular);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flipcard-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .flipcard-btn.is-flipped {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+      border-radius: var(--rounded-modular-mirror);
+    }
+
+    .flipcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .flipcard-btn.is-flipped .flipcard-top {
+      color: var(--outline);
+    }
+
+    .flipcard-arabic {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-align: right;
+      width: 100%;
+      line-height: 1.7;
+    }
+
+    .flipcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .flipcard-btn.is-flipped .flipcard-hint {
+      color: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+    }
+
+    /* Comparison Matrix Table */
+    .matrix-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-matrix thead th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+
+    table.data-matrix tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.data-matrix tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Section 4: Horizontal 5-Question MCQ Assessment */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-thick);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .quiz-step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .step-dot {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dot.current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .step-dot.answered-correct {
+      background-color: var(--positive-wash);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .step-dot.answered-wrong {
+      background-color: var(--error-wash);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-score-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-high);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 0.5rem;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-question-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .quiz-q-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+      line-height: 1.38;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-option-card {
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-modular);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-card:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option-card.opt-correct {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+    }
+
+    .quiz-option-card.opt-wrong {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+    }
+
+    .quiz-option-card.opt-selected-ring {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+
+    .opt-feedback-box {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-option-card.opt-correct .opt-feedback-box {
+      color: var(--positive);
+    }
+
+    .quiz-option-card.opt-wrong .opt-feedback-box {
+      color: var(--error);
+    }
+
+    .quiz-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-high);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-modular);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .site-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 960px) {
+      .title-band-inner { grid-template-columns: 1fr; }
+      .framework-split { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-inputs-grid { grid-template-columns: 1fr; }
+      .quiz-options-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="kicker">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          Analytical Reference Corpus • 13 Dimensions of I'jaz ul-Quran
+        </p>
+        <h1>Daura E Tafseer (2020–2026) — <span class="title-accent">Dalīl e Moujza e Quran</span></h1>
+        <p class="lede">
+          A structured evidentiary workspace for university and advanced Islamic studies students examining Quranic inimitability across linguistic rhetoric, cosmological revelations, unseen prophecies, Prophetic states, and historical fulfillment.
+        </p>
+      </div>
+      <aside class="author-meta-card" aria-label="Series Attribution">
+        <span class="author-meta-label">Scholar &amp; Lecturer</span>
+        <strong class="author-meta-name">Sheikh Mufti Syed Hisham Maghrabi</strong>
+        <span class="author-meta-sub">28 Primary Quranic Entries • 13 I'jaz Dimensions</span>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Quick Navigation & Persistence Status -->
+    <nav class="section-nav" aria-label="Workspace Sections">
+      <div class="nav-links">
+        <button type="button" class="nav-pill active" onclick="scrollToSection('sec-framework', this)">1. 13-Dimension Matrix</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('sec-explorer', this)">2. Scriptural &amp; Narrative Explorer</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('sec-lexicon', this)">3. Lexical Flipcards &amp; Matrix</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('sec-quiz', this)">4. 5-Question Assessment</button>
+      </div>
+      <div style="display:flex; align-items:center; gap: var(--space-sm);">
+        <span id="persistence-status" class="kicker" style="color: var(--tertiary); margin:0;">Study Progress Ready</span>
+        <button type="button" id="reset-progress-btn" class="btn-ghost" onclick="handleResetProgress(this)">Reset Progress</button>
+      </div>
+    </nav>
+
+    <!-- Headline KPI Strip -->
+    <section class="kpi-grid" aria-label="Corpus Summary Metrics">
+      <article class="figure-card">
+        <span class="figure-label">I'jaz Taxonomy</span>
+        <div class="figure-value">13 Dimensions</div>
+        <span class="figure-note">Complete Dalail Aijaz framework</span>
+      </article>
+      <article class="figure-card tint-ivory">
+        <span class="figure-label">Evidentiary Ayah Units</span>
+        <div class="figure-value">28 Entries</div>
+        <span class="figure-note">Ar-Ra'd to Al-Kawthar</span>
+      </article>
+      <article class="figure-card tint-slate">
+        <span class="figure-label">Mastery Progress</span>
+        <div class="figure-value" id="kpi-mastered">0 / 28</div>
+        <span class="figure-note" id="kpi-mastered-pct">0% reviewed &amp; verified</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">Assessment Score</span>
+        <div class="figure-value" id="kpi-quiz-score">0 / 5</div>
+        <span class="figure-note" id="kpi-quiz-note">5 analytical MCQ items</span>
+      </article>
+    </section>
+
+    <!-- SECTION 1: 13 DIMENSIONS ANALYTICAL FRAMEWORK -->
+    <section id="sec-framework" class="section-block">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2>1. The 13 Dimensions of Dalail Aijaz ul-Quran</h2>
+          <p>Select any dimension to inspect its analytical scope, Arabic nomenclature, and distribution across the corpus, or cross-filter the scriptural explorer below.</p>
+        </div>
+        <span class="section-tag">Analytical Taxonomy</span>
+      </div>
+
+      <div class="framework-split">
+        <div class="dimensions-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Dimension Selector (1–13)</h3>
+            <button type="button" class="btn-secondary" onclick="selectDimension('all')">Show All Dimensions</button>
+          </div>
+          <div id="dimension-pill-grid" class="dimension-pill-grid"></div>
+          <div id="dimension-spotlight" class="dimension-spotlight"></div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Corpus Evidence Distribution</h3>
+            <div class="capsule-group" role="tablist" aria-label="Chart Metric Toggle">
+              <button type="button" class="capsule-tab active" id="chart-mode-counts" onclick="setChartMode('counts', this)">By Dimension</button>
+              <button type="button" class="capsule-tab" id="chart-mode-eras" onclick="setChartMode('domains', this)">By Analytical Domain</button>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);">
+            Entries often demonstrate multi-dimensional inimitability (e.g., Surah Ar-Rum unites <em>Akhbar-ul-Ghaib</em> with <em>'Ilmi Inkishafat</em>). Click a bar or dimension card to filter the explorer.
+          </p>
+          <div class="chart-box">
+            <canvas id="dimensions-chart" aria-label="Distribution of Moujza dimensions chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SCRIPTURAL & NARRATIVE EXPLORER -->
+    <section id="sec-explorer" class="section-block">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2>2. Scriptural &amp; Narrative Reference Explorer</h2>
+          <p>Switch between the four scholarly inspection modes—from unclarified Arabic text for direct recitation recall to full syntactic breakdown, Prophetic Hadith, and historical anecdotes.</p>
+        </div>
+        <span class="section-tag">4 Dedicated Views</span>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="view-tabs-row">
+          <div class="capsule-group" role="tablist" aria-label="Scriptural Component Views">
+            <button type="button" class="capsule-tab active" id="view-tab-plain" onclick="setExplorerView('plain', this)">Qurani Ayah Without Clarification</button>
+            <button type="button" class="capsule-tab" id="view-tab-grammar" onclick="setExplorerView('grammar', this)">Qurani Ayah with Meaning &amp; Grammatical Breakdown</button>
+            <button type="button" class="capsule-tab" id="view-tab-hadith" onclick="setExplorerView('hadith', this)">Hadith with Meaning</button>
+            <button type="button" class="capsule-tab" id="view-tab-stories" onclick="setExplorerView('stories', this)">Stories &amp; Historical Anecdotes</button>
+          </div>
+          <div id="plain-bulk-actions" style="display:flex; gap: var(--space-xs);">
+            <button type="button" class="btn-secondary" onclick="toggleAllClarifications(true)">Reveal All Clarifications</button>
+            <button type="button" class="btn-ghost" onclick="toggleAllClarifications(false)">Hide All</button>
+          </div>
+          <div id="stories-era-filter" class="capsule-group hidden" role="group" aria-label="Anecdote Category Filter">
+            <button type="button" class="capsule-tab active" onclick="setStoryCategory('all', this)">All Narratives</button>
+            <button type="button" class="capsule-tab" onclick="setStoryCategory('prophetic', this)">Prophetic Era</button>
+            <button type="button" class="capsule-tab" onclick="setStoryCategory('past', this)">Past Nations</button>
+            <button type="button" class="capsule-tab" onclick="setStoryCategory('modern', this)">Scientific &amp; Textual</button>
+          </div>
+        </div>
+
+        <div class="filter-inputs-grid">
+          <div class="field-group">
+            <label class="field-label" for="search-input">Search Surah, Arabic Term, Scholar, or Keyword</label>
+            <input type="text" id="search-input" class="text-input" placeholder="e.g., Ar-Rum, Keith Moore, Ratqan, Badr..." oninput="handleSearchInput(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dimension-select">Filter by Moujza Dimension (1–13)</label>
+            <select id="dimension-select" class="select-input" onchange="selectDimension(this.value)"></select>
+          </div>
+          <div class="slider-control-box">
+            <div class="slider-header">
+              <label for="surah-limit-slider">Corpus Window (Surah Progression)</label>
+              <span id="surah-limit-label">Showing up to 28 / 28 entries</span>
+            </div>
+            <input type="range" id="surah-limit-slider" class="gold-slider" min="1" max="28" value="28" oninput="handleSliderLimit(this.value)">
+          </div>
+        </div>
+
+        <div class="active-filter-strip">
+          <span id="results-count-label">Showing 28 of 28 entries</span>
+          <div style="display:flex; align-items:center; gap: var(--space-sm);">
+            <label for="mastery-filter-select" class="field-label" style="margin:0;">Mastery Status:</label>
+            <select id="mastery-filter-select" class="select-input" style="min-height:2.2rem; width:auto;" onchange="setMasteryFilter(this.value)">
+              <option value="all">All Entries</option>
+              <option value="unmastered">Pending Review</option>
+              <option value="mastered">Marked Mastered</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="entries-container" class="entries-grid"></div>
+    </section>
+
+    <!-- SECTION 3: LEXICAL FLIPCARDS & EPISTEMIC MATRIX -->
+    <section id="sec-lexicon" class="section-block">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2>3. Lexical Precision Flipcards &amp; Epistemic Comparison Matrix</h2>
+          <p>Examine single Arabic phrases whose semantic compression carries multi-layered scientific, historical, and rhetorical proofs, followed by a structured comparison against pre-revelation assumptions.</p>
+        </div>
+        <span class="section-tag">Semantic &amp; Comparative Study</span>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-md); flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="panel-title">Key I'jaz Lexical Flipcards (Click or Press Enter to Flip)</h3>
+          <button type="button" class="btn-secondary" onclick="resetAllFlipcards()">Reset Cards</button>
+        </div>
+        <div id="flipcards-grid" class="flipcards-grid"></div>
+      </div>
+
+      <div class="matrix-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Epistemic Comparison Matrix: Misconception vs. Quranic Formulation</h3>
+          <div class="capsule-group" role="group" aria-label="Matrix Domain Filter">
+            <button type="button" class="capsule-tab active" onclick="filterMatrix('all', this)">All Comparisons</button>
+            <button type="button" class="capsule-tab" onclick="filterMatrix('cosmology', this)">Cosmology &amp; Earth</button>
+            <button type="button" class="capsule-tab" onclick="filterMatrix('biology', this)">Biology &amp; Nature</button>
+            <button type="button" class="capsule-tab" onclick="filterMatrix('history', this)">Geopolitics &amp; History</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-matrix">
+            <thead>
+              <tr>
+                <th>Surah Reference</th>
+                <th>Pre-Quranic / 7th-Century Assumption</th>
+                <th>Quranic Formulation (Arabic)</th>
+                <th>I'jaz Dimension</th>
+                <th>Historical / Empirical Verification</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HORIZONTAL 5-QUESTION MCQ ASSESSMENT -->
+    <section id="sec-quiz" class="section-block">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2>4. Analytical Mastery Assessment</h2>
+          <p>Evaluate your command of the 13 I'jaz dimensions, grammatical nuances, and historical fulfillments. Each option provides dedicated explanatory feedback.</p>
+        </div>
+        <span class="section-tag">5-Question Evaluation</span>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-step-dots" id="quiz-step-dots" role="tablist" aria-label="Question Navigation"></div>
+          <div style="display:flex; align-items:center; gap: var(--space-sm);">
+            <span class="quiz-score-badge" id="quiz-live-score">Score: 0 / 5</span>
+            <button type="button" class="btn-ghost" onclick="restartQuiz()">Restart Quiz</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 20%;"></div>
+        </div>
+
+        <div id="quiz-stage" class="quiz-question-stage"></div>
+
+        <div class="quiz-footer-nav">
+          <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="moveQuizStep(-1)">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Previous Question
+          </button>
+          <span id="quiz-status-hint" class="kicker" style="margin:0; color: var(--on-surface-variant);">Select an option to reveal feedback for all three choices</span>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="moveQuizStep(1)">
+            Next Question
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span><strong>Source Series:</strong> Daura E Tafseer (2020–2026) — Dalīl e Moujza e Quran by Sheikh Mufti Syed Hisham Maghrabi.</span>
+      <span>Prepared for university &amp; advanced Islamic studies reference. All Quranic texts preserved in original Arabic.</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA CORPUS — Grounded verbatim in Daura E Tafseer (2020–2026) Notes
+       ========================================================================= */
+
+    const DIMENSIONS = [
+      {
+        id: `fasahat`,
+        num: 1,
+        name: `Fasahat & Balaghat`,
+        subtitle: `Eloquence & Rhetoric`,
+        arabicTerm: `الفصاحة والبلاغة`,
+        domain: `Linguistic & Literary`,
+        description: `Unmatched syntactic compression, rhythmic cadence, and rhetorical challenge (` + `التحدي` + `) that silenced pre-Islamic Arab masters of poetry and oratory.`
+      },
+      {
+        id: `amali`,
+        num: 2,
+        name: `'Amali Nizam-e-Zindagi`,
+        subtitle: `Practical System of Life`,
+        arabicTerm: `النظام العملي للحياة`,
+        domain: `Legislative & Societal`,
+        description: `The Quran as Kitab-e-Inqilab (Book of Transformation), establishing universal foundational principles capable of governing modern challenges including digital ethics and cyber security.`
+      },
+      {
+        id: `madiyah`,
+        num: 3,
+        name: `Akhbar-ul-Aqwam-il-Madiyah`,
+        subtitle: `Accounts of Past Nations`,
+        arabicTerm: `أخبار الأقوام الماضية`,
+        domain: `Historical & Unseen`,
+        description: `Accurate narratives of ancient prophets, kings, and civilizations revealed through an unlettered Prophet without access to prior archives.`
+      },
+      {
+        id: `ghaib`,
+        num: 4,
+        name: `Akhbar-ul-Ghaib`,
+        subtitle: `News / Predictions of the Unseen`,
+        arabicTerm: `أخبار الغيب`,
+        domain: `Historical & Unseen`,
+        description: `Exact, conditional-free prophecies of geopolitical reversals, military outcomes, preservation of text, and End-Times signs (` + `علامات القيامة` + `) fulfilled verbatim.`
+      },
+      {
+        id: `ruhani`,
+        num: 5,
+        name: `Ruhani Ta'sir`,
+        subtitle: `Spiritual Impact`,
+        arabicTerm: `التأثير الروحي`,
+        domain: `Spiritual & Psychological`,
+        description: `Overwhelming spiritual awe that disarmed hardened Meccan opponents such as Utbah ibn Rabi'ah upon direct recitation.`
+      },
+      {
+        id: `ilmi`,
+        num: 6,
+        name: `'Ilmi Inkishafat / Umur-e-Ka'inat`,
+        subtitle: `Scientific Revelations`,
+        arabicTerm: `الاكتشافات العلمية وأمور الكائنات`,
+        domain: `Cosmological & Empirical`,
+        description: `Descriptions of cosmic origins, orbital motion, internal oceanic waves, embryology, and geological strata inaccessible to 7th-century observation.`
+      },
+      {
+        id: `tadriji`,
+        num: 7,
+        name: `Tadriji Nuzul & 'Adam-e-Takhaluf`,
+        subtitle: `Gradual Revelation & Absence of Contradiction`,
+        arabicTerm: `النزول التدريجي وعدم التخلف`,
+        domain: `Textual & Structural`,
+        description: `Piecemeal revelation over 23 years responsive to live events (` + `أسباب النزول` + `), yet maintaining absolute internal consistency and textual preservation.`
+      },
+      {
+        id: `asrar`,
+        num: 8,
+        name: `Kashf-ul-Asrar`,
+        subtitle: `Unveiling of Secrets`,
+        arabicTerm: `كشف الأسرار`,
+        domain: `Historical & Unseen`,
+        description: `Exposure of concealed plots, secret correspondence (Hatib ibn Abi Balta'ah), and hidden truths beyond human surveillance.`
+      },
+      {
+        id: `fitriyyat`,
+        num: 9,
+        name: `Bab-ul-Fitriyyat`,
+        subtitle: `Matters of Human Nature / Fitrah`,
+        arabicTerm: `باب الفطريات`,
+        domain: `Cosmological & Empirical`,
+        description: `Instinctual natural systems (` + `وحي فطري` + ` in honeybees) and biological-psychological alignment within human nature (` + `أنفسهم` + `).`
+      },
+      {
+        id: `khasais`,
+        num: 10,
+        name: `Khasa'is-ul-A'mal`,
+        subtitle: `Specific Effects of Deeds`,
+        arabicTerm: `خصائص الأعمال`,
+        domain: `Spiritual & Psychological`,
+        description: `Causal moral laws linking collective rejection or supplication directly to tangible historical consequences such as drought relief and relapse.`
+      },
+      {
+        id: `tashih`,
+        num: 11,
+        name: `Tashih & Tasdiq-e-Kutub-e-Sabiqah`,
+        subtitle: `Correction & Confirmation of Previous Scriptures`,
+        arabicTerm: `تصحيح وتصديق الكتب السابقة`,
+        domain: `Textual & Structural`,
+        description: `Confirming authentic remnants in earlier scriptures (` + `زبر الأولين` + `) and establishing the Prophet's authorized explanatory mandate (` + `تبيان` + `).`
+      },
+      {
+        id: `ahwal`,
+        num: 12,
+        name: `Ahwal-e-Nabawi wa Khatab-e-Ilahi`,
+        subtitle: `Prophetic States & Divine Address`,
+        arabicTerm: `الأحوال النبوية والخطاب الإلهي`,
+        domain: `Legislative & Societal`,
+        description: `Direct divine address anchoring the Prophet's heart (` + `تثبيت` + `), authorizing his Sunnah, and assuring victory during severe vulnerability.`
+      },
+      {
+        id: `other`,
+        num: 13,
+        name: `Other / Unspecified Types`,
+        subtitle: `Comprehensive Multi-Faceted Proofs`,
+        arabicTerm: `وجوه أخرى للإعجاز`,
+        domain: `Linguistic & Literary`,
+        description: `All-encompassing challenges uniting linguistic majesty, spiritual depth, historical accuracy, and universal guidance.`
+      }
+    ];
+
+    const CORPUS_ENTRIES = [
+      {
+        id: `ar-rad-2`,
+        surah: `Surah Ar-Ra'd`,
+        ayah: `Ayah 2`,
+        arabic: `اللَّهُ الَّذِي رَفَعَ السَّمَاوَاتِ بِغَيْرِ عَمَدٍ تَرَوْنَهَا`,
+        meaning: `It is Allah who erected the heavens without pillars that you can see—balancing cosmic bodies through invisible forces and dynamic orbital trajectories (Kullun yajri...).`,
+        dimensions: [`ilmi`],
+        reason: `Describes cosmic equilibrium and invisible gravitational/physical forces holding celestial bodies (Bighayri 'amadin tarawnaha) alongside continuous orbital motion.`,
+        grammar: {
+          nahw: `رَفَعَ is a past-tense transitive verb; بِغَيْرِ عَمَدٍ functions as a prepositional phrase of state (حَال) modifying السَّمَاوَاتِ, followed by the adjectival clause تَرَوْنَهَا qualifying عَمَدٍ.`,
+          sarf: `عَمَدٍ (plural of عِمَاد, root ع-م-د) denotes structural support or pillars; رَفَعَ (Form I, root ر-ف-ع) signifies elevation and suspension.`,
+          balaghat: `Deliberate qualification تَرَوْنَهَا ("that you see") leaves open the existence of unseen structural forces (invisible cosmic equilibrium) rather than negating physical law.`
+        },
+        hadith: `Classical Tafseer transmissions transmitted through the companions emphasize that the heavens remain suspended without visible physical columns, contrasting human architecture with divine cosmic order.`,
+        story: `Refutes ancient astronomical misconceptions that celestial domes were static or propped up by physical pillars; the Quran affirmed dynamic orbital trajectories across space centuries before modern astrophysics.`,
+        storyEra: `modern`
+      },
+      {
+        id: `ibrahim-1`,
+        surah: `Surah Ibrahim`,
+        ayah: `Ayah 1`,
+        arabic: `كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ`,
+        meaning: `A Book which We have revealed to you so that you may bring humanity out of layered darknesses into the single light of comprehensive guidance.`,
+        dimensions: [`amali`],
+        reason: `Establishes the Quran as Kitab-e-Inqilab (a book of transformation) providing universal foundational principles capable of resolving novel technological and societal dilemmas in every era.`,
+        grammar: {
+          nahw: `كِتَابٌ is an indefinite predicate of an elided subject (هٰذَا كِتَابٌ) expressing exaltation; لِتُخْرِجَ uses the Lam of Purpose (لَامُ التَّعْلِيل) governing the subjunctive.`,
+          sarf: `الظُّلُمَاتِ (sound feminine plural, root ظ-ل-م) vs. النُّورِ (singular, root ن-و-ر).`,
+          balaghat: `Juxtaposing plural الظُّلُمَاتِ (fragmented falsehoods/ignorance) against singular النُّورِ (unified truth) illustrates the coherence of divine legislation.`
+        },
+        hadith: `The Prophet (ﷺ) consistently derived legal rulings from broad Quranic maxims (` + `جوامع الكلم` + `) to address newly emerging communal disputes in Madinah.`,
+        story: `Demonstrates how foundational Quranic ethics apply directly to contemporary societal challenges—such as cyber security, privacy, and digital communication—through timeless principles rather than era-bound details.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-hijr-9`,
+        surah: `Surah Al-Hijr`,
+        ayah: `Ayah 9`,
+        arabic: `إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ`,
+        meaning: `Indeed, it is We who sent down the Reminder (Ad-Dhikr), and indeed, We are its eternal Guardians.`,
+        dimensions: [`ghaib`, `tadriji`],
+        reason: `Explicit divine guarantee that the text of the Quran (Ad-Dhikr) will remain perfectly preserved and uncorrupted for all time.`,
+        grammar: {
+          nahw: `Double emphasis via إِنَّ + plural royal pronoun نَحْنُ; the second clause adds the emphatic Lam of Assertion (لَامُ التَّوْكِيد) on the active participle لَحَافِظُونَ.`,
+          sarf: `نَزَّلْنَا (Form II تَفْعِيل, root ن-ز-ل) explicitly encodes gradual, repeated descent; حَافِظُونَ (active participle, root ح-ف-ظ) denotes continuous guardianship.`,
+          balaghat: `Using a nominal sentence (إِنَّا لَهُ لَحَافِظُونَ) rather than a verb signals permanence and timeless certainty of textual preservation.`
+        },
+        hadith: `The Prophet (ﷺ) reviewed the entire Quran annually with Angel Jibril (A.S.)—and twice in his final year—establishing a continuous chain of oral and written preservation.`,
+        story: `Non-Muslim researchers and orientalists acknowledge in textual manuscript studies that the present Quranic text is identical to what was recited by Prophet Muhammad (ﷺ) over 1400 years ago.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-hijr-95-96`,
+        surah: `Surah Al-Hijr`,
+        ayah: `Ayah 95–96`,
+        arabic: `إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ`,
+        meaning: `Indeed, We are sufficient for you against the mockers who set up another deity alongside Allah.`,
+        dimensions: [`ghaib`],
+        reason: `Divine promise that Allah Himself suffices the Prophet against all mockers—historically fulfilled as every prominent mocker met ruin or conversion.`,
+        grammar: {
+          nahw: `كَفَيْنَاكَ uses the past tense (مَاضِي) with future certainty; الْمُسْتَهْزِئِينَ is the direct object in the accusative plural.`,
+          sarf: `الْمُسْتَهْزِئِينَ is a Form X active participle (اسْمُ الفَاعِل, root ه-ز-أ) indicating persistent, deliberate mockery.`,
+          balaghat: `Employment of the completed past tense (كَفَيْنَاكَ) for an ongoing future protection conveys irrevocable decree.`
+        },
+        hadith: `Narrations of the Seerah document the specific deaths of the five chief Meccan mockers (Mustahzi'in) shortly after this revelation, each through unexpected affliction.`,
+        story: `Throughout 1400 years of history, every prominent individual who attempted to mock or insult the Prophet (ﷺ) either failed, faced disgrace, or eventually repented and embraced Islam.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `an-nahl-44`,
+        surah: `Surah An-Nahl`,
+        ayah: `Ayah 44`,
+        arabic: `وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ`,
+        meaning: `And We revealed to you the Reminder so that you may clearly explain (Tibyan) to humanity what was sent down to them.`,
+        dimensions: [`ahwal`, `tashih`],
+        reason: `Defines the Prophet's (ﷺ) role as the official, divinely authorized explainer of revelation (Tibyan).`,
+        grammar: {
+          nahw: `أَنزَلْنَا addresses the Prophet (إِلَيْكَ) while لِتُبَيِّنَ specifies his active legislative duty toward the relative clause مَا نُزِّلَ إِلَيْهِمْ.`,
+          sarf: `تُبَيِّنَ (Form II, root ب-ي-ن) indicates thorough, crystal-clear exposition; نُزِّلَ (Form II passive) echoes gradual revelation.`,
+          balaghat: `Contrasts the singular reception (إِلَيْكَ) with universal transmission (لِلنَّاسِ), anchoring Sunnah as the bridge between revelation and practice.`
+        },
+        hadith: `The Prophet (ﷺ) declared: "I have been given the Quran and something like it alongside it," establishing Hadith and Sunnah as indispensable for implementing Quranic law.`,
+        story: `Demonstrates that Hadith and Sunnah are structurally indispensable for implementing Quranic legal details such as prayer formats, Zakat thresholds, and judicial procedures.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `an-nahl-68-69`,
+        surah: `Surah An-Nahl`,
+        ayah: `Ayah 68–69`,
+        arabic: `وَأَوْحَىٰ رَبُّكَ إِلَى النَّحْلِ ... يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ`,
+        meaning: `And your Lord inspired the female honeybee to build homes in mountains, trees, and trellises... from their bellies emerges a drink of varying colors in which there is healing for mankind.`,
+        dimensions: [`ilmi`, `fitriyyat`],
+        reason: `Describes instinctual inspiration (Wahy) given to honeybees, hive architecture, organized division of labor, quality control, and the medicinal properties of honey.`,
+        grammar: {
+          nahw: `بُطُونِهَا uses the feminine possessive pronoun هَا referring to the worker bees; فِيهِ شِفَاءٌ places the indefinite subject after its prepositional predicate to emphasize healing.`,
+          sarf: `النَّحْلِ is a collective noun treated grammatically as feminine in worker commands (اتَّخِذِي, كُلِي, فَاسْلُكِي); شَرَابٌ (root ش-ر-ب).`,
+          balaghat: `Addressing the honeybee with feminine imperatives centuries before entomologists discovered that all forager worker bees are female.`
+        },
+        hadith: `In Sahih narrations, when a companion's brother suffered severe abdominal illness, the Prophet (ﷺ) repeatedly prescribed honey until full recovery occurred.`,
+        story: `Modern entomology confirms beehive guards operate as a strict quality-control department, eliminating any returning bee carrying toxic flora so that honey output remains purely medicinal (Shifa).`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-isra-88`,
+        surah: `Surah Al-Isra (Bani Isra'il)`,
+        ayah: `Ayah 88`,
+        arabic: `قُل لَّئِنِ اجْتَمَعَتِ الْإِنسُ وَالْجِنُّ عَلَىٰ أَن يَأْتُوا بِمِثْلِ هَٰذَا الْقُرْآنِ لَا يَأْتُونَ بِمِثْلِهِ`,
+        meaning: `Say: If mankind and the jinn gathered together to produce the like of this Quran, they could never produce the like of it, even if they were helpers to one another.`,
+        dimensions: [`fasahat`, `other`],
+        reason: `Uncompromised public challenge to all humanity and Jinn combined to produce a text matching the Quran in eloquence, spiritual depth, historical accuracy, unseen predictions, and life guidance.`,
+        grammar: {
+          nahw: `لَّئِنِ combines the Oath-Lam (لَامُ الْمُوَطِّئَة لِلْقَسَم) with conditional إِنْ; the response لَا يَأْتُونَ uses the indicative imperfect to assert absolute impossibility.`,
+          sarf: `اجْتَمَعَتِ (Form VIII افْتِعَال, root ج-م-ع) implies strenuous collective mobilization.`,
+          balaghat: `All-inclusive pairing of الْإِنسُ وَالْجِنُّ closes every possible loophole of human or unseen intellectual collaboration.`
+        },
+        hadith: `Transmitted accounts record how pre-Islamic poets like Labid ibn Rabi'ah abandoned composing poetry altogether after hearing the Quran's unmatched linguistic cadence.`,
+        story: `An unlettered Prophet (ﷺ) issued an eternal intellectual challenge to all Arab linguists and scholars; despite Arabia's supreme mastery of poetry, no opponent could produce even a short Surah matching its standard.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-kahf-9-26`,
+        surah: `Surah Al-Kahf`,
+        ayah: `Ayah 9–26 & 83–98`,
+        arabic: `أَمْ حَسِبْتَ أَنَّ أَصْحَابَ الْكَهْفِ وَالرَّقِيمِ كَانُوا مِنْ آيَاتِنَا عَجَبًا`,
+        meaning: `Or have you thought that the Companions of the Cave and the Inscription (Ar-Raqim) were, among Our signs, a wonder? (Followed by the full accounts of the Sleepers and Dhul-Qarnayn).`,
+        dimensions: [`madiyah`, `asrar`],
+        reason: `Delivered direct, accurate historical answers to the three test questions posed by Medinan Jewish Rabbis through Quraish regarding the Cave Sleepers, Dhul-Qarnayn, and the Soul (Ruh).`,
+        grammar: {
+          nahw: `أَمْ functions as a rhetorical interrogative transitioning from universal creation to historical miracles; مِنْ آيَاتِنَا is a prepositional predicate preceding عَجَبًا.`,
+          sarf: `الرَّقِيمِ (Pattern فَعِيل, root ر-ق-م) denotes an inscribed tablet or register.`,
+          balaghat: `The rhetorical question signals that while the Cave sleepers are astonishing to human minds, they are effortless compared to cosmic creation.`
+        },
+        hadith: `Ibn Abbas (RA) narrated that when Quraish consulted Medinan Rabbis, the Rabbis instructed them to ask three test questions; revelation paused for 15 days because the Prophet (ﷺ) omitted Insha'Allah, proving revelation is independent of human will.`,
+        story: `Quraish sent Nadr ibn al-Harith and Uqbah ibn Abi Mu'ayt to Jewish scholars in Medina who gave them three secret test questions (People of the Cave, Dhul-Qarnayn, and the Ruh); Surah Al-Kahf answered them completely.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-anbiya-30`,
+        surah: `Surah Al-Anbiya`,
+        ayah: `Ayah 30`,
+        arabic: `أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا ۖ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ`,
+        meaning: `Have those who disbelieved not seen that the heavens and the earth were a single joined mass (Ratqan) before We tore them apart (Fataqnahuma), and We made from water every living thing?`,
+        dimensions: [`ilmi`],
+        reason: `Revealed 1400 years ago that the universe originated as a single fused entity before cosmic separation, and that all biological life depends on water.`,
+        grammar: {
+          nahw: `كَانَتَا uses the feminine dual past verb for السَّمَاوَاتِ وَالْأَرْضَ; رَتْقًا is a verbal noun acting as an emphatic predicate meaning fused into one.`,
+          sarf: `رَتْق (root ر-ت-ق, seamless joining) stands in direct morphological antonymy to فَتْق (root ف-ت-ق, forceful splitting/expansion).`,
+          balaghat: `Rhetorical question أَوَلَمْ يَرَ ("Do they not see?") anticipates empirical observation by future scientific generations.`
+        },
+        hadith: `Early companions understood this verse as affirming absolute divine origination of both cosmic structure and terrestrial biology from a single command.`,
+        story: `Modern cosmological discoveries regarding cosmic singularity/expansion and cellular biology's water-based constitution match the exact lexical precision of the verse.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-anbiya-104`,
+        surah: `Surah Al-Anbiya`,
+        ayah: `Ayah 104`,
+        arabic: `يَوْمَ نَطْوِي السَّمَاءَ كَطَيِّ السِّجِلِّ لِلْكُتُبِ`,
+        meaning: `The Day when We will fold the heaven like the rolling up of a written scroll (Sijill).`,
+        dimensions: [`ilmi`, `ghaib`],
+        reason: `Describes cosmic folding and contraction like rolling a written scroll, resonating with modern cosmological models of large-scale cosmic web structures.`,
+        grammar: {
+          nahw: `يَوْمَ is an adverb of time (ظَرْف زَمَان); كَطَيِّ is a cognate accusative simile comparing نَطْوِي to a scribe rolling a scroll.`,
+          sarf: `نَطْوِي (Form I, root ط-و-ي) means to fold or roll up; السِّجِلِّ refers to a parchment scroll or recorded sheet.`,
+          balaghat: `Simile (تَشْبِيه تَمْثِيلِي) renders vast cosmological collapse comprehensible through the tactile image of folding a written folio.`
+        },
+        hadith: `Authentic Hadith report the Prophet (ﷺ) reciting this verse while explaining that Allah will begin the second creation just as He originated the first.`,
+        story: `Modern cosmologists map vast filamentary cosmic web structures spanning trillions of light-years, echoing the scroll-like geometry and eventual folding revealed 1400 years ago.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-muminun-12-14`,
+        surah: `Surah Al-Mu'minun`,
+        ayah: `Ayah 12–14`,
+        arabic: `ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً`,
+        meaning: `Then We fashioned the drop (Nutfah) into a clinging leech-like structure ('Alaqah), then We fashioned the 'Alaqah into a chewed-like lump (Mudghah)...`,
+        dimensions: [`ilmi`],
+        reason: `Describes microscopic stages of human embryology where 'Alaqah simultaneously means a leech, a clinging structure, and congealed blood.`,
+        grammar: {
+          nahw: `Sequential conjunctions ثُمَّ (deliberate interval) and فَـ (rapid morphological progression) distinguish early implantation from somite development.`,
+          sarf: `عَلَقَةً (root ع-ل-ق, clinging/leech); مُضْغَةً (root م-ض-غ, chewed substance resembling somite ridges).`,
+          balaghat: `Lexical polysemy in عَلَقَةً captures three simultaneous microscopic realities in a single Arabic noun.`
+        },
+        hadith: `Hadith in Sahih al-Bukhari and Muslim corroborate the sequential 40-day embryonic phases corresponding to Nutfah, 'Alaqah, and Mudghah.`,
+        story: `Prof. Keith Moore (University of Toronto) confirmed under modern microscopy that a 24-day human embryo looks exactly like a leech clinging to the uterine wall—a detail impossible to see in the 7th century.`,
+        storyEra: `modern`
+      },
+      {
+        id: `an-nur-40`,
+        surah: `Surah An-Nur`,
+        ayah: `Ayah 40`,
+        arabic: `أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ`,
+        meaning: `Or [they are] like layers of darkness within an abysmal deep sea (Bahr Lujji), covered by a wave, above which is another wave, above which are clouds...`,
+        dimensions: [`ilmi`],
+        reason: `Describes internal deep-sea waves beneath surface waves and total abyssal darkness below 200 meters, unknown prior to modern oceanography.`,
+        grammar: {
+          nahw: `بَحْرٍ لُّجِّيٍّ pairs an indefinite noun with a relational adjective meaning vast abyssal depth; مِّن فَوْقِهِ مَوْجٌ establishes layered vertical superposition.`,
+          sarf: `ظُلُمَاتٍ (plural darknesses) denotes sequential optical absorption of light wavelengths; لُّجِّيٍّ (root ل-ج-ج, fathomless depth).`,
+          balaghat: `Layered syntax (مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ) mirrors physical stratification of darkness in deep oceans.`
+        },
+        hadith: `Classical commentators noted the verse depicts a swimmer so deep in darkness that when he stretches out his hand, he cannot even see it.`,
+        story: `French maritime captain Gary Niah recognized that an unlettered desert dweller could never have known internal ocean waves and deep-sea optical darkness, and embraced Islam.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-furqan-32-33`,
+        surah: `Surah Al-Furqan`,
+        ayah: `Ayah 32–33`,
+        arabic: `وَقَالَ الَّذِينَ كَفَرُوا لَوْلَا نُزِّلَ عَلَيْهِ الْقُرْآنُ جُمْلَةً وَاحِدَةً`,
+        meaning: `And those who disbelieve say: "Why was the Quran not revealed to him all at once?" Thus [it is sent gradually] that We may strengthen thereby your heart (Tathbit).`,
+        dimensions: [`tadriji`, `ahwal`],
+        reason: `Articulates the divine wisdom of piecemeal revelation (Tadriji Nuzul) over 23 years to fortify the Prophet's heart (Tashbit), ease memorization (Taseel), and respond immediately to objections.`,
+        grammar: {
+          nahw: `لَوْلَا functions as a particle of rebuke/demand ("Why not?"); جُمْلَةً وَاحِدَةً acts as an adverbial phrase of state (حَال).`,
+          sarf: `نُزِّلَ (Form II passive) vs. جُمْلَةً (totality); لِنُثَبِّتَ (Form II, root ث-ب-ت) means to anchor firmly step by step.`,
+          balaghat: `Matches the gradual pedagogical rhythm of revelation (وَرَتَّلْنَاهُ تَرْتِيلًا) to the lived trials of the early Muslim community.`
+        },
+        hadith: `Ibn Abbas (RA) narrated that the Quran was sent down from Al-Lawh al-Mahfuz to Bayt al-Izzah in Ramadan, and then revealed in portions according to real-time events (Asbab-un-Nuzul).`,
+        story: `Refutes pagan objections demanding a single physical book download like Moses' Tablets; Allah explained how gradual revelation builds spiritual firmness and facilitates accurate memorization.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `ash-shuara-192-196`,
+        surah: `Surah Ash-Shu'ara`,
+        ayah: `Ayah 192–196`,
+        arabic: `وَإِنَّهُ لَتَنزِيلُ رَبِّ الْعَالَمِينَ ۝ نَزَلَ بِهِ الرُّوحُ الْأَمِينُ ۝ عَلَىٰ قَلْبِكَ ... وَإِنَّهُ لَفِي زُبُرِ الْأَوَّلِينَ`,
+        meaning: `And indeed, it is a revelation from the Lord of the worlds. The Trustworthy Spirit brought it down upon your heart... in a clear Arabic tongue (Bilisani 'Arabiyyin Mubin). And indeed, it is mentioned in the scriptures of former peoples.`,
+        dimensions: [`tashih`, `fasahat`],
+        reason: `Confirms that the Quran's message and the advent of Prophet Muhammad (ﷺ) were recorded in earlier scriptures (Zubur al-Awwaleen), validated by honest scholars of Bani Isra'il despite coming through an unlettered Prophet.`,
+        grammar: {
+          nahw: `Double emphatic structure (إِنَّ + لَـ) in both لَتَنزِيلُ and لَفِي زُبُرِ الْأَوَّلِينَ; عَلَىٰ قَلْبِكَ emphasizes direct spiritual imprint.`,
+          sarf: `تَنزِيلُ (verbal noun of Form II) denotes authoritative revelation; زُبُرِ (plural of زَبُور, root ز-ب-ر) means inscribed ancient texts.`,
+          balaghat: `Qualifying Arabic as مُّبِينٍ ("lucid/manifest") highlights clarity of argument paired with prophetic confirmation by عُلَمَاءُ بَنِي إِسْرَائِيلَ.`
+        },
+        hadith: `Scholars of Bani Isra'il such as Abdullah ibn Salam (RA) recognized the Prophetic descriptions in their scriptures immediately upon hearing his speech in Madinah.`,
+        story: `The recognition by upright Jewish scholars regarding these scriptural prophecies served as an undeniable sign to the Quraish, who otherwise lacked access to earlier revelations.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `an-naml-18-19`,
+        surah: `Surah An-Naml`,
+        ayah: `Ayah 18–19`,
+        arabic: `حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ`,
+        meaning: `Until, when they came upon the valley of the ants, a female ant said: "O ants, enter your dwellings so that Sulaiman and his soldiers do not crush you while they perceive not."`,
+        dimensions: [`madiyah`, `ilmi`],
+        reason: `Depicts structured communication among ants and birds granted to Prophet Sulaiman (A.S.), including warning signals and spatial awareness.`,
+        grammar: {
+          nahw: `قَالَتْ نَمْلَةٌ uses a feminine singular verb matching the worker/scout ant; ادْخُلُوا addresses the colony collectively.`,
+          sarf: `يَحْطِمَنَّكُمْ (root ح-ط-م, to shatter/crush brittle exoskeletons) employs the heavy emphatic Nun (نُونُ التَّوْكِيد الثَّقِيلَة).`,
+          balaghat: `Remarkable lexical precision in يَحْطِمَنَّكُمْ, describing the breaking of chitinous ant exoskeletons rather than soft flesh, alongside the Hoopoe's monotheistic awareness.`
+        },
+        hadith: `Narrations highlight that Prophet Sulaiman (A.S.) was taught the language of birds (Mantiq at-Tayr) and understood animal communication as a unique prophetic miracle.`,
+        story: `Demonstrates organized colony signaling and the Hoopoe's (Hudhud) innate monotheistic awareness in reporting Queen Bilqis's sun-worshipping kingdom to Sulaiman (A.S.).`,
+        storyEra: `past`
+      },
+      {
+        id: `an-naml-82`,
+        surah: `Surah An-Naml`,
+        ayah: `Ayah 82`,
+        arabic: `وَإِذَا وَقَعَ الْقَوْلُ عَلَيْهِمْ أَخْرَجْنَا لَهُمْ دَابَّةً مِّنَ الْأَرْضِ تُكَلِّمُهُمْ`,
+        meaning: `And when the word [of decree] befalls them, We will bring forth for them a creature from the earth (Dabbat al-Ard) speaking to them that people were not certain of Our signs.`,
+        dimensions: [`ghaib`],
+        reason: `Foretells extraordinary apocalyptic events near the End of Times (Alamat-e-Qiyamat), specifically the emergence of the Beast of the Earth that speaks to humanity.`,
+        grammar: {
+          nahw: `إِذَا expresses inevitable future occurrence; تُكَلِّمُهُمْ is an imperfect adjectival clause modifying دَابَّةً.`,
+          sarf: `دَابَّةً (root د-ب-ب, a creature that walks upon the earth); تُكَلِّمُهُمْ (Form II, direct articulate speech).`,
+          balaghat: `Uses past-tense أَخْرَجْنَا after إِذَا to communicate absolute certainty of the End-Times decree.`
+        },
+        hadith: `Prophetic Hadith categorize the emergence of Dabbat al-Ard among the ten major unalterable signs of the Final Hour alongside the rising of the sun from the west.`,
+        story: `Categorized in Islamic eschatology among the ten major apocalyptic prophecies foretelling the moment humanity abandons firm conviction in divine signs.`,
+        storyEra: `past`
+      },
+      {
+        id: `ar-rum-1-5`,
+        surah: `Surah Ar-Rum`,
+        ayah: `Ayah 1–5`,
+        arabic: `الم ۝ غُلِبَتِ الرُّومُ ۝ فِي أَدْنَى الْأَرْضِ وَهُم مِّن بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِي بِضْعِ سِنِينَ`,
+        meaning: `Alif-Lam-Mim. The Byzantines have been defeated in the lowest land (Adna al-Ard). Yet after their defeat, they will overcome within three to nine years (Biḍʿi Sinīn)... and that day the believers will rejoice.`,
+        dimensions: [`ghaib`, `ilmi`],
+        reason: `Predicted with absolute certainty that shattered Byzantium would defeat Persia within 3–9 years, identified the Dead Sea basin as the lowest geographical land depression on Earth (Adna al-Ard), and synchronized their victory with Muslim joy at Badr.`,
+        grammar: {
+          nahw: `غُلِبَتِ (passive past) contrasts with سَيَغْلِبُونَ (active future with emphatic particle سَـ denoting near-term certainty); بِضْعِ denotes strictly 3 to 9 in classical Arabic.`,
+          sarf: `أَدْنَى (elative pattern أَفْعَل, root د-ن-و) means both nearest and lowest elevation.`,
+          balaghat: `Triple precision—geopolitical reversal, strict 3–9 year window, and topographical exactness—delivered at Rome's darkest hour.`
+        },
+        hadith: `Sayyidna Abu Bakr (RA) accepted a 100-camel wager with Ubayy ibn Khalaf on the exact timeframe (adjusted to under nine years per the Prophet's guidance on Biḍʿ); Heraclius defeated Persia within 7 years on the day of Badr.`,
+        story: `Historian Edward Gibbon remarked in The Decline and Fall of the Roman Empire that when this verse was revealed, no political analyst could have predicted Rome's survival, let alone its victory over Persia.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `luqman-27`,
+        surah: `Surah Luqman`,
+        ayah: `Ayah 27`,
+        arabic: `وَلَوْ أَنَّمَا فِي الْأَرْضِ مِن شَجَرَةٍ أَقْلَامٌ وَالْبَحْرُ يَمُدُّهُ مِن بَعْدِهِ سَبْعَةُ أَبْحُرٍ مَّا نَفِدَتْ كَلِمَاتُ اللَّهِ`,
+        meaning: `And if whatever trees upon the earth were pens and the sea [were ink], replenished thereafter by seven more seas, the words of Allah would not be exhausted.`,
+        dimensions: [`fasahat`, `ilmi`],
+        reason: `Expresses the infinite nature of Allah's knowledge, wisdom, and decrees through sublime rhetorical imagery beyond finite calculation.`,
+        grammar: {
+          nahw: `لَوْ introduces a counterfactual conditional; مَّا نَفِدَتْ كَلِمَاتُ اللَّهِ is its negated apodosis; شَجَرَةٍ is singular generic representing every tree on earth.`,
+          sarf: `أَقْلَامٌ (broken plural of قَلَم); أَبْحُرٍ (plural of paucity جَمْعُ قِلَّة used multiplicatively with سَبْعَةُ).`,
+          balaghat: `Hyperbolic mathematical contrast (all terrestrial trees + eight oceans of ink vs. inexhaustible divine knowledge) silences finite human objection.`
+        },
+        hadith: `Ibn Abbas (RA) narrated that Jewish scholars in Madinah mocked the verse "You have been given only little knowledge," prompting the revelation of Luqman 27 to clarify divine infinity.`,
+        story: `Revealed in response to questioning by Jewish rabbis and Arab polytheists regarding the scope and depth of divine knowledge.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-ahzab-9-11-27`,
+        surah: `Surah Al-Ahzab`,
+        ayah: `Ayah 9–11 & 27`,
+        arabic: `إِذْ جَاءَتْكُمْ جُنُودٌ فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا ... وَأَوْرَثَكُمْ أَرْضَهُمْ وَدِيَارَهُمْ وَأَمْوَالَهُمْ وَأَرْضًا لَّمْ تَطَئُوهَا`,
+        meaning: `When armies came at you and We sent against them a wind and unseen forces... And He caused you to inherit their land, their homes, their wealth, and a land you have not yet trodden (Khaybar).`,
+        dimensions: [`ghaib`, `ahwal`],
+        reason: `Foretold the collapse of the 12,000-strong confederate siege through freezing winds and unseen forces, and explicitly predicted inheriting lands not yet trodden (Khaybar) years before its fall.`,
+        grammar: {
+          nahw: `أَوْرَثَكُمْ takes two direct objects; وَأَرْضًا لَّمْ تَطَئُوهَا appends a future conquest in the past-tense certainty frame.`,
+          sarf: `تَطَئُوهَا (root و-ط-أ, to step or tread upon); رِيحًا (indefinite singular wind of punishment).`,
+          balaghat: `Juxtaposes extreme psychological dread ("eyes shifted and hearts reached throats") with guaranteed territorial inheritance.`
+        },
+        hadith: `While digging the Trench under extreme hunger, the Prophet (ﷺ) struck an unbreakable rock producing three flashes of light, foretelling the conquests of Syria/Rome, Persia, and Yemen.`,
+        story: `Hypocrites mocked the Prophet's visions during the siege, saying Muslims could not even visit the lavatory safely—yet Khaybar, Persia, Syria, and Yemen fell exactly as foretold.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `saba-14`,
+        surah: `Surah Saba`,
+        ayah: `Ayah 14`,
+        arabic: `فَلَمَّا قَضَيْنَا عَلَيْهِ الْمَوْتَ مَا دَلَّهُمْ عَلَىٰ مَوْتِهِ إِلَّا دَابَّةُ الْأَرْضِ تَأْكُلُ مِنسَأَتَهُ`,
+        meaning: `And when We decreed death for him [Sulaiman], nothing indicated his death to them except a creature of the earth (termite) eating his staff.`,
+        dimensions: [`madiyah`, `asrar`],
+        reason: `Unveiled the hidden historical reality of Prophet Sulaiman's (A.S.) death while leaning on his staff, dismantling the widespread myth that Jinns know the unseen (Ghaib).`,
+        grammar: {
+          nahw: `Exception structure مَا ... إِلَّا (حَصْر / restriction) isolates دَابَّةُ الْأَرْضِ as the sole indicator; تَأْكُلُ is a circumstantial imperfect clause.`,
+          sarf: `مِنسَأَتَهُ (instrumental noun, root ن-س-أ, a wooden staff); دَابَّةُ الْأَرْضِ denotes a wood-boring termite.`,
+          balaghat: `Irony of monumental power—supernatural Jinns toiling for months unaware that a tiny termite was proving their total ignorance of the unseen.`
+        },
+        hadith: `Narrations transmitted by companions describe how Sulaiman (A.S.) stood leaning in his prayer sanctuary until the termite hollowed his staff and his body fell.`,
+        story: `Jinns continued under grueling labor believing Sulaiman (A.S.) was watching them, until the termite ate through his staff; upon his fall, both Jinns and humans realized Jinns have zero knowledge of Ghaib.`,
+        storyEra: `past`
+      },
+      {
+        id: `fussilat-13`,
+        surah: `Surah Fussilat`,
+        ayah: `Ayah 13`,
+        arabic: `فَإِنْ أَعْرَضُوا فَقُلْ أَنذَرْتُكُمْ صَاعِقَةً مِّثْلَ صَاعِقَةِ عَادٍ وَثَمُودَ`,
+        meaning: `But if they turn away, then say: "I have warned you of a thunderbolt (Sa'iqah) like the thunderbolt of 'Ad and Thamud."`,
+        dimensions: [`fasahat`, `ruhani`],
+        reason: `Overwhelming rhetorical awe and existential warning that physically compelled Meccan chief Utbah ibn Rabi'ah to stop the Prophet's recitation.`,
+        grammar: {
+          nahw: `Conditional فَإِنْ أَعْرَضُوا triggers imperative فَقُلْ; صَاعِقَةً مِّثْلَ صَاعِقَةِ uses direct historical comparison.`,
+          sarf: `صَاعِقَةً (root ص-ع-ق, devastating thunderbolt/blast); أَنذَرْتُكُمْ (Form IV, explicit solemn warning).`,
+          balaghat: `Sudden tonal shift from cosmic mercy to terrifying historical thunderbolts produces immediate psychological shock.`
+        },
+        hadith: `Authentic Seerah reports recount Utbah ibn Rabi'ah sitting beside the Prophet (ﷺ) to bargain, listening silently to Fussilat, until Ayah 13 struck him with terror.`,
+        story: `Utbah placed his hand over the Prophet's (ﷺ) mouth begging him by family ties to stop reciting, then returned to Quraysh declaring it was neither poetry, magic, nor fortune-telling.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `fussilat-53`,
+        surah: `Surah Fussilat`,
+        ayah: `Ayah 53`,
+        arabic: `سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ`,
+        meaning: `We will show them Our signs in the horizons (Afaq) and within themselves (Anfusihim) until it becomes clear to them that it is the truth.`,
+        dimensions: [`ilmi`, `fitriyyat`],
+        reason: `Explicitly promises that future discoveries across outer horizons (astronomy, geology, oceanography) and inner human biology/psychology will continually verify the Quran.`,
+        grammar: {
+          nahw: `سَنُرِيهِمْ prefixes سَـ (definite future) to Form IV verb أَرَى (taking two objects); حَتَّىٰ marks the culmination of empirical conviction.`,
+          sarf: `الْآفَاقِ (plural of أُفُق, outer horizons); أَنفُسِهِمْ (plural of نَفْس, human anatomy and inner psyche).`,
+          balaghat: `Open-ended future promise spanning every subsequent century of human inquiry.`
+        },
+        hadith: `Prophetic teachings repeatedly invite reflection on the human body's design and celestial signs as living witnesses to divine unity.`,
+        story: `Modern breakthroughs in embryology, atmospheric physics, multicolored mountain geology (جُدَدٌ بِيضٌ وَحُمْرٌ), and deep-ocean topography fulfill this promise centuries after revelation.`,
+        storyEra: `modern`
+      },
+      {
+        id: `ad-dukhan-10-16`,
+        surah: `Surah Ad-Dukhan`,
+        ayah: `Ayah 10–16`,
+        arabic: `فَارْتَقِبْ يَوْمَ تَأْتِي السَّمَاءُ بِدُخَانٍ مُّبِينٍ`,
+        meaning: `Then watch for the Day when the sky will bring a visible smoke (Dukhan)... Indeed, We will remove the torment for a little; indeed, you will return [to disbelief].`,
+        dimensions: [`ghaib`, `khasais`],
+        reason: `Multi-stage prophecy foretelling Meccan famine, starvation-induced smoke-like haze, Abu Sufyan's plea for rain, temporary relief, and subsequent pagan relapse until Badr.`,
+        grammar: {
+          nahw: `Imperative فَارْتَقِبْ ("await watchfully"); إِنَّا كَاشِفُوا الْعَذَابِ قَلِيلًا إِنَّكُمْ عَائِدُونَ uses active participles for imminent certainty.`,
+          sarf: `دُخَانٍ (smoke/haze); كَاشِفُوا (plural active participle removing the construct Nun before الْعَذَابِ).`,
+          balaghat: `Captures both the cause-and-effect moral law of supplication/relief and foreknowledge of human ingratitude.`
+        },
+        hadith: `Ibn Mas'ud (RA) explained in Sahih al-Bukhari that Quraysh suffered famine so severe they saw a smoke-like haze between earth and sky; Abu Sufyan begged the Prophet (ﷺ) for rain, which fell, yet they reverted until struck at Badr.`,
+        story: `The Prophet (ﷺ) prayed for rain upon Abu Sufyan's desperate plea; the Meccan famine lifted immediately, yet the pagans reverted to hostility exactly as the verse foretold.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-fath-27`,
+        surah: `Surah Al-Fath`,
+        ayah: `Ayah 27`,
+        arabic: `لَّقَدْ صَدَقَ اللَّهُ رَسُولَهُ الرُّؤْيَا بِالْحَقِّ ۖ لَتَدْخُلُنَّ الْمَسْجِدَ الْحَرَامَ إِن شَاءَ اللَّهُ آمِنِينَ مُحَلِّقِينَ رُؤُوسَكُمْ وَمُقَصِّرِينَ`,
+        meaning: `Certainly has Allah fulfilled for His Messenger the vision in truth: You will surely enter al-Masjid al-Haram, if Allah wills, in safety, with your heads shaved and [hair] shortened, not fearing.`,
+        dimensions: [`ghaib`, `ahwal`],
+        reason: `Revealed after Muslims were turned away at Hudaybiyyah under seemingly unfavorable terms; unconditionally promised safe entry into Makkah with shaved/trimmed hair.`,
+        grammar: {
+          nahw: `لَّقَدْ + past tense precedes an oath-emphatic imperfect لَتَدْخُلُنَّ (Lam of Oath + heavy Nun of Emphasis); آمِنِينَ and مُحَلِّقِينَ act as simultaneous circumstantial states (حَال).`,
+          sarf: `مُحَلِّقِينَ (Form II active participle, completely shaving) paired with مُقَصِّرِينَ (shortening).`,
+          balaghat: `Includes detailed ritual postures (shaving and shortening) before the military power balance had even shifted.`
+        },
+        hadith: `Umar (RA) questioned at Hudaybiyyah why they were returning without performing Umrah; the Prophet (ﷺ) replied he had not said they would enter that very year—fulfilled cleanly in Umrat al-Qada.`,
+        story: `Quraish held full military control of Makkah and had every incentive to disprove the Quran's prediction by blocking Muslim entry, yet they were rendered powerless during Umrat al-Qada and the Conquest of Mecca (8 AH).`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-qamar-45`,
+        surah: `Surah Al-Qamar`,
+        ayah: `Ayah 45`,
+        arabic: `سَيُهْزَمُ الْجَمْعُ وَيُوَلُّونَ الدُّبُرَ`,
+        meaning: `Their multitude will be defeated, and they will turn their backs [in retreat].`,
+        dimensions: [`ghaib`],
+        reason: `Military prophecy revealed in Makkah during extreme Muslim vulnerability, foretelling the total rout of the Qurayshi coalition.`,
+        grammar: {
+          nahw: `سَيُهْزَمُ combines the near-future particle سَـ with the passive imperfect; الدُّبُرَ is singular used generically for all fleeing backs.`,
+          sarf: `يُهْزَمُ (passive, root ه-ز-م, to be routed); يُوَلُّونَ (Form II, root و-ل-ي, to turn away).`,
+          balaghat: `Brief, staccato six-word declaration contrasting dramatically with the power of Quraysh at the time of revelation.`
+        },
+        hadith: `Sayyidna Umar (RA) narrated: "When this verse was revealed in Makkah, I wondered which multitude could possibly be defeated, until I saw the Prophet (ﷺ) leaping in his coat of armor at Badr reciting: 'Their multitude will be defeated!'"`,
+        story: `Fulfilled dramatically at the Battle of Badr where a small, ill-equipped Muslim force routed the heavily armed Meccan leadership.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-mumtahanah-1`,
+        surah: `Surah Al-Mumtahanah`,
+        ayah: `Ayah 1`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّخِذُوا عَدُوِّي وَعَدُوَّكُمْ أَوْلِيَاءَ تُلْقُونَ إِلَيْهِم بِالْمَوَدَّةِ`,
+        meaning: `O you who have believed, do not take My enemies and your enemies as allies, extending to them affection...`,
+        dimensions: [`asrar`],
+        reason: `Unveiled the secret letter sent by Hatib ibn Abi Balta'ah to Quraysh warning them prior to the Conquest of Mecca.`,
+        grammar: {
+          nahw: `Vocative يَا أَيُّهَا الَّذِينَ آمَنُوا followed by prohibitive لَا تَتَّخِذُوا; تُلْقُونَ إِلَيْهِم بِالْمَوَدَّةِ specifies the covert act of leaking intelligence.`,
+          sarf: `تُلْقُونَ (Form IV, root ل-ق-ي, casting/sending covertly); أَوْلِيَاءَ (plural of وَلِيّ).`,
+          balaghat: `Shared possession (عَدُوِّي وَعَدُوَّكُمْ) frames political loyalty within covenantal devotion.`
+        },
+        hadith: `In Sahih al-Bukhari, the Prophet (ﷺ) informed Ali (RA), Zubayr (RA), and Miqdad (RA) by revelation to ride to Rawdat Khakh where a woman carried a hidden letter—recovered precisely as described.`,
+        story: `Demonstrates direct divine intelligence protecting the nascent Madinan state from an undetected security breach before the peaceful liberation of Mecca.`,
+        storyEra: `prophetic`
+      },
+      {
+        id: `al-bayyinah-6`,
+        surah: `Surah Al-Bayyinah`,
+        ayah: `Ayah 6`,
+        arabic: `إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ`,
+        meaning: `Indeed, they who disbelieved among the People of the Scripture and the polytheists will be in the fire of Hell...`,
+        dimensions: [`asrar`, `tashih`],
+        reason: `Unveils the concealed hostility and rejection of truth despite possessing clear scriptural confirmation.`,
+        grammar: {
+          nahw: `إِنَّ governs the relative clause الَّذِينَ كَفَرُوا; مِنْ أَهْلِ الْكِتَابِ specifies the sub-group who rejected final revelation despite knowledge.`,
+          sarf: `الْمُشْرِكِينَ (Form IV active participle, root ش-ر-ك); الْبَيِّنَة (clear decisive proof).`,
+          balaghat: `Places explicit rejection alongside clear proof (الْبَيِّنَة), establishing moral accountability.`
+        },
+        hadith: `Companion narrations preserve the verse's recitation as a clear criterion distinguishing sincere seekers among earlier communities from obstinate opponents.`,
+        story: `Account of a Christian missionary couple in Lahore who encountered this verse, suspected later interpolation, traveled to check ancient European Quranic manuscripts, found 100% textual agreement, and embraced Islam.`,
+        storyEra: `modern`
+      },
+      {
+        id: `al-kawthar-1-3`,
+        surah: `Surah Al-Kawthar`,
+        ayah: `Ayah 1–3`,
+        arabic: `إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ`,
+        meaning: `Indeed, We have granted you Al-Kawthar (abundant good and the river in Paradise). So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off (Al-Abtar).`,
+        dimensions: [`fasahat`, `ghaib`],
+        reason: `Packs 8 distinct themes into 3 ultra-short verses—glad tidings, perpetual legacy, two legal commands, and a fulfilled prophecy that the mocking enemy's lineage/legacy would be cut off.`,
+        grammar: {
+          nahw: `إِنَّا أَعْطَيْنَاكَ uses past tense for irrevocable bestowal; هُوَ الْأَبْتَرُ employs the pronoun of separation (ضَمِيرُ الْفَصْل) restricting "cut off" exclusively to the enemy.`,
+          sarf: `الْكَوْثَرَ (intensive pattern فَوْعَل, root ك-ث-ر, boundless abundance); الْأَبْتَرُ (elative/adjective, root ب-ت-ر, severed without posterity).`,
+          balaghat: `Maximum semantic density—three brief verses outmatching volumes of prose while inverting the enemy's taunt.`
+        },
+        hadith: `Authentic Hadith identify Al-Kawthar as a river in Paradise promised to the Prophet (ﷺ) alongside immense spiritual following on the Day of Judgment.`,
+        story: `Revealed when pagan enemies (such as Al-'As ibn Wa'il) mocked the Prophet (ﷺ) upon his infant son's passing by calling him Abtar (cut off); history proved the mockers' legacy vanished while the Prophet's name and spiritual progeny endure globally.`,
+        storyEra: `prophetic`
+      }
+    ];
+
+    const LEXICAL_FLIPCARDS = [
+      {
+        id: `fc-1`,
+        arabic: `بِغَيْرِ عَمَدٍ تَرَوْنَهَا`,
+        surah: `Surah Ar-Ra'd (13:2)`,
+        gloss: `"Without pillars that you see"`,
+        proof: `Affirms invisible cosmic equilibrium and orbital forces suspending celestial bodies, refuting 7th-century myths of static physical sky-pillars.`
+      },
+      {
+        id: `fc-2`,
+        arabic: `رَتْقًا فَفَتَقْنَاهُمَا`,
+        surah: `Surah Al-Anbiya (21:30)`,
+        gloss: `"A joined mass, then We split them apart"`,
+        proof: `Morphological antonyms (Ratq vs. Fatq) capturing primordial cosmic fusion followed by separation and expansion.`
+      },
+      {
+        id: `fc-3`,
+        arabic: `عَلَقَةً`,
+        surah: `Surah Al-Mu'minun (23:14)`,
+        gloss: `"Leech / clinging structure / blood clot"`,
+        proof: `Single Arabic noun verified by Prof. Keith Moore to match a 24-day microscopic embryo's leech-like appearance and uterine attachment.`
+      },
+      {
+        id: `fc-4`,
+        arabic: `بِضْعِ سِنِينَ`,
+        surah: `Surah Ar-Rum (30:4)`,
+        gloss: `"Within three to nine years"`,
+        proof: `Exact classical numerical range fulfilled within 7 years when Emperor Heraclius defeated Persia on the exact day of the Battle of Badr.`
+      },
+      {
+        id: `fc-5`,
+        arabic: `أَدْنَى الْأَرْضِ`,
+        surah: `Surah Ar-Rum (30:3)`,
+        gloss: `"The lowest depression of the land"`,
+        proof: `Simultaneously indicates geographical proximity and the lowest terrestrial land elevation on Earth (the Dead Sea basin near Jerusalem).`
+      },
+      {
+        id: `fc-6`,
+        arabic: `مَوْجٌ مِّن فَوْقِهِ مَوْجٌ`,
+        surah: `Surah An-Nur (24:40)`,
+        gloss: `"A wave above which is another wave"`,
+        proof: `Describes internal deep-sea density waves beneath surface ocean waves and total abyssal darkness below 200m.`
+      },
+      {
+        id: `fc-7`,
+        arabic: `دَابَّةُ الْأَرْضِ`,
+        surah: `Surah Saba (34:14)`,
+        gloss: `"Termite / creature of the earth"`,
+        proof: `Tiny wood-boring insect that consumed Sulaiman's (A.S.) staff, exposing the myth that Jinns possessed knowledge of the Unseen (Ghaib).`
+      },
+      {
+        id: `fc-8`,
+        arabic: `هُوَ الْأَبْتَرُ`,
+        surah: `Surah Al-Kawthar (108:3)`,
+        gloss: `"He alone is the one cut off"`,
+        proof: `Pronoun of separation inverting the pagan taunt: the mocker's lineage perished while the Prophet's (ﷺ) global legacy endures.`
+      }
+    ];
+
+    const COMPARISON_MATRIX = [
+      {
+        domain: `cosmology`,
+        surah: `Surah Ar-Ra'd (13:2)`,
+        assumption: `Sky dome was considered static or supported by physical unseen mountain pillars at the horizon.`,
+        quranic: `بِغَيْرِ عَمَدٍ تَرَوْنَهَا`,
+        dimension: `'Ilmi Inkishafat`,
+        verification: `Invisible gravitational balance and dynamic orbital trajectories governing celestial motion.`
+      },
+      {
+        domain: `cosmology`,
+        surah: `Surah Al-Anbiya (21:30)`,
+        assumption: `Ancient philosophies viewed the cosmos as eternally static and uncreated in separate layers.`,
+        quranic: `كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا`,
+        dimension: `'Ilmi Inkishafat`,
+        verification: `Modern cosmology confirms a primordial unified singularity followed by cosmic expansion.`
+      },
+      {
+        domain: `cosmology`,
+        surah: `Surah An-Nur (24:40)`,
+        assumption: `7th-century mariners observed only surface ocean waves and shallow coastal waters.`,
+        quranic: `بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ`,
+        dimension: `'Ilmi Inkishafat`,
+        verification: `Modern oceanography identifies internal waves and total darkness below 200m (noted by Capt. Gary Niah).`
+      },
+      {
+        domain: `biology`,
+        surah: `Surah Al-Mu'minun (23:14)`,
+        assumption: `Pre-microscopic theories assumed human formation was miniature preformed limbs or vague fluid.`,
+        quranic: `ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً`,
+        dimension: `'Ilmi Inkishafat`,
+        verification: `Prof. Keith Moore confirmed a 24-day embryo resembles a leech clinging to the uterine wall.`
+      },
+      {
+        domain: `biology`,
+        surah: `Surah An-Nahl (16:68–69)`,
+        assumption: `Ancient observers assumed the leader of a beehive was a "king bee" and honey came uniformly from flowers.`,
+        quranic: `وَأَوْحَىٰ رَبُّكَ إِلَى النَّحْلِ ... فِيهِ شِفَاءٌ لِّلنَّاسِ`,
+        dimension: `'Ilmi Inkishafat & Fitriyyat`,
+        verification: `Entomology confirms worker bees are female, operate guard quality-control, and yield medicinal Shifa.`
+      },
+      {
+        domain: `history`,
+        surah: `Surah Ar-Rum (30:1–5)`,
+        assumption: `Byzantine Empire was militarily shattered by Persia; observers deemed recovery impossible.`,
+        quranic: `سَيَغْلِبُونَ فِي بِضْعِ سِنِينَ`,
+        dimension: `Akhbar-ul-Ghaib`,
+        verification: `Heraclius defeated Persia within 7 years on the day of Badr; Edward Gibbon highlighted the impossibility of predicting it.`
+      },
+      {
+        domain: `history`,
+        surah: `Surah Saba (34:14)`,
+        assumption: `People and Jinns assumed Jinns possessed hidden knowledge of the Unseen (Ghaib).`,
+        quranic: `إِلَّا دَابَّةُ الْأَرْضِ تَأْكُلُ مِنسَأَتَهُ`,
+        dimension: `Akhbar-ul-Aqwam & Kashf-ul-Asrar`,
+        verification: `Termite consuming Sulaiman's (A.S.) staff proved Jinns did not even perceive his death beside them.`
+      },
+      {
+        domain: `history`,
+        surah: `Surah Al-Fath (48:27)`,
+        assumption: `Quraysh controlled Makkah militarily after Hudaybiyyah and sought to block Muslim entry.`,
+        quranic: `لَتَدْخُلُنَّ الْمَسْجِدَ الْحَرَامَ آمِنِينَ`,
+        dimension: `Akhbar-ul-Ghaib & Ahwal-e-Nabawi`,
+        verification: `Fulfilled cleanly in Umrat al-Qada and the Peaceful Conquest of Mecca (8 AH).`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        dimension: `Akhbar-ul-Ghaib & 'Ilmi Inkishafat`,
+        prompt: `In Surah Ar-Rum (30:1–5), which combination of historical and geographical realities makes the prophecy an extraordinary dual Moujza?`,
+        options: [
+          {
+            label: `A`,
+            text: `It predicted a Byzantine victory over Persia strictly within 3–9 years (Biḍʿi Sinīn) at Rome's collapse, while identifying the Dead Sea basin as the lowest point on Earth (Adna al-Ard).`,
+            isCorrect: true,
+            feedback: `Correct. Surah Ar-Rum combined an exact 3–9 year geopolitical reversal (fulfilled in 7 years on the day of Badr, noted by Edward Gibbon) with accurate 7th-century topography (Adna al-Ard).`
+          },
+          {
+            label: `B`,
+            text: `It predicted that the Persian Empire would permanently annex Jerusalem and establish a 9-year peace treaty with Quraysh at Hudaybiyyah.`,
+            isCorrect: false,
+            feedback: `Incorrect. The prophecy foretold the exact opposite—that defeated Byzantium would overcome Persia within Biḍʿi Sinīn (3–9 years)—and Hudaybiyyah involved Quraysh, not Persia.`
+          },
+          {
+            label: `C`,
+            text: `It stated that Rome would recover only after 23 years of gradual revelation without any simultaneous event involving the Muslim community.`,
+            isCorrect: false,
+            feedback: `Incorrect. The timeframe was strictly Biḍʿi Sinīn (3–9 years), and verse 4 explicitly synchronized Roman victory with believers rejoicing ("Wayawma'idhin yafrahul-mu'minun") at the Battle of Badr.`
+          }
+        ]
+      },
+      {
+        id: `q2`,
+        dimension: `Akhbar-ul-Aqwam & Kashf-ul-Asrar`,
+        prompt: `When Quraish brought three test questions from Jewish scholars in Medina (People of the Cave, Dhul-Qarnayn, and the Ruh), what demonstrated that Quranic revelation is completely independent of Prophet Muhammad's (ﷺ) personal control?`,
+        options: [
+          {
+            label: `A`,
+            text: `The Prophet (ﷺ) immediately composed an improvised poetic reply without waiting for Angel Jibril (A.S.).`,
+            isCorrect: false,
+            feedback: `Incorrect. The Prophet (ﷺ) never improvised revelation; he awaited divine Wahy specifically because revelation comes solely from Allah.`
+          },
+          {
+            label: `B`,
+            text: `Revelation paused for 15 days after the Prophet (ﷺ) omitted saying "Insha'Allah," proving he could not summon verses at human will until Allah willed to reveal Surah Al-Kahf.`,
+            isCorrect: true,
+            feedback: `Correct. The 15-day pause taught "And never say of anything, 'Indeed, I will do that tomorrow,' except [when adding], 'If Allah wills,'" proving absolute independence of Wahy.`
+          },
+          {
+            label: `C`,
+            text: `The Medinan Rabbis traveled to Makkah to dictate the story of Dhul-Qarnayn directly to the companions.`,
+            isCorrect: false,
+            feedback: `Incorrect. Quraish sent a delegation to Medina to collect the test questions specifically to stump the Prophet (ﷺ); Surah Al-Kahf answered them solely via revelation.`
+          }
+        ]
+      },
+      {
+        id: `q3`,
+        dimension: `'Ilmi Inkishafat (Embryology)`,
+        prompt: `In Surah Al-Mu'minun (23:14), why did Prof. Keith Moore highlight the Arabic word 'Alaqah (عَلَقَةً) as scientifically remarkable?`,
+        options: [
+          {
+            label: `A`,
+            text: `It refers exclusively to fully formed skeletal bones appearing at the end of the sixth month.`,
+            isCorrect: false,
+            feedback: `Incorrect. Skeletal ossification is mentioned later in the verse (عِظَامًا); 'Alaqah describes the very early post-Nutfah stage.`
+          },
+          {
+            label: `B`,
+            text: `It encapsulates three simultaneous realities—a leech, a clinging structure, and blood-filled appearance—matching a 24-day microscopic embryo attached to the uterus.`,
+            isCorrect: true,
+            feedback: `Correct. Before modern microscopy, a 24-day embryo's external resemblance to a leech clinging to the uterine wall could not have been observed.`
+          },
+          {
+            label: `C`,
+            text: `It translates strictly to "internal deep-sea waves" observed below 200 meters in marine biology.`,
+            isCorrect: false,
+            feedback: `Incorrect. Deep-sea internal waves are described in Surah An-Nur (24:40), whereas 'Alaqah belongs to human embryology in Surah Al-Mu'minun.`
+          }
+        ]
+      },
+      {
+        id: `q4`,
+        dimension: `Fasahat & Balaghat + Akhbar-ul-Ghaib`,
+        prompt: `How does Surah Al-Kawthar (108:1–3) exemplify both supreme rhetorical compression and fulfilled prophecy?`,
+        options: [
+          {
+            label: `A`,
+            text: `It packs 8 distinct themes—glad tidings, legacy, two legal commands, and the enemy being cut off (Al-Abtar)—into 3 brief verses whose prophecy was fulfilled when the mocker's lineage vanished.`,
+            isCorrect: true,
+            feedback: `Correct. Revealed when enemies mocked the Prophet (ﷺ) as Abtar upon his son's death, its 3 verses compress 8 themes and inverted history as the mockers' legacy perished while his endures.`
+          },
+          {
+            label: `B`,
+            text: `It consists of 23 chapters revealed over a decade to explain the architecture of honeybee quality-control guards.`,
+            isCorrect: false,
+            feedback: `Incorrect. Surah Al-Kawthar is the shortest Surah in the Quran (3 concise verses), whereas honeybee division of labor appears in Surah An-Nahl (16:68–69).`
+          },
+          {
+            label: `C`,
+            text: `It commands Muslims to shave their heads at Hudaybiyyah without mentioning any prayer or sacrifice.`,
+            isCorrect: false,
+            feedback: `Incorrect. Shaving and shortening hair after Hudaybiyyah is foretold in Surah Al-Fath (48:27); Surah Al-Kawthar commands prayer (فَصَلِّ) and sacrifice (وَانْحَرْ).`
+          }
+        ]
+      },
+      {
+        id: `q5`,
+        dimension: `Akhbar-ul-Aqwam & Kashf-ul-Asrar`,
+        prompt: `In Surah Saba (34:14), what widespread theological myth did the detail of Dabbat al-Ard (termite) eating Prophet Sulaiman's (A.S.) staff dismantle?`,
+        options: [
+          {
+            label: `A`,
+            text: `The myth that ancient celestial bodies were held up by iron pillars.`,
+            isCorrect: false,
+            feedback: `Incorrect. Invisible cosmic balance without physical pillars is addressed in Surah Ar-Ra'd (13:2), not Surah Saba (34:14).`
+          },
+          {
+            label: `B`,
+            text: `The myth that Jinns possess knowledge of the Unseen (Ghaib), since they continued hard labor unaware of Sulaiman's (A.S.) death until his staff collapsed.`,
+            isCorrect: true,
+            feedback: `Correct. By showing that Jinns remained unaware of Sulaiman's demise right beside them until a tiny termite hollowed his staff, the Quran decisively refuted claims that Jinns know the Unseen.`
+          },
+          {
+            label: `C`,
+            text: `The claim that Hatib ibn Abi Balta'ah's letter to Quraysh was intercepted at Rawdat Khakh.`,
+            isCorrect: false,
+            feedback: `Incorrect. The unveiling of Hatib ibn Abi Balta'ah's secret letter relates to Surah Al-Mumtahanah (60:1), not the account of Prophet Sulaiman (A.S.).`
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+
+    let appState = {
+      selectedDimension: `all`,
+      explorerView: `plain`,
+      storyCategory: `all`,
+      searchQuery: ``,
+      surahLimit: 28,
+      masteryFilter: `all`,
+      masteredIds: [],
+      revealedPlainIds: [],
+      expandedAccordions: [],
+      flippedCardIds: [],
+      matrixDomain: `all`,
+      chartMode: `counts`,
+      quizStep: 0,
+      quizAnswers: {},
+      quizFirstAttempts: {}
+    };
+
+    let dimensionsChart = null;
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ========================================================================= */
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            updatePersistenceLabel(`Restored saved study state`);
+          }
+        }
+      } catch (err) {
+        updatePersistenceLabel(`Session study mode`);
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          updatePersistenceLabel(`Progress saved`);
+        }
+      } catch (err) {
+        updatePersistenceLabel(`Local session active`);
+      }
+    }
+
+    function updatePersistenceLabel(msg) {
+      const el = document.getElementById(`persistence-status`);
+      if (el) el.textContent = msg;
+    }
+
+    /* =========================================================================
+       INIT & RENDER ORCHESTRATION
+       ========================================================================= */
+
+    async function initApp() {
+      await loadSavedState();
+
+      populateDimensionDropdown();
+      renderDimensionMatrix();
+      renderDimensionsChart();
+      syncExplorerControlsToState();
+      renderEntries();
+      renderFlipcards();
+      renderComparisonMatrix();
+      renderQuiz();
+      updateKPIs();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function syncExplorerControlsToState() {
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = appState.searchQuery || ``;
+
+      const dimSelect = document.getElementById(`dimension-select`);
+      if (dimSelect) dimSelect.value = appState.selectedDimension || `all`;
+
+      const slider = document.getElementById(`surah-limit-slider`);
+      if (slider) slider.value = appState.surahLimit || 28;
+
+      const sliderLabel = document.getElementById(`surah-limit-label`);
+      if (sliderLabel) sliderLabel.textContent = `Showing up to ${appState.surahLimit} / 28 entries`;
+
+      const masterySel = document.getElementById(`mastery-filter-select`);
+      if (masterySel) masterySel.value = appState.masteryFilter || `all`;
+
+      const viewMap = {
+        plain: `view-tab-plain`,
+        grammar: `view-tab-grammar`,
+        hadith: `view-tab-hadith`,
+        stories: `view-tab-stories`
+      };
+      Object.keys(viewMap).forEach(function (k) {
+        const btn = document.getElementById(viewMap[k]);
+        if (btn) btn.classList.toggle(`active`, appState.explorerView === k);
+      });
+
+      const bulkPlain = document.getElementById(`plain-bulk-actions`);
+      if (bulkPlain) bulkPlain.classList.toggle(`hidden`, appState.explorerView !== `plain`);
+
+      const eraFilter = document.getElementById(`stories-era-filter`);
+      if (eraFilter) eraFilter.classList.toggle(`hidden`, appState.explorerView !== `stories`);
+    }
+
+    function updateKPIs() {
+      const masteredCount = appState.masteredIds.length;
+      const pct = Math.round((masteredCount / CORPUS_ENTRIES.length) * 100);
+      const mEl = document.getElementById(`kpi-mastered`);
+      const mPctEl = document.getElementById(`kpi-mastered-pct`);
+      if (mEl) mEl.textContent = `${masteredCount} / ${CORPUS_ENTRIES.length}`;
+      if (mPctEl) mPctEl.textContent = `${pct}% reviewed & verified`;
+
+      const score = calculateQuizScore();
+      const answeredCount = Object.keys(appState.quizFirstAttempts).length;
+      const qEl = document.getElementById(`kpi-quiz-score`);
+      const qNoteEl = document.getElementById(`kpi-quiz-note`);
+      const liveBadge = document.getElementById(`quiz-live-score`);
+      if (qEl) qEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (qNoteEl) qNoteEl.textContent = `${answeredCount} of ${QUIZ_QUESTIONS.length} questions answered`;
+      if (liveBadge) liveBadge.textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    /* =========================================================================
+       SECTION 1: 13 DIMENSIONS MATRIX & CHART.JS
+       ========================================================================= */
+
+    function populateDimensionDropdown() {
+      const sel = document.getElementById(`dimension-select`);
+      if (!sel) return;
+      let html = `<option value="all">All 13 Moujza Dimensions (28 Entries)</option>`;
+      DIMENSIONS.forEach(function (d) {
+        const count = countEntriesForDimension(d.id);
+        html += `<option value="${d.id}">${d.num}. ${d.name} (${count})</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = appState.selectedDimension || `all`;
+    }
+
+    function countEntriesForDimension(dimId) {
+      return CORPUS_ENTRIES.filter(function (e) {
+        return e.dimensions.indexOf(dimId) !== -1;
+      }).length;
+    }
+
+    function renderDimensionMatrix() {
+      const grid = document.getElementById(`dimension-pill-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = DIMENSIONS.map(function (d) {
+        const count = countEntriesForDimension(d.id);
+        const isActive = appState.selectedDimension === d.id;
+        return `
+          <button type="button" class="dim-btn ${isActive ? `active` : ``}" onclick="selectDimension('${d.id}')">
+            <span class="dim-btn-top">
+              <span class="dim-num">DIM ${String(d.num).padStart(2, `0`)}</span>
+              <span class="dim-count">${count} ${count === 1 ? `entry` : `entries`}</span>
+            </span>
+            <span class="dim-name">${d.name}</span>
+            <span class="dim-sub">${d.subtitle}</span>
+          </button>
+        `;
+      }).join(``);
+
+      renderDimensionSpotlight();
+    }
+
+    function renderDimensionSpotlight() {
+      const box = document.getElementById(`dimension-spotlight`);
+      if (!box) return;
+
+      if (appState.selectedDimension === `all`) {
+        box.innerHTML = `
+          <div class="spotlight-header">
+            <h4 class="spotlight-title">Complete 13-Dimensional I'jaz Architecture</h4>
+            <span class="dim-tag">28 Evidentiary Verses</span>
+          </div>
+          <p style="margin:0; font-size:0.9rem;">
+            Sheikh Mufti Syed Hisham Maghrabi categorizes Quranic inimitability across thirteen interlocking facets—ranging from linguistic <em>Fasahat &amp; Balaghat</em> and <em>Tadriji Nuzul</em> to empirical <em>'Ilmi Inkishafat</em> and fulfilled <em>Akhbar-ul-Ghaib</em>. Click any dimension card above to isolate its verses below.
+          </p>
+        `;
+        return;
+      }
+
+      const dim = DIMENSIONS.find(function (d) { return d.id === appState.selectedDimension; });
+      if (!dim) return;
+      const matching = CORPUS_ENTRIES.filter(function (e) { return e.dimensions.indexOf(dim.id) !== -1; });
+      const surahList = matching.map(function (m) { return `${m.surah} (${m.ayah})`; }).join(` • `);
+
+      box.innerHTML = `
+        <div class="spotlight-header">
+          <div>
+            <span class="kicker" style="color:var(--tertiary); margin:0;">Dimension ${dim.num} • ${dim.domain}</span>
+            <h4 class="spotlight-title">${dim.name} (${dim.subtitle})</h4>
+          </div>
+          <span class="arabic-inline">${dim.arabicTerm}</span>
+        </div>
+        <p style="margin:0; font-size:0.9rem;">${dim.description}</p>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); padding-top:var(--space-xs); border-top:var(--hairline-gold);">
+          <span style="font-size:0.82rem; color:var(--on-surface-variant);"><strong>Corpus Citations (${matching.length}):</strong> ${surahList}</span>
+          <button type="button" class="btn-primary" onclick="scrollToSection('sec-explorer')">Inspect ${matching.length} ${matching.length === 1 ? `Entry` : `Entries`}</button>
+        </div>
+      `;
+    }
+
+    function selectDimension(dimId) {
+      appState.selectedDimension = dimId || `all`;
+      const sel = document.getElementById(`dimension-select`);
+      if (sel) sel.value = appState.selectedDimension;
+      renderDimensionMatrix();
+      renderDimensionsChart();
+      renderEntries();
+      persistState();
+    }
+
+    function setChartMode(mode, btn) {
+      appState.chartMode = mode;
+      const cBtn = document.getElementById(`chart-mode-counts`);
+      const dBtn = document.getElementById(`chart-mode-eras`);
+      if (cBtn) cBtn.classList.toggle(`active`, mode === `counts`);
+      if (dBtn) dBtn.classList.toggle(`active`, mode === `domains`);
+      renderDimensionsChart();
+      persistState();
+    }
+
+    function renderDimensionsChart() {
+      const canvas = document.getElementById(`dimensions-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorNavy = styles.getPropertyValue(`--data-1`).trim();
+      const colorGold = styles.getPropertyValue(`--data-2`).trim();
+      const colorTeal = styles.getPropertyValue(`--data-3`).trim();
+      const colorGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colorText = styles.getPropertyValue(`--on-surface`).trim();
+
+      let labels = [];
+      let values = [];
+      let bgColors = [];
+      let dimKeys = [];
+
+      if (appState.chartMode === `domains`) {
+        const domainsMap = {};
+        DIMENSIONS.forEach(function (d) {
+          if (!domainsMap[d.domain]) domainsMap[d.domain] = new Set();
+          CORPUS_ENTRIES.forEach(function (e) {
+            if (e.dimensions.indexOf(d.id) !== -1) domainsMap[d.domain].add(e.id);
+          });
+        });
+        labels = Object.keys(domainsMap);
+        values = labels.map(function (k) { return domainsMap[k].size; });
+        bgColors = labels.map(function (_, idx) {
+          return idx % 2 === 0 ? colorNavy : colorTeal;
+        });
+      } else {
+        labels = DIMENSIONS.map(function (d) { return `${d.num}. ${d.name}`; });
+        values = DIMENSIONS.map(function (d) { return countEntriesForDimension(d.id); });
+        dimKeys = DIMENSIONS.map(function (d) { return d.id; });
+        bgColors = DIMENSIONS.map(function (d) {
+          return appState.selectedDimension === d.id ? colorGold : colorNavy;
+        });
+      }
+
+      if (dimensionsChart) {
+        dimensionsChart.destroy();
+      }
+
+      dimensionsChart = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `Quranic Evidence Entries`,
+            data: values,
+            backgroundColor: bgColors,
+            borderRadius: 2,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: function (_, elements) {
+            if (appState.chartMode === `counts` && elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedDim = dimKeys[idx];
+              if (clickedDim) {
+                selectDimension(appState.selectedDimension === clickedDim ? `all` : clickedDim);
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x} evidentiary entries`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: { stepSize: 2, color: colorText },
+              grid: { color: colorGrid }
+            },
+            y: {
+              ticks: { color: colorText, font: { size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       SECTION 2: SCRIPTURAL & NARRATIVE EXPLORER (4 DEDICATED VIEWS)
+       ========================================================================= */
+
+    function setExplorerView(viewName, btn) {
+      appState.explorerView = viewName;
+      syncExplorerControlsToState();
+      renderEntries();
+      persistState();
+    }
+
+    function setStoryCategory(cat, btn) {
+      appState.storyCategory = cat;
+      const container = document.getElementById(`stories-era-filter`);
+      if (container) {
+        const buttons = container.querySelectorAll(`.capsule-tab`);
+        buttons.forEach(function (b) { b.classList.remove(`active`); });
+      }
+      if (btn) btn.classList.add(`active`);
+      renderEntries();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderEntries();
+      persistState();
+    }
+
+    function handleSliderLimit(val) {
+      appState.surahLimit = parseInt(val, 10) || 28;
+      const lbl = document.getElementById(`surah-limit-label`);
+      if (lbl) lbl.textContent = `Showing up to ${appState.surahLimit} / 28 entries`;
+      renderEntries();
+      persistState();
+    }
+
+    function setMasteryFilter(val) {
+      appState.masteryFilter = val;
+      renderEntries();
+      persistState();
+    }
+
+    function toggleMastery(entryId) {
+      const idx = appState.masteredIds.indexOf(entryId);
+      if (idx === -1) {
+        appState.masteredIds.push(entryId);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      updateKPIs();
+      renderEntries();
+      persistState();
+    }
+
+    function togglePlainClarification(entryId) {
+      const idx = appState.revealedPlainIds.indexOf(entryId);
+      if (idx === -1) {
+        appState.revealedPlainIds.push(entryId);
+      } else {
+        appState.revealedPlainIds.splice(idx, 1);
+      }
+      renderEntries();
+      persistState();
+    }
+
+    function toggleAllClarifications(reveal) {
+      if (reveal) {
+        appState.revealedPlainIds = CORPUS_ENTRIES.map(function (e) { return e.id; });
+      } else {
+        appState.revealedPlainIds = [];
+      }
+      renderEntries();
+      persistState();
+    }
+
+    function toggleAccordion(accId) {
+      const idx = appState.expandedAccordions.indexOf(accId);
+      if (idx === -1) {
+        appState.expandedAccordions.push(accId);
+      } else {
+        appState.expandedAccordions.splice(idx, 1);
+      }
+      renderEntries();
+      persistState();
+    }
+
+    function getFilteredEntries() {
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      return CORPUS_ENTRIES.slice(0, appState.surahLimit).filter(function (entry) {
+        if (appState.selectedDimension !== `all` && entry.dimensions.indexOf(appState.selectedDimension) === -1) {
+          return false;
+        }
+        if (appState.masteryFilter === `mastered` && appState.masteredIds.indexOf(entry.id) === -1) {
+          return false;
+        }
+        if (appState.masteryFilter === `unmastered` && appState.masteredIds.indexOf(entry.id) !== -1) {
+          return false;
+        }
+        if (appState.explorerView === `stories` && appState.storyCategory !== `all` && entry.storyEra !== appState.storyCategory) {
+          return false;
+        }
+        if (q) {
+          const hay = [
+            entry.surah,
+            entry.ayah,
+            entry.arabic,
+            entry.meaning,
+            entry.reason,
+            entry.hadith,
+            entry.story,
+            entry.grammar.nahw,
+            entry.grammar.sarf,
+            entry.grammar.balaghat
+          ].join(` `).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderEntries() {
+      const container = document.getElementById(`entries-container`);
+      const countLbl = document.getElementById(`results-count-label`);
+      if (!container) return;
+
+      const items = getFilteredEntries();
+      if (countLbl) {
+        countLbl.textContent = `Showing ${items.length} of ${CORPUS_ENTRIES.length} entries (${appState.explorerView.toUpperCase()} view)`;
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <strong style="font-family:var(--font-headline); font-size:var(--subhead-size);">No Matching Scriptural Entries</strong>
+            <p style="margin:0; color:var(--on-surface-variant); max-width:52ch;">
+              Your active search query, dimension filter, or mastery filter returned zero verses. Clear filters or expand the Surah progression slider to view all 28 entries.
+            </p>
+            <button type="button" class="btn-primary" onclick="clearExplorerFilters()">Clear Active Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(function (entry) {
+        const isMastered = appState.masteredIds.indexOf(entry.id) !== -1;
+        const dimBadges = entry.dimensions.map(function (dId) {
+          const dObj = DIMENSIONS.find(function (x) { return x.id === dId; });
+          return `<span class="dim-tag">${dObj ? `${dObj.num}. ${dObj.name}` : dId}</span>`;
+        }).join(``);
+
+        let bodyHtml = ``;
+
+        if (appState.explorerView === `plain`) {
+          const isRevealed = appState.revealedPlainIds.indexOf(entry.id) !== -1;
+          bodyHtml = `
+            <div class="arabic-box">
+              <p class="arabic-text arabic-ayah" dir="rtl" lang="ar">${entry.arabic}</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span style="font-size:0.82rem; color:var(--on-surface-variant);">Recite &amp; identify the I'jaz proof before revealing clarification.</span>
+              <button type="button" class="btn-secondary" onclick="togglePlainClarification('${entry.id}')">
+                ${isRevealed ? `Hide Clarification` : `Reveal Clarification`}
+              </button>
+            </div>
+            <div class="slate-callout ${isRevealed ? `` : `hidden`}">
+              <span class="callout-label">Moujza Clarification &amp; Meaning</span>
+              <p style="margin:0; font-size:0.9rem;"><strong>Meaning:</strong> ${entry.meaning}</p>
+              <p style="margin:0; font-size:0.9rem;"><strong>Why It Is a Moujza:</strong> ${entry.reason}</p>
+            </div>
+          `;
+        } else if (appState.explorerView === `grammar`) {
+          bodyHtml = `
+            <div class="arabic-box">
+              <p class="arabic-text arabic-ayah" dir="rtl" lang="ar">${entry.arabic}</p>
+            </div>
+            <div class="slate-callout">
+              <span class="callout-label">Translation &amp; I'jaz Rationale</span>
+              <p style="margin:0; font-size:0.92rem;"><strong>Meaning:</strong> ${entry.meaning}</p>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);"><strong>Moujza Proof:</strong> ${entry.reason}</p>
+            </div>
+            <div class="grammar-grid">
+              <div class="grammar-cell">
+                <span class="grammar-cell-title">Syntax (Nahw)</span>
+                <p style="margin:0; font-size:0.84rem;">${entry.grammar.nahw}</p>
+              </div>
+              <div class="grammar-cell">
+                <span class="grammar-cell-title">Morphology (Sarf &amp; Root)</span>
+                <p style="margin:0; font-size:0.84rem;">${entry.grammar.sarf}</p>
+              </div>
+              <div class="grammar-cell">
+                <span class="grammar-cell-title">Rhetoric (Balaghat)</span>
+                <p style="margin:0; font-size:0.84rem;">${entry.grammar.balaghat}</p>
+              </div>
+            </div>
+          `;
+        } else if (appState.explorerView === `hadith`) {
+          const accId = `acc-h-${entry.id}`;
+          const isOpen = appState.expandedAccordions.indexOf(accId) !== -1;
+          bodyHtml = `
+            <div class="slate-callout">
+              <span class="callout-label">Prophetic Tradition &amp; Asbab-un-Nuzul Report</span>
+              <p style="margin:0; font-size:0.95rem;">${entry.hadith}</p>
+            </div>
+            <div>
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" onclick="toggleAccordion('${accId}')">
+                <span>Linked Quranic Ayah &amp; Moujza Context (${entry.surah} ${entry.ayah})</span>
+                <span>${isOpen ? `−` : `+`}</span>
+              </button>
+              <div class="accordion-body ${isOpen ? `` : `hidden`}">
+                <p class="arabic-text" style="font-size:var(--arabic-md); margin-bottom:var(--space-sm);" dir="rtl" lang="ar">${entry.arabic}</p>
+                <p style="margin:0 0 var(--space-xs) 0;"><strong>Meaning:</strong> ${entry.meaning}</p>
+                <p style="margin:0;"><strong>Moujza Proof:</strong> ${entry.reason}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          const accId = `acc-s-${entry.id}`;
+          const isOpen = appState.expandedAccordions.indexOf(accId) !== -1;
+          const eraLabel = entry.storyEra === `prophetic` ? `Prophetic & Companion Era` : entry.storyEra === `past` ? `Past Nations & Unseen` : `Scientific & Textual Verification`;
+          bodyHtml = `
+            <div class="slate-callout" style="background-color: var(--surface-container-high); border-color: var(--outline-gold-soft);">
+              <span class="callout-label" style="color:var(--tertiary);">Historical Anecdote • ${eraLabel}</span>
+              <p style="margin:0; font-size:0.95rem;">${entry.story}</p>
+            </div>
+            <div>
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" onclick="toggleAccordion('${accId}')">
+                <span>Inspect Anchor Verse &amp; Rationale</span>
+                <span>${isOpen ? `−` : `+`}</span>
+              </button>
+              <div class="accordion-body ${isOpen ? `` : `hidden`}">
+                <p class="arabic-text" style="font-size:var(--arabic-md); margin-bottom:var(--space-sm);" dir="rtl" lang="ar">${entry.arabic}</p>
+                <p style="margin:0;"><strong>Moujza Rationale:</strong> ${entry.reason}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="entry-wrapper">
+            <article class="entry-card ${isMastered ? `mastered` : ``}">
+              <div class="entry-card-head">
+                <span class="surah-badge">${entry.surah} — ${entry.ayah}</span>
+                <button type="button" class="mastery-btn ${isMastered ? `is-mastered` : ``}" onclick="toggleMastery('${entry.id}')">
+                  ${isMastered ? `✓ Mastered` : `Mark Mastered`}
+                </button>
+              </div>
+              <div class="dim-tags-row">${dimBadges}</div>
+              ${bodyHtml}
+            </article>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function clearExplorerFilters() {
+      appState.selectedDimension = `all`;
+      appState.searchQuery = ``;
+      appState.surahLimit = 28;
+      appState.masteryFilter = `all`;
+      appState.storyCategory = `all`;
+      syncExplorerControlsToState();
+      renderDimensionMatrix();
+      renderDimensionsChart();
+      renderEntries();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 3: LEXICAL FLIPCARDS & COMPARISON MATRIX
+       ========================================================================= */
+
+    function renderFlipcards() {
+      const grid = document.getElementById(`flipcards-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = LEXICAL_FLIPCARDS.map(function (fc) {
+        const flipped = appState.flippedCardIds.indexOf(fc.id) !== -1;
+        if (flipped) {
+          return `
+            <button type="button" class="flipcard-btn is-flipped" onclick="toggleFlipcard('${fc.id}')">
+              <div class="flipcard-top">
+                <span>${fc.surah}</span>
+                <span>I'jaz Analysis</span>
+              </div>
+              <div style="font-size:0.9rem; line-height:1.45;">
+                <strong style="display:block; margin-bottom:var(--space-xs); color:var(--outline);">${fc.gloss}</strong>
+                ${fc.proof}
+              </div>
+              <span class="flipcard-hint">Click to return to Arabic phrase</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard('${fc.id}')">
+            <div class="flipcard-top">
+              <span>${fc.surah}</span>
+              <span>Lexical Card</span>
+            </div>
+            <div class="flipcard-arabic" dir="rtl" lang="ar">${fc.arabic}</div>
+            <span class="flipcard-hint">Click to reveal semantic proof →</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function toggleFlipcard(cardId) {
+      const idx = appState.flippedCardIds.indexOf(cardId);
+      if (idx === -1) {
+        appState.flippedCardIds.push(cardId);
+      } else {
+        appState.flippedCardIds.splice(idx, 1);
+      }
+      renderFlipcards();
+      persistState();
+    }
+
+    function resetAllFlipcards() {
+      appState.flippedCardIds = [];
+      renderFlipcards();
+      persistState();
+    }
+
+    function filterMatrix(domain, btn) {
+      appState.matrixDomain = domain;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.capsule-tab`).forEach(function (b) {
+          b.classList.remove(`active`);
+        });
+        btn.classList.add(`active`);
+      }
+      renderComparisonMatrix();
+      persistState();
+    }
+
+    function renderComparisonMatrix() {
+      const tbody = document.getElementById(`comparison-matrix-body`);
+      if (!tbody) return;
+
+      const rows = COMPARISON_MATRIX.filter(function (r) {
+        return appState.matrixDomain === `all` || r.domain === appState.matrixDomain;
+      });
+
+      tbody.innerHTML = rows.map(function (r) {
+        return `
+          <tr>
+            <td><strong>${r.surah}</strong></td>
+            <td style="color:var(--on-surface-variant);">${r.assumption}</td>
+            <td><span class="arabic-inline" dir="rtl" lang="ar">${r.quranic}</span></td>
+            <td><span class="dim-tag">${r.dimension}</span></td>
+            <td>${r.verification}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       SECTION 4: HORIZONTAL 5-QUESTION MCQ ASSESSMENT
+       ========================================================================= */
+
+    function calculateQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        const firstIdx = appState.quizFirstAttempts[q.id];
+        if (typeof firstIdx === `number` && q.options[firstIdx] && q.options[firstIdx].isCorrect) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const dotsEl = document.getElementById(`quiz-step-dots`);
+      const stageEl = document.getElementById(`quiz-stage`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const hintEl = document.getElementById(`quiz-status-hint`);
+
+      if (!dotsEl || !stageEl) return;
+
+      const step = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizStep));
+      appState.quizStep = step;
+
+      dotsEl.innerHTML = QUIZ_QUESTIONS.map(function (q, i) {
+        const firstIdx = appState.quizFirstAttempts[q.id];
+        let statusClass = ``;
+        if (typeof firstIdx === `number`) {
+          statusClass = q.options[firstIdx].isCorrect ? `answered-correct` : `answered-wrong`;
+        }
+        return `
+          <button type="button" class="step-dot ${i === step ? `current` : ``} ${statusClass}" onclick="jumpToQuizStep(${i})" aria-label="Question ${i + 1}">
+            Q${i + 1}
+          </button>
+        `;
+      }).join(``);
+
+      if (fillEl) {
+        fillEl.style.width = `${((step + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      }
+
+      const q = QUIZ_QUESTIONS[step];
+      const chosenIdx = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosenIdx === `number`;
+
+      const optionsHtml = q.options.map(function (opt, oIdx) {
+        let cardClass = `quiz-option-card`;
+        if (hasAnswered) {
+          if (opt.isCorrect) {
+            cardClass += ` opt-correct`;
+          } else if (oIdx === chosenIdx) {
+            cardClass += ` opt-wrong`;
+          }
+          if (oIdx === chosenIdx) {
+            cardClass += ` opt-selected-ring`;
+          }
+        }
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="opt-feedback-box"><strong>${opt.isCorrect ? `Correct Rationale:` : `Distractor Analysis:`}</strong> ${opt.feedback}</div>`
+          : ``;
+
+        return `
+          <button type="button" class="${cardClass}" onclick="selectQuizOption('${q.id}', ${oIdx})">
+            <span class="opt-letter">Option ${opt.label}${hasAnswered && oIdx === chosenIdx ? ` • Your Selection` : ``}</span>
+            <span style="font-size:0.93rem; line-height:1.45;">${opt.text}</span>
+            ${feedbackHtml}
+          </button>
+        `;
+      }).join(``);
+
+      stageEl.innerHTML = `
+        <span class="quiz-q-meta">Question ${step + 1} of ${QUIZ_QUESTIONS.length} • ${q.dimension}</span>
+        <h3 class="quiz-q-prompt">${q.prompt}</h3>
+        <div class="quiz-options-list">${optionsHtml}</div>
+      `;
+
+      if (prevBtn) prevBtn.disabled = step === 0;
+      if (nextBtn) {
+        nextBtn.disabled = step === QUIZ_QUESTIONS.length - 1;
+        nextBtn.innerHTML = step === QUIZ_QUESTIONS.length - 1
+          ? `Completed Assessment`
+          : `Next Question <i data-lucide="arrow-right" aria-hidden="true"></i>`;
+      }
+      if (hintEl) {
+        const answeredCount = Object.keys(appState.quizFirstAttempts).length;
+        hintEl.textContent = hasAnswered
+          ? `All 3 option explanations revealed (${answeredCount} / ${QUIZ_QUESTIONS.length} scored)`
+          : `Select an option to reveal explanatory feedback for every choice`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      if (typeof appState.quizFirstAttempts[qId] !== `number`) {
+        appState.quizFirstAttempts[qId] = optIdx;
+      }
+      appState.quizAnswers[qId] = optIdx;
+      updateKPIs();
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuizStep(delta) {
+      const next = appState.quizStep + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizStep = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function jumpToQuizStep(idx) {
+      appState.quizStep = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function restartQuiz() {
+      appState.quizStep = 0;
+      appState.quizAnswers = {};
+      appState.quizFirstAttempts = {};
+      updateKPIs();
+      renderQuiz();
+      persistState();
+    }
+
+    /* =========================================================================
+       NAVIGATION & INLINE TWO-STEP RESET
+       ========================================================================= */
+
+    function scrollToSection(secId, btn) {
+      const el = document.getElementById(secId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      if (btn) {
+        document.querySelectorAll(`.nav-pill`).forEach(function (p) { p.classList.remove(`active`); });
+        btn.classList.add(`active`);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+
+      appState = {
+        selectedDimension: `all`,
+        explorerView: `plain`,
+        storyCategory: `all`,
+        searchQuery: ``,
+        surahLimit: 28,
+        masteryFilter: `all`,
+        masteredIds: [],
+        revealedPlainIds: [],
+        expandedAccordions: [],
+        flippedCardIds: [],
+        matrixDomain: `all`,
+        chartMode: `counts`,
+        quizStep: 0,
+        quizAnswers: {},
+        quizFirstAttempts: {}
+      };
+
+      syncExplorerControlsToState();
+      renderDimensionMatrix();
+      renderDimensionsChart();
+      renderEntries();
+      renderFlipcards();
+      renderComparisonMatrix();
+      renderQuiz();
+      updateKPIs();
+      persistState();
+      updatePersistenceLabel(`Study progress cleared`);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

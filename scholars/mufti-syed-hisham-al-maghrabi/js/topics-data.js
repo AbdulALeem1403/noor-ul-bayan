@@ -235,6 +235,61 @@ const scholarTopicsConfig = {
           }
           ]
       }
+    },
+    {
+      topic: "Dalīl-e-Moujza-e-Quran",
+      languages: [
+        { label: "English", href: "archive.html?topic=Dalīl-e-Moujza-e-Quran&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Dalīl-e-Moujza-e-Quran&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Dalīl-e-Moujza-e-Quran&lang=Urdu" }
+      ],
+      partsByLanguage: {
+          English: [
+            {
+            partName: "Dalīl e Moujza e Quran",
+            pages: [
+              { partPrefix: "Part 1", title: "All", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/English/Comman-English.html" },
+              { partPrefix: "Part 1", title: "Group 1", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/English/Group1-English.html" },
+              { partPrefix: "Part 1", title: "Group 2", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/English/Group2-English.html" },
+              { partPrefix: "Part 1", title: "Group 3", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/English/Group3-English.html" },
+              { partPrefix: "Part 1", title: "Group 4", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/English/Group4-English.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+
+          ],
+          Arabic: [
+            
+            {
+            partName: "Dalīl e Moujza e Quran",
+            pages: [
+              { partPrefix: "Part 1", title: "All", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Comman-Arabic.html" },
+              { partPrefix: "Part 1", title: "Group 1", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group1-Arabic.html" },
+              { partPrefix: "Part 1", title: "Group 2", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group2-Arabic.html" },
+              { partPrefix: "Part 1", title: "Group 3", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group3-Arabic.html" },
+              { partPrefix: "Part 1", title: "Group 4", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Arabic/Group4-Arabic.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ],
+          Urdu: [
+            
+            {
+            partName: "Dalīl e Moujza e Quran",
+            pages: [
+              { partPrefix: "Part 1", title: "All", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Urdu/Comman-Urdu.html" },
+              { partPrefix: "Part 1", title: "Group 1", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Urdu/Group1-Urdu.html" },
+              { partPrefix: "Part 1", title: "Group 2", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Urdu/Group2-Urdu.html" },
+              { partPrefix: "Part 1", title: "Group 3", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Urdu/Group3-Urdu.html" },
+              { partPrefix: "Part 1", title: "Group 4", href: "HTM-Files/Dalīl-e-Moujza-e-Quran/Urdu/Group4-Urdu.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ]
+      }
     }
   ],
   layer2: [ 
