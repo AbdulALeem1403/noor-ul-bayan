@@ -7,6 +7,7 @@ const scholarTopicsConfig = {
   layer1: [
     {
       topic: "HeartModel",
+      topicHref: { label: "Chat messages Overview Till Dec 01", href: "HTM-Files/Divine_Judgment_and_Resurrection_Explained.html" },
       languages: [
         { label: "English", href: "archive.html?topic=HeartModel&lang=English" },
         { label: "Arabic", href: "archive.html?topic=HeartModel&lang=Arabic" },
