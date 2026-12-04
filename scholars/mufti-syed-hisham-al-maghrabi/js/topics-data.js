@@ -70,7 +70,7 @@ const scholarTopicsConfig = {
             linkLabel: "Open Quranic Verses & Translations HTML"
           },
           {
-            number: "4",
+            number: "5",
             shortTitle: "Tafseer, Fiqh, and Scholarly Q&A (مسائل، فتاویٰ و سوال و جواب)",
             title: "Daura E Tafseer (2024–2026) — Tafseer, Fiqh, and Scholarly Q&A (مسائل، فتاویٰ و سوال و جواب)",
             details: [
