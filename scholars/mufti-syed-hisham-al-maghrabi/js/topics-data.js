@@ -45,6 +45,19 @@ const scholarTopicsConfig = {
           },
           {
             number: "3",
+            shortTitle: "Proofs of the Miraculousness of the Qur’an based on the categories (دلائل اعجاز قرآن)",
+            title: "Daura E Tafseer (2024–2026) — Proofs of the Miraculousness of the Qur’an based on the categories",
+            details: [
+              "Eloquence & Conciseness (Fasahat & Balaghat): Rhetorical perfection, linguistic purity, mathematical precision (*Ihtisab*), and supreme conciseness (I'jaz).",
+              "Practical System of Life ('Amali Nizam-e-Zindagi & 'Atdal): Balanced legal frameworks, economic justice (prohibiting usury), social equilibrium, and moral education (Tarbiyah)",
+              "Correction & Confirmation of Scriptures (Tashih & Tasdiq-e-Kutub-e-Sabiqah): Correcting theological and historical distortions in prior scriptures while confirming original monotheistic covenants.",
+              "Rational Arguments & Physical Miracles (Burhan-ut-Tamani' & Shaqq-ul-Qamar): Logical proofs for Monotheism, *Huruf-mutaqatta'at, and the historical miracle of the Splitting of the Moon"
+            ],
+            href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse%20%20Dalaail.html",
+            linkLabel: "Open Linguistic & Rhetorical Notes HTML"
+          },
+          {
+            number: "4",
             shortTitle: "Quranic Verses and Urdu Translations (آيات قرآنية وترجمة)",
             title: "Daura E Tafseer (2024–2026) — Quranic Verses and Urdu Translations (آيات قرآنية وترجمة)",
             details: [
