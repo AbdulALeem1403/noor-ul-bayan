@@ -3,6 +3,8 @@
 - - Formats each HTML page item as "<Part>: <Title>" linking to `HTM-Files/*.html`
 - - Keeps PDFs strictly on Part 1 and Part 2 (no session-level PDF for Tafseer),
 -   falling back to `coverImage` when `pdfFile` is empty.
+- - Renders `topicHref` overview links when defined on a topic.
+- - Renders `whatsappGist` items under a shared heading in a multi-column grid.
  */
 
 const extraArchiveData = {
@@ -129,6 +131,16 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function renderTopicOverviewLink(topicConfig) {
+  const overview = topicConfig && topicConfig.topicHref;
+  if (!overview || !overview.href) return "";
+
+  const safeHref = String(overview.href).trim().replace(/"/g, "&quot;");
+  const safeLabel = escapeHtml(String(overview.label || "View Overview").trim());
+
+  return `<a class="pill-link topic-overview-link" href="${safeHref}">${safeLabel}</a>`;
+}
+
 function renderWhatsappGistSidebar(gist) {
   const itemsHtml = (gist.items || [])
     .map((item) => {
@@ -137,24 +149,24 @@ function renderWhatsappGistSidebar(gist) {
         .join("");
 
       return `
-        <div class="right-pdf-item gist-item-card">
+        <article class="right-pdf-item gist-item-card gist-column-card">
           <div class="right-pdf-title">${escapeHtml(item.number)}. ${escapeHtml(item.shortTitle)}</div>
           <div class="gist-full-title"><strong>Title:</strong> ${escapeHtml(item.title)}</div>
           <ul class="gist-details-list">${detailsHtml}</ul>
           <a class="pill-link active-pill" href="${escapeHtml(item.href)}">
             ${escapeHtml(item.linkLabel || "Open HTML Page")} &rarr;
           </a>
-        </div>
+        </article>
       `;
     })
     .join("");
 
   return `
-    <aside class="right-pdf-inner-block">
+    <section class="right-pdf-inner-block gist-multi-column-section">
       <div class="section-heading" style="margin-top: 0;">${escapeHtml(gist.heading || "DAURA-E-TAFSEER WHATSAPP GIST (2024–2026)")}</div>
       ${gist.intro ? `<p class="right-pdf-desc">${escapeHtml(gist.intro)}</p>` : ""}
-      <div class="right-pdf-list">${itemsHtml}</div>
-    </aside>
+      <div class="gist-items-grid">${itemsHtml}</div>
+    </section>
   `;
 }
 
@@ -220,6 +232,7 @@ function initArchivePage() {
       return `<a class="pill-link ${isCurrent ? "active-pill" : ""}" href="${l.href}">${l.label}</a>`;
     })
     .join("");
+  const topicOverviewHtml = renderTopicOverviewLink(topicConfig);
 
   breadcrumbBar.innerHTML = `
     <a href="index.html">Scholar Hub</a>
@@ -232,18 +245,28 @@ function initArchivePage() {
   activeMeta.innerHTML = `
     <h2>${topicParam} — ${langParam}</h2>
     <p>${extraLang.summary || "Session parts, HTML pages, and part-specific PDFs."}</p>
-    ${langSwitcherHtml ? `<div class="lang-switcher-row">${langSwitcherHtml}</div>` : ""}
+    ${
+      langSwitcherHtml || topicOverviewHtml
+        ? `<div class="lang-switcher-row">${langSwitcherHtml}${topicOverviewHtml}</div>`
+        : ""
+    }
   `;
 
   const mainHtml = parts.length > 0
     ? renderPartsCards(parts, langParam)
     : `<div class="empty-note">No parts found for <strong>${topicParam}</strong> (${langParam}).</div>`;
 
+  const hasWhatsappGist = Boolean(topicConfig && topicConfig.whatsappGist);
+  const gistSectionHtml = hasWhatsappGist
+    ? renderWhatsappGistSidebar(topicConfig.whatsappGist)
+    : "";
+
   dynamicSections.innerHTML = `
     <div class="inner-content-split">
       <div class="inner-main-column">${mainHtml}</div>
-      ${renderPartOnlyPdfSidebar(parts, topicConfig)}
+      ${hasWhatsappGist ? "" : renderPartOnlyPdfSidebar(parts, topicConfig)}
     </div>
+    ${gistSectionHtml}
   `;
 }
 
