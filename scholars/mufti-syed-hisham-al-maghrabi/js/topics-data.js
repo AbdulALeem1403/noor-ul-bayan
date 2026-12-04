@@ -113,6 +113,16 @@ const scholarTopicsConfig = {
             ],
             pdfFile: "",
             coverImage: "assets/Part1Image.jpg"
+          },
+          {
+            partName: "Part 3 -Sureh Faiha & Sureh Al=Baqra",
+            pages: [
+              { partPrefix: "Part 3", title: "Tawwuz or Tasmiya", href: "HTM-Files/SUrehFatiha&Bakrah01/English/Principles%20of%20Ta'awwudh%20and%20Tasmiyah.html" },
+              { partPrefix: "Part 3", title: "Sureh Faiha", href: "HTM-Files/SUrehFatiha&Bakrah01/English/SurehFateha-English.html" },
+              { partPrefix: "Part 3", title: "Sureh Al=Baqra 1 to 10", href: "HTM-Files/SUrehFatiha&Bakrah01/English/Surah%20Al-Baqarah%20—%20Ayahs%201%20to%2010%20-English.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Part1Image.jpg"
           }
         ],
         Urdu: [
@@ -142,6 +152,16 @@ const scholarTopicsConfig = {
             ],
             pdfFile: "",
             coverImage: "assets/Urdu-Book1.jpg"
+          },
+          {
+            partName: "Part 3 -Sureh Faiha & Sureh Al=Baqra",
+            pages: [
+              { partPrefix: "Part 3", title: "Tawwuz or Tasmiya", href: "HTM-Files/SUrehFatiha&Bakrah01/Urdu/Principles%20of%20Ta'awwudh%20and%20Tasmiyah.html" },
+              { partPrefix: "Part 3", title: "Sureh Faiha", href: "HTM-Files/SUrehFatiha&Bakrah01/Urdu/SUrehFtiha-Urdu.html" },
+              { partPrefix: "Part 3", title: "Sureh Al=Baqra 1 to 10", href: "HTM-Files/SUrehFatiha&Bakrah01/Urdu/Surah%20Al-Baqarah%20—%20Ayahs%201%20to%2010%20-%20Urdu.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Part1Image.jpg"
           }
         ],
         Arabic: [
@@ -171,6 +191,16 @@ const scholarTopicsConfig = {
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"
+          },
+          {
+            partName: "Part 3 -Sureh Faiha & Sureh Al=Baqra",
+            pages: [
+              { partPrefix: "Part 3", title: "Tawwuz or Tasmiya", href: "HTM-Files/SUrehFatiha&Bakrah01/Arabic/Principles%20of%20Ta'awwudh%20and%20Tasmiyah.html" },
+              { partPrefix: "Part 3", title: "Sureh Faiha", href: "HTM-Files/SUrehFatiha&Bakrah01/Arabic/SUrehFateha-Arabic.html" },
+              { partPrefix: "Part 3", title: "Sureh Al=Baqra 1 to 10", href: "HTM-Files/SUrehFatiha&Bakrah01/Arabic/Surah%20Al-Baqarah%20—%20Ayahs%201%20to%2010%20-%20Arabic.html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Part1Image.jpg"
           }
         ]
       }
