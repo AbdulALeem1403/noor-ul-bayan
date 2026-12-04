@@ -121,7 +121,48 @@ function renderPartsCards(parts, langName) {
   `;
 }
 
-function renderPartOnlyPdfSidebar(parts) {
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderWhatsappGistSidebar(gist) {
+  const itemsHtml = (gist.items || [])
+    .map((item) => {
+      const detailsHtml = (item.details || [])
+        .map((d) => `<li>${escapeHtml(d)}</li>`)
+        .join("");
+
+      return `
+        <div class="right-pdf-item gist-item-card">
+          <div class="right-pdf-title">${escapeHtml(item.number)}. ${escapeHtml(item.shortTitle)}</div>
+          <div class="gist-full-title"><strong>Title:</strong> ${escapeHtml(item.title)}</div>
+          <ul class="gist-details-list">${detailsHtml}</ul>
+          <a class="pill-link active-pill" href="${escapeHtml(item.href)}">
+            ${escapeHtml(item.linkLabel || "Open HTML Page")} &rarr;
+          </a>
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <aside class="right-pdf-inner-block">
+      <div class="section-heading" style="margin-top: 0;">${escapeHtml(gist.heading || "DAURA-E-TAFSEER WHATSAPP GIST (2024–2026)")}</div>
+      ${gist.intro ? `<p class="right-pdf-desc">${escapeHtml(gist.intro)}</p>` : ""}
+      <div class="right-pdf-list">${itemsHtml}</div>
+    </aside>
+  `;
+}
+
+function renderPartOnlyPdfSidebar(parts, topicConfig) {
+  if (topicConfig && topicConfig.whatsappGist) {
+    return renderWhatsappGistSidebar(topicConfig.whatsappGist);
+  }
+
   // Only collects PDFs from Part 1 and Part 2 (no session-level PDF)
   const partPdfs = (parts || []).filter(
     (p) => p.pdfFile && p.pdfFile.trim() !== ""
