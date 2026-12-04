@@ -54,7 +54,7 @@ const scholarTopicsConfig = {
               "Rational Arguments & Physical Miracles (Burhan-ut-Tamani' & Shaqq-ul-Qamar): Logical proofs for Monotheism, *Huruf-mutaqatta'at, and the historical miracle of the Splitting of the Moon"
             ],
             href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse%20%20Dalaail.html",
-            linkLabel: "Open Linguistic & Rhetorical Notes HTML"
+            linkLabel: "Open Proofs of the Miraculousness Notes HTML"
           },
           {
             number: "4",
