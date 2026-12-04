@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2024–2026) — Hadith Texts and Narrations (أحاديث نبوية وتخريج)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Requested Palette & Chartered Surface Hierarchy */
+      --background: #F4F7F5;               /* pale ivory background */
+      --surface-container-low: #FAFDFB;    /* pearl-white nested callouts */
+      --surface-container: #DCEAE4;        /* sage green inner cards */
+      --surface-container-high: #EFE6CE;   /* sandy gold inner cards */
+
+      /* Ink */
+      --on-surface: #0F261F;               /* deep emerald-charcoal ink */
+      --on-surface-variant: #385048;       /* muted slate-emerald secondary text */
+
+      /* Rules & Borders */
+      --outline: #C8A24A;                  /* antique gold rules & accents */
+      --outline-variant: #C2D4CB;          /* soft sage hairline */
+
+      /* Accents */
+      --primary: #0F3329;                  /* deep emerald green */
+      --on-primary: #FAFDFB;               /* pearl-white on deep emerald */
+      --primary-container: #DCEAE4;        /* sage wash */
+      --on-primary-container: #0F3329;
+      --secondary: #7D5B14;                /* high-contrast dark antique gold for text on ivory */
+      --tertiary: #1D4E78;                 /* teal-blue accent */
+      --tertiary-container: #E2EEF7;       /* soft teal-blue wash */
+      --on-tertiary-container: #133858;
+      --error: #9B2C2C;
+      --on-error: #FAFDFB;
+      --error-container: #FBEAEA;
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #155E42;
+      --positive-container: #DFF2E9;
+      --warning: #8A5A10;
+      --warning-container: #F7ECD5;
+      --focus: #C8A24A;
+
+      /* Data series */
+      --data-1: #0F3329;
+      --data-2: #C8A24A;
+      --data-3: #1D4E78;
+      --data-4: #385048;
+      --data-context: #B8C7BF;
+
+      /* Fonts */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Plus Jakarta Sans', monospace;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+
+      /* Type Scale (Dashboard / Structured Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-pill: 9999px;
+
+      /* Effects */
+      --gold-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 6%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+    }
+    .title-band .arabic-title {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      color: var(--outline);
+      direction: rtl;
+      display: inline-block;
+      margin-top: var(--space-xs);
+    }
+    .title-lede {
+      max-width: 72ch;
+      color: color-mix(in srgb, var(--on-primary) 86%, var(--primary));
+      margin: var(--space-sm) 0 var(--space-lg) 0;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .kpi-card {
+      background: color-mix(in srgb, var(--on-primary) 8%, var(--primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--outline);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary);
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Control Deck */
+    .control-deck {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-top {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input { padding-right: var(--space-xl); }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--outline) 35%, transparent);
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: color-mix(in srgb, var(--primary) 86%, var(--outline)); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+
+    /* Classification Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-pill);
+      background: color-mix(in srgb, var(--outline) 25%, transparent);
+    }
+    .filter-pill[aria-pressed="true"] .pill-count {
+      background: color-mix(in srgb, var(--on-primary) 20%, transparent);
+      color: var(--on-primary);
+    }
+
+    /* Quick Chapter Navigation */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .toc-link {
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toc-link:hover { background: var(--surface-container); }
+
+    /* Section Structure */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--gold-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--primary);
+    }
+    .section-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      color: var(--secondary);
+      direction: rtl;
+    }
+    .section-summary {
+      margin: 0;
+      max-width: 75ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Section Studio Panels (Tabs, Flipcards, Accordions, Matrices) */
+    .interactive-module {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .interactive-module.gold-theme {
+      background: var(--surface-container-high);
+      border-left-color: var(--outline);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+    .module-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .tab-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .tab-panel[hidden] { display: none; }
+
+    /* Flipcards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .flip-card:hover {
+      box-shadow: var(--card-shadow);
+      transform: translateY(-2px);
+    }
+    .flip-card-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--background); }
+    .accordion-body {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+    }
+    .accordion-body[hidden] { display: none; }
+
+    /* Hadith Cards Grid */
+    .hadith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .hadith-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .hadith-card.theme-gold {
+      background: var(--surface-container-high);
+      border-top-color: var(--outline);
+    }
+    .hadith-card.theme-sage {
+      background: var(--surface-container);
+      border-top-color: var(--tertiary);
+    }
+    .hadith-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .hadith-id {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .badge.grade-sahih {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge.grade-hasan {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .badge.grade-weak {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .badge.grade-mawquf {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .hadith-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    /* Script Containers (RTL Multilingual Support) */
+    .script-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: 1.24rem;
+      line-height: 1.95;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .urdu-box {
+      background: color-mix(in srgb, var(--surface-container) 55%, var(--surface-container-low));
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+    .urdu-text {
+      font-family: var(--font-urdu);
+      font-size: 1.02rem;
+      line-height: 2.25;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .quran-highlight {
+      display: block;
+      margin-top: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      border-right: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-arabic);
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .scholarly-note {
+      background: var(--background);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .citation-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table.takhrij-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .takhrij-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--gold-rule);
+    }
+    .takhrij-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .takhrij-table tr:hover td {
+      background: color-mix(in srgb, var(--surface-container) 35%, transparent);
+    }
+
+    /* Quiz Section */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .quiz-q-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: none;
+    }
+    .empty-state.show { display: block; }
+
+    /* Status Footer */
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .site-footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      border-top: var(--gold-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 760px) {
+      .control-top { grid-template-columns: 1fr; }
+      .hadith-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-inner">
+      <div class="kicker-row">
+        <span>Daura E Tafseer (2024–2026) · Research &amp; Takhrij Archive</span>
+        <span>Compiler / Instructor: Sheikh Mufti Syed Hisham Maghrabi</span>
+      </div>
+      <h1>
+        Hadith Texts and Narrations
+        <span class="arabic-title" lang="ar" dir="rtl">أحاديث نبوية وتخريج</span>
+      </h1>
+      <p class="title-lede">
+        A structured, source-grounded scholarly compendium of Prophetic narrations (<em>Marfu‘</em>), Companion reports (<em>Mawquf</em>), classical <em>Takhrij</em> verdicts, and Urdu/Arabic commentary compiled across the 2024 and 2025 Daura E Tafseer discourse logs.
+      </p>
+      <div class="kpi-grid" aria-label="Archive Overview">
+        <div class="kpi-card">
+          <div class="kpi-label">Logged Years</div>
+          <div class="kpi-value">2024 – 2025</div>
+          <div class="kpi-sub">Daura E Tafseer (2024–2026)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Catalogued Entries</div>
+          <div class="kpi-value" id="kpi-total-count">0</div>
+          <div class="kpi-sub">Verbatim Arabic &amp; Urdu corpus</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Thematic Sections</div>
+          <div class="kpi-value">8 Modules</div>
+          <div class="kpi-sub">Creed, Fiqh, Ethics, Governance, Takhrij</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Languages &amp; Scripts</div>
+          <div class="kpi-value">AR · UR · EN</div>
+          <div class="kpi-sub">Bidirectional LTR / RTL Preservation</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Filter & Exploration Control Deck -->
+    <section class="control-deck" aria-label="Corpus Filters and Navigation">
+      <div class="control-top">
+        <div class="field-group">
+          <label for="search-input" class="field-label">Search Arabic, Urdu, Narrator, or Source Collection</label>
+          <input id="search-input" class="text-input" type="search" placeholder="e.g. البخاري، ابو ہریرہ، خوارج، الربا، المفلس، ابن مسعود..." oninput="applyFilters()">
+        </div>
+        <div class="field-group">
+          <label for="year-select" class="field-label">Source Year Log</label>
+          <select id="year-select" class="select-input" onchange="applyFilters()">
+            <option value="all">All Logged Years (2024 &amp; 2025)</option>
+            <option value="2024">2024 Transcripts</option>
+            <option value="2025">2025 Transcripts</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetAllFilters()">Reset Filters</button>
+      </div>
+
+      <div>
+        <div class="field-label" style="margin-bottom: var(--space-xs);">Content Classifications (Auto-Detected from Source)</div>
+        <div class="filter-row" id="classification-pills" role="group" aria-label="Content Classification Filters"></div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite">
+        <span id="visible-status">Showing all catalogued narrations</span>
+        <span>Primary Source: Hadith Texts and Narrations (أحاديث نبوية وتخريج).txt</span>
+      </div>
+
+      <nav class="toc-strip" aria-label="Jump to Thematic Section">
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-1')">1. Creed, Sunnah &amp; Bid‘ah</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-2')">2. Knowledge, Qur’an &amp; Isnad</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-3')">3. Sincerity &amp; Hidden Shirk</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-4')">4. Enjoining Good &amp; Solidarity</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-5')">5. Governance, Trust &amp; Justice</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-6')">6. Halal Wealth, Riba &amp; Zuhd</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-7')">7. Ethics, Dhikr, Worship &amp; Heart</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-8')">8. Takhrij Grading Matrix &amp; Quiz</button>
+      </nav>
+    </section>
+
+    <div id="empty-filter-state" class="empty-state">
+      <h3 style="margin-top:0; color:var(--primary);">No narrations match the active filter combination</h3>
+      <p style="color:var(--on-surface-variant);">Adjust your search term, source year, or classification pill to restore matching entries.</p>
+      <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Show All Narrations</button>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1" class="chapter-section" data-section="sec-1">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 01 · Al-‘Aqidah wa’l-I‘tisam bi’l-Sunnah</div>
+          <h2>Creed, Finality of Prophethood, Sects &amp; Warning Against Innovation</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">العقيدة، السنة، والتحذير من البدع والخوارج</div>
+      </div>
+      <p class="section-summary">
+        Preserves the prophetic criteria identifying the Khawarij, the thirty false claimants against <em>Khatam an-Nabiyyin</em>, the 73-sect narration (<em>Ma ana ‘alayhi wa ashabi</em>), Ibn Mas‘ud’s straight-line parable, and the rigorous boundary between Prophetic Sunnah (<em>Marfu‘</em>) and Companion statements (<em>Mawquf</em>) or reprehensible innovations (<em>Bid‘ah</em>).
+      </p>
+
+      <!-- Interactive Tabs: Marfu vs Mawquf & Innovation Analysis -->
+      <div class="interactive-module">
+        <div class="module-header">
+          <h3 class="module-title">Interactive Analytical Comparator: Sunnah vs. Bid‘ah &amp; Attribution Critique</h3>
+          <span class="module-badge">Interactive Tabs</span>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Section 1 Analytical Tabs">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" onclick="switchTab('sec1-tab', 0, this)">Attribution Critique: Ibn Mas‘ud (Mawquf)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('sec1-tab', 1, this)">Mirrors of the Khawarij (آئینہ خوارج)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('sec1-tab', 2, this)">Scholarly Consensus on Bid‘ah</button>
+        </div>
+        <div id="sec1-tab-0" class="tab-panel" role="tabpanel">
+          <p><strong>Critical Takhrij Distinction (IslamOnline Fiqh — العرف):</strong> The widely quoted phrase <span lang="ar" dir="rtl">«ما رآه المسلمون حسنًا فهو عند الله حَسَن»</span> is <strong>not</strong> a Prophetic statement (<em>ليس من كلام النبي صلى الله عليه وسلم</em>). Rather, it is a <em>Mawquf</em> statement of ‘Abdullah ibn Mas‘ud (رضي الله عنه). Furthermore, Ibn ‘Umar explicitly countered the notion of "good innovation" with: <span lang="ar" dir="rtl">«كل بدعة ضلالة وإن رآها الناس حسنة»</span>.</p>
+        </div>
+        <div id="sec1-tab-1" class="tab-panel" role="tabpanel" hidden>
+          <p><strong>Two Identifying Marks from Sahl ibn Hunayf’s Narration (آئینہ خوارج):</strong></p>
+          <ul>
+            <li lang="ur" dir="rtl">1- قرآن مجید پڑھیں گے لیکن ان کے حلق سے نیچے نہیں اترے گا۔ (<span lang="ar" dir="rtl">يقرءون القرآن لا يجاوز تراقيهم</span>)</li>
+            <li lang="ur" dir="rtl">2- اسلام سے اس طرح نکل جائیں گے جیسے تیر شکار سے نکل جاتا ہے۔ (<span lang="ar" dir="rtl">يمرقون من الإسلام مروق السهم من الرمية</span>)</li>
+          </ul>
+          <p>Note: Narrated by Musa ibn Isma‘il → ‘Abd al-Wahid → al-Shaybani → Yusayr ibn ‘Amr → Sahl ibn Hunayf (Badri Sahabi), gesturing toward Iraq. Also cited with reference to Buraydah al-Aslami in the 2024 transcript.</p>
+        </div>
+        <div id="sec1-tab-2" class="tab-panel" role="tabpanel" hidden>
+          <p><strong>Four Classical Rulings on Innovation in the Corpus:</strong></p>
+          <ul>
+            <li><strong>Sufyan al-Thawri:</strong> Innovation is dearer to Iblis than sin, because sin is repented from whereas innovation is not (<span lang="ar" dir="rtl">المعصية يتاب منها، والبدعة لا يتاب منها</span>).</li>
+            <li><strong>Imam Malik:</strong> Whoever invents a "good" innovation implies Muhammad (ﷺ) betrayed the message, violating <span lang="ar" dir="rtl">{اليوم أكملت لكم دينكم}</span>.</li>
+            <li><strong>Hudhayfah ibn al-Yaman:</strong> Do not perform as worship any act the Companions did not perform (<span lang="ar" dir="rtl">كل عبادة لا يتعبدها أصحاب رسول الله صلى الله عليه وسلم فلا تتعبدوا بها</span>).</li>
+            <li><strong>Ibn ‘Abbas:</strong> Not a year passes except people innovate a bid‘ah and extinguish a Sunnah.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hadith-grid" id="grid-sec-1"></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2" class="chapter-section" data-section="sec-2">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 02 · Al-‘Ilm, Al-Qur’an wa’l-Tathabbut</div>
+          <h2>Sacred Knowledge, Qur’anic Majesty &amp; Epistemological Verification</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">العلم، القرآن الكريم، والتثبت في الرواية</div>
+      </div>
+      <p class="section-summary">
+        Covers the supremacy of Surah Al-Fatihah (<em>al-Sab‘ al-Mathani</em>), the Prophetic imperative to recite and ponder the Qur’an without treating it as a pillow (<em>la tatawassadu al-Qur’an</em>), the virtue of scholars as heirs of the Prophets, the strict prohibition against fabricating Hadiths, and Takhrij warnings on weak chains (such as Abu Harun al-‘Abdi).
+      </p>
+
+      <!-- Interactive Flipcards: Epistemology & Isnad Rules -->
+      <div class="interactive-module gold-theme">
+        <div class="module-header">
+          <h3 class="module-title">Interactive Verification Flipcards (Click any card to reveal scholarly principle)</h3>
+          <span class="module-badge">Interactive Flipcards</span>
+        </div>
+        <div class="flip-grid">
+          <button type="button" class="flip-card" onclick="toggleFlip(this)">
+            <span class="flip-card-tag">Card 01 · Ibn Sirin’s Rule</span>
+            <strong class="flip-front" lang="ar" dir="rtl">«إن هذا العلم دين فانظروا عمن تأخذون دينكم»</strong>
+            <span class="flip-back" hidden>Reported in <em>Muqaddimah Sahih Muslim</em>: Religious knowledge (Hadith/Tafsir) is the religion itself; researchers must inspect the chain and reliability of whoever transmits it.</span>
+          </button>
+          <button type="button" class="flip-card" onclick="toggleFlip(this)">
+            <span class="flip-card-tag">Card 02 · Al-Hakim vs. Al-Dhahabi vs. Al-Albani</span>
+            <strong class="flip-front">Al-Walid ibn Muslim &amp; Tadlis al-Taswiyah</strong>
+            <span class="flip-back" hidden>In <span lang="ar" dir="rtl">«إن الله وضع عن أمتي الخطأ والنسيان...»</span> (<em>al-Silsilah al-Sahihah</em> 5/509): Al-Hakim &amp; al-Dhahabi judged it on the condition of both Shaykhs, whereas the verifier notes it meets Muslim’s condition alone because Bukhari used al-Walid only for corroboration (<em>istishhad</em>), and explicit <em>tahdith</em> cleared <em>tadlis al-taswiyah</em>.</span>
+          </button>
+          <button type="button" class="flip-card" onclick="toggleFlip(this)">
+            <span class="flip-card-tag">Card 03 · Shu‘bah’s Severity on Weak Narrators</span>
+            <strong class="flip-front">Abu Harun al-‘Abdi (‘Umarah ibn Juwayn)</strong>
+            <span class="flip-back" hidden>In Tirmidhi 3469 (<span lang="ar" dir="rtl">يأتيكم رجال من قبل المشرق يتعلمون الدين</span>): Tirmidhi notes Abu Harun was weakened by Yahya ibn Sa‘id and others, and Shu‘bah said: having my neck struck is dearer to me than narrating from him (though Shaykh al-Albani graded it <em>Sahih li-ghayrihi</em>).</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hadith-grid" id="grid-sec-2"></div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3" class="chapter-section" data-section="sec-3">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 03 · Al-Ikhlas, Al-Niyyah wa’l-Shirk al-Asghar</div>
+          <h2>Intention, Sincerity, Ostentation (Riya’) &amp; Secret Violations</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">الإخلاص، النية، والرياء وموبقات الخلوات</div>
+      </div>
+      <p class="section-summary">
+        Grounds all religious action in pure intention (<em>Innama al-a‘mal bi’l-niyyat</em>), divine scrutiny of hearts over appearances, the terrifying first-judgment of the ostensible martyr, the "hidden Shirk quieter than an ant's crawl," and Thawban's chilling narration of righteous deeds like the white mountains of Tihamah scattered to dust due to secret transgressions.
+      </p>
+
+      <!-- Interactive Accordion: Mechanics of Ikhlas & Riya -->
+      <div class="interactive-module">
+        <div class="module-header">
+          <h3 class="module-title">Analytical Breakdown: Four Pillars of Sincerity &amp; Warnings Against Ostentation</h3>
+          <span class="module-badge">Interactive Accordions</span>
+        </div>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>1. Dual-Motive Rejection (Reward + Fame = Zero)</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body" hidden>
+              <p>In Abu Umamah al-Bahili’s narration (<em>Sunan al-Nasa’i</em>), when asked three times about a man who fights seeking both reward and renown (<span lang="ar" dir="rtl">يبتغي الأجر والذكر</span>), the Prophet (ﷺ) answered every time: <span lang="ar" dir="rtl">«لا شيء له»</span> — Allah accepts only what is purely for Him and seeks His Face alone.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>2. The Ant-Crawl Protection Supplication</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body" hidden>
+              <p>Abu Musa al-Ash‘ari (<em>Musnad Ahmad</em>) reports that minor Shirk (<em>Riya’</em>) is more concealed than the creeping of an ant (<span lang="ar" dir="rtl">أخفى من دبيب النمل</span>). Its prescribed antidote is: <span lang="ar" dir="rtl">«اللهم إنا نعوذ بك أن نشرك بك شيئا نعلمه ونستغفرك لما لا نعلمه»</span>.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>3. White Mountains of Tihamah Scattered to Dust</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body" hidden>
+              <p>Thawban asked the Prophet (ﷺ) to describe those whose vast good deeds become <span lang="ar" dir="rtl">«هباءً منثورًا»</span>. They are described as fellow Muslims praying portions of the night just like the Companions, yet <span lang="ar" dir="rtl">«إذا خَلَوا بمحارم الله انتهكوها»</span> — whenever alone with Allah's prohibitions, they violate them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hadith-grid" id="grid-sec-3"></div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4" class="chapter-section" data-section="sec-4">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 04 · Al-Amr bi’l-Ma‘ruf wa’l-Nasihah</div>
+          <h2>Enjoining Good, Forbidding Evil, Sincere Counsel &amp; Civic Duty</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">الأمر بالمعروف، النهي عن المنكر، والنصيحة</div>
+      </div>
+      <p class="section-summary">
+        Examines collective survival through Nu‘man ibn Bashir’s ship-hole parable, the three-tier obligation of halting evil (hand, tongue, heart), the consequence of preaching without practice (Usamah ibn Zayd), Abu Bakr al-Siddiq’s correction of misreading Surah al-Ma’idah (5:105), and the moral equivalence between silent approval from afar and active participation (‘Urs ibn ‘Amirah).
+      </p>
+
+      <!-- Interactive Filter Matrix: Collective Accountability -->
+      <div class="interactive-module gold-theme">
+        <div class="module-header">
+          <h3 class="module-title">Social Accountability Matrix: Degrees of Response &amp; Moral Outcomes</h3>
+          <span class="module-badge">Interactive Matrix</span>
+        </div>
+        <div class="table-wrap">
+          <table class="takhrij-table">
+            <thead>
+              <tr>
+                <th>Scenario / Condition</th>
+                <th>Prophetic Principle (Arabic)</th>
+                <th>Outcome / Ruling</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upper-deck passengers restrain lower-deck hull-breachers</td>
+                <td lang="ar" dir="rtl">وإن أخذوا على أيديهم نجوا ونجوا جميعا</td>
+                <td>Mutual salvation of the entire ship (community)</td>
+                <td>Sahih al-Bukhari</td>
+              </tr>
+              <tr>
+                <td>Witnesses wrong with heart-rejection vs. absent yet approving</td>
+                <td lang="ar" dir="rtl">فمن شهدها فكرهها كان كمن غاب عنها، ومن غاب عنها فرضيها كان كمن شهدها</td>
+                <td>Silent presence with inward rejection is excused; distant approval incurs guilt</td>
+                <td>Sunan Abi Dawud (4345, Hasan)</td>
+              </tr>
+              <tr>
+                <td>Society abandons enjoining good &amp; restraining oppressors</td>
+                <td lang="ar" dir="rtl">أوشك أن يعمهم الله بعقاب منه / تدعونه فلا يستجاب لكم</td>
+                <td>General punishment &amp; rejected supplications</td>
+                <td>Tirmidhi &amp; Ibn Hibban</td>
+              </tr>
+              <tr>
+                <td>Sitting by public roads (<em>al-Julus ‘ala al-Turuqat</em>)</td>
+                <td lang="ar" dir="rtl">غض البصر، وكف الأذى، ورد السلام، وأمر بالمعروف، ونهي عن المنكر</td>
+                <td>Five mandatory civic duties of the road</td>
+                <td>Sahih al-Bukhari (2472)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hadith-grid" id="grid-sec-4"></div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5" class="chapter-section" data-section="sec-5">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 05 · Al-Imarah, Al-Amanah wa’l-Zulm</div>
+          <h2>Governance, Hypocrisy, Trustworthiness, Public Funds &amp; Oppression</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">الإمارة، الأمانة، الظلم، والمال العام</div>
+      </div>
+      <p class="section-summary">
+        Details the hallmarks of hypocrisy, loss of trust as a sign of the Hour (<em>tawassud al-amr ila ghayr ahlihi</em>), universal guardianship (<em>kullukum ra‘in</em>), the Seven Shaded under the Throne, the severe accountability of collectors and officials (Ibn al-Lutbiyyah, <em>Ghulul</em> even of a needle), the triple curse on bribery, and the inviolable rights of non-Muslim covenant citizens (<em>Mu‘ahid</em>).
+      </p>
+
+      <div class="hadith-grid" id="grid-sec-5"></div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6" class="chapter-section" data-section="sec-6">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 06 · Al-Halal wa’l-Haram, Al-Riba wa’l-Zuhd</div>
+          <h2>Lawful Provision, Prohibition of Usury (Riba) &amp; Detachment (Zuhd)</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">الحلال والحرام، تحريم الربا، والزهد في الدنيا</div>
+      </div>
+      <p class="section-summary">
+        Covers the demarcation of Halal, Haram, and doubtful matters (<em>al-Mushtabihat</em>) centered on the soundness of the heart, the four accountability questions on Judgment Day, the abolition of Jahiliyyah Riba and its 70/73 grades, the bankruptcy of the <em>Muflis</em>, Bukhari 6425 (Bahrain wealth &amp; fear of worldly rivalry), <em>Bay‘ al-‘Inah</em>, <em>Wahn</em>, and true richness of the soul.
+      </p>
+
+      <div class="hadith-grid" id="grid-sec-6"></div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec-7" class="chapter-section" data-section="sec-7">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 07 · Al-Akhlaq, Al-Adhkar wa’l-‘Ibadat</div>
+          <h2>Character, Tongue Restraint, Brotherhood, Worship &amp; End-Times Trials</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">الأخلاق، آفات اللسان، الأذكار، العبادات، والفتن</div>
+      </div>
+      <p class="section-summary">
+        Encompasses speech restraint and backbiting punishments, spying and concealment of faults, gentleness (<em>Rifq</em>), neighbor rights, the 60/70+ branches of faith, the six rights of a Muslim, Hadith al-Wali (Bukhari 6502), post-prayer adhkar and Sayyid al-Istighfar, Ruqyah vs. amulets, the sweetness of Iman, Five-for-Five societal consequences, Strangers (<em>Ghuraba’</em>), and Victorious Group (<em>Ta’ifah Mansurah</em>) narrations.
+      </p>
+
+      <div class="hadith-grid" id="grid-sec-7"></div>
+    </section>
+
+    <!-- SECTION 8: TAKHRIJ MATRIX & QUIZ -->
+    <section id="sec-8" class="chapter-section" data-section="sec-8">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 08 · Takhrij Authentication Matrix &amp; Self-Assessment</div>
+          <h2>Hadith Authenticity Classifications &amp; 5-Question Scholarly Quiz</h2>
+        </div>
+        <div class="section-ar" lang="ar" dir="rtl">فهرس التخريج والأحكام الحديثية والاختبار العلمي</div>
+      </div>
+      <p class="section-summary">
+        Interactive ledger of non-Sahih, Mawquf, Gharib, Mursal, and contested gradings explicitly flagged in the source material alongside Sahihayn authorities, followed by a 5-question source-grounded evaluation.
+      </p>
+
+      <!-- Interactive Takhrij Filter Matrix -->
+      <div class="interactive-module">
+        <div class="module-header">
+          <h3 class="module-title">Contested, Mawquf, Gharib &amp; Weak Narrations Audit (From Source Transcripts)</h3>
+          <span class="module-badge">Takhrij Audit Table</span>
+        </div>
+        <div class="table-wrap">
+          <table class="takhrij-table">
+            <thead>
+              <tr>
+                <th>Hadith / Statement Incipit</th>
+                <th>Muhaddith / Source Cited</th>
+                <th>Classification / Verdict</th>
+                <th>Critical Technical Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td lang="ar" dir="rtl">ما رآه المسلمون حسنًا فهو عند الله حسن</td>
+                <td>IslamOnline Fiqh (العرف)</td>
+                <td><span class="badge grade-mawquf">Mawquf (غير مرفوع)</span></td>
+                <td>Not Prophetic speech; attributed to ‘Abdullah ibn Mas‘ud.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">إن الله وضع عن أمتي الخطأ والنسيان وما استكرهوا عليه</td>
+                <td>Silsilah al-Sahihah (5/509), Ibn Majah 2045, Hakim 2/198</td>
+                <td><span class="badge grade-sahih">Sahih (على شرط مسلم)</span></td>
+                <td>Hakim/Dhahabi claimed condition of both Shaykhs; corrected to Muslim alone (al-Walid ibn Muslim cited by Bukhari only as <em>istishhad</em>); <em>tadlis al-taswiyah</em> cleared by explicit <em>tahdith</em>.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">في هذه الأمة خسف ومسخ وقذف...</td>
+                <td>Tirmidhi 2212 / al-Haytami al-Makki (al-Zawajir 2/338)</td>
+                <td><span class="badge grade-weak">Gharib / Mursal</span></td>
+                <td>Tirmidhi: <em>Hadith Gharib</em> (also narrated <em>Mursal</em> via ‘Abd al-Rahman ibn Sabit); Haytami: <em>Mursal wa ruwatuhu thiqat</em>.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">اللهم انفعني بما علمتني...</td>
+                <td>Sunan al-Tirmidhi</td>
+                <td><span class="badge grade-hasan">Gharib min hadha al-wajh</span></td>
+                <td>Explicitly noted in Arabic as <span lang="ar" dir="rtl">هذا حديث غريب من هذا الوجه</span>.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">إذا عظمت أمتي الدنيا نزعت منها هيبة الإسلام...</td>
+                <td>Al-Suyuti, al-Jami‘ al-Saghir (755)</td>
+                <td><span class="badge grade-weak">Da‘if (ضعيف)</span></td>
+                <td>Narrated from Abu Hurayrah; graded weak by al-Suyuti.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">استعينوا على قضاء حوائجكم بالكتمان...</td>
+                <td>Al-Tabarani fi’l-Thalathah</td>
+                <td><span class="badge grade-weak">Contested / Kadhdhab</span></td>
+                <td>Contains Sa‘id ibn Sallam al-‘Attar; al-‘Ijli said <em>la ba’sa bihi</em>, whereas Ahmad and others declared him a liar (<em>kadhdhabahu Ahmad wa ghayruhu</em>).</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">من لعب بالنرد فقد عصى الله ورسوله</td>
+                <td>Al-Wadi‘i, Ahadith Mu‘allah (264), Abu Dawud 4938</td>
+                <td><span class="badge grade-weak">Mu‘all (Munqati‘)</span></td>
+                <td>Appears on condition of Shaykhayn, but Abu Hatim noted Sa‘id ibn Abi Hind never met Abu Musa.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">إن الله يبغض الحبر السمين</td>
+                <td>Al-Shinqiti, Adwa’ al-Bayan (4/250)</td>
+                <td><span class="badge grade-weak">Fihi Nazar (Not Sahih Marfu‘)</span></td>
+                <td>Al-Shinqiti noted: <span lang="ar" dir="rtl">فيه نظر؛ لأنه لم يصح مرفوعًا</span>.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">إن النور إذا دخل الصدر انفسح...</td>
+                <td>Al-Albani, Silsilah al-Da‘ifah (965)</td>
+                <td><span class="badge grade-weak">Da‘if (ضعيف)</span></td>
+                <td>Narrated from Ibn Mas‘ud; graded weak by al-Albani.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">ألا إنها ستكون فتنة... كتاب الله فيه نبأ ما قبلكم</td>
+                <td>Ibn Hajar, Takhrij Mishkat (2/393)</td>
+                <td><span class="badge grade-weak">Asaniduhu fiha Maqal</span></td>
+                <td>Narrated from ‘Ali ibn Abi Talib; Ibn Hajar noted weakness in its chains.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">يأتيكم رجال من قبل المشرق يتعلمون الدين...</td>
+                <td>Tirmidhi 3469 / Al-Albani (al-Ta‘liq al-Raghib 2/10–11)</td>
+                <td><span class="badge grade-hasan">Da‘if Isnad / Sahih li-ghayrihi</span></td>
+                <td>Chain relies on Abu Harun al-‘Abdi (weakened by Shu‘bah &amp; Yahya ibn Sa‘id); graded <em>Sahih li-ghayrihi</em> by al-Albani.</td>
+              </tr>
+              <tr>
+                <td lang="ar" dir="rtl">ما من مؤمن إلا وله بابان...</td>
+                <td>Tirmidhi (1734)</td>
+                <td><span class="badge grade-hasan">Gharib (حديث غريب)</span></td>
+                <td>Narrated from Anas explaining <span lang="ar" dir="rtl">(فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ وَالْأَرْضُ)</span>; graded Gharib by Tirmidhi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5-Question Source-Grounded MCQ Quiz -->
+      <div class="quiz-panel" id="quiz-panel">
+        <div class="quiz-score-bar">
+          <div>
+            <strong style="font-size: 1.05rem;">Scholarly Knowledge Check (5 Questions · 3 Choices Each)</strong>
+            <div style="font-size: 0.85rem; opacity: 0.88;">Grounded strictly in the Daura E Tafseer Hadith &amp; Takhrij transcripts</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-md);">
+            <span style="font-family:var(--font-label); font-size:0.95rem;" id="quiz-score-display">Score: 0 / 5 answered (0 correct)</span>
+            <button type="button" class="btn btn-secondary" style="background:var(--surface-container-low);" onclick="resetQuiz(this)">Reset Quiz</button>
+          </div>
+        </div>
+        <div id="quiz-questions-container" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Daura E Tafseer (2024–2026)</strong> — Hadith Texts and Narrations (<span lang="ar" dir="rtl">أحاديث نبوية وتخريج</span>) · Sheikh Mufti Syed Hisham Maghrabi.
+    </div>
+    <div>
+      Sources Cited Verbatim: <em>Hadith Texts and Narrations (أحاديث نبوية وتخريج).txt</em> (2024–2025 logs), Kutub al-Sittah, Musnad Ahmad, al-Silsilah al-Sahihah/Da‘ifah, IslamOnline Fiqh (fiqh.islamonline.net), Dorar.net Hadith Encyclopedia (dorar.net).
+    </div>
+  </footer>
+
+  <script>
+    const CLASSIFICATION_LABELS = [
+      { id: `all`, label: `All Classifications` },
+      { id: `marfu`, label: `Hadith & Prophetic Context (مرفوع)` },
+      { id: `takhrij`, label: `Takhrij & Authenticity Breakdown (تخريج وحكم)` },
+      { id: `quran`, label: `Quranic Citation in Hadith (آيات)` },
+      { id: `mawquf`, label: `Mawquf & Scholarly Sayings (موقوف وأقوال)` },
+      { id: `weak`, label: `Weak, Mursal & Contested (ضعيف ومعل)` },
+      { id: `parable`, label: `Definitions & Parables (تعريفات وأمثال)` }
+    ];
+
+    const HADITH_CORPUS = [
+      /* SECTION 1: CREED, SUNNAH, BIDAH, KHAWARIJ */
+      {
+        id: `H-01`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `takhrij`, `parable`],
+        grade: `Sahih (Marfu‘)`, gradeType: `sahih`,
+        title: `The Khawarij Prophecy: Arrows Piercing Through Game`,
+        arabic: `(مرفوع) حدثنا موسى بن إسماعيل، حدثنا عبد الواحد، حدثنا الشيباني، حدثنا يسير بن عمرو، قال، قلت لسهل بن حنيف: هل سمعت النبي صلى الله عليه وسلم، يقول في الخوارج شيئا؟، قال: سمعته يقول واهوى بيده قبل العراق:" يخرج منه قوم يقرءون القرآن لا يجاوز تراقيهم، يمرقون من الإسلام مروق السهم من الرمية".`,
+        urdu: `ہم سے موسیٰ بن اسماعیل نے بیان کیا، کہا ہم سے عبدالواحد بن زیادہ نے، کہا ہم سے سلمان شیبانی نے، کہا ہم سے یسیر بن عمرو نے بیان کیا کہ میں نے سہل بن حنیف (بدری صحابی) رضی اللہ عنہ سے پوچھا کیا آپ نے نبی کریم صلی اللہ علیہ وسلم کو خوارج کے بارے میں کچھ فرماتے سنا ہے؟ انہوں نے کہا کہ میں نے نبی کریم صلی اللہ علیہ وسلم کو فرماتے سنا ہے اور آپ نے اپنے ہاتھ سے عراق کی طرف اشارہ کیا تھا کہ اس طرف سے ایسے لوگ نکلیں گے جو قرآن مجید پڑھیں گے لیکن وہ ان کے حلق سے نیچے نہیں اترے گا، وہ اسلام سے اس طرح نکل جائیں گے جیسے تیر شکار سے نکل جاتا ہے۔ آئینہ خوارج: 1- قرآن مجید پڑھیں گے لیکن ان کے حلق سے نیچے نہیں اترے گا۔ 2- اسلام سے اس طرح نکل جائیں گے جیسے تیر شکار سے نکل جاتا ہے۔`,
+        note: `Also referenced with Buraydah al-Aslami (بريدہ اسلمی) in the 2024 transcript; points toward Iraq.`,
+        source: `Marfu‘ Narration · Sahl ibn Hunayf (Badri Sahabi)`
+      },
+      {
+        id: `H-02`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Thirty Impostors & Seal of the Prophets (Khatam an-Nabiyyin)`,
+        arabic: `"حدثنا قتيبة قال: حدثنا حماد بن زيد، عن أيوب، عن أبي قلابة، عن أبي أسماء الرحبي، عن ثوبان قال: قال رسول الله صلى الله عليه وسلم: «لا تقوم الساعة حتى تلحق قبائل من أمتي بالمشركين، وحتى يعبدوا الأوثان، وإنه سيكون في أمتي ثلاثون كذابون كلهم يزعم أنه نبي *وأنا خاتم النبيين لا نبي بعدي* » : هذا حديث صحيح.`,
+        urdu: ``,
+        note: `Chain: Qutaybah → Hammad ibn Zayd → Ayyub → Abu Qilabah → Abu Asma’ al-Rahabi → Thawban. Explicitly graded: هذا حديث صحيح.`,
+        source: `Thawban (رضي الله عنه)`
+      },
+      {
+        id: `H-03`, section: `sec-1`, year: `2024`,
+        cats: [`mawquf`, `takhrij`],
+        grade: `Mawquf (غير مرفوع)`, gradeType: `mawquf`,
+        title: `Critical Attribution: "What Muslims Deem Good" is Ibn Mas‘ud’s Saying`,
+        arabic: `حديث ” ما رآه المسلمون حسنًا فهو عند الله حَسَن” ليس من كلام النبي ـ صلى الله عليه وسلم ـ، وإنما هو من قول عبد الله بن مسعود، أي حديث موقوف غير مرفوع`,
+        urdu: ``,
+        note: `Source reference noted in plain text: IslamOnline Fiqh — al-‘Urf (fiqh.islamonline.net / العرف).`,
+        source: `‘Abdullah ibn Mas‘ud (Mawquf) · fiqh.islamonline.net`
+      },
+      {
+        id: `H-04`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Division of the Ummah into 73 Sects & The Saved Jama‘ah`,
+        arabic: `فقد ثبت في الحديث الصحيح أن النبي صلى الله عليه وسلم قال: افترقت اليهود على إحدى وسبعين فرقة، وافترقت النصارى على اثنتين وسبعين فرقة، وستفترق هذه الأمة على ثلاث وسبعين فرقة كلها في النار إلا واحدة، قيل: من هي يا رسول الله؟ قال: من كان على مثل ما أنا عليه وأصحابي. وفي بعض الروايات: هي الجماعة. رواه أحمد وأبو داود والترمذي وغيرهم.`,
+        urdu: ``,
+        note: `Paired in the 2024 transcript with ‘Abdullah ibn ‘Amr’s Tirmidhi (2641) narration below on following Bani Isra’il sandal-for-sandal.`,
+        source: `Ahmad, Abu Dawud, al-Tirmidhi`
+      },
+      {
+        id: `H-05`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Hasan / Sahih`, gradeType: `hasan`,
+        title: `Hadhw al-Na‘l bi’l-Na‘l: Following Bani Isra’il & The Saved Sect`,
+        arabic: `«... وَعَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو قَالَ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «لَيَأْتِيَنَّ عَلَى أُمَّتِي مَا أَتَى عَلَى بَنِي إِسْرَائِيلَ حَذْوَ النَّعْلِ بِالنَّعْلِ حَتَّى إِنَّ كَانَ مِنْهُمْ مَنْ أَتَى أُمَّهُ عَلَانِيَةً لَكَانَ فِي أُمَّتِي مَنْ يَصْنَعُ ذَلِكَ وَإِنَّ بَنِي إِسْرَائِيلَ تَفَرَّقَتْ عَلَى ثِنْتَيْنِ وَسَبْعِينَ مِلَّةً وَتَفْتَرِقُ أُمَّتِي عَلَى ثَلَاثٍ وَسَبْعِينَ مِلَّةً كُلُّهُمْ فِي النَّارِ إِلَّا مِلَّةً وَاحِدَةً» قَالُوا: مَنْ هِيَ يَا رَسُولَ اللَّهِ؟ قَالَ: «مَا أَنَا عَلَيْهِ وَأَصْحَابِي» . رَوَاهُ التِّرْمِذِيُّ ...»`,
+        urdu: `عبداللہ بن عمرو رضی اللہ عنہ بیان کرتے ہیں، رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”میری امت پر بعینہ وہی حالات آئیں گے جو بنی اسرائیل پر آئے تھے جس طرح ایک جوتا دوسرے جوتے کے برابر ہوتا ہے، حتیٰ کہ اگر ان میں سے کسی نے اپنی ماں کے ساتھ علانیہ بدکاری کی ہو گی تو میری امت میں بھی کوئی ایسا شخص ہو گا جو ایسا کرے گا، اور بنی اسرائیل بہتر (۷۲) فرقوں میں تقسیم ہوئے تھے اور میری امت ترہتر (۷۳) فرقوں میں تقسیم ہو جائے گی، ایک کے سوا وہ تمام جہنم میں جائیں گے۔“ صحابہ نے عرض کیا: اللہ کے رسول! وہ کون سی (ملت/ نجی پانے والی) ہے؟ فرمایا: ”جس پر میں اور میرے صحابہ ہیں۔“ رواہ الترمذی۔`,
+        note: `Cited twice in 2024 logs including exact chapter reference: Jami‘ al-Tirmidhi, Abwab al-Iman, Bab ma ja’a fi iftiraq hadhihi al-ummah, #2641.`,
+        source: `Jami‘ al-Tirmidhi (2641)`
+      },
+      {
+        id: `H-06`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Rejection of Innovated Matters & Actions (Man Ahdatha / Man ‘Amila)`,
+        arabic: `عن عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: «من أحدث في أمرنا هذا ما ليس منه فهو رد» صحيح البخاري || وفي رواية لمسلم: «من عمل عملا ليس عليه أمرنا فهو رد» صحيح مسلم`,
+        urdu: `عائشہ رضی اللہ عنہا سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”جس نے ہمارے اس امر (دین) میں کوئی ایسی نئی بات ایجاد کی جو اس میں سے نہیں ہے تو وہ مردود ہے۔“ || اور مسلم کی ایک روایت میں ہے: ”جس نے کوئی ایسا عمل کیا جس پر ہمارا امر (حکم/طریقہ) نہیں ہے تو وہ مردود ہے۔“`,
+        note: `Foundational legal maxim invalidating unauthorized ritual innovations whether newly invented or copied from others.`,
+        source: `Sahih al-Bukhari & Sahih Muslim`
+      },
+      {
+        id: `H-07`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Farewell Admonition of ‘Irbad ibn Sariyah: Cling with Molar Teeth`,
+        arabic: `عن العرباض بن سارية رضي الله عنه قال: وعظنا رسول الله صلى الله عليه وسلم موعظة بليغة وجلت منها القلوب وذرفت منها العيون، فقلنا: يا رسول الله كأنها موعظة مودع فأوصنا، قال: «أوصيكم بتقوى الله والسمع والطاعة وإن عبد حبشي، فإنه من يعش منكم بعدي فسيرى اختلافا كثيرا، فعليكم بسنتي وسنة الخلفاء المهديين الراشدين تمسكوا بها وعضوا عليها بالنواجذ، وإياكم ومحدثات الأمور فإن كل محدثة بدعة وكل بدعة ضلالة» سنن أبي داود`,
+        urdu: `عرباض بن ساریہ رضی اللہ عنہ سے روایت ہے کہ انہوں نے فرمایا: رسول اللہ صلی اللہ علیہ وسلم نے ہمیں ایسا مؤثر وعظ فرمایا جس سے دل دہل گئے اور آنکھیں بہہ نکلیں۔ ہم نے عرض کیا: اے اللہ کے رسول! یوں لگتا ہے جیسے یہ کسی رخصت ہونے والے کی نصیحت ہو، پس آپ ہمیں کوئی وصیت فرمائیے۔ آپ نے فرمایا: ”میں تمہیں اللہ کے تقویٰ اور (حکمران کی) بات سننے اور ماننے کی وصیت کرتا ہوں خواہ وہ کوئی حبشی غلام ہی کیوں نہ ہو۔ کیونکہ تم میں سے جو میرے بعد زندہ رہے گا وہ بہت سے اختلافات دیکھے گا، پس تم میری سنت اور ہدایت یافتہ خلفائے راشدین کی سنت کو لازم پکڑنا، اسے مضبوطی سے تھامنا اور داڑھوں سے مضبوط پکڑ لینا۔ اور (دین میں) نئی نئی باتوں سے سخت بچنا، کیونکہ ہر نئی بات (بدعت) ہے اور ہر بدعت گمراہی ہے۔“`,
+        note: `Combined with Jabir ibn ‘Abdillah’s Friday Khutbah opening in Sahih Muslim: «فإن خير الحديث كتاب الله، وخير الهدي هدي محمد، وشر الأمور محدثاتها، وكل بدعة ضلالة».`,
+        source: `Sunan Abi Dawud & Sahih Muslim`
+      },
+      {
+        id: `H-08`, section: `sec-1`, year: `2024`,
+        cats: [`mawquf`, `quran`],
+        grade: `Athar / Mawquf`, gradeType: `mawquf`,
+        title: `Sayings of Ibn Mas‘ud, Hudhayfah, Ibn ‘Umar, Al-Thawri, Imam Malik & Ibn ‘Abbas on Bid‘ah`,
+        arabic: `عن ابن مسعود: «اتبعوا ولا تبتدعوا فقد كفيتم، وعليكم بالأمر العتيق» (الدارمي) • عن حذيفة: «كل عبادة لا يتعبدها أصحاب رسول الله صلى الله عليه وسلم فلا تتعبدوا بها...» (أبو داود) • عن ابن عمر: «كل بدعة ضلالة وإن رآها الناس حسنة» (اللالكائي) • عن سفيان الثوري: «البدعة أحب إلى إبليس من المعصية، المعصية يتاب منها، والبدعة لا يتاب منها» (اللالكائي) • عن الإمام مالك: «من ابتدع في الإسلام بدعة يراها حسنة فقد زعم أن محمدا صلى الله عليه وسلم خان الرسالة، لأن الله يقول: {اليوم أكملت لكم دينكم} فما لم يكن يومئذ دينا فلا يكون اليوم دينا» (الاعتصام للشاطبي) • عن ابن عباس: «ما أتى على الناس عام إلا أحدثوا فيه بدعة وأماتوا فيه سنة، حتى تحيا البدع وتموت السنن» (الطبراني).`,
+        urdu: `ابن مسعود: پیروی کرو اور بدعات نہ گھڑو، کیونکہ تمہیں دین کامل کفایت کر دیا گیا ہے۔ حذیفہ: ہر وہ عبادت جسے صحابہ نے نہیں کیا تم بھی عبادت سمجھ کر نہ کرو۔ ابن عمر: ہر بدعت گمراہی ہے خواہ لوگ اسے کتنا ہی اچھا (حسنہ) سمجھیں۔ سفیان ثوری: بدعت ابلیس کو عام گناہ سے زیادہ محبوب ہے کیونکہ گناہ سے توبہ کر لی جاتی ہے لیکن بدعت سے بدعتی توبہ نہیں کرتا۔ امام مالک: جس نے اسلام میں بدعتِ حسنہ کا دعویٰ کیا اس نے گویا گمان کیا کہ محمد ﷺ نے رسالت میں خیانت کی (نعوذ باللہ) کیونکہ اللہ فرماتا ہے {الیوم اکملت لکم دینکم}۔ ابن عباس: لوگوں پر کوئی سال نہیں آتا مگر اس میں نئی بدعت ایجاد کر کے ایک سنت کو مار دیتے ہیں۔`,
+        quran: `{اليوم أكملت لكم دينكم}`,
+        note: `Also includes Abu Hurayrah’s Sahih Muslim Hadith: «من دعا إلى هدى كان له من الأجر مثل أجور من تبعه... ومن دعا إلى ضلالة كان عليه من الإثم مثل آثام من تبعه».`,
+        source: `Al-Darimi, Abu Dawud, al-Lalaka’i, al-Shatibi, al-Tabarani, Muslim`
+      },
+      {
+        id: `H-09`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `quran`, `parable`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `The Straight Line Parable (Sabil Allah vs. Diverted Paths)`,
+        arabic: `عن ابن مسعود رضي الله عنه قال: خط لنا رسول الله صلى الله عليه وسلم خطا، ثم قال: «هذا سبيل الله» ثم خط خطوطا عن يمينه وعن شماله ثم قال: «هذه سبل على كل سبيل منها شيطان يدعو إليه» ثم قرأ: {وأن هذا صراطي مستقيما فاتبعوه ولا تتبعوا السبل فتفرق بكم عن سبيله} مسند أحمد`,
+        urdu: `ابن مسعود رضی اللہ عنہ سے روایت ہے کہ انہوں نے فرمایا: رسول اللہ صلی اللہ علیہ وسلم نے ہمارے سامنے ایک (سیدھی) لکیر کھینچی، پھر فرمایا: ”یہ اللہ کا راستہ ہے۔“ پھر اس کے دائیں اور بائیں اور بھی کئی لکیریں کھینچیں اور فرمایا: ”یہ متفرق راستے ہیں جن میں سے ہر راستے پر ایک شیطان بیٹھا ہے جو اس کی طرف بلا رہا ہے۔“ پھر آپ نے یہ آیت تلاوت فرمائی: {اور بیشک یہ میرا سیدھا راستہ ہے پس اسی کی پیروی کرو اور دوسرے راستوں پر نہ چلو کہ وہ تمہیں اللہ کے راستے سے الگ کر دیں گے}۔`,
+        quran: `{وأن هذا صراطي مستقيما فاتبعوه ولا تتبعوا السبل فتفرق بكم عن سبيله}`,
+        note: `Visual pedagogical demonstration drawn in the earth by the Prophet (ﷺ) linked directly to Surah al-An‘am 6:153.`,
+        source: `Musnad Ahmad`
+      },
+      {
+        id: `H-10`, section: `sec-1`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Proclamation at Mount Safa & Revelation of Surah al-Masad`,
+        arabic: `ابن عباس رضي الله عنهما، قال: صعد النبي صلى الله عليه وسلم الصفا ذات يوم، فقال:" يا صباحاه، فاجتمعت إليه قريش، قالوا: مالك؟ قال: أرأيتم إن اخبرتكم أن العدو يمسيكُم أو يصبّحكم، أما كنتم تصدقوني؟ قالوا: بلى، قال: فإني نذير لكم بين يدي عذاب شديد، فقال ابو لهب: تبا لك، ألهذا جمعتنا؟ فأنزل الله:" تبت يدا أبي لهب"، إلى آخرها". عمرو، ابن ابی نجیح، مجاہد، ابن عباس`,
+        urdu: ``,
+        quran: `"تبت يدا أبي لهب"`,
+        note: `Asnad noted in Urdu script: عمرو، ابن ابی نجیح، مجاہد، ابن عباس. Demonstrates Quraysh’s prior testimony to Prophetic truthfulness.`,
+        source: `Ibn ‘Abbas (رضي الله عنهما)`
+      },
+
+      /* SECTION 2: KNOWLEDGE, QURAN, VERIFICATION */
+      {
+        id: `H-11`, section: `sec-2`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `The Greatest Surah: Al-Fatihah (Al-Sab‘ al-Mathani)`,
+        arabic: `قال: قال رسول الله صلى الله عليه وسلم: ألا أعلمك سورة ما أنزلت في التوراة ولا في الإنجيل ولا في الزبور ولا في الفرقان مثلها؟ فقلت: بلى، قال:إني لأرجو أن لا تخرج من ذلك الباب حتى تعلمها فقام رسول الله صلى الله عليه وسلم وقمت معه، فجعل يحدثني ويدي في يده، فجعلت أتباطأ كراهية أن يخرج قبل أن يخبرني بها، فلما دنونا من الباب قلت: يا رسول الله؛ السورة التي وعدتني؟ قال: كيف تقرأ إذا افتتحت الصلاة؟ قال: فقرأت: الحمد لله رب العالمين... حتى أتيت على آخرها، فقال رسول الله صلى الله عليه وسلم: هي هذه السورة، وهي السبع المثاني والقرآن العظيم الذي أعطيته.`,
+        urdu: ``,
+        quran: `الحمد لله رب العالمين... وهي السبع المثاني والقرآن العظيم`,
+        note: `Unmatched across Torah, Gospel, Psalms, and the rest of the Furqan.`,
+        source: `Prophetic Narration (2024 Log)`
+      },
+      {
+        id: `H-12`, section: `sec-2`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Knowledge Through Learning, Virtue of Knowledge Over Worship & Heirs of Prophets`,
+        arabic: `عن الزهري، اخبرني سعيد بن المسيب، عن ابي هريرة، انه كان يقول: قال رسول الله صلى الله عليه وسلم: " إنما العلم بالتعلم ". || فضلُ العلمِ خيرٌ من فضلِ العبادةِ وخيرُ دينِكمُ الورعُ ، ومن سلكَ طريقًا يلتمسُ فيه علمًا سهلَ اللهُ له طريقًا إلى الجنةِ. (ابن تيمية: مجموع الفتاوى 18/355 - صحيح) || عن أبي الدرداء: مَن سَلَكَ طَريقًا يبتَغي فيه عِلمًا سَلَكَ اللهُ به طريقًا إلى الجنةِ، وإنَّ الملائكةَ لَتَضَعُ أجنِحَتَها رِضًى لِطالِبِ العِلمِ، وإنَّ العالِمَ لَيَستَغفِرُ له مَن في السَّمواتِ ومَن في الأرضِ، حتَّى الحِيتانُ في الماءِ، وفَضلُ العالِمِ على العابِدِ كَفَضلِ القَمَرِ على سائرِ الكواكبِ، إنَّ العُلَماءَ هم وَرَثةُ الأنبياءِ، إنَّ الأنبياءَ لم يُورِّثوا دِينارًا ولا دِرهَمًا، إنَّما ورَّثوا العِلمَ، فمَن أخَذَه أخَذَ بحَظٍّ وافِرٍ. (صحيح ابن ماجه 183 - الألباني: صحيح)`,
+        urdu: `زہری سے روایت کی، انہوں نے کہا: مجھے سعید بن مسیب نے حضرت ابوہریرہ رضی اللہ عنہ سے خبر دی کہ وہ کہا کرتے تھے: رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: "علم صرف سیکھنے ہی سے حاصل ہوتا ہے۔"`,
+        note: `Chain for "Innama al-‘Ilm bi’l-Ta‘allum": محمد بن رافع، عبد الرزاق، معمر، ابن شہاب زہری، سعید بن مسیب، ابو ہریرہ. Also Damascus Mosque narration of Abu al-Darda’ graded Sahih by Ibn Taymiyyah & al-Albani.`,
+        source: `Majmu‘ al-Fatawa (18/355) & Sahih Ibn Majah (183)`
+      },
+      {
+        id: `H-13`, section: `sec-2`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Gharib min hadha al-wajh`, gradeType: `hasan`,
+        title: `Supplication for Beneficial Knowledge (Allahumma Infa‘ni)`,
+        arabic: `عن أبي هريرة قال: كان رسول الله صلى الله عليه وسلم يقول: «اللهم انفعني بما علمتني، وعلمني ما ينفعني، وزدني علما، الحمد لله على كل حال وأعوذ بالله من حال أهل النار» هَذَا حَدِيثٌ غَرِيبٌ مِنْ هَذَا الْوَجْهِ. سنن الترمذي`,
+        urdu: `ابوہریرہ رضی الله عنہ کہتے ہیں کہ رسول اللہ صلی اللہ علیہ وسلم یوں دعا فرماتے تھے: «اللهم انفعني بما علمتني وعلمني ما ينفعني وزدني علما الحمد لله على كل حال وأعوذ بالله من حال أهل النار» ”اے اللہ! جو کچھ تو نے مجھے سکھایا ہے اس سے مجھے فائدہ دے، اور مجھے وہ علم دے جو مجھے فائدہ پہنچائے، اور میرے علم میں اور اضافہ فرما، ہر حال میں تمام تعریفیں اللہ کے لیے ہیں، اور میں جہنمیوں کے حال سے اللہ کی پناہ مانگتا ہوں“۔`,
+        note: `Tirmidhi’s exact technical verdict preserved: هَذَا حَدِيثٌ غَرِيبٌ مِنْ هَذَا الْوَجْهِ.`,
+        source: `Sunan al-Tirmidhi`
+      },
+      {
+        id: `H-14`, section: `sec-2`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Hasan / Bayhaqi`, gradeType: `hasan`,
+        title: `Do Not Make the Qur’an a Pillow (La Tatawassadu al-Qur’an)`,
+        arabic: `عن السائب بن يزيد، أن شريحا الحضرمي ذكر عند رسول الله صلى الله عليه وسلم، فقال رسول الله صلى الله عليه وسلم: «ذاك رجل لا يتوسد القرآن» [أخرجه أحمد، وأبو داود 1321] || وعن عبيدة المليكي وكانت له صحبة قال : قال رسول الله صلى الله عليه و سلم : يا أهل القرآن لا تتوسدوا القرآن واتلوه حق تلاوته من آناء الليل والنهار وأفشوه وتغنوه وتدبروا ما فيه لعلكم تفلحون ولا تعجلوا ثوابه فإن له ثوابا . رواه البيهقي في شعب الإيمان [مشكاة المصابيح]`,
+        urdu: `سیدنا عبیدہ ملیکی رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”اے قرآن والے (قرآن پر ایمان رکھنے والو! یا حافظو!) قرآن کو تکیہ نہ بناؤ اور رات اور دن کے اوقات میں اس کی تلاوت کا حق ادا کرو اور اس کو پھیلاؤ اور اس کی خوش الحانی سے تلاوت کرو اور جو کچھ اس میں ہے اس میں غور و فکر کرو تا کہ تم فلاح پاؤ اور اس کے ثواب میں جلدی نہ کرو، یقیناً اس کا بڑا ثواب ہے۔“ اس کو بیہقی نے شعب الایمان میں روایت کیا ہے۔`,
+        note: `Arabic lexical gloss preserved: أي لا ينام الليل عن القرآن، فإذا نام وسده معه، بل يتهجد به (جامع الأصول 8/427، شرح أبي داود للعيني 5/239).`,
+        source: `Ahmad, Abu Dawud (1321), Shu‘ab al-Iman / Mishkat`
+      },
+      {
+        id: `H-15`, section: `sec-2`, year: `2024`,
+        cats: [`marfu`, `mawquf`, `takhrij`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `End-Times Hadith Fabricators, Ibn Sirin’s Rule & Lying Upon the Prophet`,
+        arabic: `عن أبي هريرة: «سيَكونُ في آخِرِ الزَّمانِ دَجَّالُونَ كَذَّابُونَ، يَأْتُونَكُمْ مِنَ الأَحادِيثِ بما لَمْ تَسْمَعُوا أنْتُمْ ولا آباؤُكُمْ، إِيَّاكُمْ وإِيَّاهُمْ، لا يُضِلُّونَكُمْ ولا يَفْتِنُونَكُمْ» (مقدمة صحيح مسلم) • عن ابن سيرين: «إن هذا العلم دين فانظروا عمن تأخذون دينكم» (مقدمة صحيح مسلم) • عن المغيرة بن شعبة: «إن كذبا علي ليس ككذب على أحد، من كذب علي متعمدا فليتبوأ مقعده من النار» (البخاري) • عن أبي هريرة: «من قال علي ما لم أقل فليتبوأ مقعده من النار» (ابن ماجه) • عن سمرة بن جندب: «من حدث عني بحديث يرى أنه كذب فهو أحد الكاذبين» (مقدمة صحيح مسلم).`,
+        urdu: `ابو ہریرہ: آخری زمانے میں ایسے دجال اور جھوٹے لوگ ہوں گے جو تمہارے پاس ایسی احادیث لائیں گے جو نہ تم نے سنی ہوں گی اور نہ تمہارے باپ دادا نے! ابن سیرین: بیشک یہ علم (حدیث/تفسیر) دین ہے، پس دیکھو کہ تم اپنا دین کس سے حاصل کر رہے ہو! مغیرہ بن شعبہ: مجھ پر جھوٹ باندھنا کسی عام شخص پر جھوٹ باندھنے کی طرح نہیں ہے، جس نے مجھ پر قصداً جھوٹ باندھا وہ اپنا ٹھکانا جہنم میں بنا لے! سمرہ بن جندب: جس نے میری طرف منسوب کر کے کوئی ایسی حدیث بیان کی جس کے بارے میں وہ گمان کرتا ہے کہ وہ جھوٹ ہے تو وہ بھی جھوٹوں میں سے ایک جھوٹا ہے!`,
+        note: `Core foundational cluster for Hadith verification (al-Jarh wa’l-Ta‘dil) and rejection of unauthenticated reports.`,
+        source: `Muqaddimah Sahih Muslim, Sahih al-Bukhari, Sunan Ibn Majah`
+      },
+      {
+        id: `H-16`, section: `sec-2`, year: `2025`,
+        cats: [`weak`, `takhrij`],
+        grade: `Asaniduhu fiha Maqal / Da‘if / Sahih li-ghayrihi`, gradeType: `weak`,
+        title: `2025 Takhrij Audit: Virtues of the Qur’an (‘Ali), Seekers from the East & Du‘a of Istikharah`,
+        arabic: `1) «ألا إنها ستكون فتنة... كتاب الله فيه نبأ ما قبلكم وخبر ما بعدكم وحكم ما بينكم...» (الراوي: علي بن أبي طالب | المحدث: ابن حجر العسقلاني | تخريج مشكاة المصابيح 2/393 | خلاصة الحكم: أسانيده فيها مقال) • 2) «يأتيكم رجال من قبل المشرق يتعلمون الدّين، فإذا أتوكم فاستوصوا بهم خيرا» (الترمذي 3469 — قال شعبة: لأن أقدم فتضرب عنقي أحب إلي من أن أحدث عن أبي هارون العبدي — قال الألباني: صحيح لغيره، التعليق الرغيب 2/10-11) • 3) «اللَّهُمَّ خِرْ لِي وَاخْتَرْ لِي» (سنن الترمذي برقم 3516).`,
+        urdu: `ابوبکر صدیق رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم جب کسی کام کا ارادہ فرماتے تو یہ دعا فرماتے: «اللَّهُمَّ خِرْ لِي وَاخْتَرْ لِي» یعنی ”اے اللہ! میرے لیے بہتر کا انتخاب فرما، اور میرے لیے بہتر کو پسند فرما۔“ (سنن الترمذی 3516)`,
+        quran: `{إنَّا سَمِعْنا قُرْآنًا عَجَبًا} [الجن: 1]`,
+        note: `Notice the dual variant of ‘Ali’s narration in 2025 ending with «خذها إليك يا أعور». Preserves exact Takhrij remarks of Ibn Hajar, al-Tirmidhi, Shu‘bah, and al-Albani.`,
+        source: `Takhrij Mishkat (2/393), Jami‘ al-Tirmidhi (3469, 3516)`
+      },
+
+      /* SECTION 3: SINCERITY, INTENTION, RIYA */
+      {
+        id: `H-17`, section: `sec-3`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Actions by Intentions, Hearts Over Appearances & Morsel for One’s Wife`,
+        arabic: `عن عمر بن الخطاب: «إنما الأعمال بالنيات وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى دنيا يصيبها أو إلى امرأة ينكحها فهجرته إلى ما هاجر إليه» (البخاري) • عن أبي هريرة: «إن الله لا ينظر إلى صوركم وأموالكم ولكن ينظر إلى قلوبكم وأعمالكم» (مسلم) • عن سعد بن أبي وقاص: «إنك لن تنفق نفقة تبتغي بها وجه الله إلا أُجرت عليها حتى ما تجعل في في امرأتك» (البخاري).`,
+        urdu: `عمر بن خطاب: اعمال کا دارومدار نیتوں پر ہے اور ہر شخص کے لیے وہی ہے جس کی اس نے نیت کی۔ ابو ہریرہ: بیشک اللہ تعالی تمہاری صورتوں اور تمہارے مالوں کو نہیں دیکھتا بلکہ وہ تمہارے دلوں اور تمہارے اعمال کو دیکھتا ہے۔ سعد بن ابی وقاص: بیشک تو جو بھی خرچ اللہ کی رضا حاصل کرنے کے لیے کرے گا تجھے اس پر ثواب دیا جائے گا، یہاں تک کہ اس نوالے پر بھی جو تو اپنی بیوی کے منہ میں ڈالتا ہے!`,
+        note: `Establishes that even domestic provisioning becomes worship when accompanied by sincere intention.`,
+        source: `Sahih al-Bukhari & Sahih Muslim`
+      },
+      {
+        id: `H-18`, section: `sec-3`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Rejection of Mixed-Motive Jihad & First Judged: The Ostentatious Martyr`,
+        arabic: `عن أبي أمامة الباهلي: جاء رجل إلى النبي صلى الله عليه وسلم فقال: أرأيت رجلا غزا يبتغي الأجر والذكر ما لَهُ؟ فقال: «لا شيء له» فأعادها ثلاث مرات... ثم قال: «إن الله لا يقبل من العمل إلا ما كان له خالصا وابتغي به وجهه» (النسائي) • عن أبي هريرة: «إن أول الناس يقضى يوم القيامة عليه رجل استشهد... قال: قاتلت فيك حتى استشهدت، قال: كذبت ولكنك قاتلت لأن يقال جريء فقد قيل، ثم أمر به فسحب على وجهه حتى ألقي في النار...» (مسلم).`,
+        urdu: `ابو امامہ باہلی: ایک شخص نے سوال کیا کہ جو ثواب اور شہرت دونوں کے لیے جہاد کرتا ہے اسے کیا ملے گا؟ آپ نے تین بار فرمایا: ”اسے کچھ نہیں ملے گا!“ پھر فرمایا: اللہ کوئی عمل قبول نہیں فرماتا مگر وہی جو خالص اس کے لیے ہو۔ ابو ہریرہ: قیامت کے دن سب سے پہلے ایک شہید کا فیصلہ ہوگا، اللہ فرمائے گا: تو نے جھوٹ کہا! تو نے تو اس لیے قتال کیا تھا تاکہ کہا جائے کہ بڑا بہادر ہے، پس وہ کہہ دیا گیا! پھر اسے منہ کے بل گھسیٹ کر جہنم میں ڈال دیا جائے گا۔`,
+        note: `Highlights that even martyrdom without pure intention leads to first-tier accountability in Hellfire.`,
+        source: `Sunan al-Nasa’i & Sahih Muslim`
+      },
+      {
+        id: `H-19`, section: `sec-3`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Sum‘ah, Minor Shirk (Riya’) & The Ant-Crawl Protection Dua`,
+        arabic: `عن جندب بن عبد الله: «من سمّع سمّع الله به، ومن يُرائي يُرائي الله به» (البخاري) • عن محمود بن لبيد: «إن أخوف ما أخاف عليكم الشرك الأصغر» قالوا: وما الشرك الأصغر؟ قال: «الرياء، يقول الله عز وجل يوم القيامة: اذهبوا إلى الذين كنتم تراؤون في الدنيا فانظروا هل تجدون عندهم جزاء؟» (أحمد) • عن أبي موسى الأشعري: «أيها الناس اتقوا هذا الشرك فإنه أخفى من دبيب النمل... قولوا: اللهم إنا نعوذ بك أن نشرك بك شيئا نعلمه ونستغفرك لما لا نعلمه» (أحمد).`,
+        urdu: `جندب بن عبداللہ: جس نے لوگوں کو سنانے کے لیے عمل کیا اللہ اس کی نیت لوگوں کو سنا دے گا، اور جس نے دکھانے کے لیے کیا اللہ اس کا ریاکار ہونا ظاہر کر دے گا۔ محمود بن لبید: سب سے زیادہ خوفناک چیز شرک اصغر یعنی ریاکاری ہے؛ قیامت کے دن کہا جائے گا ان لوگوں کے پاس جاؤ جنہیں دنیا میں دکھاتے تھے! ابو موسیٰ اشعری: اس شرک سے بچو کیونکہ یہ چیونٹی کی چال سے بھی زیادہ پوشیدہ ہے، پس یہ دعا پڑھو: اے اللہ! ہم جانتے بوجھتے تیرے ساتھ شرک سے پناہ مانگتے ہیں اور جسے نہیں جانتے اس کی بخشش مانگتے ہیں۔`,
+        note: `Includes the Prophetic Du‘a prescribed as daily protection against subconscious ostentation.`,
+        source: `Sahih al-Bukhari & Musnad Ahmad`
+      },
+      {
+        id: `H-20`, section: `sec-3`, year: `2025`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih (Al-Albani / Zubayr ‘Ali Za’i)`, gradeType: `sahih`,
+        title: `White Mountains of Tihamah Scattered to Dust & Seeking Allah’s Pleasure`,
+        arabic: `عن النبي صلى الله عليه وسلم: "لَأَعْلَمَنَّ أَقْوَامًا مِنْ أُمَّتِي يَأْتُونَ يَوْمَ الْقِيَامَةِ بِحَسَنَاتٍ أَمْثَالِ جِبَالِ تِهَامَةَ، بِيضًا، فَيَجْعَلُهَا اللَّهُ عَزَّ وَجَلَّ هَبَاءً مَنْثُورًا"، قال ثوبان: يا رسول الله صفهم لنا جلهم لنا أن لا نكون منهم ونحن لا نعلم، قال: "أما إنهم إخوانكم ومن جلدتكم، ويأخذون من الليل كما تأخذون، ولكنهم أقوام إذا خلوا بمحارم الله انتهكوها". || عن أبي هريرة/عائشة (سنن الترمذي 2414): «من التمس رضا الله بسخط الناس رضي الله عنه وأرضى عنه الناس، ومن التمس رضا الناس بسخط الله سخط الله عليه وأسخط عليه الناس».`,
+        urdu: `رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”جس شخص نے لوگوں کو ناراض کر کے اللہ کی رضا چاہی اللہ اس سے راضی ہوگا اور لوگوں کو بھی اس سے راضی کر دے گا، اور جس نے اللہ کو ناراض کر کے لوگوں کی رضا چاہی اللہ اس سے ناراض ہوگا اور لوگوں کو بھی اس سے ناراض کر دے گا“۔ [سنن الترمذي/كتاب الزهد/حدیث: 2414]`,
+        note: `Thawban’s narration graded Sahih by al-Albani and Zubayr ‘Ali Za’i (referencing Tirmidhi 2656 / Ibn Majah).`,
+        source: `Sunan Ibn Majah & Sunan al-Tirmidhi (2414)`
+      },
+
+      /* SECTION 4: ENJOINING GOOD, FORBIDDING EVIL, SOLIDARITY */
+      {
+        id: `H-21`, section: `sec-4`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `The Ship Parable (Nu‘man ibn Bashir) & The Preacher in Hellfire (Usamah ibn Zayd)`,
+        arabic: `عن النعمان بن بشير: «مثل القائم على حدود الله والواقع فيها كمثل قوم استهموا على سفينة... لو أنا خرقنا في نصيبنا خرقا ولم نؤذ من فوقنا، فإن تركوهم وما أرادوا هلكوا جميعا، وإن أخذوا على أيديهم نجوا ونجوا جميعا» (البخاري) • عن أسامة بن زيد: «يجاء بالرجل يوم القيامة فيلقى في النار، فتندلق أقتابه في النار، فيدور كما يدور الحمار برحاه... قال: كنت آمركم بالمعروف ولا آتيه، وأنهاكم عن المنكر وآتيه» (البخاري).`,
+        urdu: `نعمان بن بشیر: اللہ کی حدوں پر قائم رہنے والے اور ان کا ارتکاب کرنے والے کی مثال کشتی میں قرعہ ڈالنے والوں جیسی ہے؛ اگر اوپر والے نیچے والوں کو سوراخ کرنے سے نہ روکیں تو سب ہلاک ہو جائیں گے اور اگر ہاتھ پکڑ لیں تو سب نجات پا جائیں گے۔ اسامہ بن زید: قیامت کے دن ایک شخص کو جہنم میں ڈالا جائے گا، اس کی انتڑیاں نکل آئیں گی اور وہ گدھے کی طرح چکی کے گرد گھومے گا؛ وہ کہے گا: میں تمہیں نیکی کا حکم دیتا تھا لیکن خود عمل نہیں کرتا تھا، اور برائی سے روکتا تھا لیکن خود اس کا ارتکاب کرتا تھا!`,
+        note: `Demonstrates both collective danger of neglecting social reform and personal doom of hypocritical preaching.`,
+        source: `Sahih al-Bukhari`
+      },
+      {
+        id: `H-22`, section: `sec-4`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `Three Ranks of Changing Evil, Unanswered Du‘a, Bani Isra’il & Abu Bakr’s Tafsir Correction`,
+        arabic: `عن أبي سعيد الخدري: «من رأى منكم منكرا فليغيره بيده، فإن لم يستطع فبلسانه، فإن لم يستطع فبقلبه، وذلك أضعف الإيمان» (مسلم) • عن حذيفة: «والذي نفسي بيده لتأمرن بالمعروف ولتنهون عن المنكر أو ليوشكن الله أن يبعث عليكم عقابا منه ثم تدعونه فلا يستجاب لكم» (الترمذي) • عن ابن مسعود: «إن أول ما دخل النقص على بني إسرائيل... لا يمنعه ذلك أن يكون أكيله وشريبه وقعيده، فلما فعلوا ذلك ضرب الله قلوب بعضهم ببعض» (أبو داود) • عن عائشة: «مروا بالمعروف وانهوا عن المنكر قبل أن تدعوني فلا أجيبكم...» (ابن حبان) • عن أبي بكر الصديق: «يا أيها الناس إنكم تقرءون هذه الآية: {يا أيها الذين آمنوا عليكم أنفسكم لا يضركم من ضل إذا اهتديتم} وإني سمعت رسول الله صلى الله عليه وسلم يقول: إن الناس إذا رأوا الظالم فلم يأخذوا على يديه أوشك أن يعمهم الله بعقاب منه» (الترمذي).`,
+        urdu: `ابو سعید خدری: برائی کو ہاتھ سے بدلو، ورنہ زبان سے، ورنہ دل سے برا جانو اور یہ ایمان کا کمزور ترین درجہ ہے۔ حذیفہ: نیکی کا حکم دیتے رہو اور برائی سے روکتے رہو ورنہ عذاب آئے گا اور دعا قبول نہیں ہوگی۔ ابن مسعود: بنی اسرائیل میں نقص یوں آیا کہ وہ برائی پر ٹوکنے کے باوجود اگلے دن اسی کے ہم نوالہ و ہم نشین بن جاتے، پس اللہ نے ان کے دل ایک دوسرے سے ٹکرا دیے۔ عائشہ: اس سے پہلے نیکی کا حکم دو کہ دعا کروں تو قبول نہ کروں اور مدد چاہو تو مدد نہ کروں۔ ابوبکر صدیق: تم آیت {علیکم انفسکم} پڑھتے ہو جبکہ میں نے نبی ﷺ کو سنا کہ جب لوگ ظالم کو دیکھ کر اس کا ہاتھ نہ پکڑیں تو قریب ہے کہ اللہ سب پر عمومی عذاب نازل فرما دے!`,
+        quran: `{يا أيها الذين آمنوا عليكم أنفسكم لا يضركم من ضل إذا اهتديتم}`,
+        note: `Crucial hermeneutic clarification by Abu Bakr al-Siddiq preventing fatalistic misreading of Surah al-Ma’idah 5:105.`,
+        source: `Muslim, Tirmidhi, Abu Dawud, Sahih Ibn Hibban`
+      },
+      {
+        id: `H-23`, section: `sec-4`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Hasan (Abu Dawud 4345)`, gradeType: `hasan`,
+        title: `Guilt of Distant Approval vs. Innocence of Disapproving Presence (‘Urs ibn ‘Amirah)`,
+        arabic: ``,
+        urdu: `جناب عرس بن عمیرہ کندی رضی اللہ عنہ بیان کرتے ہیں ‘ نبی ﷺ نے فرمایا :’’ جب زمین میں کوئی خطا اور نافرمانی کی جائے تو جو شخص وہاں موجود ہو مگر وہ اس کو ناپسند کرتا ہو (ایک روایت میں ہے اس پر انکار کرتا ہو) وہ اس شخص کی مانند ہے جو وہاں موجود نہ تھا اور جو شخص وہاں موجود تو نہ ہو لیکن اس خطا پر راضی ہو تو وہ اس شخص کی مانند ہے جو وہاں موجود تھا ۔‘‘ ( سنن ابو داؤد : 4345 ، حسن )`,
+        note: `Recorded in Urdu translation with explicit citation: Sunan Abi Dawud 4345, Hasan.`,
+        source: `Sunan Abi Dawud (4345)`
+      },
+      {
+        id: `H-24`, section: `sec-4`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Al-Din al-Nasihah, Loving for One’s Brother, Jarir’s Pledge & Rights of the Road`,
+        arabic: `عن تميم الداري: «الدين النصيحة» قلنا: لمن؟ قال: «لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم» (مسلم) • عن أنس: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» (البخاري) • عن جرير: «بايعت رسول الله صلى الله عليه وسلم على إقام الصلاة، وإيتاء الزكاة، والنصح لكل مسلم» (البخاري) • عن أبي سعيد الخدري (البخاري 2472): «إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُّرُقَاتِ... فَأَعْطُوا الطَّرِيقَ حَقَّهَا... غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَأَمْرٌ بِالْمَعْرُوفِ، وَنَهْيٌ عَنِ الْمُنْكَرِ».`,
+        urdu: `تمیم داری: دین خیر خواہی کا نام ہے: اللہ کے لیے، اس کی کتاب کے لیے، اس کے رسول کے لیے، اور مسلمانوں کے ائمہ اور عوام کے لیے۔ انس: کوئی کامل مؤمن نہیں ہو سکتا جب تک اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔ جریر: میں نے نماز قائم کرنے، زکوٰۃ دینے اور ہر مسلمان سے خیر خواہی پر بیعت کی۔`,
+        note: `Includes Bukhari 2472 (2025 log) defining the five mandatory civic ethics when sitting along pathways.`,
+        source: `Sahih al-Bukhari (2472) & Sahih Muslim`
+      },
+
+      /* SECTION 5: GOVERNANCE, HYPOCRISY, TRUST, PUBLIC FUNDS, JUSTICE */
+      {
+        id: `H-25`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Signs of Hypocrisy (3 & 4 Traits), Trustworthiness & The Hour`,
+        arabic: `عن أبي هريرة: «آية المنافق ثلاث، إذا حدث كذب، وإذا وعد اخلف، وإذا اؤتمن خان» • عن عبد الله بن عمرو: «أربع من كن فيه كان منافقا خالصا... إذا اؤتمن خان، وإذا حدث كذب، وإذا عاهد غدر، وإذا خاصم فجر» (البخاري) • عن أنس: «لا إيمان لمن لا أمانة له، ولا دين لمن لا عهد له» (أحمد) • عن أبي هريرة: «أد الأمانة إلى من ائتمنك، ولا تخن من خانك» (أبو داود) • عن أبي هريرة: «فإذا ضيعت الأمانة فانتظر الساعة... إذا وسد الأمر إلى غير أهله فانتظر الساعة» (البخاري).`,
+        urdu: `ابو ہریرہ: منافق کی تین نشانیاں ہیں: بات کرے تو جھوٹ بولے، وعدہ کرے تو خلاف ورزی کرے، اور امانت میں خیانت کرے۔ عبداللہ بن عمرو: چار خصلتیں جس میں ہوں وہ خالص منافق ہے، چوتھی یہ کہ جب جھگڑا کرے تو گالی گلوچ پر اتر آئے۔ انس: اس کا ایمان نہیں جس میں امانت داری نہیں اور دین نہیں جو عہد پورا نہ کرے۔ ابو ہریرہ: امانت اس کے حوالے کرو جس نے تجھے امین سمجھا اور خائن کے ساتھ بھی خیانت نہ کرو۔ اور جب عہدہ نااہل کے سپرد کر دیا جائے تو قیامت کا انتظار کرو!`,
+        note: `Sanad noted in 2024 text for 3-signs Hadith: یحییٰ بن ایوب، قتیبہ، ابن حجر، اسماعیل بن جعفر، ابو سہیل، اپنے والد سے، ابو ہریرہ.`,
+        source: `Sahih al-Bukhari, Musnad Ahmad, Sunan Abi Dawud`
+      },
+      {
+        id: `H-26`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Universal Stewardship (Kullukum Ra‘in), Leader’s Sincerity & Du‘a for Rulers`,
+        arabic: `عن عبد الله بن عمر: «كلكم راع وكلكم مسؤول عن رعيته، الإمام راع... والرجل راع في أهله... والمرأة راعية في بيت زوجها... والخادم راع في مال سيده...» (البخاري) • عن معقل بن يسار: «ما من عبد استسترعاه الله رعية فلم يحطها بنصيحة إلا لم يجد رائحة الجنة» (البخاري) • وفي مسلم: «...ثم لا يجهد لهم وينصح إلا لم يدخل معهم الجنة» • عن عائشة: «اللهم من ولي من أمر أمتي شيئا فشق عليهم فاشقق عليه، ومن ولي من أمر أمتي شيئا فرفق بهم فارفق به» (مسلم).`,
+        urdu: `ابن عمر: تم میں سے ہر شخص نگہبان ہے اور اس سے اس کی رعایا کے بارے میں پوچھا جائے گا: حکمران، مرد، عورت، اور خادم۔ معقل بن یسار: جسے اللہ نے رعایا کا نگہبان بنایا اور اس نے خیر خواہی سے دیکھ بھال نہ کی تو وہ جنت کی خوشبو بھی نہیں پائے گا! عائشہ: اے اللہ! جو میری امت کے کسی معاملے کا والی بنے اور ان پر سختی کرے تو تو اس پر سختی فرما، اور جو نرمی کرے تو اس کے ساتھ نرمی فرما!`,
+        note: `Establishes accountability across political, household, and workplace spheres.`,
+        source: `Sahih al-Bukhari & Sahih Muslim`
+      },
+      {
+        id: `H-27`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Seven Shaded Under Allah’s Throne, Three Dwellers of Paradise & Pulpits of Light`,
+        arabic: `عن أبي هريرة: «سبعة يظلهم الله في ظله يوم لا ظل إلا ظله: إمام عادل، وشاب نشأ في عبادة الله، ورجل قلبه معلق في المساجد، ورجلان تحابا في الله اجتمعا عليه وتفرقا عليه، ورجل طلبته امرأة ذات منصب وجمال فقال إني أخاف الله، ورجل تصدق بصدقة فأخفاها حتى لا تعلم شماله ما تنفق يمينه، ورجل ذكر الله خاليا ففاضت عيناه» (البخاري) • عن عياض بن حمار: «أهل الجنة ثلاثة: ذو سلطان مقسط موفق مصدق، ورجل رحيم رقيق القلب... وعفيف متعفف ذو عيال» (مسلم) • عن ابن عمرو: «إن المقسطين عند الله على منابر من نور عن يمين الرحمن عز وجل -وكلتا يديه يمين- الذين يعدلون في حكمهم وأهليهم وما ولوا» (مسلم).`,
+        urdu: `ابو ہریرہ: سات طرح کے لوگوں کو اللہ تعالیٰ اپنے سایہ میں اس دن جگہ دے گا جس دن اس کے سایہ کے سوا کوئی اور سایہ نہ ہوگا... حافظ ابن عبدالبرؒ فرماتے ہیں: ”ہذا أحسن حديث يروى في فضائل الأعمال وأعمها وأصحها“۔ (امام بخاریؒ نے اسے اپنی صحیح میں چار جگہ روایت کیا ہے: کتاب الصلوٰۃ، کتاب الزکوٰۃ، کتاب الحدود اور کتاب الرقاق میں۔) عیاض بن حمار: جنت والے تین قسم کے لوگ ہیں: انصاف کرنے والا حکمران، رحم دل شخص، اور عیال دار ہونے کے باوجود پاک دامن شخص۔ عبداللہ بن عمرو: انصاف کرنے والے رحمن کے دائیں جانب نور کے منبروں پر ہوں گے۔`,
+        note: `2025 transcript adds Imam al-Bukhari’s 4 locations (Salat, Zakat, Hudud, Riqaq) and Ibn ‘Abd al-Barr’s praise; also mentions Muwatta Malik, Nasa’i, Tirmidhi.`,
+        source: `Sahih al-Bukhari (4 chapters), Sahih Muslim, Ibn ‘Abd al-Barr`
+      },
+      {
+        id: `H-28`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Harming Believers, Prohibition of Oppression (Zulm) & Respite Before Divine Seizure`,
+        arabic: `عن أبي صرمة: «من ضارّ ضارّ الله به، ومن شاقّ شاقّ الله عليه» (الترمذي) • عن أبي بكر: «ملعون من ضار مؤمنا أو مكر به» (الترمذي) • عن جابر: «اتقوا الظلم فإن الظلم ظلمات يوم القيامة، واتقوا الشح فإن الشح أهلك من كان قبلكم، حملهم على أن سفكوا دماءهم واستحلوا محارمهم» (مسلم / 2255) • عن أبي ذر عن ربه عز وجل: «يا عبادي إني حرمت الظلم على نفسي وجعلته بينكم محرما فلا تظالموا...» (مسلم) • عن أبي موسى: «إن الله ليملي للظالم حتى إذا أخذه لم يفلته» ثم قرأ: {وكذلك أخذ ربك إذا أخذ القرى وهي ظالمة إن أخذه أليم شديد} (البخاري).`,
+        urdu: `ابو صرمہ: جس نے نقصان پہنچایا اللہ اس کو نقصان پہنچائے گا۔ ابوبکر: ملعون ہے جو مؤمن کو نقصان پہنچائے یا مکر کرے۔ جابر: ظلم سے بچو کیونکہ ظلم قیامت کے دن تاریکیاں ہے اور بخل سے بچو کیونکہ بخل نے پہلوں کو خون ریزی اور حرام حلال کرنے پر ابھارا۔ ابوذر (حدیث قدسی): اے میرے بندو! میں نے ظلم کو اپنے اوپر حرام کر لیا اور تمہارے درمیان بھی حرام قرار دیا۔ ابو موسیٰ: اللہ ظالم کو مہلت دیتا ہے پھر جب پکڑتا ہے تو نہیں چھوڑتا!`,
+        quran: `{وكذلك أخذ ربك إذا أخذ القرى وهي ظالمة إن أخذه أليم شديد}`,
+        note: `Jabir’s narration also appears in the 2025 log with full isnad (#2255): محمد بن حاتم المكتب → محمد بن عبد الله الأنصاري → أبو يونس القشيري → عمرو بن دينار → جابر بن عبد الله.`,
+        source: `Sahih al-Bukhari, Sahih Muslim (2255), Sunan al-Tirmidhi`
+      },
+      {
+        id: `H-29`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Public Funds, "Gifts" to Officials (Ibn al-Lutbiyyah), Ghulul & Bribery Curse`,
+        arabic: `عن خولة الأنصارية: «إن رجالا يتخوضون في مال الله بغير حق، فلهم النار يوم القيامة» (البخاري) • عن أبي حميد الساعدي (قصة ابن اللتبية): «...هذا لكم وهذا هدية أهديت لي! فهلا جلس في بيت أبيه أو بيت أمه فينظر أيهدى له أم لا؟ والذي نفسي بيده لا يأخذ أحد منكم شيئا بغير حقه إلا أتى الله يحمله يوم القيامة...» (البخاري) • عن عدي بن عميرة: «من استعملناه منكم على عمل فكتمنا مخيطا فما فوقه كان غلولا يأتي به يوم القيامة» (مسلم) • عن أبي هريرة: «لا ألفين أحدكم يجيء يوم القيامة على رقبته بعير له رغاء...» (البخاري) • عن عبد الله بن عمرو: «لعن رسول الله صلى الله عليه وسلم الراشي والمرتشي» (أبو داود) وزاد الترمذي: «والرائش» وهو الذي يمشي بينهما.`,
+        urdu: `خولہ انصاریہ: کچھ لوگ اللہ کے مال (بیت المال/عوامی مال) میں ناحق تصرف کرتے ہیں، ان کے لیے جہنم ہے۔ ابو حمید ساعدی: زکوٰۃ کے عامل ابن اللتبیہ نے کہا یہ مال تمہارا ہے اور یہ مجھے تحفہ ملا ہے؛ آپ ﷺ نے فرمایا: وہ اپنے ماں باپ کے گھر کیوں نہ بیٹھا رہا تاکہ دیکھتا تحفہ ملتا ہے یا نہیں! عدی بن عمیرہ: جس عامل نے ہم سے ایک سوئی یا اس سے کم چیز بھی چھپائی وہ خیانت ہوگی۔ عبداللہ بن عمرو: رسول اللہ ﷺ نے رشوت دینے والے، لینے والے اور درمیان میں دلالی کرنے والے (رائش) پر لعنت فرمائی ہے۔`,
+        note: `Strict institutional anti-corruption framework covering gifts to officeholders, public treasury embezzlement, and bribery intermediaries.`,
+        source: `Sahih al-Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi`
+      },
+      {
+        id: `H-30`, section: `sec-5`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Protection of Non-Muslim Citizens (Mu‘ahid), Major Sins & Helping the Oppressor`,
+        arabic: `عن صفوان بن سليم: «ألا من ظلم معاهدا أو انتقصه أو كلفه فوق طاقته أو أخذ منه شيئا بغير طيب نفس منه فأنا حجيجه يوم القيامة» (أبو داود) • عن عبد الله بن عمرو: «من قتل معاهدا لم يرح رائحة الجنة، وإن ريحها توجد من مسيرة أربعين عاما» (البخاري) • عن أنس: «انصر أخاك ظالما أو مظلوما... تحجزه أو تمنعه من الظلم فإن ذلك نصره» (البخاري) • وعن ابن مسعود وأبي بكرة وأبي هريرة في أكبر الكبائر والسبع الموبقات (البخاري): الشرك بالله، السحر، قتل النفس، أكل الربا، أكل مال اليتيم، التولي يوم الزحف، قذف المحصنات، عقوق الوالدين، وقول الزور وشهادة الزور.`,
+        urdu: `صفوان بن سلیم: جس نے کسی ذمی/معاہد (غیر مسلم شہری) پر ظلم کیا، حق میں کمی کی، طاقت سے زیادہ تکلیف دی یا خوش دلی کے بغیر کچھ لیا تو قیامت کے دن میں اس کی طرف سے جھگڑا کرنے والا ہوں گا! عبداللہ بن عمرو: جس نے معاہد کو ناحق قتل کیا وہ جنت کی خوشبو بھی نہیں پائے گا جو چالیس سال کی مسافت سے آتی ہے۔ انس: ظالم بھائی کی مدد اسے ظلم سے روک دینا ہے۔ نیز اکبر الکبائر اور سات ہلاک کرنے والے گناہوں (سبع موبقات) سے اجتناب کا حکم۔`,
+        note: `Combines civic protections for covenant minorities with the Prophetic catalogue of the Seven Destructive Sins and Major Sins.`,
+        source: `Sahih al-Bukhari & Sunan Abi Dawud`
+      },
+
+      /* SECTION 6: HALAL, RIBA, ZUHD */
+      {
+        id: `H-31`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Muttafaqun ‘Alayh`, gradeType: `sahih`,
+        title: `Al-Halal Bayyin, Al-Haram Bayyin & The Soundness of the Heart`,
+        arabic: `حدثنا أبو نعيم، حدثنا زكرياء، عن عامر، قال: سمعت النعمان بن بشير، يقول: سمعت رسول الله صلى الله عليه وسلم، يقول:" الحلال بين، والحرام بين، وبينهما مشبهات لا يعلمها كثير من الناس، فمن اتقى المشبهات استبرأ لدينه وعرضه، ومن وقع في الشبهات كالراعي يرتعى حول الحمى يوشك أن يرتع فيه، ألا وإن لكل ملك حمى، ألا وإن حمى الله في أرضه محارمه، ألا وإن في الجسد مضغة إذا صلحت صلح الجسد كله، وإذا فسدت فسد الجسد كله، ألا وهي القلب".`,
+        urdu: `فضل بن دکین، زکریا بن ابی زائدہ، عامر بن شراحیل شعبی، نعمان بن بشیر رضی اللہ عنہما (2024 نقل)۔`,
+        note: `Text appears twice in 2024 source excerpts with its 4-link narrator list; establishes precautionary piety around doubtful matters (Shubuhat) and centrality of the heart.`,
+        source: `Sahih al-Bukhari & Sahih Muslim`
+      },
+      {
+        id: `H-32`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Haram Sustenance Rejects Du‘a, Flesh Nourished by Suht & The Four Questions`,
+        arabic: `عن أبي هريرة (2025): «أَيُّهَا النَّاسُ، إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا... ثُمَّ ذَكَرَ الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ، يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ: يَا رَبِّ، يَا رَبِّ، وَمَطْعَمُهُ حَرَامٌ، وَمَشْرَبُهُ حَرَامٌ، وَمَلْبَسُهُ حَرَامٌ، وَغُذِيَ بِالْحَرَامِ، فَأَنَّى يُسْتَجَابُ لِذَلِكَ؟» (مسلم) • عن كعب بن عجرة: «لا يدخل الجنة لحم نبت من سحت، النار أولى به» (الترمذي) • عن أبي بكر: «لا يدخل الجنة جسد غذِيَ بحرام» (البيهقي) • عن أبي هريرة: «أيما عبد اكتسب مالا من غير حله... وإن تصدق به لم يقبل منه» (أحمد) • عن ابن مسعود: «لا تزال قَدَما عبد يوم القيامة حتى يسأل عن أربع: عن عمره فيم أفناه؟ وعن علمه ما عمل فيه؟ وعن ماله من أين اكتسبه وفيم أنفقه؟ وعن جسمه فيم أبلاه؟» (الترمذي) • عن أبي هريرة: «ليأتين على الناس زمان لا يبالي المرء بما أخذ المال، أمن الحلال أم من الحرام» (البخاري).`,
+        urdu: `کعب بن عجرہ: وہ گوشت جنت میں داخل نہیں ہوگا جو حرام سے پلا بڑھا ہو۔ ابو ہریرہ: حرام مال سے صدقہ قبول نہیں ہوتا۔ ابن مسعود: قیامت کے دن چار سوالوں سے پہلے قدم نہیں ہٹیں گے: عمر، علم، مال (کہاں سے کمایا اور کہاں خرچ کیا) اور جسم۔ ابو ہریرہ: ایسا زمانہ آئے گا کہ انسان پروا نہیں کرے گا کہ مال حلال سے لیا یا حرام سے!`,
+        quran: `{يَا أَيُّهَا الرُّسُلُ كُلُوا مِنَ الطَّيِّبَاتِ...} & {يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ}`,
+        note: `2025 transcript supplies full Muslim chain (Abu Kurayb → Abu Usamah → Fudayl ibn Marzuq → ‘Adi ibn Thabit → Abu Hazim → Abu Hurayrah).`,
+        source: `Muslim, Bukhari, Tirmidhi, Ahmad, Bayhaqi`
+      },
+      {
+        id: `H-33`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Abolition of Riba, River of Blood Vision, 73/70 Grades & Curse on All Four Parties`,
+        arabic: `عن جابر (حجة الوداع): «وربا الجاهلية موضوع، وأول ربا أضع ربانا ربا عباس بن عبد المطلب فإنه موضوع كله...» (مسلم) • عن سمرة بن جندب: «أتينا على نهر من دم فيه رجل قائم... فإذا أراد أن يخرج رمى الرجل بحجر في فيه فرده حيث كان... الذي رأيته في النهر آكل الربا» (البخاري) • عن ابن مسعود: «الربا ثلاثة وسبعون بابا أيسرها مثل أن ينكح الرجل أمه» (الحاكم) • عن ابن مسعود: «لعن رسول الله صلى الله عليه وسلم آكل الربا ومؤكله وشاهديه وكاتبه» (الترمذي) وزاد مسلم: «وقال: هم سواء» • عن عبد الله بن حنظلة: «درهم ربا يأكله الرجل وهو يعلم أشد من ستة وثلاثين زنية» (أحمد) • عن أبي هريرة: «الربا سبعون حوبا...» (ابن ماجه) • عن ابن مسعود: «ما أحد أكثر من الربا إلا كان عاقبة أمره إلى قلة» (ابن ماجه).`,
+        urdu: `جابر: حجة الوداع میں جاہلیت کا سود اور سب سے پہلے عباس بن عبدالمطلب کا سود ختم کر دیا گیا۔ سمرہ بن جندب: معراج/خواب میں خون کی نہر میں تیرنے والے کے منہ میں پتھر مارے جاتے تھے، وہ سود کھانے والا تھا۔ ابن مسعود و عبداللہ بن حنظلہ: سود کے 73/70 درجے ہیں، ایک درہم سود جان بوجھ کر کھانا 36 بار زنا سے سخت ہے، اور سود کھانے، کھلانے، گواہ اور لکھنے والے سب لعنت اور گناہ میں برابر ہیں، اور سود کا انجام مال کی کمی ہے۔`,
+        note: `Comprehensive Prophetic corpus dismantling usury across legal, spiritual, and economic dimensions.`,
+        source: `Bukhari, Muslim, Tirmidhi, Ibn Majah, Ahmad, Hakim`
+      },
+      {
+        id: `H-34`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `The Bankrupt One (Al-Muflis), Land-Grabbing Collar & Settling Wrongs Today`,
+        arabic: `عن أبي هريرة: «أتدرون ما المفلس؟... إن المفلس من أمتي يأتي يوم القيامة بصلاة وصيام وزكاة، ويأتي قد شتم هذا، وقذف هذا، وأكل مال هذا، وسفك دم هذا، وضرب هذا...» (مسلم 2811/7098) • عن عائشة وسعيد بن زيد: «من ظلم قيد شبر من الأرض طوقه من سبع أرضين» (البخاري ومسلم) • عن أبي هريرة: «من كانت له مظلمة لأخيه من عرضه أو شيء فليتحلله منه اليوم قبل أن لا يكون دينار ولا درهم...» (البخاري) • عن ابن عباس: «اتق دعوة المظلوم فإنها ليس بينها وبين الله حجاب» (البخاري).`,
+        urdu: `ابو ہریرہ: میری امت کا حقیقی مفلس وہ ہے جو نماز، روزہ اور زکوٰۃ کے ساتھ آئے گا لیکن گالی، تہمت، مال کھانے، خون بہانے اور مارنے کے باعث اس کی نیکیاں حقداروں کو دے دی جائیں گی اور ان کے گناہ اس پر ڈال دیے جائیں گے۔ عائشہ و سعید بن زید: ایک بالشت زمین ظلم سے قبضہ کرنے والے کے گلے میں ساتوں زمینوں کا طوق ڈالا جائے گا۔ ابن عباس: مظلوم کی بددعا اور اللہ کے درمیان کوئی پردہ نہیں ہوتا۔`,
+        note: `Al-Muflis narration is logged twice (2024 & 2025 with full isnad: Yahya ibn Ayyub, Qutaybah, ‘Ali ibn Hujr → Isma‘il ibn Ja‘far → al-‘Ala’ → his father → Abu Hurayrah).`,
+        source: `Sahih al-Bukhari & Sahih Muslim (2811)`
+      },
+      {
+        id: `H-35`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Sahih (Al-Bukhari 6425)`, gradeType: `sahih`,
+        title: `Bahrain Wealth, Fear of Worldly Rivalry (‘Amr ibn ‘Awf) & Bay‘ al-‘Inah`,
+        arabic: `الراوي: عمرو بن عوف المزني | المحدث: البخاري | المصدر: صحيح البخاري (6425) ومسلم (2961) | خلاصة حكم المحدث: [صحيح] || «فَأَبْشِرُوا وأَمِّلُوا ما يَسُرُّكُمْ، فَواللهِ لا الفَقْرَ أخْشَى عَلَيْكُمْ، ولَكِنِّي أخْشَى أنْ تُبْسَطَ عَلَيْكُمُ الدُّنْيَا كمَا بُسِطَتْ علَى مَن كَانَ قَبْلَكُمْ؛ فَتَنَافَسُوهَا كمَا تَنَافَسُوهَا، وَتُهْلِكُكُمْ كمَا أهْلَكَتْهُمْ» • عن ابن عمر: «إذا تبايعتم بالعينة، وأخذتم أذناب البقر، ورضيتم بالزرع، وتركتم الجهاد، سلط الله عليكم ذلا لا ينزعه حتى ترجعوا إلى دينكم» (أبو داود) • وعن قيس بن أبي غرزة (2025): «يا معشر التجار! إن الشيطان والإثم يحضران البيع، فشوبوا بيعكم بالصدقة» (صحيح الجامع 7973 — الألباني: صحيح).`,
+        urdu: `عبداللہ بن عمر: جب تم بیع عینہ کرنے لگو گے، گائے کی دم پکڑ لو گے، زراعت پر راضی ہو بیٹھو گے اور جہاد چھوڑ دو گے تو اللہ تم پر ایسی ذلت مسلط کر دے گا کہ دین کی طرف لوٹنے تک دور نہ کرے گا۔ (پوری شرح حدیثِ عمرو بن عوف: ابو عبیدہ بن جراح کا بحرین سے مال لانا، انصار کا فجر میں حاضر ہونا، اور دنیا کی کشادگی سے باہمی بغض و ہلاکت کا خوف — نبوت کی دلیل۔)`,
+        note: `Source preserves an extensive classical Arabic Sharh of Bukhari 6425 detailing Abu ‘Ubaydah ibn al-Jarrah’s mission to Bahrain and al-‘Ala’ ibn al-Hadrami.`,
+        source: `Sahih al-Bukhari (6425), Muslim (2961), Abu Dawud, Sahih al-Jami‘ (7973)`
+      },
+      {
+        id: `H-36`, section: `sec-6`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `Zuhd, Wahn, Two Hungry Wolves, Slave of Dinar, True Richness & Strangers`,
+        arabic: `عن ابن عمر: «كن في الدنيا كأنك غريب أو عابر سبيل» (البخاري) • عن أنس وزيد بن ثابت (2025 - صحيح الترغيب 3168): «من كانت الآخرة همه جعل الله غناه في قلبه وجمع له شمله وأتته الدنيا وهي راغمة، ومن كانت الدنيا همه جعل الله فقره بين عينيه وفرق عليه شمله ولم يأته من الدنيا إلا ما قدر له» • عن أبي هريرة: «انظروا إلى من هو أسفل منكم...» (مسلم) • عن ثوبان: «...غثاء كغثاء السيل... وليقذفن الله في قلوبكم الوهن: حب الدنيا وكراهية الموت» (أبو داود) • عن كعب بن مالك: «ما ذئبان جائعان أرسلا في غنم بأفسد لها من حرص المرء على المال والشرف لدينه» (الترمذي) • عن أبي هريرة: «تعس عبد الدينار، والدرهم، والقطيفة، والخميصة...» (البخاري) • عن أنس: «لو كان لابن آدم واد من ذهب...» (البخاري) • عن حكيم بن حزام: «إن هذا المال خضرة حلوة... واليد العليا خير من اليد السفلى» (البخاري) • عن ابن مسعود: «إن ماله ما قدم، ومال وارثه ما أخر» (البخاري) • عن أبي هريرة (البخاري 6435): «ليس الغنى عن كثرة العرض، ولكن الغنى غنى النفس» • وعن أبي هريرة (تحفة الأحوذي 6/17 — حسن غريب): «بادروا بالأعمال سبعا: فقرا منسيا أو غنى مطغيا...».`,
+        urdu: `ابو ہریرہ (بخاری 6435): ”مال کی کثرت کا نام مالداری نہیں ہے، اصلی مالداری تو دل کی مالداری ہے“۔ دینار و درہم، ریشمی چادروں اور سیاہ کملی کے بندے تباہ ہو گئے۔ ثوبان: سیلاب کے جھاگ کی طرح کثرت اور دلوں میں 'وہن' (دنیا کی محبت اور موت سے ڈر)۔ کعب بن مالک: دو بھوکے بھیڑئیے ریوڑ کو اتنا خراب نہیں کرتے جتنا مال و شہرت کی حرص دین کو تباہ کرتی ہے۔ انس: ابن آدم کا پیٹ صرف مٹی (موت) ہی بھر سکتی ہے۔`,
+        note: `Also includes Sa‘idi’s Ibn Majah narration: «ازهد في الدنيا يحبك الله، وازهد فيما عند الناس يحبك الناس».`,
+        source: `Bukhari (6435), Muslim, Abu Dawud, Tirmidhi, Sahih al-Targhib (3168)`
+      },
+
+      /* SECTION 7: ETHICS, SPEECH, WORSHIP, DHIKR, END TIMES */
+      {
+        id: `H-37`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `Guard the Tongue & Private Parts, Backbiting Copper Nails & Truthfulness`,
+        arabic: `عن جابر: «إنه ليس شيء من الجسد إلا وهو يشكو حدة اللسان» (الحاكم) • عن عقبة بن عامر: «أمسك عليك لسانك، وليسعك بيتك، وابك على خطيئتك» (الترمذي) • عن سهل بن سعد: «من يضمن لي ما بين لحييه وما بين رجليه أضمن له الجنة» (البخاري) • عن ابن عمر: «لا تكثروا الكلام بغير ذكر الله، فإن كثرة الكلام بغير ذكر الله قسوة للقلب» (الترمذي) • عن معاذ: «وهل يكب الناس في النار على وجوههم إلا حصائد ألسنتهم؟» (الترمذي) • عن حذيفة: «لا يدخل الجنة قتات» (البخاري) • عن أنس (المعراج): «هؤلاء الذين يأكلون لحوم الناس ويقعون في أعراضهم» بأظفار من نحاس (أبو داود) • عن عائشة في صفية: «لقد قلت كلمة لو مزجت بماء البحر لمزجته!» (الترمذي) • عن أبي هريرة: «كل المسلم على المسلم حرام: دمه وماله وعرضه» (مسلم) • عن ابن مسعود: «إن الصدق يهدي إلى البر... وإن الكذب يهدي إلى الفجور...» (البخاري).`,
+        urdu: `عقبہ بن عامر: نجات کے لیے زبان قابو میں رکھو، گھر میں رہو اور گناہوں پر روؤ۔ سہل بن سعد: جو زبان اور شرمگاہ کی ضمانت دے میں اسے جنت کی ضمانت دیتا ہوں۔ حذیفہ: چغل خور جنت میں نہیں جائے گا۔ انس: معراج میں تانبے کے ناخنوں سے چہرے نوچنے والے غیبت کرنے والے تھے۔ عائشہ: صفیہ کے چھوٹے قد کا ذکر کرنے پر فرمایا: تو نے ایسا کلمہ کہا جو سمندر کا مزہ بدل دے! ابو ہریرہ (2025 بخاری 5371): جو اللہ اور آخرت پر ایمان رکھتا ہو وہ بھلی بات کہے یا خاموش رہے، اور پڑوسی و مہمان کا اکرام کرے۔`,
+        note: `Includes Bukhari 5371 from 2025 log («فليقل خيرا أو ليصمت...») and Abu Hurayrah’s Tirmidhi report on Taqwa + good character as top causes of Paradise, mouth + private parts as top causes of Hell.`,
+        source: `Bukhari (5371), Muslim, Abu Dawud, Tirmidhi, Hakim`
+      },
+      {
+        id: `H-38`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Suspicion, Spying, Concealment of Faults vs. Mujahirin, Envy & Abandonment (>3 Days)`,
+        arabic: `عن أبي هريرة: «إياكم والظن فإن الظن أكذب الحديث، ولا تحسسوا ولا تجسسوا...» (البخاري) • عن أبي برزة وابن عمر: «يا معشر من أسلم بلسانه ولم يفض الإيمان إلى قلبه! لا تؤذوا المسلمين... فإنه من تتبع عورة أخيه المسلم تتبع الله عورته...» (الترمذي وأبو داود) • عن أبي هريرة وابن عباس: «من ستر مسلما ستره الله يوم القيامة» (مسلم وابن ماجه) • عن أبي هريرة: «كل أمتي معافى إلا المجاهرين...» (البخاري) • عن الزبير وأبي هريرة: «إياكم والحسد فإن الحسد يأكل الحسنات كما تأكل النار الحطب» (أبو داود) و«الحالقة... تحلق الدين» • عن أنس وأبي أيوب: «لا يحل لمسلم أن يهجر أخاه فوق ثلاث ليال... وخيرهما الذي يبدأ بالسلام» (البخاري) • عن أبي هريرة: «تعرض الأعمال في كل اثنين وخميس... إلا امرأ كانت بينه وبين أخيه شحناء، فيقال: اتركوا هذين حتى يصطلحا» (مسلم).`,
+        urdu: `ابوبرزہ اسلمی (2025): اے زبان سے ایمان لانے والو جن کے دلوں میں ایمان داخل نہیں ہوا! مسلمانوں کی غیبت نہ کرو اور عیوب کے پیچھے نہ پڑو، ورنہ اللہ تمہیں گھر کے اندر ذلیل کر دے گا۔ ابو ہریرہ: مجاہرین (کھلم کھلا گناہ بیان کرنے والوں) کے سوا پوری امت معاف کی جا سکتی ہے۔ حسد نیکیوں کو لکڑی کی طرح کھا جاتا ہے، بغض دین کو مونڈ دیتا ہے، تین راتوں سے زیادہ بول چال بند رکھنا حرام ہے، اور پیر و جمعرات کو اعمال پیش ہوتے وقت کینہ پرور کی بخشش روک لی جاتی ہے۔`,
+        note: `Complete Abu Barzah isnad preserved in 2025 log: ‘Uthman ibn Abi Shaybah → al-Aswad ibn ‘Amir → Abu Bakr ibn ‘Ayyash → al-A‘mash → Sa‘id ibn ‘Abdillah ibn Jurayj → Abu Barzah al-Aslami.`,
+        source: `Bukhari, Muslim, Abu Dawud, Tirmidhi, Ibn Majah`
+      },
+      {
+        id: `H-39`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `Gentleness (Rifq), Pinnacle of Good Character, Neighbor & Humanitarian Rights`,
+        arabic: `عن عائشة وجرير: «إن الرفق لا يكون في شيء إلا زانه...» (مسلم) و«من يحرم الرفق يحرم الخير» • عن أنس: «يسروا ولا تعسروا، وبشروا ولا تنفروا» (البخاري) • عن ابن مسعود: «حرم على النار كل هين لين قريب سهل» • عن أبي هريرة: «إنما بعثت لأتمم مكارم الأخلاق» (السلسلة الصحيحة) • عن أبي الدرداء وعائشة وجابر: «ما من شيء أثقل في ميزان المؤمن يوم القيامة من حسن الخلق» (الترمذي)، «إن المؤمن ليدرك بحسن خلقه درجة الصائم القائم» (أبو داود)، «أقربكم مني مجلسا يوم القيامة أحاسنكم أخلاقا... وخياركم خياركم لنسائهم» • عن أبي شريح وابن عمر وأنس: «والله لا يؤمن... الذي لا يأمن جاره بوائقه» (البخاري) و«ما آمن بي من بات شبعان وجاره جائع» (الطبراني) • عن ابن عمر وأبي هريرة: «أحب الناس إلى الله أنفعهم للناس... والله في عون العبد ما كان العبد في عون أخيه» (مسلم والطبراني) • عن أبي هريرة: «الإيمان بضع وسبعون شعبة... أدناها إماطة الأذى عن الطريق» (مسلم) و«من حسن إسلام المرء تركه ما لا يعنيه» (الترمذي) • عن سفيان الثقفي: «قل آمنت بالله ثم استقم» (مسلم) • عن ابن عمرو وفضالة: «المسلم من سلم المسلمون من لسانه ويده» (البخاري وأحمد) • عن أبي هريرة وعمران بن حصين وعلي: «أفشوا السلام» (10/20/30 حسنة)، «حق المسلم على المسلم ست»، وعيادة المريض (سبعون ألف ملك).`,
+        urdu: `نرمی ہر چیز کو خوبصورت بناتی ہے اور جو نرمی سے محروم رہا ہر خیر سے محروم رہا۔ حسنِ اخلاق میزان میں سب سے وزنی اور مجلسِ نبوی میں قرب کا ذریعہ ہے، اور بہترین وہ ہے جو اپنے گھر والوں اور بیویوں کے لیے بہتر ہو۔ پڑوسی بھوکا ہو اور خود پیٹ بھر کر سوئے تو کامل ایمان نہیں۔ لوگوں کو سب سے زیادہ نفع پہنچانے والا اللہ کا محبوب ہے۔ سلام پھیلاؤ (10، 20، 30 نیکیاں)، مسلمان کے چھ حقوق ادا کرو اور بیمار کی عیادت پر ستر ہزار فرشتوں کی دعا پاؤ۔`,
+        note: `Also includes the 2024 opening narration: «كل أمر ذي بال لا يبدأ فيه بالحمد لله فهو أقطع» (every significant matter not begun with Hamd is cut off / bereft of blessing).`,
+        source: `Bukhari, Muslim, Tirmidhi, Abu Dawud, Tabarani, Ahmad`
+      },
+      {
+        id: `H-40`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`, `quran`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Prayer as Seen, Ease of Din, Five Exclusives, Hadith al-Wali (6502) & Adhkar`,
+        arabic: `عن مالك بن الحويرث: «صلوا كما رأيتموني أصلي» (البخاري) • عن أبي هريرة: «إن الدين يسر، ولن يشاد الدين أحد إلا غلبه، فسددوا وقاربوا، وأبشروا...» (البخاري) • عن جابر: «أعطيت خمسا لم يعطهن أحد قبلي...» (البخاري 438، ومسلم 521) • عن أبي هريرة (البخاري 6502): «إن الله قال: من عادى لي وليا فقد آذنته بالحرب، وما تقرب إلي عبدي بشيء أحب إلي مما افترضت عليه، وما يزال عبدي يتقرب إلي بالنوافل حتى أحبه، فإذا أحببته: كنت سمعه الذي يسمع به، وبصره الذي يبصر به، ويده التي يبطش بها، ورجله التي يمشي بها...» • أذكار وأدعية: جوف الليل الآخر، ساعة الجمعة، التسبيح (33/33/33+1)، «اللهم أعني على ذكرك وشكرك وحسن عبادتك»، «اللهم إني أعوذ بك من الكفر والفقر وعذاب القبر»، دعاء سعد (5 أشياء)، «ربنا آتنا في الدنيا حسنة...»، «الهدى والتقى والعفاف والغنى»، «اللهم اغفر لي وارحمني واهدني وعافني وارزقني»، سيد الاستغفار (البخاري)، «سبحان الله وبحمده سبحان الله العظيم»، «لا حول ولا قوة إلا بالله»، «أفضل الذكر لا إله إلا الله، وأفضل الدعاء الحمد لله»، «لا يزال لسانك رطبا من ذكر الله»، صلاة الضحى، 12 ركعة سنة، صيام المحرم وقيام الليل، ليلة القدر، ودعاء الترمذي (3235): «اللهم إني أسألك فعل الخيرات وترك المنكرات وحب المساكين...».`,
+        urdu: `مالک بن حویرث: نماز اسی طرح پڑھو جس طرح مجھے پڑھتے دیکھا ہے۔ دین آسان ہے، اعتدال اپناؤ۔ جابر: پانچ خصوصیات (رعب، تمام زمین مسجد و طہور، مال غنیمت، شفاعت، تمام انسانیت کی طرف بعثت)۔ حدیثِ ولی (بخاری 6502): فرض سب سے محبوب، نوافل سے قربِ الٰہی، یہاں تک کہ اللہ اس کی سماعت، بصارت، ہاتھ اور پاؤں بن جاتا ہے۔ سید الاستغفار، تسبیح فاطمی، اور ترمذی 3235 کی جامع دعا۔`,
+        note: `Also includes Abu Hurayrah’s Sahih Muslim Hadith: houses with Surah al-Baqarah repel Shaytan («لا تجعلوا بيوتكم مقابر...») and Bukhari 3209 (Allah’s love announced via Jibril).`,
+        source: `Bukhari (438, 3209, 6502), Muslim (521), Tirmidhi (3235), Abu Dawud`
+      },
+      {
+        id: `H-41`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`, `parable`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Ruqyah vs. Shirk Amulets, Sweetness of Iman, Love for the Prophet & Hearts`,
+        arabic: `عن أبي سعيد (رقية جبريل): «باسم الله أرقيك، من كل شيء يؤذيك...» (مسلم) • عن ابن مسعود: «إن الرقى والتمائم والتولة شرك» (أبو داود) و«من تعلق شيئا وكل إليه» (الترمذي) • عن ابن مسعود وأنس: «ثلاث من كن فيه وجد حلاوة الإيمان...» (البخاري) • عن أبي هريرة وأنس وعمر: «لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده...» (البخاري) • عن أنس وأبي موسى وأبي ذر: «المرء مع من أحب» (البخاري وأبو داود) • عن أبي هريرة وعائشة: «الأرواح جنود مجندة، فما تعارف منها ائتلف، وما تناكر منها اختلف» (البخاري) • عن أبي هريرة: «إن المؤمن إذا أذنب كانت نكتة سوداء في قلبه... {كلا بل ران على قلوبهم ما كانوا يكسبون}» • وعنه: «إن المرأة خلقت من ضلع لن تستقيم لك على طريقة، فإن استمتعت بها استمتعت بها وبها عوج، وإن ذهبت تقيمها، كسرتها وكسرها طلاقها» • عن ابن عباس: «إن الله وضع عن أمتي الخطأ، والنسيان، وما استكرهوا عليه» (السلسلة الصحيحة 5/509) • عن جابر (2024/2025): «إن روح القدس نفث في روعي أن نفسا لن تموت حتى تستكمل رزقها...» (ابن ماجه / شرح السنة / حلية الأولياء) • عن أبي هريرة: «يا ابن آدم تفرغ لعبادتي أملأ صدرك غنى...» (الترمذي).`,
+        urdu: `عورت کو پسلی سے پیدا کیا گیا ہے، اگر اسے زبردستی سیدھا کرنے لگو گے تو توڑ بیٹھو گے اور اس کا توڑنا طلاق ہے۔ مومن گناہ کرتا ہے تو دل پر سیاہ نکتہ لگتا ہے، توبہ سے صاف ہو جاتا ہے ورنہ زنگ (ران) چھا جاتا ہے۔ محبتِ رسول ﷺ، رقیہ جبریل اور شرکیہ تعویذ/تولہ کی ممانعت، اور رزق کی طلب میں میانہ روی۔`,
+        quran: `{كلا بل ران على قلوبهم ما كانوا يكسبون} [المطففين: 14]`,
+        note: `Also includes from 2025 log: Muslim 145 («من مات وهو يعلم أنه لا إله إلا الله دخل الجنة»), Ibn Majah 4008 («لا يحقرن أحدكم نفسه»), Labid’s poetry praised by Prophet («ألا كل شيء ما خلا الله باطل» — Bukhari 3607), and Tabarani’s «ألا لا ترجعوا بعدي كفارا يضرب بعضكم رقاب بعض».`,
+        source: `Bukhari (3607), Muslim (145), Abu Dawud, Tirmidhi, Silsilah Sahihah (5/509)`
+      },
+      {
+        id: `H-42`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Sahih / Hasan`, gradeType: `sahih`,
+        title: `Ghuraba’ (Strangers), Holding Hot Coals, Ta’ifah Mansurah, Strong Believer & Ibn ‘Abbas Advice`,
+        arabic: `عن خباب بن الأرت: «...والله ليتمن هذا الأمر حتى يسير الراكب من صنعاء إلى حضرموت لا يخاف إلا الله...» (البخاري) • عن أبي هريرة وعبد الله بن عمرو وأنس وأبي ثعلبة: «بدأ الإسلام غريبا وسيعود غريبا كما بدأ فطوبى للغرباء... الذين يصلحون إذا فسد الناس» (مسلم والدارمي)، «القابض على دينه كالقابض على الجمر، للعامل فيهم أجر خمسين منكم» (الترمذي وأبو داود) • عن جابر بن سمرة وثوبان (مسلم 1920) والمغيرة ومعاوية وابن عباس وسلمة بن نفيل: «لا تزال طائفة من أمتي ظاهرين على الحق لا يضرهم من خذلهم حتى يأتي أمر الله» • عن أبي هريرة: «المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف... احرص على ما ينفعك واستعن بالله ولا تعجز... قدر الله وما شاء فعل فإن لو تفتح عمل الشيطان» (مسلم) • عن ابن عباس: «يا غلام إني أعلمك كلمات: احفظ الله يحفظك... رفعت الأقلام وجفت الصحف... وإن النصر مع الصبر، وأن الفرج مع الكرب، وأن مع العسر يسرا» (الترمذي وجامع العلوم والحكم).`,
+        urdu: `اسلام اجنبیت سے شروع ہوا اور پھر اجنبی ہو جائے گا، غریبوں کے لیے خوشخبری ہے جو فساد کے وقت اصلاح کرتے ہیں۔ انگارا پکڑنے والے صبر پر صحابہ میں سے پچاس کے برابر اجر۔ ایک جماعت ہمیشہ حق پر غالب رہے گی۔ مضبوط مؤمن بہتر ہے، لفظ 'اگر' شیطان کا دروازہ کھولتا ہے۔ ابن عباس کی نصیحت: اللہ کی حفاظت کر اللہ تیری حفاظت فرمائے گا، قلم اٹھا لیے گئے اور صحائف خشک ہو چکے!`,
+        note: `Thawban’s Ta’ifah Mansurah narration is logged again in 2025 (Sahih Muslim 1920) along with Ibn Mas‘ud’s Bukhari 7076 («سباب المسلم فسوق، وقتاله كفر»).`,
+        source: `Bukhari (7076), Muslim (1920), Abu Dawud, Tirmidhi, Nasa’i`
+      },
+      {
+        id: `H-43`, section: `sec-7`, year: `2025`,
+        cats: [`marfu`, `takhrij`, `quran`],
+        grade: `Sahih / Hasan / Contested`, gradeType: `hasan`,
+        title: `2025 Additions: Five-for-Five, Ten Promised Paradise, Sunan al-Fitrah & Intercession`,
+        arabic: `1) عن ابن عباس (صحيح الجامع): «خمسٌ بخمسٍ، ما نقض قوم العهد إلا سلط عليهم عدوهم، وما حكموا بغير ما أنزل الله إلا فشا فيهم الفقر، ولا ظهرت فيهم الفاحشة إلا فشا فيهم الموت، ولا طففوا المكيال إلا منعوا النبات وأخذوا بالسنين، ولا منعوا الزكاة إلا حبس عنهم القطر» • 2) العشرة المبشرة بالجنة (سعيد بن زيد — الترمذي: حسن صحيح): «اثبت حراء، فإنه ليس عليك إلا نبي، أو صديق، أو شهيد» • 3) عن ابن عمر (مسلم 259): «أحفوا الشوارب وأعفوا اللحى» • 4) لعن الواشمات والمستوشمات والنامصات والمتفلجات للحسن المغيرات خلق الله {وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ} • 5) عن أنس (أبو داود 4739): «شفاعتي لأهل الكبائر من أمتي» • 6) عن أنس (البخاري 1013): دعاء الاستسقاء يوم الجمعة • 7) عن أنس (الترمذي 1734 — غريب): «ما من مؤمن إلا وله بابان: باب يصعد منه عمله وباب ينزل منه رزقه، فإذا مات بكيا عليه» {فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ وَالْأَرْضُ}.`,
+        urdu: `انس: میری شفاعت میری امت کے کبیرہ گناہ کرنے والوں کے لیے ہو گی (سنن ابی داود 4739)۔ نیز 2025 کے اندراجات میں پانچ بداعمالیوں کی پانچ سزائیں (عہد شکنی، غیر اللہ کے قانون سے فیصلہ، فحاشی، ناپ تول میں کمی، اور زکوٰۃ روکنا)، عشرہ مبشرہ کی شہادت (حراء پر)، داڑھی بڑھانے اور مونچھیں کترنے کا حکم، اور خلقِ الٰہی میں تبدیلی کرنے والیوں پر لعنت شامل ہے۔`,
+        quran: `{وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ} & {فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ وَالْأَرْضُ}`,
+        note: `Also includes the 2025 entry citing Ibn al-Qayyim (I‘lam al-Muwaqqi‘in 4/136): «أصح ما روي في الحض على الألفة» and the Friday rain-prayer (Bukhari 1013).`,
+        source: `Sahih al-Jami‘, Bukhari (1013), Muslim (259), Abu Dawud (4739), Tirmidhi (1734)`
+      },
+      {
+        id: `H-44`, section: `sec-8`, year: `2025`,
+        cats: [`weak`, `takhrij`],
+        grade: `Da‘if / Mursal / Mu‘all / Fihi Nazar`, gradeType: `weak`,
+        title: `2025 Weak, Mursal, Mu‘all & Contested Takhrij Reports`,
+        arabic: `1) «إذا عظمت أمتي الدنيا نزعت منها هيبة الإسلام...» (السيوطي، الجامع الصغير 755: ضعيف) • 2) «في هذه الأمة خسف ومسخ وقذف... إذا ظهرت القينات والمعازف وشربت الخمور» (الترمذي 2212: غريب/مرسل؛ والهيتمي، الزواجر 2/338: مرسل ورواته ثقات) • 3) «استعينوا على قضاء حوائجكم بالكتمان فإن كل ذي نعمة محسود» (الطبراني: فيه سعيد بن سلام العطار، قال العجلي: لا بأس به، وكذبه أحمد وغيره) • 4) «من لعب بالنرد فقد عصى الله ورسوله» (الوادعي، أحاديث معلة 264: ظاهره على شرط الشيخين ولكن سعيد بن أبي هند لم يلق أبا موسى) • 5) «إن الله يبغض كل جعظري جواظ سخاب بالأسواق جيفة بالليل حمار بالنهار عالم بأمر الدنيا جاهل بأمر الآخرة» و«إن الله يبغض الحبر السمين» (الشنقيطي، أضواء البيان 4/250: فيه نظر؛ لأنه لم يصح مرفوعا) • 6) «إن النور إذا دخل الصدر انفسح...» (الألباني، السلسلة الضعيفة 965: ضعيف).`,
+        urdu: `رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”اس امت میں خسف، مسخ اور قذف واقع ہو گا... جب گانے والی عورتیں اور باجے ظاہر ہوں گے اور شرابیں پی جائیں گی“ (ترمذی 2212)۔ نیز ”ان اللہ یبغض الحبر السمین“ کے متعلق امام شنقیطیؒ کی تحقیق کہ یہ مرفوعاً صحیح نہیں، اور اس کا مفہوم کہ بے فکری والی فربہی مراد ہے جو آخرت سے غفلت سے ہو۔`,
+        note: `Preserves the rigorous academic discipline of Sheikh Mufti Syed Hisham Maghrabi’s chat logs: distinguishing sound narrations from Da‘if, Mursal, Munqati‘, and unverified attributions.`,
+        source: `Al-Suyuti, al-Wadi‘i, al-Shinqiti, al-Albani, al-Haytami, Tirmidhi (2212)`
+      },
+      {
+        id: `H-45`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`],
+        grade: `Hasan / Cited`, gradeType: `hasan`,
+        title: `Beginning Every Important Matter with Praise of Allah (Al-Hamd)`,
+        arabic: `عن أبي هريرة -رضي الله عنه- عن النبي -صلى الله عليه وسلم- قال: «كُلُّ أمْرٍ ذي بالٍ لا يُبْدَأُ فيه بالحمدُ لله فهو أقْطَع».`,
+        urdu: `ابو ہریرہ رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ و سلم نے ارشاد فرمایا: ‘‘ہر اہم کام جو اللہ کی حمد و ثنا سے نہ شروع کیا جائے، وہ ناقص اور بے برکت ہے۔’’`,
+        note: `Positioned near the opening of the 2024 log to establish the Prophetic etiquette of beginning scholarly work and deeds with Hamd.`,
+        source: `2024 Daura E Tafseer Log (Abu Hurayrah)`
+      },
+      {
+        id: `H-46`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`, `isnad`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Abusing a Muslim Is Fusuq, Fighting Him Is Kufr (with Zubayd–Abu Wa’il Isnad Note)`,
+        arabic: `عن عبد الله بن مسعود، قال: قال رسول الله صلى الله عليه وسلم: «سباب المسلم فسوق، وقتاله كفر»، قال زبيد: فقلت لأبي وائل: أنت سمعته من عبد الله يرويه عن رسول الله صلى الله عليه وسلم؟ قال: نعم، وليس في حديث شعبة، قول زبيد لأبي وائل. (2025: صحيح البخاري 7076).`,
+        urdu: `پروفیسر سلطان محمود جلالپوری: محمد بن طلحہ، سفیان اور شعبہ تینوں نے زبید سے یہی روایت بیان کی کہ ابووائل نے حضرت عبداللہ بن مسعود رضی اللہ عنہ سے روایت کی، انہوں نے کہا: رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: "مسلمان کو گالی دینا فسق (نفرمانی) ہے اور اس سے جنگ کرنا کفر ہے۔" زبید نے کہا: میں نے ابووائل سے پوچھا: کیا آپ نے اسے حضرت عبداللہ رضی اللہ عنہ سے رسول اللہ صلی اللہ علیہ وسلم کے حوالے سے روایت کرتے ہوئے خود سنا ہے؟ انہوں نے کہا: ہاں! (شعبہ کی حدیث میں زبید کا ابووائل سے یہ سوال مروی نہیں ہے)۔`,
+        note: `Demonstrates variant transmission detail across Sufyan, Muhammad ibn Talhah, and Shu‘bah from Zubayd, and is re-logged in 2025 via Sahih al-Bukhari 7076.`,
+        source: `Sahih al-Bukhari (7076)`
+      },
+      {
+        id: `H-47`, section: `sec-7`, year: `2024`,
+        cats: [`marfu`, `takhrij`],
+        grade: `Sahih`, gradeType: `sahih`,
+        title: `Three Perpetual Deeds After Death & Not Belittling Oneself Before Truth`,
+        arabic: `عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له» (صحيح مسلم) • 2025 (ابن ماجه 4008، والنسائي في الكبرى 11028): عن أبي سعيد الخدري عن النبي صلى الله عليه وسلم قال: «لا يحقرن أحدكم نفسه» قالوا: يا رسول الله، كيف يحقر أحدنا نفسه؟ قال: «يرى أمرا لله فيه مقال، ثم لا يقول فيه، فيقول الله عز وجل له يوم القيامة: ما منعك أن تقول في كذا وكذا؟ فيقول: خشية الناس، فيقول: فإياي كنت أحق أن تخشى».`,
+        urdu: `ابو ہریرہ رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: ”جب انسان مر جاتا ہے تو اس کے اعمال کا سلسلہ ختم ہو جاتا ہے سوائے تین چیزوں کے: (1) صدقہ جاریہ، (2) یا ایسا علم جس سے فائدہ اٹھایا جا رہا ہو، (3) یا صالح اولاد جو اس کے لیے دعا کرتی ہو۔“`,
+        note: `2025 Takhrij on Ibn Majah 4008: «إسناده صحيح، أخرجه أحمد (19523) من طريق سفيان... قال الشيخ الألباني: صحيح؛ قال الشيخ زبير علي زئي: إسناده صحيح».`,
+        source: `Sahih Muslim, Sunan Ibn Majah (4008), Ahmad (19523)`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `According to the IslamOnline Fiqh Takhrij note logged in the 2024 source, what is the true status of the statement «ما رآه المسلمون حسنًا فهو عند الله حَسَن»?`,
+        options: [
+          `It is an authentic Marfu‘ Hadith narrated in Sahih al-Bukhari`,
+          `It is not Prophetic speech (Marfu‘), but a Mawquf statement of ‘Abdullah ibn Mas‘ud`,
+          `It is a Mursal narration transmitted by Sa‘id ibn al-Musayyib`
+        ],
+        correct: 1,
+        feedback: [
+          `Incorrect. The source explicitly clarifies: «ليس من كلام النبي ـ صلى الله عليه وسلم ـ» and it is not in Sahih al-Bukhari.`,
+          `Correct! The source states verbatim: «ليس من كلام النبي ـ صلى الله عليه وسلم ـ، وإنما هو من قول عبد الله بن مسعود، أي حديث موقوف غير مرفوع».`,
+          `Incorrect. It is explicitly classified as a Mawquf statement of ‘Abdullah ibn Mas‘ud, not a Mursal report from Sa‘id ibn al-Musayyib.`
+        ]
+      },
+      {
+        q: `In the Silsilah al-Sahihah (5/509) verification of «إن الله وضع عن أمتي الخطأ، والنسيان، وما استكرهوا عليه», why does the verifier correct al-Hakim and al-Dhahabi’s claim that it meets the condition of both Shaykhs?`,
+        options: [
+          `Because al-Bukhari narrated from al-Walid ibn Muslim only for corroboration (استشهادا), not as a primary proof (احتجاجا)`,
+          `Because ‘Ata’ ibn Abi Rabah never heard directly from Ibn ‘Abbas`,
+          `Because the chain stops at Abu Dharr and is therefore Mawquf`
+        ],
+        correct: 0,
+        feedback: [
+          `Correct! The Takhrij explicitly explains: «وإنما هو على شرط مسلم وحده، فإن الوليد بن مسلم لم يخرج له البخاري احتجاجا، بل استشهادا», while explicit tahdith cleared tadlis al-taswiyah.`,
+          `Incorrect. The text affirms the isnad is continuous (متصل) because al-Awza‘i and al-Walid declared direct transmission (صرح بالتحديث).`,
+          `Incorrect. Abu Dharr is cited as an independent corroborating witness (شاهد), not as a broken Mawquf endpoint.`
+        ]
+      },
+      {
+        q: `In the narration of ‘Urs ibn ‘Amirah al-Kindi (Sunan Abi Dawud 4345, Hasan), how is a person judged who is absent from a sin committed on earth yet feels pleased with it?`,
+        options: [
+          `Excused entirely because they were physically absent from the gathering`,
+          `Like the one who was physically present and participated in it (وہ اس شخص کی مانند ہے جو وہاں موجود تھا)`,
+          `Given half the sin of the one who witnessed it`
+        ],
+        correct: 1,
+        feedback: [
+          `Incorrect. Physical absence does not excuse inward approval of disobedience.`,
+          `Correct! The Hadith establishes: «جو شخص وہاں موجود تو نہ ہو لیکن اس خطا پر راضی ہو تو وہ اس شخص کی مانند ہے جو وہاں موجود تھا» — whereas one present who hates/denies it is like one absent.`,
+          `Incorrect. The Hadith draws an exact equivalence rather than a fractional penalty.`
+        ]
+      },
+      {
+        q: `In the 2024 source’s analysis of «لا ألفين أحدكم...» and public office accountability, what did the Prophet (ﷺ) ask concerning Ibn al-Lutbiyyah’s claim that part of the collected wealth was a "personal gift"?`,
+        options: [
+          `He permitted officials to keep unsolicited gifts below the value of a camel`,
+          `He asked why the collector did not remain in his father’s or mother’s house to see whether gifts would be given to him there`,
+          `He ruled that gifts from relatives must be split 50/50 with Bayt al-Mal`
+        ],
+        correct: 1,
+        feedback: [
+          `Incorrect. Even concealing a needle or less (مخيطا فما فوقه) is declared Ghulul in ‘Adi ibn ‘Amirah’s Hadith.`,
+          `Correct! The Prophet (ﷺ) stood on the pulpit and asked: «فهلا جلس في بيت أبيه أو بيت أمه فينظر أيهدى له أم لا؟» — proving the gift was tied to public office.`,
+          `Incorrect. There is no 50/50 split rule; unauthorized retention is carried on the Day of Judgment.`
+        ]
+      },
+      {
+        q: `Why did Abu Hatim diagnose a hidden defect (‘Illah) in «من لعب بالنرد فقد عصى الله ورسوله» (al-Wadi‘i, Ahadith Mu‘allah 264) despite its chain appearing on the condition of al-Bukhari and Muslim?`,
+        options: [
+          `Because Sa‘id ibn Abi Hind never met Abu Musa al-Ash‘ari`,
+          `Because Abu Musa al-Ash‘ari retracted the narration in Kufah`,
+          `Because the word "al-Nard" was an interpolation by a late copyist`
+        ],
+        correct: 0,
+        feedback: [
+          `Correct! Al-Wadi‘i notes: «ظاهره أنه على شرط الشيخين، ولكن قال أبو حاتم: إن سعيد ابن أبي هند لم يلق أبا موسى».`,
+          `Incorrect. The technical defect identified by Abu Hatim is an interruption (inqiṭa‘) between Sa‘id ibn Abi Hind and Abu Musa.`,
+          `Incorrect. No copyist interpolation is mentioned; the issue is non-contemporaneity/non-meeting in the chain.`
+        ]
+      }
+    ];
+
+    let activeCat = `all`;
+    let activeYear = `all`;
+    let searchTerm = ``;
+    let quizAnswers = {};
+
+    function escapeHtml(str) {
+      if (!str) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function getGradeBadgeClass(type) {
+      if (type === `sahih`) return `grade-sahih`;
+      if (type === `hasan`) return `grade-hasan`;
+      if (type === `weak`) return `grade-weak`;
+      return `grade-mawquf`;
+    }
+
+    function renderClassificationPills() {
+      const container = document.getElementById(`classification-pills`);
+      if (!container) return;
+      container.innerHTML = CLASSIFICATION_LABELS.map(cat => {
+        const count = cat.id === `all`
+          ? HADITH_CORPUS.length
+          : HADITH_CORPUS.filter(item => item.cats.includes(cat.id)).length;
+        const pressed = activeCat === cat.id ? `true` : `false`;
+        return `<button type="button" class="filter-pill" aria-pressed="${pressed}" onclick="setClassification('${cat.id}')">
+          <span>${escapeHtml(cat.label)}</span>
+          <span class="pill-count">${count}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function setClassification(catId) {
+      activeCat = catId;
+      renderClassificationPills();
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeCat = `all`;
+      activeYear = `all`;
+      searchTerm = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const yearEl = document.getElementById(`year-select`);
+      if (searchEl) searchEl.value = ``;
+      if (yearEl) yearEl.value = `all`;
+      renderClassificationPills();
+      applyFilters();
+    }
+
+    function matchesFilter(item) {
+      if (activeCat !== `all` && !item.cats.includes(activeCat)) return false;
+      if (activeYear !== `all` && item.year !== activeYear) return false;
+      if (searchTerm.trim() !== ``) {
+        const q = searchTerm.trim().toLowerCase();
+        const hay = `${item.id} ${item.title} ${item.arabic} ${item.urdu} ${item.note} ${item.source} ${item.grade}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function buildCardHtml(item, idx) {
+      const themeClass = idx % 3 === 1 ? `theme-gold` : (idx % 3 === 2 ? `theme-sage` : ``);
+      const badgeTags = item.cats.map(c => {
+        const found = CLASSIFICATION_LABELS.find(x => x.id === c);
+        return found ? `<span class="badge">${escapeHtml(found.label.split(` (`)[0])}</span>` : ``;
+      }).join(``);
+
+      const arabicHtml = item.arabic
+        ? `<div class="script-box"><p class="arabic-text" lang="ar" dir="rtl">${escapeHtml(item.arabic)}</p>${item.quran ? `<span class="quran-highlight" lang="ar" dir="rtl">Qur’anic Citation: ${escapeHtml(item.quran)}</span>` : ``}</div>`
+        : (item.quran ? `<div class="script-box"><span class="quran-highlight" lang="ar" dir="rtl">Qur’anic Citation: ${escapeHtml(item.quran)}</span></div>` : ``);
+
+      const urduHtml = item.urdu
+        ? `<div class="urdu-box"><p class="urdu-text" lang="ur" dir="rtl">${escapeHtml(item.urdu)}</p></div>`
+        : ``;
+
+      const noteHtml = item.note
+        ? `<div class="scholarly-note"><strong>Analytical / Takhrij Note:</strong> ${escapeHtml(item.note)}</div>`
+        : ``;
+
+      return `<article class="hadith-card ${themeClass}">
+        <div class="hadith-meta-top">
+          <span class="hadith-id">${escapeHtml(item.id)} · Year ${escapeHtml(item.year)}</span>
+          <div class="badge-row">
+            <span class="badge ${getGradeBadgeClass(item.gradeType)}">${escapeHtml(item.grade)}</span>
+            ${badgeTags}
+          </div>
+        </div>
+        <h3 class="hadith-title">${escapeHtml(item.title)}</h3>
+        ${arabicHtml}
+        ${urduHtml}
+        ${noteHtml}
+        <div class="citation-footer">
+          <span>Source: ${escapeHtml(item.source)}</span>
+          <span>Daura E Tafseer Log</span>
+        </div>
+      </article>`;
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const yearEl = document.getElementById(`year-select`);
+      if (searchEl) searchTerm = searchEl.value;
+      if (yearEl) activeYear = yearEl.value;
+
+      const sections = [`sec-1`, `sec-2`, `sec-3`, `sec-4`, `sec-5`, `sec-6`, `sec-7`, `sec-8`];
+      let totalVisible = 0;
+
+      sections.forEach(secId => {
+        const grid = document.getElementById(`grid-${secId}`);
+        const sectionEl = document.getElementById(secId);
+        const items = HADITH_CORPUS.filter(it => it.section === secId && matchesFilter(it));
+        if (grid) {
+          grid.innerHTML = items.map((it, idx) => buildCardHtml(it, idx)).join(``);
+        }
+        if (sectionEl) {
+          if (secId === `sec-8`) {
+            sectionEl.style.display = `grid`;
+          } else {
+            sectionEl.style.display = items.length > 0 ? `grid` : `none`;
+          }
+        }
+        totalVisible += items.length;
+      });
+
+      const statusEl = document.getElementById(`visible-status`);
+      if (statusEl) {
+        statusEl.textContent = `Showing ${totalVisible} of ${HADITH_CORPUS.length} catalogued Hadith & Takhrij entries`;
+      }
+      const emptyEl = document.getElementById(`empty-filter-state`);
+      if (emptyEl) {
+        emptyEl.classList.toggle(`show`, totalVisible === 0);
+      }
+    }
+
+    function jumpToSection(secId) {
+      const el = document.getElementById(secId);
+      if (el) {
+        if (el.style.display === `none`) {
+          resetAllFilters();
+        }
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function switchTab(prefix, index, btn) {
+      const bar = btn.closest(`.tab-bar`);
+      if (bar) {
+        bar.querySelectorAll(`.tab-btn`).forEach(b => b.setAttribute(`aria-selected`, `false`));
+      }
+      btn.setAttribute(`aria-selected`, `true`);
+      for (let i = 0; i < 3; i++) {
+        const panel = document.getElementById(`${prefix}-${i}`);
+        if (panel) panel.hidden = (i !== index);
+      }
+    }
+
+    function toggleFlip(cardBtn) {
+      const back = cardBtn.querySelector(`.flip-back`);
+      if (!back) return;
+      back.hidden = !back.hidden;
+    }
+
+    function toggleAccordion(triggerBtn) {
+      const expanded = triggerBtn.getAttribute(`aria-expanded`) === `true`;
+      triggerBtn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const body = triggerBtn.nextElementSibling;
+      if (body) body.hidden = expanded;
+      const sign = triggerBtn.querySelector(`span:last-child`);
+      if (sign) sign.textContent = expanded ? `+` : `−`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const answeredIdx = quizAnswers[qIdx];
+        const isAnswered = typeof answeredIdx === `number`;
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === answeredIdx) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${qIdx}, ${oIdx})">
+            ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+          </button>`;
+        }).join(``);
+
+        let fbClass = `quiz-feedback`;
+        let fbText = ``;
+        if (isAnswered) {
+          const ok = answeredIdx === item.correct;
+          fbClass += ` show ` + (ok ? `correct` : `wrong`);
+          fbText = item.feedback[answeredIdx];
+        }
+
+        return `<div class="quiz-q-card">
+          <div>
+            <span class="hadith-id">Question ${qIdx + 1} of ${QUIZ_DATA.length}</span>
+            <h4 style="margin: var(--space-xs) 0 0 0; color: var(--primary); font-size: 1rem;">${escapeHtml(item.q)}</h4>
+          </div>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="${fbClass}">${escapeHtml(fbText)}</div>
+        </div>`;
+      }).join(``);
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      const correctCount = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_DATA[Number(qi)].correct === oi).length;
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      if (scoreEl) {
+        scoreEl.textContent = `Score: ${answeredCount} / ${QUIZ_DATA.length} answered (${correctCount} correct)`;
+      }
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (typeof quizAnswers[qIdx] === `number`) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Quiz`;
+      }
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    (function init() {
+      const kpiCount = document.getElementById(`kpi-total-count`);
+      if (kpiCount) kpiCount.textContent = String(HADITH_CORPUS.length);
+      renderClassificationPills();
+      applyFilters();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

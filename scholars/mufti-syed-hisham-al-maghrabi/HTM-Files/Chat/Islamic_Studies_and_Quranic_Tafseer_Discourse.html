@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2024–2026) — Linguistic, Rhetorical & Exegetical Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Deep Emerald, Antique Gold & Teal-Blue */
+      --background: #F4F7F5;
+      --surface-container-low: #FAFDFB;
+      --surface-container: #DCEAE4;
+      --surface-container-alt: #EFE6CE;
+      --surface-container-high: #CEE0D8;
+
+      /* Ink */
+      --on-surface: #0F3329;
+      --on-surface-variant: #2D4D43;
+
+      /* Borders & Rules */
+      --outline: #C8A24A;
+      --outline-variant: #D2DDD7;
+      --gold-border-soft: #DFD2B0;
+
+      /* Accents */
+      --primary: #0F3329;
+      --on-primary: #FAFDFB;
+      --primary-container: #DCEAE4;
+      --on-primary-container: #0F3329;
+      --secondary: #1D4E78;
+      --on-secondary: #FAFDFB;
+      --secondary-container: #E4EDF5;
+      --on-secondary-container: #143857;
+      --tertiary: #735512;
+      --title-gold: #E4C878;
+      --title-sub: #D6E4DF;
+
+      /* Semantic */
+      --positive: #155E42;
+      --positive-bg: #DCEAE4;
+      --warning: #8A5A10;
+      --warning-bg: #EFE6CE;
+      --error: #8F2424;
+      --error-bg: #F9E7E7;
+      --focus: #1D4E78;
+
+      /* Data Series */
+      --data-1: #0F3329;
+      --data-2: #1D4E78;
+      --data-3: #8C681B;
+      --data-4: #2D6A54;
+      --data-context: #BCCAC3;
+
+      /* Typography */
+      --font-headline: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+
+      /* Type Scale (Dashboard) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.25vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Charter Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-pill: 9999px;
+      --brass-rule: 2px solid var(--outline);
+      --brass-band-rule: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --gold-hairline: 1px solid var(--gold-border-soft);
+      --leaf-underline: 0 1px 2px rgba(15, 51, 41, 0.06);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* RTL Script Rules */
+    .ur {
+      font-family: var(--font-urdu);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.25;
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: right;
+    }
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.95;
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: right;
+    }
+    .ar-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.15em;
+    }
+    .ur-inline {
+      font-family: var(--font-urdu);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.1;
+    }
+
+    /* Title Band (Charter #1 & #2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-band-rule);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-gold);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .title-band h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--on-primary);
+    }
+    .title-band .ur-subtitle {
+      margin: var(--space-sm) 0 0;
+      font-size: 1.25rem;
+      color: var(--title-gold);
+    }
+    .title-band .lede {
+      margin: var(--space-sm) 0 0;
+      color: var(--title-sub);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+    .scholar-card {
+      background-color: var(--secondary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-secondary);
+    }
+    .scholar-card-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-gold);
+      margin-bottom: var(--space-xs);
+    }
+    .scholar-card-name {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .scholar-card-meta {
+      font-size: 0.85rem;
+      color: var(--title-sub);
+      margin: 0;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip (Charter #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--leaf-underline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .figure-delta {
+      margin-top: var(--space-xs);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .filter-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-pill.is-active .ur-inline { color: var(--title-gold); }
+
+    /* Section Headers (Charter #5) */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .module-section.is-hidden { display: none; }
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .section-head-ur {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Inner Surfaces: Sage Green, Sandy Gold, Pearl-White Callouts */
+    .card-sage {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .card-sand {
+      background-color: var(--surface-container-alt);
+      border: var(--gold-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .callout-pearl {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-inline-start: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--leaf-underline);
+    }
+    .callout-pearl-gold {
+      background-color: var(--surface-container-low);
+      border: var(--gold-hairline);
+      border-inline-start: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--leaf-underline);
+    }
+
+    /* Grids */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Controls & Inputs */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 210px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .field-select { padding-right: 2.25rem; }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background-color: var(--secondary); }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background-color: var(--surface-container); }
+    .btn-gold {
+      background-color: var(--surface-container-alt);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover { background-color: var(--gold-border-soft); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Surah Pills & Dalil Explorer */
+    .surah-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      direction: rtl;
+    }
+    .surah-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-arabic);
+      font-size: 1rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .surah-pill:hover {
+      background-color: var(--surface-container-alt);
+      border-color: var(--outline);
+    }
+    .surah-pill.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .surah-pill.is-reviewed::after {
+      content: "✓";
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--positive);
+      background-color: var(--positive-bg);
+      border-radius: var(--rounded-pill);
+      padding: 1px 6px;
+    }
+    .surah-pill.is-selected.is-reviewed::after {
+      color: var(--primary);
+      background-color: var(--title-gold);
+    }
+    .surah-count-badge {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: 2px 7px;
+      border-radius: var(--rounded-pill);
+    }
+    .surah-pill.is-selected .surah-count-badge {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Dalil Cards */
+    .dalil-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      direction: rtl;
+    }
+    .dalil-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .dalil-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dalil-tag {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-alt);
+      color: var(--tertiary);
+      border: 1px solid var(--gold-border-soft);
+    }
+    .dalil-ayah {
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--secondary);
+    }
+    .dalil-text {
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    /* Accordion for Full Surah List & Grammar */
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: none;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover { background-color: var(--surface-container); }
+    .accordion-trigger[aria-expanded="true"] {
+      background-color: var(--surface-container);
+      border-bottom: var(--hairline);
+    }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-lg);
+    }
+    .accordion-panel.is-open { display: block; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+    .tab-btn.is-active {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      border-bottom-color: var(--outline);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+
+    /* Flipcards for Verbs of Drinking */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--gold-border-soft);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      min-height: 170px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .flip-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--surface-container-alt);
+    }
+    .flip-card.is-flipped {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .flip-card-front, .flip-card-back { display: block; }
+    .flip-card.is-flipped .flip-card-front { display: none; }
+    .flip-card:not(.is-flipped) .flip-card-back { display: none; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .data-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Nine Miracles Badges */
+    .miracle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      direction: rtl;
+    }
+    .miracle-badge {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--gold-border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-urdu);
+      line-height: 2;
+    }
+    .miracle-num {
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      color: var(--on-secondary);
+      background-color: var(--secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Quiz Styling (Horizontal 5-Question MCQ, 1 at a time, 3 options) */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--leaf-underline);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-step-dots {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .quiz-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quiz-dot.is-current {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .quiz-dot.is-correct {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .quiz-dot.is-wrong {
+      background-color: var(--error);
+      color: var(--on-primary);
+      border-color: var(--error);
+    }
+    .quiz-score-pill {
+      background-color: var(--surface-container-alt);
+      border: 1px solid var(--outline);
+      color: var(--primary);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-options-horizontal {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option-btn {
+      min-height: 76px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-option-btn.is-selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      border-width: 2px;
+    }
+    .quiz-option-btn.is-selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      border-width: 2px;
+    }
+    .quiz-option-btn.is-reveal-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .quiz-feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border: var(--hairline);
+    }
+    .quiz-feedback-box.is-correct {
+      background-color: var(--positive-bg);
+      border-inline-start: 4px solid var(--positive);
+    }
+    .quiz-feedback-box.is-wrong {
+      background-color: var(--error-bg);
+      border-inline-start: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .title-band-inner,
+      .asymmetric-split,
+      .quiz-options-horizontal {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="kicker-row">
+          <span class="kicker-badge">Daura E Tafseer · 2024–2026</span>
+          <span class="kicker-badge">Scholarly Archive</span>
+        </div>
+        <h1>Linguistic, Rhetorical &amp; Exegetical Notes</h1>
+        <p class="ur ur-subtitle" lang="ur">فصاحت و بلاغت، لغوی فروق، معجزہ ہونے کے دلائل</p>
+        <p class="lede">
+          Structured academic compendium covering over three hundred Qur’anic proofs of miraculousness (<span class="ar-inline" lang="ar">إعجاز القرآن</span>) across fifty Surahs, classical lexical distinctions, Arabic wind taxonomy, definite article (<span class="ar-inline" lang="ar">ال</span>) grammar, and exegetical-kalam treatises.
+        </p>
+      </div>
+      <div class="scholar-card">
+        <div class="scholar-card-label">Instructor &amp; Source Attribution</div>
+        <p class="scholar-card-name">Sheikh Mufti Syed Hisham Maghrabi</p>
+        <p class="scholar-card-meta">
+          Daura E Tafseer (2024–2026) · Grounded in classical works including <em>al-Tahrir wa al-Tanwir</em>, <em>al-Kashshaf</em> (Takhrij by Imam al-Dhahabi), <em>I‘rab al-Qur’an wa Bayanuhu</em>, <em>al-Jadwal fi I‘rab al-Qur’an</em>, <em>al-Tafsir al-Munir</em>, and <em>Mufradat al-Qur’an</em>.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- KPI Summary Row -->
+    <section aria-label="Research Overview Metrics" class="kpi-grid">
+      <div class="figure-card">
+        <div>
+          <div class="figure-label">Indexed Proofs (I‘jaz)</div>
+          <div class="figure-value" id="kpi-dalil-count">342+</div>
+        </div>
+        <div class="figure-delta">50 Surahs (Al-Baqarah to Al-Tahrim)</div>
+      </div>
+
+      <div class="figure-card">
+        <div>
+          <div class="figure-label">Lexical &amp; Rhetorical Topics</div>
+          <div class="figure-value">22 + 9</div>
+        </div>
+        <div class="figure-delta">22 Arabic Winds · 9 Core Linguistic Contrasts</div>
+      </div>
+
+      <div class="figure-card">
+        <div>
+          <div class="figure-label">Surahs Reviewed</div>
+          <div class="figure-value" id="kpi-reviewed-count">0 / 50</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-reviewed-bar"></div>
+          </div>
+        </div>
+        <div class="figure-delta" id="kpi-reviewed-status">Mark Surahs below to track study</div>
+      </div>
+
+      <div class="figure-card">
+        <div>
+          <div class="figure-label">Assessment Score</div>
+          <div class="figure-value" id="kpi-quiz-score">0 / 5</div>
+        </div>
+        <div class="figure-delta" id="kpi-quiz-status">5-question source-grounded MCQ</div>
+      </div>
+    </section>
+
+    <!-- Dynamic Category Filter Pills -->
+    <nav aria-label="Content Type Filters" class="filter-toolbar">
+      <div class="pill-row" id="category-filter-pills">
+        <button type="button" class="filter-pill is-active" onclick="filterSections('all', this)">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span>All Modules</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('ijaz', this)">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+          <span>I‘jaz Proofs</span>
+          <span class="ur-inline" lang="ur">معجزہ ہونے کے دلائل</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('linguistic', this)">
+          <i data-lucide="languages" aria-hidden="true"></i>
+          <span>Linguistic Differences</span>
+          <span class="ur-inline" lang="ur">لغوی فروق</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('winds', this)">
+          <i data-lucide="wind" aria-hidden="true"></i>
+          <span>Rhetoric &amp; Winds</span>
+          <span class="ur-inline" lang="ur">فصاحت و ہوائیں</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('grammar', this)">
+          <i data-lucide="git-branch" aria-hidden="true"></i>
+          <span>Grammar &amp; Alif-Lam</span>
+          <span class="ur-inline" lang="ur">نحوی قواعد</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('exegesis', this)">
+          <i data-lucide="scroll-text" aria-hidden="true"></i>
+          <span>Exegesis &amp; Kalam</span>
+          <span class="ur-inline" lang="ur">تفسیر و کلام</span>
+        </button>
+        <button type="button" class="filter-pill" onclick="filterSections('quiz', this)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>MCQ Quiz</span>
+        </button>
+      </div>
+      <div class="pill-row">
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetStudyProgress(this)">
+          Reset Progress
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODULE 1: GRAMMATICAL REFERENCES & OPENING DISTINCTION -->
+    <section class="module-section" data-category="grammar">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 01 · Classical Methodology &amp; References</div>
+          <h2>Opening Distinction &amp; Classical Tafsir/I‘rab Bibliography</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">مِن اور مَنْ کا فرق اور فصاحت و بلاغت و عربی ترکیب کے مآخذ</p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="card-sage">
+          <div class="callout-pearl-gold">
+            <div class="section-kicker">Opening Linguistic Prompt</div>
+            <p class="ur" lang="ur" style="font-size:1.3rem; margin:0 0 var(--space-sm);">مِن اور مَنْ کا فرق👆</p>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+              Opening grammatical note highlighting the vocalic and syntactic distinction between the preposition <span class="ar-inline" lang="ar">مِنْ</span> (<em>min</em>, partitive/originating preposition) and the relative/interrogative particle <span class="ar-inline" lang="ar">مَنْ</span> (<em>man</em>, “who / whoever”).
+            </p>
+          </div>
+          <div style="margin-top:var(--space-md);" class="split-2">
+            <div class="callout-pearl">
+              <div class="section-kicker">فصاحت و بلاغت — Rhetoric &amp; Eloquence</div>
+              <ul class="ur" lang="ur" style="margin:0; padding-inline-start:1.25rem;">
+                <li><strong>التحریر و التنویر</strong></li>
+                <li><strong>کشاف</strong> — تخریج ہے امام ذھبی کی</li>
+              </ul>
+            </div>
+            <div class="callout-pearl">
+              <div class="section-kicker">عربی ترکیب — Arabic Syntax (I‘rab)</div>
+              <ul class="ur" lang="ur" style="margin:0; padding-inline-start:1.25rem;">
+                <li>اعراب القرآن و بیانه — محی الدین الدرویش</li>
+                <li>الجدول فی اعراب القرآن — محمود صافی</li>
+                <li>الاعراب المفصل لکتاب الله المرتل</li>
+                <li>التفسیر المنیر</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Argument Category Distribution Chart -->
+        <div class="callout-pearl">
+          <div class="section-kicker">Quantitative Distribution (50 Surahs)</div>
+          <h3 style="margin:0 0 var(--space-xs); font-size:1.05rem;">Primary Proof Categories in I‘jaz Notes</h3>
+          <p style="margin:0 0 var(--space-md); font-size:0.85rem; color:var(--on-surface-variant);">
+            Frequency of rhetorical, prophetic, psychological, and cosmological proof motifs indexed across the 340+ entries.
+          </p>
+          <div class="chart-wrap">
+            <canvas id="ijazChart" aria-label="Distribution of Qur'anic I'jaz Proof Categories"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PROOFS OF QUR'ANIC MIRACULOUSNESS (50 SURAHS) -->
+    <section class="module-section" data-category="ijaz">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 02 · Surah-by-Surah Argument Index (Dalil 1 – Dalil 342)</div>
+          <h2>Proofs of the Miraculousness of the Qur’an</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">قرآن کے معجزہ ہونے کے دلائل (سورة البقرة تا سورة التحريم)</p>
+      </div>
+
+      <!-- Interactive Search, Category Filter & View Toggle -->
+      <div class="card-sage">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="dalil-search" class="field-label">Search Ayah, Surah, Dalil # or Keyword (Urdu/Arabic)</label>
+            <input type="text" id="dalil-search" class="field-input" placeholder="e.g. کشف السرائر، پیشنگوئی، البقرة، 255، رائے" oninput="applyDalilFilters()">
+          </div>
+          <div class="field-group">
+            <label for="dalil-theme-filter" class="field-label">Filter by Proof Motif</label>
+            <select id="dalil-theme-filter" class="field-select" onchange="applyDalilFilters()">
+              <option value="all">All Proof Motifs (تمام دلائل)</option>
+              <option value="کشف السرائر">کشف السرائر (Exposing Inner Secrets)</option>
+              <option value="پیشنگوئی">پیشنگوئی (Prophecies)</option>
+              <option value="امور فطرت">امور فطرت / فطریات (Human Nature)</option>
+              <option value="اخبار الغیب">اخبار الغیب (Unseen Historical/Future Reports)</option>
+              <option value="آفاقی">آفاقی و سائنسی حقائق (Cosmic &amp; Scientific Truths)</option>
+              <option value="خصائص">خصائص و تاثیر الاعمال (Properties &amp; Impact of Deeds)</option>
+              <option value="تحدی">التحدی و التعجیز / چیلنج (Inimitability Challenge)</option>
+              <option value="اعتدال">اعتدال و اخلاق (Balance &amp; Moral Law)</option>
+              <option value="ایجاز">ایجاز و بلاغت (Brevity &amp; Eloquence)</option>
+              <option value="رائے">نبی ﷺ کی رائے کے خلاف نزول (Against Prophet's Personal Opinion)</option>
+              <option value="تصحیح">پچھلی کتابوں کی تصحیح و رد عقائد (Scriptural Correction)</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="toggle-all-surahs-btn" onclick="toggleAllSurahsView()">
+              View All 50 Surahs Expanded
+            </button>
+          </div>
+        </div>
+
+        <!-- Surah Selector Grid -->
+        <div style="margin-top:var(--space-lg);">
+          <div class="field-label" style="margin-bottom:var(--space-sm);">Select Any of the 50 Surahs (RTL Order)</div>
+          <div class="surah-pill-grid" id="surah-pill-grid"></div>
+        </div>
+      </div>
+
+      <!-- Focused Surah Reader -->
+      <div id="focused-surah-panel" class="callout-pearl-gold">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:var(--hairline); padding-bottom:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <div class="section-kicker" id="active-surah-meta">Surah Detail</div>
+            <h3 class="ur" lang="ur" id="active-surah-title" style="margin:0; font-size:1.6rem;">سورة البقرة</h3>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="mark-surah-btn" onclick="toggleCurrentSurahReviewed()">
+              Mark Surah Reviewed
+            </button>
+          </div>
+        </div>
+        <div id="active-surah-special" style="margin-bottom:var(--space-md);"></div>
+        <div id="active-surah-dalils" class="dalil-grid"></div>
+      </div>
+
+      <!-- All Surahs Search/Expanded Container -->
+      <div id="all-surahs-panel" style="display:none; gap:var(--space-md);"></div>
+
+      <!-- Dedicated Highlight Cards: Dean Stanley & Nine Miracles -->
+      <div class="split-2">
+        <div class="card-sand">
+          <div class="section-kicker">Historical &amp; Geographical Corroboration · Surah al-Baqarah</div>
+          <h3 style="margin:0 0 var(--space-sm); font-size:1.1rem;">Dean Stanley’s Testimony (<bdi dir="ltr">Sinai and Palestine</bdi>, pp. 36–37)</h3>
+          <div class="callout-pearl-gold">
+            <p class="ur" lang="ur" style="margin:0;">
+              ‘ پادری ڈین اسٹینلی (<bdi dir="ltr">Dean Stanley</bdi>) نے جو انیسویں صدی میں مسیحیت کے ایک ممتاز رکن ہوئے ہیں ، صدی کے وسط میں بائبل کے مقامات مقدسہ کی جغرافی تحقیق کے لیے بہ نفس نفیس فلسطین اور اس کے ملحقات کا سفر کیا ۔ اور اپنے مشاہدات وتحقیقات پر ایک مستقل تصنیف <bdi dir="ltr">Sinai and Palestine</bdi> کے نام سے شائع کی ۔ اس میں اس چٹان کا ذکر کرکے لکھتے ہیں :۔ ’’ یہ چٹان دس اور پندرہ فٹ کے درمیان بلند ہے آگے کی طرف ذرا خمیدہ ہے اور راس سفسفہ کے قریب لیجا کر وسیع وادی میں واقع ہے ۔ شگاف اور دراز جابجا پڑے ہوئے ہیں ۔ کچھ مٹے ہوئے ہیں، کچھ بڑے ہیں، کچھ چھوٹے، گنتی میں اگر سب کو لیا جائے تو بیس ہوتے ہیں، اگر بعض کو چھوڑ دیا جائے تو دس ، سب سے پہلے قرآن ہی نے حتمی طور پر بنی اسرائیل کے بارہ قبائل کے لیے بارہ چشموں کی تعداد بیان کی ہے۔ یہ اشارہ انہیں شگافوں کی طرف ہے ۔ ‘‘ (صفحہ 37۔ 36) عرب کے امی کی لائی ہوئی کتاب کے اعجاز کے قربان جائیے ، صدیاں گزر جانے پر اس کے بیان کی جزئیات تک کی تصدیق ہورہی ہے منکرین ومعاندین کی زبان سے !
+            </p>
+          </div>
+        </div>
+
+        <div class="card-sage">
+          <div class="section-kicker">Prophetic Signs · Surah al-A‘raf</div>
+          <h3 style="margin:0 0 var(--space-sm); font-size:1.1rem;">The Nine Great Miracles Mentioned in Surah al-A‘raf</h3>
+          <p class="ur" lang="ur" style="margin:0 0 var(--space-md);">
+            وہ بڑے بڑے معجزات ہیں جن کا ذکر سورة اعراف میں موجود ہے ، ان معجزات میں شامل ہیں:
+          </p>
+          <div class="miracle-grid">
+            <div class="miracle-badge"><span class="miracle-num">١</span><span>ید بیضا</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٢</span><span>عصا</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٣</span><span>قحط سالی</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٤</span><span>پھلوں میں کمی</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٥</span><span>طوفان</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٦</span><span>ٹڈی دل</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٧</span><span>جوئیں</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٨</span><span>مینڈک</span></div>
+            <div class="miracle-badge"><span class="miracle-num">٩</span><span>خون</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: LINGUISTIC DIFFERENCES (لغوی فروق) -->
+    <section class="module-section" data-category="linguistic">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 03 · Classical Arabic &amp; Urdu Semantic Nuances</div>
+          <h2>Lexical Distinctions &amp; Psychological/Behavioral Gradations</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">لغوی فروق، قرآنی ادب اور معانی کے باریک درجات</p>
+      </div>
+
+      <!-- Interactive Tabbed Lexical Explorer -->
+      <div class="card-sand">
+        <div class="tab-bar" role="tablist" aria-label="Linguistic Contrast Topics">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" onclick="switchLexicalTab('tab-yaus', this)">
+            1. یؤس و قنوط
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchLexicalTab('tab-khaliq', this)">
+            2. خالق، فاطر، بدیع
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchLexicalTab('tab-iktisab', this)">
+            3. اکتساب و اقتراف + شک، ریب، مریۃ
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchLexicalTab('tab-amal', this)">
+            4. الأمل، الیأس، الإبلاس
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchLexicalTab('tab-quud', this)">
+            5. القعود و الجلوس + آدابِ مجلس نبوی ﷺ
+          </button>
+        </div>
+
+        <!-- Tab 1: Ya'us & Qunut -->
+        <div id="tab-yaus" class="tab-panel is-active">
+          <div class="callout-pearl-gold">
+            <div class="section-kicker">Lesson Item 1 · یؤس اور قنوط میں فرق</div>
+            <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+              <strong>1- قول:</strong> يؤس اور قنوط دونوں ہم معنی ہیں اور قنوط يؤس کی تاکید کے لیے ہے
+            </p>
+            <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+              <strong>2- قول:</strong> يؤس <span class="ar-inline" lang="ar">مِن رَوْحِ اللهِ</span> کے معنی میں ہے، روح اللہ کا مطلب وہ راحت جو مصیبت اور پریشانی کے دور ہونے پر حاصل ہوتی ہے۔ حضرت یعقوب علیہ السلام کے سینے پر ایک بوجھ تھا فرمایا:
+            </p>
+            <div class="card-sage" style="margin:var(--space-sm) 0;">
+              <p class="ar" lang="ar" style="font-size:1.35rem; margin:0; font-weight:700;">
+                { یَـٰبَنِیَّ ٱذۡهَبُوا۟ فَتَحَسَّسُوا۟ مِن یُوسُفَ وَأَخِیهِ وَلَا تَا۟یۡـَٔسُوا۟ مِن رَّوۡحِ ٱللَّهِۖ إِنَّهُۥ لَا یَا۟یۡـَٔسُ مِن رَّوۡحِ ٱللَّهِ إِلَّا ٱلۡقَوۡمُ ٱلۡكَـٰفِرُونَ } <bdi dir="ltr">[Surah Yūsuf: 87]</bdi>
+              </p>
+            </div>
+            <p class="ur" lang="ur" style="margin:0;">
+              <strong>قنوط</strong> <span class="ar-inline" lang="ar">مِن رَحْمَةِ اللهِ</span> کے معنی میں ہے؛ وہ مہربانی عام ہے چاہے مصیبت دور ہونے سے ہو یا انعام اور اکرام اور عطا کے ذریعے سے ہو۔
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Khaliq, Fatir, Badi' -->
+        <div id="tab-khaliq" class="tab-panel">
+          <div class="split-2">
+            <div class="callout-pearl-gold">
+              <div class="section-kicker">Lesson Item 3 · خالق، فاطر، اور بدیع میں فرق</div>
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                <strong>الخالق:</strong> الخلق تقدیر کے معنی میں ہے؛ کسی چیز کو مقرر کرنا اور وجود میں لانا پوری پلاننگ کے ساتھ، پھر پوری ترتیب کے ساتھ اس کو تعمیر کرنا اسی کو خلق کہتے ہیں۔ اللہ تعالیٰ نے آسمانوں اور زمین کو پورے ارادے اور تقدیر کے ساتھ بنایا۔
+              </p>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>بدیع:</strong> اختراع کرنے والا، پہلے اس کا کوئی بنانے والا نہیں تھا، بغیر مٹیریل کے بنایا۔
+              </p>
+            </div>
+            <div class="callout-pearl">
+              <div class="section-kicker">فاطر — Athar of Ibn ‘Abbas (RA)</div>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>فاطر</strong> اس کو کہتے ہیں کہ اس کو کسی نے پہلے نہ بنایا ہو یعنی سب سے پہلے اس نے آغاز کیا ہو۔ حضرت ابن عباس رضی اللہ تعالیٰ عنہما فرماتے ہیں کہ مجھے دو دیہاتیوں سے جو کنویں کے بارے میں جھگڑا کر رہے تھے ان کی گفتگو سے فاطر کا مطلب سمجھ میں آیا کہ ان میں سے ایک کہہ رہا تھا: <span class="ar-inline" lang="ar">«انا الذي فطرتها»</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Iktisab & Iqtiraf + Shakk, Rayb, Miryah -->
+        <div id="tab-iktisab" class="tab-panel">
+          <div class="split-2">
+            <div class="callout-pearl">
+              <div class="section-kicker">Lesson Item 4 · اکتساب اور اقتراف میں فرق</div>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>اقتراف</strong> مطلب: کسی عمل یا کام کو کمانا یا اختیار کرنا، اچھا یا برا، دونوں پر ہو سکتا ہے، لیکن زیادہ تر نقصان یا خطا کے لیے استعمال ہوتا ہے۔
+                <br>
+                <strong>اکتساب</strong> عام ہے بمعنی کمانا۔
+              </p>
+            </div>
+            <div class="callout-pearl-gold">
+              <div class="section-kicker">Lesson Topic List · آج کے سبق میں ذکر ہونے والے لغوی فروق</div>
+              <ol class="ur" lang="ur" style="margin:0; padding-inline-start:1.5rem;">
+                <li>یؤس اور قنوط میں فرق</li>
+                <li>شک، ریب اور مریۃ میں فرق</li>
+                <li>خالق، فاطر، اور بدیع میں فرق</li>
+                <li>اکتساب اور اقتراف میں فرق</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Al-Amal, Al-Ya's, Al-Iblas -->
+        <div id="tab-amal" class="tab-panel">
+          <div class="callout-pearl">
+            <div class="section-kicker">Psychological &amp; Qur’anic Gradation (Arabic Treatise)</div>
+            <p class="ar" lang="ar" style="margin:0 0 var(--space-sm); font-size:1.15rem;">
+              في اللغة العربية، <strong>الأمل</strong> و<strong>اليأس</strong> و<strong>التبلُّس (أو الإبلاس)</strong> مفاهيم تعبر عن تدرجات في الحالة النفسية وتوقعات المستقبل، والفرق بينها دقيق وعميق:
+            </p>
+            <div style="display:grid; gap:var(--space-sm);">
+              <div class="card-sage">
+                <p class="ar" lang="ar" style="margin:0; font-size:1.12rem;">
+                  <strong>1. الأمل (<bdi dir="ltr">Hope</bdi>):</strong> هو انشراح الصدر لانتظار حصول أمر محبوب وممكن في المستقبل. <strong>لغوياً:</strong> نقيض اليأس، وغالباً ما يُستخدم فيما يُستبعد حصوله أو يحتاج وقتاً طويلاً، لذا يُقال "طول الأمل". <strong>نفسياً:</strong> هو القوة التي تدفع الإنسان للعمل ومواجهة التحديات؛ فلولا الأمل لما شيدت الحضارات.
+                </p>
+              </div>
+              <div class="card-sand">
+                <p class="ar" lang="ar" style="margin:0; font-size:1.12rem;">
+                  <strong>2. اليأس (<bdi dir="ltr">Despair</bdi>):</strong> هو انقطاع الطمع من الشيء، والقطع بأن المطلوب لن يتحصل. <strong>لغوياً:</strong> نقيض الرجاء وقطع الأمل. <strong>في السياق الديني:</strong> اليأس من رحمة الله منهي عنه ويُعد من الكبائر، لأنه يتنافى مع الإيمان بسعة رحمة الخالق.
+                </p>
+              </div>
+              <div class="callout-pearl-gold">
+                <p class="ar" lang="ar" style="margin:0; font-size:1.12rem;">
+                  <strong>3. الإبلاس (بلس) (<bdi dir="ltr">Despondency / Hopelessness accompanied by Silence and Confusion</bdi>):</strong> هو أشد درجات اليأس، وهو الحزن الذي يصحبه انقطاع الأمل بالكلية مع انكسار وحيرة وسكوت (وجوم). <strong>لغوياً:</strong> الإبلاس هو الحزن المعترِض من شدة اليأس، ومنه سُمي <strong>(إبليس)</strong> لإبلاسه من رحمة الله (أي يائساً مبلساً لا رجاء له). <strong>قرآنياً:</strong> يُستخدم في حق المجرمين يوم القيامة حين تنقطع حججهم ويسقط في أيديهم، كما في قوله تعالى: <strong>{وَيَوْمَ تَقُومُ السَّاعَةُ يُبْلِسُ الْمُجْرِمُونَ}</strong> <bdi dir="ltr">[الروم: 12]</bdi>. أي: ييأسون من كل خير، وتأخذهم الحيرة فيسكتون من شدة الصدمة.
+                </p>
+              </div>
+            </div>
+            <p class="ar" lang="ar" style="margin:var(--space-md) 0 0; font-size:1.12rem;">
+              <strong>الخلاصة للفرق بين الثلاثة:</strong> الأمل: توقع الخير وطلبه (إيجابي). اليأس: انقطاع الرجاء في الحصول على الخير (سلبي). الإبلاس: يأس مطلق مقترن بالحيرة والسكتة والغم الشديد، وهو أسوأ مراتب انقطاع الأمل (حالة انهيار كامل).
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 5: Al-Qu'ud vs Al-Julus & Adab of Prophet's Assembly -->
+        <div id="tab-quud" class="tab-panel">
+          <div class="split-2">
+            <div class="callout-pearl">
+              <div class="section-kicker">Morphological &amp; Contextual Distinction · القعود و الجلوس</div>
+              <p class="ar" lang="ar" style="margin:0 0 var(--space-sm); font-size:1.12rem;">
+                <strong>القعود:</strong> يكون من حالة القيام (من الأعلى إلى الأسفل)، فيقال للقائم: "اقعد".<br>
+                <strong>الجلوس:</strong> يكون من حالة الاضطجاع أو السجود (من الأسفل إلى الأعلى)، فيقال للمستلقي: "اجلس".
+              </p>
+              <p class="ar" lang="ar" style="margin:0 0 var(--space-sm); font-size:1.12rem;">
+                <strong>من حيث المدة والثبات:</strong> القعود: يُستخدم غالباً لما فيه لُبث وطول مكث، مثل {قواعد البيت}. الجلوس: يُستخدم لما فيه خفة وزمن يسير، مثل {تفسحوا في المجالس}.
+              </p>
+              <p class="ar" lang="ar" style="margin:0; font-size:1.12rem;">
+                <strong>من حيث السياق:</strong> يُستخدم القعود أيضاً في سياق التخلف عن الحركة أو القتال، مثل: {وقيل اقعدوا مع القاعدين}. يُستخدم الجلوس غالباً للراحة والانتقال من وضعية غير مريحة (كالسجود).
+              </p>
+            </div>
+            <div class="callout-pearl-gold">
+              <div class="section-kicker">Prophetic Etiquette (Surah al-Hujurat) · تفسیر نقوسیا و مائی اسلا ایپ</div>
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                <strong>لا ترفعوا اصواتکم (اپنی آوازیں بلند نہ کرو):</strong> اس سے مراد آواز کا حجم (<bdi dir="ltr">Volume</bdi>) ہے۔ یعنی جب تم نبی کریم ﷺ کی مجلس میں ہو تو تمہاری آواز کی گونج ان کی آواز سے زیادہ نہیں ہونی چاہیے۔ یہ ادب کا پہلا درجہ ہے کہ گفتگو کے دوران اپنی آواز کو ان کی آواز کے تابع رکھا جائے۔
+              </p>
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                <strong>لا تجھروا بالقول (اور ان سے اونچی آواز میں بات نہ کرو):</strong> اس کا تعلق بات کرنے کے انداز (<bdi dir="ltr">Style of Speech</bdi>) سے ہے۔ یہاں "جھر" سے مراد وہ بے تکلفی اور بلند آہنگی ہے جو عام طور پر انسان اپنے برابر والوں یا دوستوں کے ساتھ برتتا ہے۔ اللہ تعالیٰ نے منع فرمایا کہ نبی کریم ﷺ کو اس طرح پکارا جائے جیسے تم آپس میں ایک دوسرے کو پکارتے ہو (مثلاً نام لے کر پکارنا یا چیخ کر مخاطب کرنا)۔
+              </p>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>خلاصہ:</strong> رفع کا تعلق آواز کی تیزی (<bdi dir="ltr">Loudness</bdi>) سے ہے کہ وہ ان کی آواز سے اونچی نہ ہو، جبکہ جھر کا تعلق پکارنے کے انداز (<bdi dir="ltr">Manner of Calling</bdi>) سے ہے کہ اس میں وہ بے تکلفی نہ ہو جو عام لوگوں کے لیے ہوتی ہے۔ (تفسیر نقوسیا ایپ اور مائی اسلا ایپ سے مأخوذ)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: ARABIC RHETORIC (VERBS OF DRINKING) & 22 WIND TERMS -->
+    <section class="module-section" data-category="winds">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 04 · Arabic Precision in Action &amp; Meteorology</div>
+          <h2>Verbs of Drinking &amp; The 22 Arabic Wind Classifications</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">عربی زبان کی فصاحت و بلاغت: پینے کے الفاظ اور ہواؤں کے 22 نام</p>
+      </div>
+
+      <!-- Interactive Flipcards for Verbs of Drinking -->
+      <div class="card-sage">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <div class="section-kicker">Interactive Flipcards · پینے کے لیے مختلف الفاظ</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+              Click or press Enter/Space on any card to reveal the exact Urdu semantic usage, or flip all cards at once.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="flip-all-btn" onclick="toggleAllFlipcards()">
+            Reveal All Meanings
+          </button>
+        </div>
+
+        <div class="flip-grid">
+          <button type="button" class="flip-card" onclick="toggleFlipcard(this)">
+            <span class="flip-card-front">
+              <span class="section-kicker">Verb 1 · Human Child</span>
+              <span class="ar" lang="ar" style="display:block; text-align:center; font-size:1.75rem; font-weight:700; margin-top:var(--space-sm);">شَرِبَ الصَّبِيُّ</span>
+              <span style="display:block; margin-top:var(--space-sm); font-size:0.8rem; color:var(--on-surface-variant);">Tap to view meaning</span>
+            </span>
+            <span class="flip-card-back">
+              <span class="section-kicker" style="color:var(--title-gold);">شَرِبَ الصَّبِيُّ</span>
+              <span class="ur" lang="ur" style="display:block; text-align:center; font-size:1.35rem; color:var(--on-primary);">بچے نے پیا</span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" onclick="toggleFlipcard(this)">
+            <span class="flip-card-front">
+              <span class="section-kicker">Verb 2 · Nursing Infant</span>
+              <span class="ar" lang="ar" style="display:block; text-align:center; font-size:1.75rem; font-weight:700; margin-top:var(--space-sm);">مَصَّ الرَّضِيعُ</span>
+              <span style="display:block; margin-top:var(--space-sm); font-size:0.8rem; color:var(--on-surface-variant);">Tap to view meaning</span>
+            </span>
+            <span class="flip-card-back">
+              <span class="section-kicker" style="color:var(--title-gold);">مَصَّ الرَّضِيعُ</span>
+              <span class="ur" lang="ur" style="display:block; text-align:center; font-size:1.35rem; color:var(--on-primary);">دودھ پیتے بچے نے چوسا/پیا</span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" onclick="toggleFlipcard(this)">
+            <span class="flip-card-front">
+              <span class="section-kicker">Verb 3 · Bird Sipping</span>
+              <span class="ar" lang="ar" style="display:block; text-align:center; font-size:1.75rem; font-weight:700; margin-top:var(--space-sm);">جَرَعَ الطَّائِرُ</span>
+              <span style="display:block; margin-top:var(--space-sm); font-size:0.8rem; color:var(--on-surface-variant);">Tap to view meaning</span>
+            </span>
+            <span class="flip-card-back">
+              <span class="section-kicker" style="color:var(--title-gold);">جَرَعَ الطَّائِرُ</span>
+              <span class="ur" lang="ur" style="display:block; text-align:center; font-size:1.35rem; color:var(--on-primary);">پرندے نے پانی پیا</span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" onclick="toggleFlipcard(this)">
+            <span class="flip-card-front">
+              <span class="section-kicker">Verb 4 · Canine Lapping</span>
+              <span class="ar" lang="ar" style="display:block; text-align:center; font-size:1.75rem; font-weight:700; margin-top:var(--space-sm);">وَلَغَ الكَلْبُ</span>
+              <span style="display:block; margin-top:var(--space-sm); font-size:0.8rem; color:var(--on-surface-variant);">Tap to view meaning</span>
+            </span>
+            <span class="flip-card-back">
+              <span class="section-kicker" style="color:var(--title-gold);">وَلَغَ الكَلْبُ</span>
+              <span class="ur" lang="ur" style="display:block; text-align:center; font-size:1.35rem; color:var(--on-primary);">کتے نے پانی پیا</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 22 Arabic Wind Terms Matrix -->
+      <div class="callout-pearl-gold">
+        <div class="control-row" style="margin-bottom:var(--space-md);">
+          <div style="flex:1 1 260px;">
+            <div class="section-kicker">Lexical Taxonomy · 22 Terms across 4 Registers</div>
+            <h3 style="margin:0; font-size:1.15rem;">Arabic Wind Lexicon (Roman Urdu, Arabic, Urdu &amp; English)</h3>
+          </div>
+          <div class="field-group" style="max-width:260px;">
+            <label for="wind-category-filter" class="field-label">Filter Wind Register</label>
+            <select id="wind-category-filter" class="field-select" onchange="renderWindTable()">
+              <option value="all">All 22 Wind Terms</option>
+              <option value="basics">The Basics (بنیادی الفاظ)</option>
+              <option value="gentle">Gentle &amp; Pleasant Breezes (خوشگوار ہوائیں)</option>
+              <option value="strong">Strong &amp; Intense Winds (تیز اور طوفانی ہوائیں)</option>
+              <option value="hot">Hot &amp; Dry Winds (گرم اور خشک ہوائیں)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Transliteration</th>
+                <th>Arabic Script</th>
+                <th>Urdu Meaning</th>
+                <th>English Description</th>
+              </tr>
+            </thead>
+            <tbody id="wind-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: DEFINITE ARTICLE (ال) GRAMMAR -->
+    <section class="module-section" data-category="grammar">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 05 · Arabic Morphology &amp; Syntax</div>
+          <h2>Categories of the Definite Article Alif-Lam (<span class="ar-inline" lang="ar">ال</span>)</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">حرفِ تعریف «ال» کی اقسام، ذیلی شاخیں اور امثلہ</p>
+      </div>
+
+      <div class="asymmetric-split">
+        <!-- Interactive Accordion for Alif-Lam -->
+        <div style="display:grid; gap:var(--space-sm);">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span class="ur" lang="ur" style="font-size:1.2rem;">الف) الِ عہد (<bdi dir="ltr">Al-Ahdi</bdi>) — ذکری، ذہنی، حضوری</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel is-open">
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                یہ کسی خاص یا متعین چیز کی طرف اشارہ کرتا ہے جس کا علم متکلم اور مخاطب دونوں کو ہو۔ اس کی تین شاخیں ہیں:
+              </p>
+              <ul class="ur" lang="ur" style="margin:0; padding-inline-start:1.25rem;">
+                <li><strong>عہدِ ذکری:</strong> جس چیز کا ذکر جملے میں پہلے گزر چکا ہو۔ مثال: "میں نے ایک قلم خریدا، پھر قلم (القلم) ٹوٹ گیا"۔ یہاں دوسرا "القلم" وہی ہے جس کا ذکر پہلے ہوا۔</li>
+                <li><strong>عہدِ ذہنی:</strong> وہ چیز جو گفتگو میں تو موجود نہ ہو لیکن سننے والے کے ذہن میں پہلے سے متعین ہو۔ مثال: جب ہم کہتے ہیں کہ "استاد (الاستاذ) آ گئے"، تو اس سے مراد وہی خاص استاد ہوتے ہیں جو سب کو معلوم ہیں۔</li>
+                <li><strong>عہدِ حضوری:</strong> وہ چیز جو گفتگو کے وقت وہاں موجود ہو۔ مثال: "آج کا دن (اليوم) مبارک ہے"۔ یہاں "اليوم" سے مراد موجودہ دن ہے۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span class="ur" lang="ur" style="font-size:1.2rem;">ب) الِ جنس (<bdi dir="ltr">Al-Jinsi</bdi>) — استغراقی، ماہیت/حقیقت</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                یہ کسی خاص فرد کے بجائے پورے گروہ، نوع یا حقیقت کی نمائندگی کرتا ہے۔ اس کی بھی شاخیں ہیں:
+              </p>
+              <ul class="ur" lang="ur" style="margin:0; padding-inline-start:1.25rem;">
+                <li><strong>استغراقی:</strong> جس میں جنس کے تمام افراد شامل ہوں۔ مثال: "انسان (الإنسان) خسارے میں ہے" (یعنی تمام انسان)۔</li>
+                <li><strong>ماہیت/حقیقت:</strong> جو صرف اس چیز کی حقیقت بتائے، تعداد نہیں۔ مثال: "پانی (الماء) زندگی کے لیے ضروری ہے"۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span class="ur" lang="ur" style="font-size:1.2rem;">ج) الِ زائدہ (<bdi dir="ltr">Al-Za’idah</bdi>) — لازمہ، غیر لازمہ</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <p class="ur" lang="ur" style="margin:0 0 var(--space-sm);">
+                یہ تعریف (معرفہ بنانے) کے لیے نہیں بلکہ صرف لفظ کی خوبصورتی یا وزن کے لیے آتا ہے۔
+              </p>
+              <ul class="ur" lang="ur" style="margin:0; padding-inline-start:1.25rem;">
+                <li><strong>لازمہ:</strong> جو لفظ سے الگ نہ ہو سکے (جیسے: اللات، العزى)۔</li>
+                <li><strong>غیر لازمہ:</strong> جو عارضی طور پر آئے (جیسے اشعار میں)۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span class="ur" lang="ur" style="font-size:1.2rem;">د) الِ موصولہ (<bdi dir="ltr">Al-Mausulah</bdi>)</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <p class="ur" lang="ur" style="margin:0;">
+                یہ اسمِ فاعل یا اسمِ مفعول پر آتا ہے اور "الذي" (جو کہ) کا معنی دیتا ہے۔ مثال: "الضارب" بمعنی "الذي ضرب" (مارنے والا)۔
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Matrix Table -->
+        <div class="card-sand">
+          <div class="section-kicker">Summary Classification Matrix</div>
+          <div class="table-wrap">
+            <table class="data-table ur" lang="ur" style="text-align:right;">
+              <thead>
+                <tr>
+                  <th style="text-align:right;">اصل قسم</th>
+                  <th style="text-align:right;">ذیلی قسم (<bdi dir="ltr">Sub-category</bdi>)</th>
+                  <th style="text-align:right;">مختصر تعریف</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ال عہد</td><td>ذکری</td><td>جس کا ذکر پہلے ہو چکا ہو</td></tr>
+                <tr><td>ال عہد</td><td>ذہنی</td><td>جو پہلے سے دماغ میں معلوم ہو</td></tr>
+                <tr><td>ال عہد</td><td>حضوری</td><td>جو اس وقت موجود ہو</td></tr>
+                <tr><td>ال جنس</td><td>استغراق</td><td>جس میں تمام افراد شامل ہوں</td></tr>
+                <tr><td>ال جنس</td><td>ماہیت</td><td>جو صرف جنس کی حقیقت بتائے</td></tr>
+                <tr><td>ال زائدہ</td><td>لازمہ</td><td>جو لفظ کا لازمی حصہ ہو</td></tr>
+                <tr><td>ال زائدہ</td><td>غیر لازمہ</td><td>جو صرف زینت کے لیے ہو</td></tr>
+                <tr><td>ال موصولہ</td><td>---</td><td>جو "جو کہ" کے معنی دے</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6: EXEGESIS (SURAH YA-SIN 36 / ZAWJ), SHA'A'IR & KALAM (JAWHAR/ARAD) -->
+    <section class="module-section" data-category="exegesis">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 06 · Exegesis, Jurisprudence &amp; Philosophy</div>
+          <h2>Surah Ya-Sin 36 (<span class="ar-inline" lang="ar">أَزْوَاج</span>), Sha‘a’ir Allah &amp; Substance vs. Accident</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">تفسیر مفردات القرآن (زوج/ازواج)، شعائر اللہ اور جوہر و عرض</p>
+      </div>
+
+      <!-- Surah Ya-Sin 36 Banner -->
+      <div class="card-sage">
+        <div class="callout-pearl-gold">
+          <div class="section-kicker">Qur’anic Text &amp; Bayan al-Qur’an Translation · Surah Ya-Sin: 36</div>
+          <p class="ar" lang="ar" style="font-size:1.55rem; font-weight:700; margin:0 0 var(--space-sm);">
+            سُبۡحٰنَ الَّذِیۡ خَلَقَ الۡاَزۡوَاجَ کُلَّہَا مِمَّا تُنۡۢبِتُ الۡاَرۡضُ وَ مِنۡ اَنۡفُسِہِمۡ وَ مِمَّا لَا یَعۡلَمُوۡنَ ﴿۳۶﴾
+          </p>
+          <p class="ur" lang="ur" style="margin:0;">
+            <strong>ترجمہ از بیان القرآن:</strong> وہ پاک ذات ہے جس نے تمام مقابل قسموں کو پیدا کیا نباتات زمین کی قبیل سے بھی (ف ٢) اور (خود) ان آدمیوں میں سے بھی اور ان چیزوں میں سے جن کو (عام لوگ) نہیں جانتے۔ (ف ٣)
+          </p>
+        </div>
+
+        <!-- View Switcher for Mufradat al-Qur'an -->
+        <div style="margin-top:var(--space-md);">
+          <div class="tab-bar" role="tablist" aria-label="Mufradat al-Quran Reader Modes">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" onclick="switchMufradatView('side-by-side', this)">
+              Side-by-Side Arabic &amp; Urdu
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchMufradatView('arabic-only', this)">
+              Full Arabic Text (تفسیر مفردات القرآن)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchMufradatView('urdu-only', this)">
+              Full Urdu Translation (ترجمہ)
+            </button>
+          </div>
+
+          <div id="mufradat-grid" class="split-2">
+            <div id="mufradat-ar-col" class="callout-pearl">
+              <div class="section-kicker">النص العربي — تفسير مفردات القرآن</div>
+              <p class="ar" lang="ar" style="margin:0; font-size:1.1rem;">
+                <strong>سُبْحٰنَ الَّذِيْ خَلَقَ الْاَزْوَاجَ كُلَّہَا مِمَّا تُنْبِتُ الْاَرْضُ وَمِنْ اَنْفُسِہِمْ وَمِمَّا لَا يَعْلَمُوْنَ۝ ٣٦</strong><br>
+                <strong>زوج:</strong> يقال لكلّ واحد من القرینین من الذّكر والأنثی في الحیوانات الْمُتَزَاوِجَةُ زَوْجٌ ، ولكلّ قرینین فيها وفي غيرها زوج، کالخفّ والنّعل، ولكلّ ما يقترن بآخر مماثلا له أو مضادّ زوج . قال تعالیٰ : فَجَعَلَ مِنْهُ الزَّوْجَيْنِ الذَّكَرَ وَالْأُنْثى [القیامة/ 39] ، وقال : وَزَوْجُكَ الْجَنَّةَ [البقرة/ 35] ، وزَوْجَةٌ لغة رديئة، وجمعها زَوْجَاتٌ ، قال الشاعر : فبکا بناتي شجوهنّ وزوجتي وجمع الزّوج أَزْوَاجٌ. وقوله : هُمْ وَأَزْواجُهُمْ [يس/ 56] ، احْشُرُوا الَّذِينَ ظَلَمُوا وَأَزْواجَهُمْ [الصافات/ 22] ، أي : أقرانهم المقتدین بهم في أفعالهم، وَلا تَمُدَّنَّ عَيْنَيْكَ إِلى ما مَتَّعْنا بِهِ أَزْواجاً مِنْهُمْ [الحجر/ 88] ، أي : أشباها وأقرانا . وقوله : سُبْحانَ الَّذِي خَلَقَ الْأَزْواجَ [يس/ 36] ، وَمِنْ كُلِّ شَيْءٍ خَلَقْنا زَوْجَيْنِ [الذاریات/ 49] ، فتنبيه أنّ الأشياء کلّها مركّبة من جو هر وعرض، ومادّة وصورة، وأن لا شيء يتعرّى من تركيب يقتضي كونه مصنوعا، وأنه لا بدّ له من صانع تنبيها أنه تعالیٰ هو الفرد، وقوله : خَلَقْنا زَوْجَيْنِ [الذاریات/ 49] ، فبيّن أنّ كلّ ما في العالم زوج من حيث إنّ له ضدّا، أو مثلا ما، أو تركيبا مّا، بل لا ينفكّ بوجه من تركيب، وإنما ذکر هاهنا زوجین تنبيها أنّ الشیء۔ وإن لم يكن له ضدّ ، ولا مثل۔ فإنه لا ينفكّ من تركيب جو هر وعرض، وذلک زوجان، وقوله : أَزْواجاً مِنْ نَباتٍ شَتَّى [طه/ 53] ، أي : أنواعا متشابهة، وکذلک قوله : مِنْ كُلِّ زَوْجٍ كَرِيمٍ [لقمان/ 10] ، ثَمانِيَةَ أَزْواجٍ [الأنعام/ 143] ، أي : أصناف . وقوله : وَكُنْتُمْ أَزْواجاً ثَلاثَةً [الواقعة/ 7] ، أي : قرناء ثلاثا، وهم الذین فسّرهم بما بعد وقوله : وَإِذَا النُّفُوسُ زُوِّجَتْ [التکوير/ 7] ، فقد قيل : معناه : قرن کلّ شيعة بمن شایعهم في الجنّة والنار، نحو : احْشُرُوا الَّذِينَ ظَلَمُوا وَأَزْواجَهُمْ [الصافات/ 22] ، وقیل : قرنت الأرواح بأجسادها حسبما نبّه عليه قوله في أحد التّفسیرین : يا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلى رَبِّكِ راضِيَةً مَرْضِيَّةً [الفجر/ 27- 28] ، أي : صاحبک . وقیل : قرنت النّفوس بأعمالها حسبما نبّه قوله : يَوْمَ تَجِدُ كُلُّ نَفْسٍ ما عَمِلَتْ مِنْ خَيْرٍ مُحْضَراً وَما عَمِلَتْ مِنْ سُوءٍ [آل عمران/ 30] ، وقوله : وَزَوَّجْناهُمْ بِحُورٍ عِينٍ [الدخان/ 54] ، أي : قرنّاهم، وتزویجهم بحور عين هو : تزویج بعض المقتضین ببعض في الصحبة لا في النّکاح، فإنّه لم يمتنع من قوله : زَوَّجْناهُمْ بِحُورٍ عِينٍ ألا تكون الباء تدلّ على النكاح لقوله : زَوَّجْتُهُ امْرَأَةً، فلولا أنّ النّكاح غير مراد هاهنا لما أدخل الباء، وإنّما جمعهم قرناء كقوله : وَكُنْتُمْ أَزْواجاً ثَلاثَةً [الواقعة/ 7] .
+              </p>
+            </div>
+
+            <div id="mufradat-ur-col" class="callout-pearl-gold">
+              <div class="section-kicker">اردو ترجمہ — تفسیر مفردات القرآن</div>
+              <p class="ur" lang="ur" style="margin:0; font-size:1.08rem;">
+                <strong>زوج :</strong> جفت ۔ جوڑا ۔ قرین ۔ زوج کا لفظ ان حیوانات کے بارے میں استعمال ہوتا ہے جو نر و مادہ کی شکل میں باہم جوڑا ہوتے ہیں اور اسی طرح ان چیزوں کے متعلق بھی استعمال ہوتا ہے جو بصورت جوڑا پائی جاتی ہیں جیسے موزے اور جوتے وغیرہ پھر اس چیز کو جو دوسری کی مماثل یا مقابل ہونے کی حیثیت سے اس سے مقترن ہو وہ اس کا زوج کہلاتی ہے ۔ قرآن میں ہے : ۔ فَجَعَلَ مِنْهُ الزَّوجَيْنِ الذَّكَرَ وَالْأُنْثى [ القیامة/ 39] اور ( آخر کار ) اس کی دو قسمیں کیں ( یعنی ) مرد اور عورت ۔ وَزَوْجُكَ الْجَنَّةَ [ البقرة/ 35] اور تیری بی بی جنت میں رہو ۔ اور بیوی کو زوجۃ ( تا کے ساتھ ) کہنا عامی لغت ہے اس کی جمع زوجات آتی ہے شاعر نے کہا ہے فبکا بناتي شجوهنّ وزوجتي تو میری بیوی اور بیٹیاں غم سے رونے لگیں ۔ اور زوج کی جمع ازواج آتی ہے چنانچہ قرآن میں ہے : ۔ هُمْ وَأَزْواجُهُمْ [يس/ 56] وہ اور ان کے جوڑے اور آیت : ۔ احْشُرُوا الَّذِينَ ظَلَمُوا وَأَزْواجَهُمْ [ الصافات/ 22] جو لوگ ( دنیا میں ) نا فرمانیاں کرتے رہے ہیں ان کو اور ان کے ساتھیوں کو ( ایک جگہ ) اکٹھا کرو ۔ میں ازواج سے ان کے وہ ساتھی مراد ہیں جو فعل میں ان کی اقتدا کیا کرتے تھے اور آیت کریمہ : ۔ إِلى ما مَتَّعْنا بِهِ أَزْواجاً مِنْهُمْ [ الحجر/ 88] اس کی طرف جو مختلف قسم کے لوگوں کو ہم نے ( دنیاوی سامان ) دے رکھے ہیں ۔ اشباہ و اقران یعنی ایک دوسرے سے ملتے جلتے لوگ مراد ہیں اور آیت : ۔ سُبْحانَ الَّذِي خَلَقَ الْأَزْواجَ [يس/ 36] پاک ہے وہ ذات جس نے ( ہر قسم کی ) چیزیں پیدا کیں ۔ نیز : ۔ وَمِنْ كُلِّ شَيْءٍ خَلَقْنا زَوْجَيْنِ [ الذاریات/ 49] اور تمام چیزیں ہم نے دو قسم کی بنائیں ۔ میں اس بات پر تنبیہ کی ہے ۔ کہ تمام چیزیں جوہر ہوں یا عرض مادہ و صورت سے مرکب ہیں اور ہر چیز اپنی ہیئت ترکیبی کے لحاظ سے بتا رہی ہے کہ اسے کسی نے بنایا ہے اور اس کے لئے صانع ( بنانے والا ) کا ہونا ضروری ہے نیز تنبیہ کی ہے کہ ذات باری تعالیٰ ہی فرد مطلق ہے اور اس ( خلقنا زوجین ) لفظ سے واضح ہوتا ہے کہ روئے عالم کی تمام چیزیں زوج ہیں اس حیثیت سے کہ ان میں سے ہر ایک چیز کی ہم مثل یا مقابل پائی جاتی ہے یا یہ کہ اس میں ترکیب پائی جاتی ہے بلکہ نفس ترکیب سے تو کوئی چیز بھی منفک نہیں ہے ۔ پھر ہر چیز کو زوجین کہنے سے اس بات پر تنبیہ کرنا مقصود ہے کہ اگر کسی چیز کی ضد یا مثل نہیں ہے تو وہ کم از کم جوہر اور عرض سے ضرور مرکب ہے لہذا ہر چیز اپنی اپنی جگہ پر زوجین ہے ۔ اور آیت أَزْواجاً مِنْ نَباتٍ شَتَّى [ طه/ 53] طرح طرح کی مختلف روئیدگیاں ۔ میں ازواج سے مختلف انواع مراد ہیں جو ایک دوسری سے ملتی جلتی ہوں اور یہی معنی آیت : ۔ مِنْ كُلِّ زَوْجٍ كَرِيمٍ [ لقمان/ 10] ہر قسم کی عمدہ چیزیں ( اگائیں ) اور آیت کریمہ : ۔ ثَمانِيَةَ أَزْواجٍ [ الأنعام/ 143]( نر اور مادہ ) آٹھ قسم کے پیدا کئے ہیں ۔ میں مراد ہیں اور آیت کریمہ : ۔ وَكُنْتُمْ أَزْواجاً ثَلاثَةً [ الواقعة/ 7] میں ازواج کے معنی ہیں قرناء یعنی امثال ونظائر یعنی تم تین گروہ ہو جو ایک دوسرے کے قرین ہو چنانچہ اس کے بعد اصحاب المیمنۃ سے اس کی تفصیل بیان فرمائی ہے ۔ اور آیت کریمہ : ۔ وَإِذَا النُّفُوسُ زُوِّجَتْ [ التکوير/ 7] اور جب لوگ باہم ملا دیئے جائیں گے ۔ میں بعض نے زوجت کے یہ معنی بیان کئے ہیں کہ ہر پیروکار کو اس پیشوا کے ساتھ جنت یا دوزخ میں اکٹھا کردیا جائیگا ۔ جیسا کہ آیت : ۔ احْشُرُوا الَّذِينَ ظَلَمُوا وَأَزْواجَهُمْ [ الصافات/ 22] میں مذکور ہوچکا ہے اور بعض نے آیت کے معنی یہ کئے ہیں کہ اس روز روحوں کو ان کے جسموں کے ساتھ ملا دیا جائیگا جیسا کہ آیت يا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلى رَبِّكِ راضِيَةً مَرْضِيَّةً [ الفجر/ 27- 28] اے اطمینان پانے والی جان اپنے رب کی طرف لوٹ آ ۔ تو اس سے راضی اور وہ تجھ سے راضی ۔ میں بعض نے ربک کے معنی صاحبک یعنی بدن ہی کئے ہیں اور بعض کے نزدیک زوجت سے مراد یہ ہے کہ نفوس کو ان کے اعمال کے ساتھ جمع کردیا جائیگا جیسا کہ آیت کریمہ : ۔ يَوْمَ تَجِدُ كُلُّ نَفْسٍ ما عَمِلَتْ مِنْ خَيْرٍ مُحْضَراً وَما عَمِلَتْ مِنْ سُوءٍ [ آل عمران/ 30] جب کہ ہر شخص اپنے اچھے اور برے عملوں کو اپنے سامنے حاضر اور موجود پائیگا ۔ میں بھی اس معنی کی طرف اشارہ پایا جاتا ہے اور آیت کریمہ : ۔ وَزَوَّجْناهُمْ بِحُورٍ عِينٍ [ الدخان/ 54] اور ہم انہیں حورعین کا ساتھی بنا دیں گے ۔ میں زوجنا کے معنی باہم ساتھی اور رفیق بنا دینا ہیں یہی وجہ ہے کہ قرآن نے جہاں بھی حور کے ساتھ اس فعل ( زوجنا ) کا ذکر کیا ہے وہاں اس کے بعد باء لائی گئی ہے جس کے معنی یہ ہیں کہ حوروں کے ساتھ محض رفاقت ہوگی جنسی میل جول اور ازواجی تعلقات نہیں ہوں گے کیونکہ اگر یہ مفہوم مراد ہوتا تو قرآن بحور کی بجائے زوجناھم حورا کہتا جیسا کہ زوجتہ امرءۃ کا محاورہ ہے یعنی میں نے اس عورت سے اس کا نکاح کردیا ۔
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sha'a'ir + Jawhar & Arad Comparator -->
+      <div class="split-2">
+        <div class="card-sand">
+          <div class="section-kicker">Legal &amp; Lexical Definition · شعائر اللہ</div>
+          <div class="callout-pearl-gold">
+            <p class="ur" lang="ur" style="margin:0; font-size:1.15rem;">
+              <strong>شعائر:</strong> شعیرہ یا شعارۃ کی جمع ہے جس کے معنی علامت اور نشانی کے ہیں اور اصطلاح شریعت میں <strong>شعائر اللہ</strong> ان چیزوں کو کہتے ہیں جن سے عام طور پر کفر اور اسلام میں امتیاز پیدا ہو اور ان کو <strong>شعائر اسلام</strong> بھی کہتے ہیں۔
+            </p>
+          </div>
+          <div class="callout-pearl" style="margin-top:var(--space-md);">
+            <div class="section-kicker">آسان الفاظ میں فرق · جوہر اور عرض</div>
+            <p class="ur" lang="ur" style="margin:0;">
+              <strong>جوہر</strong> = اصل چیز جو خود موجود ہو۔<br>
+              <strong>عرض</strong> = وہ صفت یا حالت جو اس اصل چیز کے ساتھ ہو۔<br>
+              مثلاً: انسان جوہر ہے، اور اس کا رنگ، قد، موٹاپا وغیرہ اعراض ہیں۔
+            </p>
+          </div>
+        </div>
+
+        <div class="card-sage">
+          <div class="section-kicker">Philosophy &amp; ‘Ilm al-Kalam · جوہر اور عرض</div>
+          <div class="tab-bar" role="tablist" aria-label="Jawhar vs Arad">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" onclick="switchKalamTab('kalam-both', this)">Side-by-Side</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchKalamTab('kalam-jawhar', this)">1. جوہر (Substance)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchKalamTab('kalam-arad', this)">2. عرض (Accident)</button>
+          </div>
+          <div id="kalam-display" class="split-2">
+            <div id="kalam-jawhar-card" class="callout-pearl">
+              <div class="section-kicker">1. جوہر (<bdi dir="ltr">Substance</bdi>)</div>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>تعریف:</strong> جو چیز اپنی ذات میں قائم ہو اور اپنے وجود کے لیے کسی دوسری چیز کی محتاج نہ ہو اسے جوہر کہتے ہیں۔<br>
+                <strong>وضاحت:</strong> یعنی وہ چیز جو خود موجود ہو اور اس کا وجود کسی دوسری چیز پر قائم نہ ہو بلکہ دوسری چیزیں اس پر قائم ہوں۔<br>
+                <strong>مثال:</strong> انسان، درخت، پتھر — یہ سب اپنی ذات کے ساتھ موجود ہوتے ہیں، اس لیے انہیں جوہر کہا جاتا ہے۔
+              </p>
+            </div>
+            <div id="kalam-arad-card" class="callout-pearl-gold">
+              <div class="section-kicker">2. عرض (<bdi dir="ltr">Accident</bdi>)</div>
+              <p class="ur" lang="ur" style="margin:0;">
+                <strong>تعریف:</strong> جو چیز اپنی ذات میں قائم نہ ہو بلکہ کسی جوہر میں پائی جائے اسے عرض کہتے ہیں۔<br>
+                <strong>وضاحت:</strong> یعنی ایسی صفت یا حالت جو کسی چیز کے ساتھ ہو مگر خود مستقل وجود نہ رکھتی ہو۔<br>
+                <strong>مثال:</strong> انسان کا رنگ (گورا یا سانولا ہونا)، انسان کا قد لمبا یا چھوٹا ہونا، کسی چیز کا گرم یا ٹھنڈا ہونا — یہ سب چیزیں خود الگ موجود نہیں ہوتیں بلکہ کسی جوہر (جیسے انسان یا چیز) میں پائی جاتی ہیں۔
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7: HORIZONTAL 5-QUESTION SOURCE-GROUNDED QUIZ -->
+    <section class="module-section" data-category="quiz">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Module 07 · Source-Grounded Knowledge Check</div>
+          <h2>Five-Question Research Assessment</h2>
+        </div>
+        <p class="ur section-head-ur" lang="ur">تحقیقی جائزہ (پانچ سوالات، ہر سوال کے تین ممکنہ جوابات)</p>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-header-bar">
+          <div class="quiz-step-dots" id="quiz-step-dots" aria-label="Question Progress"></div>
+          <div class="quiz-score-pill" id="quiz-live-score">Score: 0 / 5</div>
+        </div>
+
+        <div id="quiz-question-stage">
+          <div class="section-kicker" id="quiz-q-kicker">Question 1 of 5</div>
+          <h3 id="quiz-q-title" style="margin:0 0 var(--space-sm); font-size:1.15rem;"></h3>
+          <p id="quiz-q-sub" class="ur" lang="ur" style="margin:0 0 var(--space-md);"></p>
+
+          <div class="quiz-options-horizontal" id="quiz-options-grid"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback-box" style="display:none;"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:var(--space-lg); gap:var(--space-md); flex-wrap:wrap;">
+            <span id="quiz-status-note" style="font-size:0.875rem; color:var(--on-surface-variant);">Select one of the three options above to see immediate source-grounded feedback.</span>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>
+              Next Question
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-stage" style="display:none;">
+          <div class="callout-pearl-gold">
+            <div class="section-kicker">Assessment Complete</div>
+            <h3 id="quiz-final-heading" style="margin:0 0 var(--space-sm);"></h3>
+            <p id="quiz-final-desc" style="margin:0 0 var(--space-md);"></p>
+            <button type="button" class="btn btn-primary" onclick="restartQuiz()">Retake Assessment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>Source:</strong> Daura E Tafseer (2024–2026) — Linguistic, Rhetorical, and Exegetical Notes (<span class="ur-inline" lang="ur">فصاحت و بلاغت، لغوی فروق، معجزہ ہونے کے دلائل</span>) by Sheikh Mufti Syed Hisham Maghrabi.
+      </div>
+      <div>
+        All 50 Surahs, 342+ indexed Dalils, classical Arabic citations, and Urdu explanations preserved verbatim.
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Complete verbatim dataset of all 50 Surahs and Dalils from the source
+    const SURAHS_DATA = [
+      {
+        id: `baqarah`,
+        name: `سورة البقرة`,
+        en: `Surah al-Baqarah`,
+        special: `پادری ڈین اسٹینلی (Dean Stanley) کی تصنیف Sinai and Palestine (صفحہ 36-37) میں بارہ قبائل کے لیے بارہ چشموں اور راس سفسفہ کی چٹان کی تصدیق شامل ہے۔`,
+        dalils: [
+          { d: `1`, a: `آیت 1`, t: `حروفِ مقطعات (آیت نمبر 1)` },
+          { d: `2`, a: `آیت 2`, t: `قرآن مجید کا دعوی` },
+          { d: `3`, a: `آیت 3`, t: `اعجاز عملی` },
+          { d: `4`, a: `آیت 6`, t: `پیشنگوئی` },
+          { d: `5`, a: `آیت 8, 9`, t: `کشف السرائر` },
+          { d: `6`, a: `آیت 14`, t: `کشف السرائر` },
+          { d: `7`, a: `آیت 16`, t: `پیشنگوئی` },
+          { d: `8`, a: `آیت 22`, t: `احتساب و ایجاز` },
+          { d: `9`, a: `آیت 23`, t: `تحدی\\چیلنج بھی ہے تعجیز بھی` },
+          { d: `10`, a: `آية 26`, t: `تاثیر الاعمال۔۔` },
+          { d: `11`, a: `آیت 29`, t: `آفاقی حقیقت کو بیان کیا` },
+          { d: `12`, a: `آیت 37`, t: `پچھلی کتابوں کی غلطیوں کی تصحیح (اصلاح) کرنا۔۔۔` },
+          { d: `13`, a: `آیت 40`, t: `الاخبار عن المغيبات\\كشف السرائر` },
+          { d: `14`, a: `آیت 44`, t: `کشف السرائر` },
+          { d: `15`, a: `آیت 45`, t: `خصائص الاعمال` },
+          { d: `16`, a: `آیت 50`, t: `پچھلی کتابوں کی غلطیوں کی تصحیح (اصلاح) کرنا۔۔ + الاخبار عن المغيبات` },
+          { d: `17`, a: `آيت 60`, t: `الاخبار عن المغيبات` },
+          { d: `18`, a: `آيت 61`, t: `ايجاز القران (واقعات کے ساتھ گہرے اصول بھی بتائے گئے)` },
+          { d: `19`, a: `آيت 63 سے 74`, t: `الاخبار عن المغیبات` },
+          { d: `20`, a: `آیت 75-76`, t: `کشف السرائر` },
+          { d: `21`, a: `آيت 79`, t: `كشف السرائر` },
+          { d: `22`, a: `آيت 80`, t: `كشف السرائر + التحدي والتعجيز` },
+          { d: `23`, a: `آيت 83`, t: `التصديق بالكتب السابقة` },
+          { d: `24`, a: `آيت 84`, t: `التصديق لما بين يديه من الصحف الاولى` },
+          { d: `25`, a: `آیت 89`, t: `کشف السرائر` },
+          { d: `26`, a: `آیت 91`, t: `التعجیز` },
+          { d: `27`, a: `آيت 94`, t: `التعجيز فى العمل اگر کرنا چاہتے کر سکتے تھے` },
+          { d: `28`, a: `آیت 95`, t: `پیشنگوئی` },
+          { d: `29`, a: `آيت 102`, t: `پچھلی کتابوں کی غلطیوں کی تصحیح (اصلاح) کرنا` },
+          { d: `30`, a: `آیت 105`, t: `کشف السرائر` },
+          { d: `31`, a: `آيت 109`, t: `كشف السرائر + خفيه تدبير كا بيان` },
+          { d: `32`, a: `آيت 111`, t: `التحدى` },
+          { d: `33`, a: `آيت 113`, t: `كشف السرائر` },
+          { d: `—`, a: `آيت 114`, t: `پيشنگوئى + خصائص الاعمال` },
+          { d: `34`, a: `آیت 120`, t: `کشف السرائر + پیشنگوئی` },
+          { d: `35`, a: `آيت 132`, t: `التصديق لما بين يديه من الصحف الاولى` },
+          { d: `36`, a: `آيت 137`, t: `پیشنگوئی` },
+          { d: `37`, a: `آيت 142`, t: `پیشنگوئی` },
+          { d: `39`, a: `آیت 144`, t: `کشف السرائر` },
+          { d: `40`, a: `آيت 145`, t: `الاخبار الغيب + تحدى` },
+          { d: `41`, a: `آيت 146`, t: `كشف السرائر` },
+          { d: `42`, a: `آيت`, t: `التحدي والتعجيز` },
+          { d: `43`, a: `آیت 148`, t: `اعتدال.. اصل کو اصل کے درجہ پر رکھا گیا` },
+          { d: `44`, a: `آيت 151`, t: `معجزه عملى` },
+          { d: `45`, a: `آیت 177`, t: `ایک آیت میں متعدد مضامین کو جمع کیا` },
+          { d: `46`, a: `آیت 179`, t: `ایجاز` },
+          { d: `47`, a: `آیت 183`, t: `خصائص الاعمال` },
+          { d: `48`, a: `آيت 190`, t: `التصديق لما بين يديه من الصحف الاولى` },
+          { d: `49`, a: `آيت 194`, t: `اعتدال` },
+          { d: `50`, a: `آيت 212`, t: `امور فطرت كا بيان` },
+          { d: `51`, a: `آيت 217`, t: `اعتدال + دو پیشنگوئی` },
+          { d: `52`, a: `آيت 217`, t: `معجزه علمى` },
+          { d: `53`, a: `آيت 229`, t: `اعتدال انتها درجہ كا` },
+          { d: `54`, a: `آيت 231`, t: `احکامات کے ساتھ اخلاقی تربیت کو جمع کیا` },
+          { d: `55`, a: `آيت 233`, t: `مکمل اعتدال مردوں کے ساتھ عورتوں کے حقوق کی رعایت کی` },
+          { d: `56`, a: `آیت 243 سے 251 تک`, t: `اخبار الغیب` },
+          { d: `57`, a: `آیت 253`, t: `اخبار الغیب` },
+          { d: `—`, a: `آیت 255`, t: `ایجاز القرآن` },
+          { d: `58`, a: `آیت 266`, t: `قرآن کی بلاغت` },
+          { d: `59`, a: `آیت 275`, t: `معجزہ عملی` },
+          { d: `60`, a: `آیت 284`, t: `کشف السرائر` }
+        ]
+      },
+      {
+        id: `imran`,
+        name: `سورة آل عمران`,
+        en: `Surah Aal-e-Imran`,
+        dalils: [
+          { d: `62`, a: `آيت 12`, t: `پیشنگوئی` },
+          { d: `63`, a: `آیت 14`, t: `امور فطرت کا بیان` },
+          { d: `64`, a: `آیت 18, 19`, t: `کشف السرائر` },
+          { d: `65`, a: `آیت 23`, t: `کشف السرائر` },
+          { d: `66`, a: `آیت 24`, t: `کشف السرائر + بگاڑ کی وجوہات` },
+          { d: `—`, a: `آیت 25`, t: `مرض کے ساتھ علاج بھی تجویز کیا جا رہا` },
+          { d: `67`, a: `آیت 33 سے 73`, t: `اخبار الغیب + کشف السرائر + آیت 55 میں پیشنگوئی` },
+          { d: `68`, a: `آیت 75`, t: `کشف السرائر` },
+          { d: `69`, a: `آیت 81, 82`, t: `اخبار الغیب + سابقہ صحف کی تصدیق` },
+          { d: `70`, a: `آیت 98, 99`, t: `کشف السرائر` },
+          { d: `71`, a: `آیت 110, 111`, t: `پیشنگوئی` },
+          { d: `72`, a: `آیت 112`, t: `پیشنگوئی + امور فطرت` },
+          { d: `73`, a: `آیت 113, 114, 115`, t: `قرآن کا اعتدال` },
+          { d: `74`, a: `آیت 116`, t: `خصائص الاعمال` },
+          { d: `75`, a: `آيت 118, 119`, t: `كشف السرائر` },
+          { d: `76`, a: `آيت 120`, t: `خصائص الاعمال` },
+          { d: `78`, a: `آيت 122`, t: `كشف السرائر` },
+          { d: `79`, a: `آيت 125`, t: `خصائص الاعمال` },
+          { d: `80`, a: `آيت 128`, t: `نبى ﷺ کی رائے کے خلاف اترا` },
+          { d: `81`, a: `آيت 139`, t: `پیشنگوئی` },
+          { d: `82`, a: `آیت 140`, t: `خصائص الاعمال` },
+          { d: `83`, a: `آیت 151`, t: `خصائص الاعمال + پیشنگوئی` },
+          { d: `84`, a: `آیت 154`, t: `کشف السرائر` },
+          { d: `85`, a: `آیت 156, 157, 158`, t: `مرض کے ساتھ علاج بھی بتایا جا رہا` },
+          { d: `86`, a: `آیت 161`, t: `کشف السرائر` },
+          { d: `87`, a: `آیت 165`, t: `کشف السرائر` }
+        ]
+      },
+      {
+        id: `nisa`,
+        name: `سورۃ النساء`,
+        en: `Surah al-Nisa`,
+        dalils: [
+          { d: `88`, a: `آیت 11`, t: `احکامات کے ساتھ اخلاقی تعلیم بھی دی جا رہی ہے` },
+          { d: `89`, a: `آیت 11`, t: `انسانی طبیعت کی رعایت انسانی مجبوری و مشقت کا لحاظ رکھا شریعت نے` },
+          { d: `90`, a: `آیت 46`, t: `کشف السرائر` },
+          { d: `91`, a: `آیت 47`, t: `پیشنگوئی` },
+          { d: `91`, a: `آیت 51, 53`, t: `کشف السرائر` },
+          { d: `92`, a: `آیت 56`, t: `اشارہ کر دیا ایک حقیقت کی طرف جو اب تحقیق سے ثابت ہوا` },
+          { d: `93`, a: `آيت 62, 63`, t: `كشف السرائر` },
+          { d: `94`, a: `آیت 66, 67`, t: `انسانی طبیعت کی رعایت` },
+          { d: `95`, a: `آیت 72, 73`, t: `کشف السرائر` },
+          { d: `96`, a: `آیت 83`, t: `معاشرتی اخلاقیات` },
+          { d: `97`, a: `آيت 91`, t: `پیشنگوئی` },
+          { d: `98`, a: `آيت 92`, t: `اعتدال` },
+          { d: `99`, a: `آیت 105`, t: `آپ ﷺ کی رائے کے خلاف قرآن اترا` },
+          { d: `100`, a: `آیت 108`, t: `پیشنگوئی` },
+          { d: `101`, a: `آيت 128`, t: `امور طبعيہ کو بیان + معاشرتی مسائل کے ساتھ حل بھی تجویز کیا` },
+          { d: `102`, a: `آیت 141, 142`, t: `کشف السرائر` },
+          { d: `103`, a: `آيت 158, 159, 160, 161`, t: `كشف السرائر` },
+          { d: `104`, a: `آيت 171`, t: `عیسائیت کے عقائد کا بطلان اور ان کو چیلنج` }
+        ]
+      },
+      {
+        id: `maidah`,
+        name: `سورة المائدة`,
+        en: `Surah al-Ma’idah`,
+        dalils: [
+          { d: `105`, a: `آيت 3`, t: `ايجاز القرآن` },
+          { d: `106`, a: `آيت 13`, t: `خصائص الاعمال` },
+          { d: `107`, a: `آيت 14`, t: `پیشنگوئی` },
+          { d: `109`, a: `آيت 27, 28, 29, 30, 31`, t: `اخبار الغيب` },
+          { d: `110`, a: `آيت 41`, t: `كشف السرائر` },
+          { d: `42`, a: `آيت 47`, t: `پچھلی کتابوں کی غلطیوں کی تصحیح (اصلاح) کرنا۔` },
+          { d: `111`, a: `آيت 54`, t: `پیشنگوئی (خلافت راشده كى طرف)` },
+          { d: `112`, a: `آيت 61, 62, 63`, t: `كشف السرائر` },
+          { d: `113`, a: `آيت 64`, t: `كشف السرائر + پیشنگوئی` },
+          { d: `114`, a: `آيت 67`, t: `پیشنگوئی حفاظت نبوى کی` },
+          { d: `115`, a: `آيت 70`, t: `اخبار الغیب` },
+          { d: `116`, a: `آيت 82`, t: `پیشنگوئی` },
+          { d: `117`, a: `آيت 91`, t: `تاثیر الاعمال` },
+          { d: `118`, a: `آيت 97`, t: `معجزه عملی` },
+          { d: `119`, a: `آيت 106, 107`, t: `ايجاز القرآن / اختصار` },
+          { d: `120`, a: `آيت 110`, t: `عیسائیت کے عقائد کا رد کرنا معجزہ ہے` },
+          { d: `121`, a: `آیت 116`, t: `عیسائیوں کو چیلنج ہے پوری بائیبل میں کہاں لکھا ہے کہ عیسیٰ علیہ السلام اللہ کے بیٹے ہیں` }
+        ]
+      },
+      {
+        id: `anam`,
+        name: `سورة الانعام`,
+        en: `Surah al-An‘am`,
+        dalils: [
+          { d: `122`, a: `آیت 6`, t: `تاریخی حقیقت کو بیان کیا` },
+          { d: `123`, a: `آیت 20`, t: `کشف السرائر` },
+          { d: `124`, a: `آیت 25`, t: `کشف السرائر` },
+          { d: `125`, a: `آیت 35`, t: `آپ ﷺ کی رائے کے خلاف قرآن اترا` },
+          { d: `126`, a: `آیت 50`, t: `نبی اکرم ﷺ کے بشر اور عبد ہونے کا بیان` },
+          { d: `127`, a: `آیت 65`, t: `پیشنگوئی` },
+          { d: `128`, a: `آیت 92, 93`, t: `كشف السرائر` },
+          { d: `129`, a: `آيت 95, 96, 97, 98, 99`, t: `آفاقی حقائق` },
+          { d: `130`, a: `آيت 108`, t: `فطری حقیقت` },
+          { d: `131`, a: `آيت 112`, t: `کشف السرائر` },
+          { d: `132`, a: `آيت 123`, t: `کشف السرائر` },
+          { d: `133`, a: `آيت 125`, t: `آفاقی حقیقت` },
+          { d: `134`, a: `آيت 140`, t: `تاریخی حقیقت` }
+        ]
+      },
+      {
+        id: `araf`,
+        name: `سورة الاعراف`,
+        en: `Surah al-A‘raf`,
+        special: `سورة اعراف کے 9 بڑے معجزات: (١) ید بیضا (٢) عصا (٣) قحط سالی (٤) پھلوں میں کمی (٥) طوفان (٦) ٹڈی دل (٧) جوئیں (٨) مینڈک (٩) خون۔`,
+        dalils: [
+          { d: `135`, a: `آيت 22`, t: `امور فطرت` },
+          { d: `136`, a: `آيت 26`, t: `باب الفطریات + اسلوب` },
+          { d: `137`, a: `آيت 31`, t: `معاشی حقیقت` },
+          { d: `138`, a: `آيت 43`, t: `امور فطرت` },
+          { d: `139`, a: `آيت 54`, t: `آفاقی حقیقت` },
+          { d: `140`, a: `آيت 129`, t: `پیشنگوئی` },
+          { d: `141`, a: `آيت 157`, t: `كشف السرائر + پیشنگوئی یہودیوں کے بارے میں` },
+          { d: `142`, a: `آيت 172`, t: `امور فطرت` },
+          { d: `143`, a: `آيت 175, 176`, t: `کشف السرائر` }
+        ]
+      },
+      {
+        id: `anfal`,
+        name: `سورة الانفال`,
+        en: `Surah al-Anfal`,
+        dalils: [
+          { d: `144`, a: `آيت 7`, t: `پیشنگوئی` },
+          { d: `145`, a: `آيت 12`, t: `خصائص الاعمال + بشارت` },
+          { d: `146`, a: `آيت 22`, t: `باب الفطريات` },
+          { d: `147`, a: `آيت 30`, t: `كشف السرائر` },
+          { d: `148`, a: `آيت 32`, t: `كشف السرائر` },
+          { d: `149`, a: `آيت 35`, t: `تاريخى حقيقت` },
+          { d: `150`, a: `آيت 42`, t: `معجزه عملى` },
+          { d: `151`, a: `آيت 43`, t: `كشف السرائر` },
+          { d: `152`, a: `آيت 44`, t: `كشف السرائر` },
+          { d: `153`, a: `آيت 48`, t: `اخبار الغيب` },
+          { d: `154`, a: `آيت 49`, t: `كشف السرائر` },
+          { d: `155`, a: `آيت 55`, t: `امور فطرت` },
+          { d: `156`, a: `آيت 65`, t: `پیشنگوئی` },
+          { d: `157`, a: `آيت 67`, t: `آپ ﷺ کی رائے کے خلاف قرآن اترا` }
+        ]
+      },
+      {
+        id: `tawbah`,
+        name: `سورة التوبة`,
+        en: `Surah al-Tawbah`,
+        dalils: [
+          { d: `158`, a: `آیت 6`, t: `قرآن کا اعتدال` },
+          { d: `—`, a: `آیت 8`, t: `کشف السرائر` },
+          { d: `159`, a: `آیت 13`, t: `کشف السرائر` },
+          { d: `160`, a: `آیت 14`, t: `پیشنگوئی` },
+          { d: `161`, a: `آیت 25`, t: `معجزہ عملی` },
+          { d: `162`, a: `آیت 30`, t: `کشف السرائر` },
+          { d: `163`, a: `آیت 32`, t: `پیشنگوئی` },
+          { d: `164`, a: `آیت 33`, t: `پیشنگوئی` },
+          { d: `165`, a: `آیت 38`, t: `کشف السرائر` },
+          { d: `166`, a: `آیت 40`, t: `اخبار الغیب + پیشنگوئی` },
+          { d: `167`, a: `آیت 42`, t: `کشف السرائر` },
+          { d: `168`, a: `آیت 43`, t: `آپ ﷺ کی رائے کے خلاف قرآن اترا` },
+          { d: `169`, a: `آیت 47, 48`, t: `کشف السرائر` },
+          { d: `170`, a: `آیت 74`, t: `کشف السرائر` },
+          { d: `171`, a: `آیت 94, 95, 96`, t: `پیشنگوئی` },
+          { d: `172`, a: `آیت 100`, t: `قرآن کا اعتدال` },
+          { d: `173`, a: `آیت 107`, t: `کشف السرائر` },
+          { d: `174`, a: `آیت 120`, t: `خصائص الاعمال` }
+        ]
+      },
+      {
+        id: `yunus`,
+        name: `سورة یونس`,
+        en: `Surah Yunus`,
+        dalils: [
+          { d: `175`, a: `آيت 12`, t: `باب الفطريات` },
+          { d: `176`, a: `آيت 13`, t: `باب الفطريات` },
+          { d: `177`, a: `آيت 15`, t: `التحدى` },
+          { d: `178`, a: `آيت 22`, t: `باب الفطريات` },
+          { d: `179`, a: `آيت 38`, t: `التحدى` },
+          { d: `180`, a: `آيت 92`, t: `پیشنگوئی` },
+          { d: `181`, a: `آيت 94`, t: `پچھلی کتابوں کی غلطیوں کی تصحیح (اصلاح) کرنا` },
+          { d: `182`, a: `آيت 98`, t: `تاریخی حقیقت` },
+          { d: `183`, a: `آيت 101`, t: `آفاقی حقیقت` },
+          { d: `184`, a: `آيت 102`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `hud`,
+        name: `سورة هود`,
+        en: `Surah Hud`,
+        dalils: [
+          { d: `185`, a: `آيت 10`, t: `امور فطرت` },
+          { d: `186`, a: `آيت 17`, t: `پیشنگوئی` },
+          { d: `187`, a: `آيت 20`, t: `امور فطرت` },
+          { d: `188`, a: `آیت 37`, t: `پیشنگوئی` },
+          { d: `189`, a: `آیت 44`, t: `بلاغت۔ ایجاز` },
+          { d: `190`, a: `آیت 49`, t: `اخبار الغیب` }
+        ]
+      },
+      {
+        id: `yusuf`,
+        name: `سورة یوسف`,
+        en: `Surah Yusuf`,
+        dalils: [
+          { d: `191`, a: `آیت 23`, t: `(تین اسباب معصیت + تین اسباب عصمت) ایجاز` }
+        ]
+      },
+      {
+        id: `rad`,
+        name: `سورة الرعد`,
+        en: `Surah al-Ra‘d`,
+        dalils: [
+          { d: `192`, a: `آيت 2`, t: `آفاقى حقيقت` },
+          { d: `—`, a: `آيت 28`, t: `خصائص الاعمال` },
+          { d: `193`, a: `آيت 31`, t: `التحدى` },
+          { d: `194`, a: `آيت 38`, t: `امور فطرت` },
+          { d: `195`, a: `آيت 41`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `ibrahim`,
+        name: `سورة ابراهیم`,
+        en: `Surah Ibrahim`,
+        dalils: [
+          { d: `196`, a: `آيت 28`, t: `تاريخى حقيقت` },
+          { d: `197`, a: `آيت 37`, t: `خصائص الاعمال` },
+          { d: `198`, a: `آيت 42`, t: `امور فطرت` }
+        ]
+      },
+      {
+        id: `hijr`,
+        name: `سورة الحجر`,
+        en: `Surah al-Hijr`,
+        dalils: [
+          { d: `199`, a: `آيت 9`, t: `پیشنگوئی` },
+          { d: `200`, a: `آيت 14, 15`, t: `آفاقى حقيقت` },
+          { d: `201`, a: `آيت 22`, t: `آفاقى حقيقت` }
+        ]
+      },
+      {
+        id: `nahl`,
+        name: `سورة النحل`,
+        en: `Surah al-Nahl`,
+        dalils: [
+          { d: `202`, a: `آيت 4`, t: `امور فطرت` },
+          { d: `203`, a: `آيت 14`, t: `آفاقى حقيقت` },
+          { d: `204`, a: `آيت 48`, t: `آفاقى حقيقت` },
+          { d: `205`, a: `آيت 66, 67, 68, 69`, t: `آفاقی حقیقت + امور فطرت` },
+          { d: `206`, a: `آيت 70`, t: `امور فطرت` },
+          { d: `207`, a: `آيت 103`, t: `فصاحت بلاغت` },
+          { d: `208`, a: `آيت 106, 107`, t: `امور فطرت` },
+          { d: `209`, a: `آيت 112`, t: `تاریخی حقیقت` }
+        ]
+      },
+      {
+        id: `isra`,
+        name: `سورة الاسراء`,
+        en: `Surah al-Isra`,
+        dalils: [
+          { d: `210`, a: `آيت 1`, t: `اخبار الغيب` },
+          { d: `211`, a: `آيت 11`, t: `امور فطرت` },
+          { d: `212`, a: `آيت 83`, t: `امور فطرت` },
+          { d: `213`, a: `آيت 88`, t: `التحدى` },
+          { d: `214`, a: `آيت 104`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `kahf`,
+        name: `سورة الكهف`,
+        en: `Surah al-Kahf`,
+        dalils: [
+          { d: `223`, a: `آیت 5`, t: `عیسائیت کے دعوے کا رد` },
+          { d: `224`, a: `آیت 6`, t: `اللہ کا علم` },
+          { d: `225`, a: `آیت 9 سے 26`, t: `اخبار الغیب` },
+          { d: `226`, a: `آیت 32`, t: `امور فطرت` },
+          { d: `227`, a: `آیت 46`, t: `امور فطرت` },
+          { d: `228`, a: `آیت 54`, t: `امور فطرت` },
+          { d: `229`, a: `آیت 57`, t: `امور فطرت` }
+        ]
+      },
+      {
+        id: `maryam`,
+        name: `سورة مریم`,
+        en: `Surah Maryam`,
+        dalils: [
+          { d: `230`, a: `آیت 16 سے 36`, t: `اخبار الغیب` },
+          { d: `231`, a: `آيت 30`, t: `یہ بائیبل میں نہیں پایا جاتا قرآن کا معجزہ ہے` },
+          { d: `232`, a: `آیت 88, 89`, t: `عیسائیت کے عقائد کا رد` },
+          { d: `233`, a: `آیت 96`, t: `خصائص الاعمال` }
+        ]
+      },
+      {
+        id: `taha`,
+        name: `سورة طہ`,
+        en: `Surah Ta-Ha`,
+        dalils: [
+          { d: `234`, a: `آیت 124, 125`, t: `خصائص الاعمال` }
+        ]
+      },
+      {
+        id: `anbiya`,
+        name: `سورة الانبیاء`,
+        en: `Surah al-Anbiya`,
+        dalils: [
+          { d: `235`, a: `آیت 5`, t: `دلیل 235 (آیت 5)` },
+          { d: `236`, a: `آیت 22`, t: `عقلی دلیل` },
+          { d: `237`, a: `آیت 30`, t: `آفاقی حقیقت` },
+          { d: `238`, a: `آیت 33`, t: `آفاقی حقیقت` },
+          { d: `239`, a: `آیت 44`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `hajj`,
+        name: `سورة الحج`,
+        en: `Surah al-Hajj`,
+        dalils: [
+          { d: `240`, a: `آیت 15`, t: `تعجیز/چیلنج (دعوت کو روکنا تمہارے بس میں نہیں)` },
+          { d: `241`, a: `آیت 27`, t: `پیشنگوئی` },
+          { d: `242`, a: `آیت 46`, t: `امور فطرت` },
+          { d: `243`, a: `آیت 73`, t: `التحدی` }
+        ]
+      },
+      {
+        id: `muminun`,
+        name: `سورة المومنون`,
+        en: `Surah al-Mu’minun`,
+        dalils: [
+          { d: `244`, a: `آيت 50`, t: `اخبار الغيب` }
+        ]
+      },
+      {
+        id: `nur`,
+        name: `سورة النور`,
+        en: `Surah al-Nur`,
+        dalils: [
+          { d: `245`, a: `آيت 4, 5`, t: `اعتدال (قانونی و اخلاقی ضابطے)` },
+          { d: `246`, a: `آیت 11`, t: `کشف السرائر` },
+          { d: `247`, a: `آیت 15`, t: `امور فطرت` },
+          { d: `248`, a: `آیت 22`, t: `کشف السرائر` },
+          { d: `249`, a: `آیت 30, 31`, t: `امور فطرت` },
+          { d: `250`, a: `آیت 33`, t: `امور فطرت` },
+          { d: `251`, a: `آیت 35`, t: `آفاقی حقیقت` },
+          { d: `252`, a: `آیت 40`, t: `آفاقی حقیقت` },
+          { d: `—`, a: `آیت 43, 44, 45`, t: `آفاقی حقیقت` }
+        ]
+      },
+      {
+        id: `furqan`,
+        name: `سورة الفرقان`,
+        en: `Surah al-Furqan`,
+        dalils: [
+          { d: `253`, a: `آيت 6`, t: `كشف السرائر` },
+          { d: `254`, a: `آيت 53`, t: `اللہ کی قدرت کا بیان (آفاقی حقیقت)` }
+        ]
+      },
+      {
+        id: `shuara`,
+        name: `سورة الشعراء`,
+        en: `Surah al-Shu‘ara`,
+        dalils: [
+          { d: `255`, a: `آيت 197`, t: `قرآن اصل بائیبل کی تصدیق کرتا ہے` }
+        ]
+      },
+      {
+        id: `naml`,
+        name: `سورة النمل`,
+        en: `Surah al-Naml`,
+        dalils: [
+          { d: `256`, a: `آيت 4`, t: `تاثیر الاعمال` },
+          { d: `257`, a: `آيت 44`, t: `تاثیر الاعمال` },
+          { d: `258`, a: `آيت 82`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `qasas`,
+        name: `سورة القصص`,
+        en: `Surah al-Qasas`,
+        dalils: [
+          { d: `259`, a: `آيت 7`, t: `ايجاز` },
+          { d: `260`, a: `آيت 38`, t: `تاریخی حقیقت کو بیان کیا جو بائیبل میں نہیں ہے` },
+          { d: `261`, a: `آيت 44, 45, 46`, t: `اخبار الغيب` },
+          { d: `262`, a: `آيت 49`, t: `التحدى` },
+          { d: `263`, a: `آيت 56`, t: `اخبار الغيب` },
+          { d: `264`, a: `آيت 68, 69`, t: `كشف السرائر` },
+          { d: `265`, a: `آيت 71, 72, 73`, t: `آفاقى حقيقت` }
+        ]
+      },
+      {
+        id: `rum`,
+        name: `سورة الروم`,
+        en: `Surah al-Rum`,
+        dalils: [
+          { d: `266`, a: `آيت 2`, t: `پیشنگوئی` },
+          { d: `267`, a: `آيت 3`, t: `ارض فلسطین نچلی سطح پر واقع ہے سائنسی حقیقت` },
+          { d: `268`, a: `آيت 4`, t: `پیشنگوئی` },
+          { d: `269`, a: `آيت 20`, t: `آفاقی حقیقت` },
+          { d: `270`, a: `آیت 21`, t: `امور فطرت` },
+          { d: `271`, a: `آیت 22, 23, 24, 25`, t: `آفاقی حقیقت` }
+        ]
+      },
+      {
+        id: `ahzab`,
+        name: `سورة الاحزاب`,
+        en: `Surah al-Ahzab`,
+        dalils: [
+          { d: `272`, a: `آيت 4`, t: `امور فطرت` },
+          { d: `273`, a: `آيت 12`, t: `كشف السرائر` },
+          { d: `274`, a: `آيت 18, 19`, t: `كشف السرائر` },
+          { d: `275`, a: `آيت 26`, t: `پیشنگوئی` },
+          { d: `276`, a: `آيت 28`, t: `امور فطرت` },
+          { d: `277`, a: `آيت 37`, t: `آپ ﷺ کے رائے کے خلاف حکم نازل ہوا` },
+          { d: `278`, a: `آيت 51`, t: `آپ ﷺ کے رائے کے خلاف حکم نازل ہوا` },
+          { d: `279`, a: `آيت 53`, t: `امور فطرت` },
+          { d: `280`, a: `آيت 57`, t: `امور فطرت` },
+          { d: `281`, a: `آيت 60`, t: `پیشنگوئی` },
+          { d: `282`, a: `آيت 69`, t: `اخبار الغیب` }
+        ]
+      },
+      {
+        id: `saba`,
+        name: `سورة سباء`,
+        en: `Surah Saba`,
+        dalils: [
+          { d: `283`, a: `آيت 6`, t: `پیشنگوئی` },
+          { d: `284`, a: `آيت 28`, t: `ختم نبوت کی دلیل ہے` }
+        ]
+      },
+      {
+        id: `fatir`,
+        name: `سورة فاطر`,
+        en: `Surah Fatir`,
+        dalils: [
+          { d: `285`, a: `آيت 13`, t: `فصاحت` },
+          { d: `286`, a: `آيت 27`, t: `اخبار الغیب` }
+        ]
+      },
+      {
+        id: `yasin`,
+        name: `سورة یس`,
+        en: `Surah Ya-Sin`,
+        dalils: [
+          { d: `287`, a: `آيت 36`, t: `اخبار الغیب` },
+          { d: `288`, a: `آیت 40`, t: `اخبار الغیب` }
+        ]
+      },
+      {
+        id: `saffat`,
+        name: `سورة الصافات`,
+        en: `Surah al-Saffat`,
+        dalils: [
+          { d: `289`, a: `آيت 158`, t: `قدیم گمراہی کو بیان کیا` },
+          { d: `290`, a: `آیت 171, 172, 173, 174`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `zumar`,
+        name: `سورة الزمر`,
+        en: `Surah al-Zumar`,
+        dalils: [
+          { d: `292`, a: `آيت 23`, t: `روحانی تاثیر` }
+        ]
+      },
+      {
+        id: `fussilat`,
+        name: `سورة حم السجدہ`,
+        en: `Surah Ha-Mim al-Sajdah (Fussilat)`,
+        dalils: [
+          { d: `293`, a: `آيت 43`, t: `ثابت شدہ دلیل ہے` },
+          { d: `294`, a: `آیت 49`, t: `امور فطرت` },
+          { d: `295`, a: `آیت 51`, t: `امور فطرت` },
+          { d: `296`, a: `آيت 53`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `shura`,
+        name: `سورة شوریٰ`,
+        en: `Surah al-Shura`,
+        dalils: [
+          { d: `297`, a: `آیت 11`, t: `چیلنج` },
+          { d: `298`, a: `آیت 27`, t: `آفاقی حقیقت` },
+          { d: `299`, a: `آیت 50`, t: `اللہ تعالیٰ کے علم کی دلیل` }
+        ]
+      },
+      {
+        id: `zukhruf`,
+        name: `سورة الزخرف`,
+        en: `Surah al-Zukhruf`,
+        dalils: [
+          { d: `300`, a: `آیت 12`, t: `حقائق کائنات` },
+          { d: `301`, a: `آیت 32`, t: `اللہ تعالیٰ کے علم کامل کی دلیل` }
+        ]
+      },
+      {
+        id: `dukhan`,
+        name: `سورة الدخان`,
+        en: `Surah al-Dukhan`,
+        dalils: [
+          { d: `302`, a: `آیت 10`, t: `پیشنگوئی` },
+          { d: `303`, a: `آیت 11`, t: `پیشنگوئی` },
+          { d: `304`, a: `آیت 12`, t: `پیشنگوئی` },
+          { d: `305`, a: `آیت 15`, t: `پیشنگوئی` },
+          { d: `306`, a: `آیت 16`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `jathiyah`,
+        name: `سورة الجاثیة`,
+        en: `Surah al-Jathiyah`,
+        dalils: [
+          { d: `307`, a: `آیت 21`, t: `فطری و اخلاقی دلیل` }
+        ]
+      },
+      {
+        id: `ahqaf`,
+        name: `سورة الاحقاف`,
+        en: `Surah al-Ahqaf`,
+        dalils: [
+          { d: `308`, a: `آیت 10`, t: `پیشنگوئی` },
+          { d: `309`, a: `آیت 15`, t: `باب الفطریات` },
+          { d: `310`, a: `آیت 22`, t: `خصائص الاعمال` },
+          { d: `311`, a: `آیت 26`, t: `اخبار الغیب` },
+          { d: `312`, a: `آیت 38`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `fath`,
+        name: `سورة الفتح`,
+        en: `Surah al-Fath`,
+        dalils: [
+          { d: `312`, a: `آیت 1`, t: `پیشنگوئی` },
+          { d: `313`, a: `آیت 2`, t: `ختم نبوت کی دلیل` },
+          { d: `314`, a: `آیت 3`, t: `پیشنگوئی` },
+          { d: `315`, a: `آیت 11`, t: `پیشنگوئی` },
+          { d: `316`, a: `آیت 15`, t: `پیشنگوئی` },
+          { d: `317`, a: `آیت 16`, t: `پیشنگوئی` },
+          { d: `318`, a: `آیت 18`, t: `پیشنگوئی` },
+          { d: `319`, a: `آیت 19`, t: `پیشنگوئی` },
+          { d: `320`, a: `آیت 20`, t: `پیشنگوئی` },
+          { d: `321`, a: `آیت 22`, t: `پیشنگوئی` },
+          { d: `322`, a: `آیت 27`, t: `پیشنگوئی` },
+          { d: `323`, a: `آیت 28`, t: `اظہار الحق` }
+        ]
+      },
+      {
+        id: `najm`,
+        name: `سورة النجم`,
+        en: `Surah al-Najm`,
+        dalils: [
+          { d: `324`, a: `آیت 20, 21, 22`, t: `دلیل 324 (آیت 20، 21، 22)` }
+        ]
+      },
+      {
+        id: `qamar`,
+        name: `سورة القمر`,
+        en: `Surah al-Qamar`,
+        dalils: [
+          { d: `325`, a: `آيت 1`, t: `شق قمر کا واقعہ` },
+          { d: `326`, a: `آيت 17`, t: `خصائص الاعمال` },
+          { d: `327`, a: `آيت 45`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `rahman`,
+        name: `سورة الرحمن`,
+        en: `Surah al-Rahman`,
+        dalils: [
+          { d: `328`, a: `آيت 19, 29`, t: `حقائق کائنات` },
+          { d: `329`, a: `آيت 37`, t: `اشارات قرآنیہ` }
+        ]
+      },
+      {
+        id: `hashr`,
+        name: `سورة الحشر`,
+        en: `Surah al-Hashr`,
+        dalils: [
+          { d: `330`, a: `آيت 12`, t: `کشف اسرائر` },
+          { d: `331`, a: `آيت 14`, t: `کشف السرائر` }
+        ]
+      },
+      {
+        id: `mumtahanah`,
+        name: `سورة الممتحنة`,
+        en: `Surah al-Mumtahanah`,
+        dalils: [
+          { d: `332`, a: `آيت 2`, t: `کشف السرائر` },
+          { d: `333`, a: `آيت 7`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `saff`,
+        name: `سورة الصف`,
+        en: `Surah al-Saff`,
+        dalils: [
+          { d: `334`, a: `آيت 6`, t: `پیشنگوئی جو پچھلی کتب میں موجود تھی` },
+          { d: `335`, a: `آیت 8`, t: `پیشنگوئی جو سچ ثابت ہو چکی` },
+          { d: `336`, a: `آیت 9`, t: `پیشنگوئی` }
+        ]
+      },
+      {
+        id: `jumuah`,
+        name: `سورة الجمعة`,
+        en: `Surah al-Jumu‘ah`,
+        dalils: [
+          { d: `337`, a: `آیت 2`, t: `پیشنگوئی` },
+          { d: `338`, a: `آیت 7`, t: `پیشنگوئی جو غلط ثابت کرنا چاہتے کر سکتے تھے لیکن نہیں کیا` }
+        ]
+      },
+      {
+        id: `munafiqun`,
+        name: `سورة المنافقین`,
+        en: `Surah al-Munafiqun`,
+        dalils: [
+          { d: `339`, a: `آیت 1`, t: `کشف السرائر` },
+          { d: `340`, a: `آیت 7, 8`, t: `کشف السرائر` }
+        ]
+      },
+      {
+        id: `tahrim`,
+        name: `سورة التحریم`,
+        en: `Surah al-Tahrim`,
+        special: `Year: 2026`,
+        dalils: [
+          { d: `341`, a: `آيت 1`, t: `آپ ﷺ کی رائے کے خلاف قرآن اترا` },
+          { d: `342`, a: `آيت 3`, t: `اخبار الغیب` }
+        ]
+      }
+    ];
+
+    const WIND_TERMS = [
+      { cat: `basics`, catLabel: `The Basics (بنیادی الفاظ)`, translit: `Hawa`, ar: `هواء`, ur: `عام ہوا`, en: `General term for air` },
+      { cat: `basics`, catLabel: `The Basics (بنیادی الفاظ)`, translit: `Rih`, ar: `ريح`, ur: `ہوا یا آندھی`, en: `Often used for wind with force` },
+      { cat: `basics`, catLabel: `The Basics (بنیادی الفاظ)`, translit: `Nasim`, ar: `نسيم`, ur: `ٹھنڈی اور خوشگوار ہوا`, en: `A gentle, pleasant breeze` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Ar-Rawdah`, ar: `الروضة`, ur: `خوشبودار نرم ہوا`, en: `Scented breeze` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `An-Nafhah`, ar: `النفحة`, ur: `ہوا کا جھونکا`, en: `A light puff of air` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Al-Baleel`, ar: `البليل`, ur: `ٹھنڈی نرم ہوا`, en: `A cool, moist breeze` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Al-Hanoon`, ar: `الحنون`, ur: `پیاری اور نرم ہوا`, en: `An affectionate, soft wind` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Al-Arf`, ar: `العرف`, ur: `خوشبو والی ہوا`, en: `Fragrant air` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Al-Saba`, ar: `الصبا`, ur: `مشرقی ہوا`, en: `The famous easterly breeze known for being pleasant` },
+      { cat: `gentle`, catLabel: `Gentle & Pleasant Breezes (خوشگوار ہوائیں)`, translit: `Al-Layyin`, ar: `اللين`, ur: `ملائم ہوا`, en: `Soft, mild air` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Asif`, ar: `العاصف`, ur: `طوفانی ہوا`, en: `Stormy wind` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Qasif`, ar: `القاصف`, ur: `گرجنے والی تیز ہوا`, en: `A thunderous, breaking wind` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Sarsar`, ar: `الصرصر`, ur: `شدید ٹھنڈی اور تیز ہوا`, en: `Bitterly cold, howling wind` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Hajooj`, ar: `الهجوج`, ur: `بہت تیز ہوا`, en: `A very violent gale` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Za'za'`, ar: `الزعزع`, ur: `لرزہ دینے والی ہوا`, en: `A wind that shakes things` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Hawaj`, ar: `الهوجاء`, ur: `دیوانی ہوا`, en: `A wild, unpredictable wind` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Nafookh`, ar: `النفواخ`, ur: `پیانی والی تیز ہوا`, en: `A swelling blast of air` },
+      { cat: `strong`, catLabel: `Strong & Intense Winds (تیز اور طوفانی ہوائیں)`, translit: `Al-Kharij`, ar: `الخارج`, ur: `باہر نکلنے والی ہوا`, en: `Outward blowing wind` },
+      { cat: `hot`, catLabel: `Hot & Dry Winds (گرم اور خشک ہوائیں)`, translit: `As-Samoom`, ar: `السموم`, ur: `گرم زہریلی ہوا`, en: `The infamous "poison" hot wind (Loo)` },
+      { cat: `hot`, catLabel: `Hot & Dry Winds (گرم اور خشک ہوائیں)`, translit: `Al-Haroor`, ar: `الحرور`, ur: `رات کی گرم ہوا`, en: `Hot wind that blows at night` },
+      { cat: `hot`, catLabel: `Hot & Dry Winds (گرم اور خشک ہوائیں)`, translit: `Al-Lafah`, ar: `اللفحة`, ur: `جھلسانے والی ہوا`, en: `A scorching wind` },
+      { cat: `hot`, catLabel: `Hot & Dry Winds (گرم اور خشک ہوائیں)`, translit: `Al-Baarih`, ar: `البارح`, ur: `گرمی کی خشک ہوا`, en: `Dry summer wind` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        kicker: `Question 1 of 5 · Mufradat al-Qur’an (Surah al-Dukhan: 54)`,
+        prompt: `In Imam Raghib al-Isfahani’s Mufradat commentary on «وَزَوَّجْناهُمْ بِحُورٍ عِينٍ», what grammatical evidence shows companionship (صحبة) rather than marriage (نكاح)?`,
+        urPrompt: `آیتِ کریمہ «وَزَوَّجْنَاهُم بِحُورٍ عِينٍ» میں نکاح کی بجائے محض رفاقت و صحبت مراد ہونے کی نحوی دلیل کیا ہے؟`,
+        correctIndex: 1,
+        options: [
+          {
+            label: `Use of the dual form زوجين`,
+            feedback: `Incorrect. While زوجين appears in verses such as al-Dhariyat 49 to signify composition of substance and accident, the syntactic marker in Surah al-Dukhan 54 is the preposition الباء.`
+          },
+          {
+            label: `Introduction of the preposition الباء (بحور عين)`,
+            feedback: `Correct! As Mufradat al-Qur’an notes, Arabic says «زوجته امرأة» without الباء when marriage is intended; introducing الباء («بحور عين») signifies pairing as companions (قرناء / صحبة).`
+          },
+          {
+            label: `Use of the plural أزواجاً instead of زوج`,
+            feedback: `Incorrect. The singular verb «زوّجناهم» is used here; the decisive grammatical clue highlighted in Mufradat is the presence of the particle الباء before «حور عين».`
+          }
+        ]
+      },
+      {
+        kicker: `Question 2 of 5 · Lexical Distinctions (Hope & Despair)`,
+        prompt: `According to the Arabic treatise on الأمل، اليأس، والإبلاس, which stage is the severest degree of despair accompanied by silence and bewilderment (انكسار وحيرة وسكوت), and which Qur’anic figure’s name derives from it?`,
+        urPrompt: `الأمل، اليأس اور الإبلاس میں سے کون سا درجہ انتہائی مایوسی مع حیرت و سکوت ہے اور کس کا نام اسی سے ماخوذ ہے؟`,
+        correctIndex: 2,
+        options: [
+          {
+            label: `اليأس — derived from القنوط`,
+            feedback: `Incorrect. اليأس is the general cessation of hope (انقطاع الطمع والرجاء), whereas the severest stage marked by shock and silence (وجوم) is الإبلاس.`
+          },
+          {
+            label: `الأمل — derived from طول الأمل`,
+            feedback: `Incorrect. الأمل is positive expectation and expansion of the chest (انشراح الصدر), the exact opposite of despair.`
+          },
+          {
+            label: `الإبلاس (بلس) — from which إبليس is named`,
+            feedback: `Correct! الإبلاس is absolute despair accompanied by bewilderment and silence (as in Surah al-Rum 30:12: «يُبْلِسُ الْمُجْرِمُونَ»), and إبليس is named for his complete despair of Allah’s mercy.`
+          }
+        ]
+      },
+      {
+        kicker: `Question 3 of 5 · Historical Corroboration (Surah al-Baqarah)`,
+        prompt: `In Dean Stanley’s 19th-century work "Sinai and Palestine" (pp. 36–37), how many fissures did he observe on the rock near Ras Safsafah, and what did he credit the Qur’an with?`,
+        urPrompt: `پادری ڈین اسٹینلی نے کتاب Sinai and Palestine میں راس سفسفہ کی چٹان پر کتنے شگاف ذکر کیے اور قرآن کے بارے میں کیا اعتراف کیا؟`,
+        correctIndex: 0,
+        options: [
+          {
+            label: `20 total fissures (10 excluding smaller ones); the Qur’an first definitively stated 12 springs`,
+            feedback: `Correct! Dean Stanley observed 20 fissures if all are counted (or 10 if some are omitted), noting that the Qur’an was the first to definitively specify 12 springs for the 12 tribes of Banu Isra’il.`
+          },
+          {
+            label: `Exactly 12 fissures; the Bible first stated the 12 springs`,
+            feedback: `Incorrect. Stanley explicitly counted 20 fissures (or 10 if some are excluded) and stated that the Qur’an was the first to give the definitive count of 12 springs.`
+          },
+          {
+            label: `15 fissures on a 40-foot cliff in northern Palestine`,
+            feedback: `Incorrect. The rock near Ras Safsafah was described as 10 to 15 feet high with 20 fissures total (10 if omitting some).`
+          }
+        ]
+      },
+      {
+        kicker: `Question 4 of 5 · Arabic Grammar (Categories of ال)`,
+        prompt: `In the classification of the definite article «ال», what function does «الِ موصولہ» (Al-Mausulah) perform in a word like «الضارب»?`,
+        urPrompt: `حرفِ تعریف «ال» کی اقسام میں «الِ موصولہ» (مثلاً الضارب) کیا معنی دیتا ہے؟`,
+        correctIndex: 1,
+        options: [
+          {
+            label: `It serves purely as poetic ornamentation without defining the noun`,
+            feedback: `Incorrect. Poetic or lexical ornamentation without defining force belongs to «الِ زائدہ» (Al-Za’idah), not «الِ موصولہ».`
+          },
+          {
+            label: `It attaches to an active/passive participle and carries the meaning of «الذي» (the one who)`,
+            feedback: `Correct! «الِ موصولہ» prefixes an اسمِ فاعل or اسمِ مفعول so that «الضارب» carries the relative-pronoun sense of «الذي ضرب» (مارنے والا).`
+          },
+          {
+            label: `It refers strictly to an item already mentioned earlier in the sentence`,
+            feedback: `Incorrect. Referring back to something previously mentioned in the sentence is «عہدِ ذکری» under «الِ عہد».`
+          }
+        ]
+      },
+      {
+        kicker: `Question 5 of 5 · ‘Ilm al-Kalam & Linguistic Roots`,
+        prompt: `In the philosophical distinction between جوہر (Substance) and عرض (Accident), how are human height, skin color, and temperature classified?`,
+        urPrompt: `فلسفہ اور علمِ کلام کی رو سے انسان کا رنگ، قد اور کسی چیز کا گرم یا ٹھنڈا ہونا کس زمرے میں آتا ہے؟`,
+        correctIndex: 2,
+        options: [
+          {
+            label: `They are جوہر (Substance) because they are observable`,
+            feedback: `Incorrect. Observation does not make an attribute a substance; جوہر subsists independently (e.g., انسان، درخت، پتھر).`
+          },
+          {
+            label: `They are فاطر because they originate without precedent`,
+            feedback: `Incorrect. فاطر is a divine creative attribute meaning initiating something with no prior maker (from Ibn ‘Abbas’s «انا الذي فطرتها»).`
+          },
+          {
+            label: `They are عرض (Accident) because they cannot subsist independently of a جوہر`,
+            feedback: `Correct! Color, height, and heat/cold are اعراض (Accidents) — qualities or states that exist only within a self-subsisting جوہر such as a human being or stone.`
+          }
+        ]
+      }
+    ];
+
+    // App State
+    const appState = {
+      selectedSurahId: `baqarah`,
+      reviewedSurahs: [],
+      showAllSurahs: false,
+      quizIndex: 0,
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    let chartInstance = null;
+
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedSurahId: appState.selectedSurahId,
+            reviewedSurahs: appState.reviewedSurahs,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Silently handle sandbox storage limits if triggered
+        }
+      }
+    }
+
+    function updateKPIs() {
+      const reviewedEl = document.getElementById(`kpi-reviewed-count`);
+      const reviewedBar = document.getElementById(`kpi-reviewed-bar`);
+      const reviewedStatus = document.getElementById(`kpi-reviewed-status`);
+      const quizScoreEl = document.getElementById(`kpi-quiz-score`);
+      const quizStatusEl = document.getElementById(`kpi-quiz-status`);
+
+      const reviewedLen = appState.reviewedSurahs.length;
+      if (reviewedEl) reviewedEl.textContent = `${reviewedLen} / ${SURAHS_DATA.length}`;
+      if (reviewedBar) reviewedBar.style.width = `${Math.round((reviewedLen / SURAHS_DATA.length) * 100)}%`;
+      if (reviewedStatus) {
+        reviewedStatus.textContent = reviewedLen === 0
+          ? `Mark Surahs below to track study`
+          : `${Math.round((reviewedLen / SURAHS_DATA.length) * 100)}% of 50 Surahs verified`;
+      }
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      appState.quizAnswers.forEach(function (ans, idx) {
+        if (ans !== null) {
+          answeredCount += 1;
+          if (ans === QUIZ_QUESTIONS[idx].correctIndex) correctCount += 1;
+        }
+      });
+
+      if (quizScoreEl) quizScoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (quizStatusEl) {
+        quizStatusEl.textContent = answeredCount === 0
+          ? `5-question source-grounded MCQ`
+          : `${answeredCount} of 5 answered`;
+      }
+      const liveScorePill = document.getElementById(`quiz-live-score`);
+      if (liveScorePill) liveScorePill.textContent = `Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function filterSections(category, btnEl) {
+      const pills = document.querySelectorAll(`#category-filter-pills .filter-pill`);
+      pills.forEach(function (p) { p.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const sections = document.querySelectorAll(`.module-section`);
+      sections.forEach(function (sec) {
+        const secCat = sec.getAttribute(`data-category`);
+        if (category === `all` || secCat === category) {
+          sec.classList.remove(`is-hidden`);
+        } else {
+          sec.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    function renderSurahPills() {
+      const grid = document.getElementById(`surah-pill-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      SURAHS_DATA.forEach(function (surah) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `surah-pill`;
+        if (surah.id === appState.selectedSurahId && !appState.showAllSurahs) {
+          btn.classList.add(`is-selected`);
+        }
+        if (appState.reviewedSurahs.indexOf(surah.id) !== -1) {
+          btn.classList.add(`is-reviewed`);
+        }
+        btn.setAttribute(`onclick`, `selectSurah('${surah.id}')`);
+
+        const nameSpan = document.createElement(`span`);
+        nameSpan.textContent = surah.name;
+        const countSpan = document.createElement(`span`);
+        countSpan.className = `surah-count-badge`;
+        countSpan.textContent = String(surah.dalils.length);
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(countSpan);
+        grid.appendChild(btn);
+      });
+    }
+
+    function matchesDalilFilters(dalil, surah, searchVal, themeVal) {
+      const hay = `${surah.name} ${surah.en} ${dalil.d} ${dalil.a} ${dalil.t}`.toLowerCase();
+      if (searchVal && hay.indexOf(searchVal) === -1) return false;
+      if (themeVal !== `all`) {
+        if (themeVal === `امور فطرت`) {
+          if (dalil.t.indexOf(`فطرت`) === -1 && dalil.t.indexOf(`فطر`) === -1 && dalil.t.indexOf(`طبيعت`) === -1 && dalil.t.indexOf(`طبعيہ`) === -1) return false;
+        } else if (themeVal === `اخبار الغیب`) {
+          if (dalil.t.indexOf(`الغيب`) === -1 && dalil.t.indexOf(`الغیب`) === -1) return false;
+        } else if (themeVal === `آفاقی`) {
+          if (dalil.t.indexOf(`آفاق`) === -1 && dalil.t.indexOf(`کائنات`) === -1 && dalil.t.indexOf(`سائنسی`) === -1 && dalil.t.indexOf(`علمى`) === -1 && dalil.t.indexOf(`حقیقت`) === -1 && dalil.t.indexOf(`حقيقت`) === -1) return false;
+        } else if (themeVal === `خصائص`) {
+          if (dalil.t.indexOf(`خصائص`) === -1 && dalil.t.indexOf(`تاثیر`) === -1 && dalil.t.indexOf(`تاثير`) === -1) return false;
+        } else if (themeVal === `تحدی`) {
+          if (dalil.t.indexOf(`تحد`) === -1 && dalil.t.indexOf(`التحد`) === -1 && dalil.t.indexOf(`تعجیز`) === -1 && dalil.t.indexOf(`التعجيز`) === -1 && dalil.t.indexOf(`چیلنج`) === -1) return false;
+        } else if (themeVal === `اعتدال`) {
+          if (dalil.t.indexOf(`اعتدال`) === -1 && dalil.t.indexOf(`اخلاق`) === -1) return false;
+        } else if (themeVal === `ایجاز`) {
+          if (dalil.t.indexOf(`ایجاز`) === -1 && dalil.t.indexOf(`ايجاز`) === -1 && dalil.t.indexOf(`بلاغت`) === -1 && dalil.t.indexOf(`فصاحت`) === -1) return false;
+        } else if (themeVal === `رائے`) {
+          if (dalil.t.indexOf(`رائے`) === -1 && dalil.t.indexOf(`راٸے`) === -1 && dalil.t.indexOf(`راۓ`) === -1) return false;
+        } else if (themeVal === `تصحیح`) {
+          if (dalil.t.indexOf(`تصحیح`) === -1 && dalil.t.indexOf(`التصدیق`) === -1 && dalil.t.indexOf(`التصديق`) === -1 && dalil.t.indexOf(`عیسائیت`) === -1 && dalil.t.indexOf(`بائیبل`) === -1 && dalil.t.indexOf(`بائيبل`) === -1) return false;
+        } else if (themeVal === `کشف السرائر`) {
+          if (dalil.t.indexOf(`سرائر`) === -1 && dalil.t.indexOf(`اسرائر`) === -1 && dalil.t.indexOf(`السرا ئر`) === -1) return false;
+        } else {
+          if (dalil.t.indexOf(themeVal) === -1) return false;
+        }
+      }
+      return true;
+    }
+
+    function createDalilCardEl(dalil) {
+      const card = document.createElement(`div`);
+      card.className = `dalil-card`;
+
+      const metaRow = document.createElement(`div`);
+      metaRow.className = `dalil-meta-row`;
+
+      const dBadge = document.createElement(`span`);
+      dBadge.className = `dalil-tag`;
+      dBadge.textContent = dalil.d === `—` ? `اضافی دلیل` : `دلیل ${dalil.d}`;
+
+      const ayahEl = document.createElement(`span`);
+      ayahEl.className = `dalil-ayah`;
+      ayahEl.textContent = dalil.a;
+
+      metaRow.appendChild(dBadge);
+      metaRow.appendChild(ayahEl);
+
+      const textEl = document.createElement(`div`);
+      textEl.className = `dalil-text ur`;
+      textEl.setAttribute(`lang`, `ur`);
+      textEl.textContent = dalil.t;
+
+      card.appendChild(metaRow);
+      card.appendChild(textEl);
+      return card;
+    }
+
+    function renderDalilsView() {
+      const searchInput = document.getElementById(`dalil-search`);
+      const themeSelect = document.getElementById(`dalil-theme-filter`);
+      const searchVal = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const themeVal = themeSelect ? themeSelect.value : `all`;
+
+      const focusedPanel = document.getElementById(`focused-surah-panel`);
+      const allPanel = document.getElementById(`all-surahs-panel`);
+      const toggleBtn = document.getElementById(`toggle-all-surahs-btn`);
+
+      const showMulti = appState.showAllSurahs || searchVal.length > 0 || themeVal !== `all`;
+
+      if (toggleBtn) {
+        toggleBtn.textContent = appState.showAllSurahs ? `Switch to Single Surah View` : `View All 50 Surahs Expanded`;
+      }
+
+      if (!showMulti) {
+        if (focusedPanel) focusedPanel.style.display = `block`;
+        if (allPanel) allPanel.style.display = `none`;
+
+        const surah = SURAHS_DATA.find(function (s) { return s.id === appState.selectedSurahId; }) || SURAHS_DATA[0];
+        const titleEl = document.getElementById(`active-surah-title`);
+        const metaEl = document.getElementById(`active-surah-meta`);
+        const specialEl = document.getElementById(`active-surah-special`);
+        const gridEl = document.getElementById(`active-surah-dalils`);
+        const markBtn = document.getElementById(`mark-surah-btn`);
+
+        if (titleEl) titleEl.textContent = `${surah.name} — ${surah.en}`;
+        if (metaEl) metaEl.textContent = `${surah.dalils.length} Indexed Arguments`;
+        if (markBtn) {
+          const isRev = appState.reviewedSurahs.indexOf(surah.id) !== -1;
+          markBtn.textContent = isRev ? `Reviewed ✓ (Undo)` : `Mark Surah Reviewed`;
+        }
+        if (specialEl) {
+          specialEl.innerHTML = ``;
+          if (surah.special) {
+            const noteBox = document.createElement(`div`);
+            noteBox.className = `card-sand`;
+            const p = document.createElement(`p`);
+            p.className = `ur`;
+            p.setAttribute(`lang`, `ur`);
+            p.style.margin = `0`;
+            p.textContent = surah.special;
+            noteBox.appendChild(p);
+            specialEl.appendChild(noteBox);
+          }
+        }
+        if (gridEl) {
+          gridEl.innerHTML = ``;
+          surah.dalils.forEach(function (dalil) {
+            gridEl.appendChild(createDalilCardEl(dalil));
+          });
+        }
+      } else {
+        if (focusedPanel) focusedPanel.style.display = `none`;
+        if (allPanel) {
+          allPanel.style.display = `grid`;
+          allPanel.innerHTML = ``;
+          let totalMatched = 0;
+
+          SURAHS_DATA.forEach(function (surah) {
+            const matched = surah.dalils.filter(function (d) {
+              return matchesDalilFilters(d, surah, searchVal, themeVal);
+            });
+            if (matched.length === 0) return;
+            totalMatched += matched.length;
+
+            const box = document.createElement(`div`);
+            box.className = `callout-pearl-gold`;
+
+            const head = document.createElement(`div`);
+            head.style.display = `flex`;
+            head.style.justifyContent = `space-between`;
+            head.style.alignItems = `center`;
+            head.style.flexWrap = `wrap`;
+            head.style.gap = `var(--space-sm)`;
+            head.style.marginBottom = `var(--space-md)`;
+
+            const h3 = document.createElement(`h3`);
+            h3.className = `ur`;
+            h3.setAttribute(`lang`, `ur`);
+            h3.style.margin = `0`;
+            h3.textContent = `${surah.name} (${surah.en})`;
+
+            const cnt = document.createElement(`span`);
+            cnt.className = `surah-count-badge`;
+            cnt.textContent = `${matched.length} proofs`;
+
+            head.appendChild(h3);
+            head.appendChild(cnt);
+            box.appendChild(head);
+
+            if (surah.special && themeVal === `all` && searchVal === ``) {
+              const sp = document.createElement(`p`);
+              sp.className = `ur`;
+              sp.setAttribute(`lang`, `ur`);
+              sp.style.margin = `0 0 var(--space-md)`;
+              sp.textContent = surah.special;
+              box.appendChild(sp);
+            }
+
+            const g = document.createElement(`div`);
+            g.className = `dalil-grid`;
+            matched.forEach(function (d) { g.appendChild(createDalilCardEl(d)); });
+            box.appendChild(g);
+            allPanel.appendChild(box);
+          });
+
+          if (totalMatched === 0) {
+            const empty = document.createElement(`div`);
+            empty.className = `callout-pearl`;
+            empty.innerHTML = `<p style="margin:0 0 var(--space-sm); font-weight:600;">No matching proofs found for that filter.</p><p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Clear the search box or select “All Proof Motifs” to restore all 50 Surahs.</p>`;
+            allPanel.appendChild(empty);
+          }
+        }
+      }
+    }
+
+    function selectSurah(surahId) {
+      appState.selectedSurahId = surahId;
+      appState.showAllSurahs = false;
+      const searchInput = document.getElementById(`dalil-search`);
+      const themeSelect = document.getElementById(`dalil-theme-filter`);
+      if (searchInput) searchInput.value = ``;
+      if (themeSelect) themeSelect.value = `all`;
+      renderSurahPills();
+      renderDalilsView();
+      saveAppState();
+    }
+
+    function toggleAllSurahsView() {
+      appState.showAllSurahs = !appState.showAllSurahs;
+      renderSurahPills();
+      renderDalilsView();
+    }
+
+    function applyDalilFilters() {
+      renderDalilsView();
+    }
+
+    function toggleCurrentSurahReviewed() {
+      const idx = appState.reviewedSurahs.indexOf(appState.selectedSurahId);
+      if (idx === -1) {
+        appState.reviewedSurahs.push(appState.selectedSurahId);
+      } else {
+        appState.reviewedSurahs.splice(idx, 1);
+      }
+      renderSurahPills();
+      renderDalilsView();
+      updateKPIs();
+      saveAppState();
+    }
+
+    function switchLexicalTab(panelId, btnEl) {
+      const parent = btnEl ? btnEl.closest(`.card-sand`) : null;
+      if (!parent) return;
+      parent.querySelectorAll(`.tab-btn`).forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      parent.querySelectorAll(`.tab-panel`).forEach(function (p) {
+        p.classList.remove(`is-active`);
+      });
+      btnEl.classList.add(`is-active`);
+      btnEl.setAttribute(`aria-selected`, `true`);
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add(`is-active`);
+    }
+
+    function toggleFlipcard(cardEl) {
+      if (cardEl) cardEl.classList.toggle(`is-flipped`);
+    }
+
+    function toggleAllFlipcards() {
+      const cards = document.querySelectorAll(`.flip-card`);
+      const btn = document.getElementById(`flip-all-btn`);
+      let anyUnflipped = false;
+      cards.forEach(function (c) {
+        if (!c.classList.contains(`is-flipped`)) anyUnflipped = true;
+      });
+      cards.forEach(function (c) {
+        if (anyUnflipped) c.classList.add(`is-flipped`);
+        else c.classList.remove(`is-flipped`);
+      });
+      if (btn) btn.textContent = anyUnflipped ? `Hide Meanings` : `Reveal All Meanings`;
+    }
+
+    function renderWindTable() {
+      const sel = document.getElementById(`wind-category-filter`);
+      const tbody = document.getElementById(`wind-table-body`);
+      if (!tbody) return;
+      const filter = sel ? sel.value : `all`;
+      tbody.innerHTML = ``;
+
+      WIND_TERMS.forEach(function (w) {
+        if (filter !== `all` && w.cat !== filter) return;
+        const tr = document.createElement(`tr`);
+
+        const tdCat = document.createElement(`td`);
+        tdCat.style.fontSize = `0.85rem`;
+        tdCat.textContent = w.catLabel;
+
+        const tdTrans = document.createElement(`td`);
+        tdTrans.style.fontWeight = `700`;
+        tdTrans.textContent = w.translit;
+
+        const tdAr = document.createElement(`td`);
+        tdAr.className = `ar`;
+        tdAr.setAttribute(`lang`, `ar`);
+        tdAr.style.fontSize = `1.25rem`;
+        tdAr.style.fontWeight = `700`;
+        tdAr.textContent = w.ar;
+
+        const tdUr = document.createElement(`td`);
+        tdUr.className = `ur`;
+        tdUr.setAttribute(`lang`, `ur`);
+        tdUr.textContent = w.ur;
+
+        const tdEn = document.createElement(`td`);
+        tdEn.textContent = w.en;
+
+        tr.appendChild(tdCat);
+        tr.appendChild(tdTrans);
+        tr.appendChild(tdAr);
+        tr.appendChild(tdUr);
+        tr.appendChild(tdEn);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleAccordion(btnEl) {
+      if (!btnEl) return;
+      const expanded = btnEl.getAttribute(`aria-expanded`) === `true`;
+      btnEl.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btnEl.nextElementSibling;
+      if (panel) {
+        if (expanded) panel.classList.remove(`is-open`);
+        else panel.classList.add(`is-open`);
+      }
+    }
+
+    function switchMufradatView(mode, btnEl) {
+      const tabBar = btnEl ? btnEl.parentElement : null;
+      if (tabBar) {
+        tabBar.querySelectorAll(`.tab-btn`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+          b.setAttribute(`aria-selected`, `false`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      const arCol = document.getElementById(`mufradat-ar-col`);
+      const urCol = document.getElementById(`mufradat-ur-col`);
+      const grid = document.getElementById(`mufradat-grid`);
+      if (!arCol || !urCol || !grid) return;
+
+      if (mode === `side-by-side`) {
+        arCol.style.display = `block`;
+        urCol.style.display = `block`;
+        grid.className = `split-2`;
+      } else if (mode === `arabic-only`) {
+        arCol.style.display = `block`;
+        urCol.style.display = `none`;
+        grid.className = ``;
+      } else {
+        arCol.style.display = `none`;
+        urCol.style.display = `block`;
+        grid.className = ``;
+      }
+    }
+
+    function switchKalamTab(mode, btnEl) {
+      const tabBar = btnEl ? btnEl.parentElement : null;
+      if (tabBar) {
+        tabBar.querySelectorAll(`.tab-btn`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+          b.setAttribute(`aria-selected`, `false`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      const jCard = document.getElementById(`kalam-jawhar-card`);
+      const aCard = document.getElementById(`kalam-arad-card`);
+      const disp = document.getElementById(`kalam-display`);
+      if (!jCard || !aCard || !disp) return;
+
+      if (mode === `kalam-both`) {
+        jCard.style.display = `block`;
+        aCard.style.display = `block`;
+        disp.className = `split-2`;
+      } else if (mode === `kalam-jawhar`) {
+        jCard.style.display = `block`;
+        aCard.style.display = `none`;
+        disp.className = ``;
+      } else {
+        jCard.style.display = `none`;
+        aCard.style.display = `block`;
+        disp.className = ``;
+      }
+    }
+
+    function renderQuiz() {
+      const dotsEl = document.getElementById(`quiz-step-dots`);
+      const qStage = document.getElementById(`quiz-question-stage`);
+      const sStage = document.getElementById(`quiz-summary-stage`);
+      const kickerEl = document.getElementById(`quiz-q-kicker`);
+      const titleEl = document.getElementById(`quiz-q-title`);
+      const subEl = document.getElementById(`quiz-q-sub`);
+      const optionsGrid = document.getElementById(`quiz-options-grid`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (dotsEl) {
+        dotsEl.innerHTML = ``;
+        QUIZ_QUESTIONS.forEach(function (q, i) {
+          const dot = document.createElement(`span`);
+          dot.className = `quiz-dot`;
+          dot.textContent = String(i + 1);
+          const ans = appState.quizAnswers[i];
+          if (i === appState.quizIndex && appState.quizIndex < QUIZ_QUESTIONS.length) {
+            dot.classList.add(`is-current`);
+          } else if (ans !== null) {
+            dot.classList.add(ans === q.correctIndex ? `is-correct` : `is-wrong`);
+          }
+          dotsEl.appendChild(dot);
+        });
+      }
+
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        if (qStage) qStage.style.display = `none`;
+        if (sStage) sStage.style.display = `block`;
+        let score = 0;
+        appState.quizAnswers.forEach(function (a, i) {
+          if (a === QUIZ_QUESTIONS[i].correctIndex) score += 1;
+        });
+        const fHead = document.getElementById(`quiz-final-heading`);
+        const fDesc = document.getElementById(`quiz-final-desc`);
+        if (fHead) fHead.textContent = `Final Score: ${score} out of ${QUIZ_QUESTIONS.length}`;
+        if (fDesc) {
+          fDesc.textContent = score === 5
+            ? `Excellent mastery of the Daura E Tafseer (2024–2026) linguistic, grammatical, and exegetical notes.`
+            : `Review the highlighted modules above and retake the assessment anytime to test recall of all five topics.`;
+        }
+        updateKPIs();
+        return;
+      }
+
+      if (qStage) qStage.style.display = `block`;
+      if (sStage) sStage.style.display = `none`;
+
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      const chosen = appState.quizAnswers[appState.quizIndex];
+
+      if (kickerEl) kickerEl.textContent = q.kicker;
+      if (titleEl) titleEl.textContent = q.prompt;
+      if (subEl) subEl.textContent = q.urPrompt;
+
+      if (optionsGrid) {
+        optionsGrid.innerHTML = ``;
+        q.options.forEach(function (opt, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option-btn`;
+          if (chosen !== null) {
+            btn.disabled = true;
+            if (optIdx === chosen) {
+              btn.classList.add(optIdx === q.correctIndex ? `is-selected-correct` : `is-selected-wrong`);
+            } else if (optIdx === q.correctIndex) {
+              btn.classList.add(`is-reveal-correct`);
+            }
+          }
+          btn.setAttribute(`onclick`, `selectQuizOption(${optIdx})`);
+
+          const optLetter = document.createElement(`span`);
+          optLetter.className = `section-kicker`;
+          optLetter.style.marginBottom = `0`;
+          optLetter.textContent = `Option ${String.fromCharCode(65 + optIdx)}`;
+
+          const optText = document.createElement(`span`);
+          optText.style.fontWeight = `600`;
+          optText.textContent = opt.label;
+
+          btn.appendChild(optLetter);
+          btn.appendChild(optText);
+          optionsGrid.appendChild(btn);
+        });
+      }
+
+      if (feedbackEl) {
+        if (chosen === null) {
+          feedbackEl.style.display = `none`;
+        } else {
+          feedbackEl.style.display = `block`;
+          const isRight = chosen === q.correctIndex;
+          feedbackEl.className = `quiz-feedback-box ${isRight ? `is-correct` : `is-wrong`}`;
+          feedbackEl.textContent = q.options[chosen].feedback;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = chosen === null;
+        nextBtn.textContent = appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `Finish Quiz` : `Next Question`;
+      }
+
+      updateKPIs();
+    }
+
+    function selectQuizOption(optIdx) {
+      if (appState.quizAnswers[appState.quizIndex] !== null) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizAnswers[appState.quizIndex] === null) return;
+      appState.quizIndex += 1;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.reviewedSurahs = [];
+      appState.quizIndex = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderSurahPills();
+      renderDalilsView();
+      renderQuiz();
+      updateKPIs();
+      saveAppState();
+    }
+
+    function renderIjazChart() {
+      const canvas = document.getElementById(`ijazChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const buckets = [
+        { label: `کشف السرائر (Inner Secrets)`, count: 0 },
+        { label: `پیشنگوئی (Prophecies)`, count: 0 },
+        { label: `امور فطرت (Human Nature)`, count: 0 },
+        { label: `اخبار الغیب (Unseen Reports)`, count: 0 },
+        { label: `آفاقی و سائنسی حقائق (Cosmic Truths)`, count: 0 },
+        { label: `خصائص و تاثیر الاعمال (Deeds)`, count: 0 },
+        { label: `التحدی و التعجیز (Challenges)`, count: 0 },
+        { label: `اعتدال و ایجاز (Balance & Brevity)`, count: 0 },
+        { label: `تصحیح کتب و رد عقائد (Scriptural)`, count: 0 },
+        { label: `نبوی رائے کے خلاف نزول`, count: 0 }
+      ];
+
+      SURAHS_DATA.forEach(function (s) {
+        s.dalils.forEach(function (d) {
+          const t = d.t;
+          if (t.indexOf(`سرائر`) !== -1 || t.indexOf(`اسرائر`) !== -1 || t.indexOf(`السرا ئر`) !== -1) buckets[0].count += 1;
+          if (t.indexOf(`پیشنگوئی`) !== -1 || t.indexOf(`پيشنگوئى`) !== -1) buckets[1].count += 1;
+          if (t.indexOf(`فطرت`) !== -1 || t.indexOf(`فطر`) !== -1 || t.indexOf(`طبيعت`) !== -1 || t.indexOf(`طبعيہ`) !== -1) buckets[2].count += 1;
+          if (t.indexOf(`الغيب`) !== -1 || t.indexOf(`الغیب`) !== -1) buckets[3].count += 1;
+          if (t.indexOf(`آفاق`) !== -1 || t.indexOf(`کائنات`) !== -1 || t.indexOf(`سائنسی`) !== -1 || t.indexOf(`علمى`) !== -1) buckets[4].count += 1;
+          if (t.indexOf(`خصائص`) !== -1 || t.indexOf(`تاثیر`) !== -1 || t.indexOf(`تاثير`) !== -1) buckets[5].count += 1;
+          if (t.indexOf(`تحد`) !== -1 || t.indexOf(`التحد`) !== -1 || t.indexOf(`تعجیز`) !== -1 || t.indexOf(`التعجيز`) !== -1 || t.indexOf(`چیلنج`) !== -1) buckets[6].count += 1;
+          if (t.indexOf(`اعتدال`) !== -1 || t.indexOf(`ایجاز`) !== -1 || t.indexOf(`ايجاز`) !== -1 || t.indexOf(`بلاغت`) !== -1 || t.indexOf(`فصاحت`) !== -1) buckets[7].count += 1;
+          if (t.indexOf(`تصحیح`) !== -1 || t.indexOf(`التصدیق`) !== -1 || t.indexOf(`التصديق`) !== -1 || t.indexOf(`عیسائیت`) !== -1 || t.indexOf(`بائیبل`) !== -1 || t.indexOf(`بائيبل`) !== -1) buckets[8].count += 1;
+          if (t.indexOf(`رائے`) !== -1 || t.indexOf(`راٸے`) !== -1 || t.indexOf(`راۓ`) !== -1) buckets[9].count += 1;
+        });
+      });
+
+      const cPrimary = getThemeToken(`--data-1`);
+      const cSecondary = getThemeToken(`--data-2`);
+      const cGold = getThemeToken(`--data-3`);
+      const cGrid = getThemeToken(`--outline-variant`);
+      const cInk = getThemeToken(`--on-surface`);
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: buckets.map(function (b) { return b.label; }),
+          datasets: [{
+            label: `Dalil Mentions`,
+            data: buckets.map(function (b) { return b.count; }),
+            backgroundColor: buckets.map(function (_, idx) {
+              if (idx < 2) return cPrimary;
+              if (idx < 5) return cSecondary;
+              return cGold;
+            }),
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: { color: cInk, precision: 0 }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedSurahId === `string`) appState.selectedSurahId = saved.selectedSurahId;
+            if (Array.isArray(saved.reviewedSurahs)) appState.reviewedSurahs = saved.reviewedSurahs;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === QUIZ_QUESTIONS.length) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults if state fetch fails
+        }
+      }
+
+      renderSurahPills();
+      renderDalilsView();
+      renderWindTable();
+      renderQuiz();
+      updateKPIs();
+      renderIjazChart();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

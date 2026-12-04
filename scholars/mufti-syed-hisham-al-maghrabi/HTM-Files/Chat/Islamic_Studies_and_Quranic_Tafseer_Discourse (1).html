@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="charter">
+<title>Daura E Tafseer (2024–2026) — Quranic Verses and Urdu Translations</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* Requested Palette adapted to Charter structure */
+  --background: #F4F7F5;               /* pale ivory background */
+  --surface-container-low: #FAFDFB;    /* pearl-white nested callouts & figure cards */
+  --surface-container: #DCEAE4;        /* sage green inner cards */
+  --surface-container-high: #EFE6CE;   /* sandy gold inner cards & table headers */
+
+  /* Ink */
+  --on-surface: #0F231D;               /* deep emerald-charcoal ink */
+  --on-surface-variant: #3E524B;       /* muted slate-emerald for captions */
+
+  /* Rules */
+  --outline: #C8A24A;                  /* antique gold: rules and borders */
+  --outline-variant: #C9D8D1;          /* pale sage-gold hairline divider */
+
+  /* Accents */
+  --primary: #0F3329;                  /* deep emerald green: title band, primary actions */
+  --on-primary: #FAFDFB;               /* pearl-white on emerald */
+  --primary-container: #DCEAE4;        /* sage wash: selected row, active state */
+  --on-primary-container: #0F3329;
+  --secondary: #1D4E78;                /* teal-blue accent */
+  --on-secondary: #FAFDFB;
+  --secondary-container: #E3EDF5;      /* soft teal wash */
+  --tertiary: #7A5C12;                 /* accessible dark antique-gold text on light surfaces */
+  --error: #9B2C2C;
+  --on-error: #FAFDFB;
+
+  /* Shared Semantic & Focus Tokens */
+  --positive: #1B5E3F;
+  --warning: #8A6510;
+  --focus: #1D4E78;
+
+  /* Data series */
+  --data-1: #0F3329;
+  --data-2: #1D4E78;
+  --data-3: #7A5C12;
+  --data-4: #2D6A56;
+  --data-context: #9DB2AA;
+
+  /* Fonts */
+  --font-headline: 'Libre Caslon Text', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-label: 'Inter', system-ui, sans-serif;
+  --font-arabic: 'Amiri', serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+
+  /* Type scale (Dashboard / Data Explorer) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Shape (Charter 2px squared corners) */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --brass-rule: 2px solid var(--outline);
+  --hairline: 1px solid var(--outline-variant);
+  --leaf-underline: 0 1px 0 var(--outline-variant);
+  --teal-rule: 3px solid var(--secondary);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; }
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Title Band (Charter Emerald & Antique Gold) */
+.title-band {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  border-bottom: 3px solid var(--outline);
+}
+.title-band-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+.kicker-band {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--outline);
+  margin: 0 0 var(--space-sm) 0;
+}
+.title-band h1 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--on-primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+.title-band .lede {
+  color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+  margin: 0;
+  max-width: 65ch;
+}
+.title-meta-box {
+  background: color-mix(in srgb, var(--primary) 82%, var(--on-primary));
+  border-top: var(--brass-rule);
+  padding: var(--space-md);
+  color: var(--on-primary);
+  font-size: 0.875rem;
+}
+.title-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--outline) 35%, transparent);
+}
+.title-meta-row:last-child { border-bottom: none; }
+.title-meta-label { color: var(--outline); font-weight: 600; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Main Layout */
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Quick Jump Nav */
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--hairline);
+}
+.jump-link {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--primary);
+  padding: 0.45rem 0.75rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.jump-link:hover { background: var(--surface-container); border-color: var(--outline); }
+
+/* KPI Figure Row */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-surface);
+  margin: 0;
+}
+.figure-delta {
+  color: var(--tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Overview Analytics Split */
+.analytics-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.panel-sage {
+  background: var(--surface-container);
+  border-top: var(--brass-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.panel-sandy {
+  background: var(--surface-container-high);
+  border-top: var(--brass-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.panel-pearl {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.chart-wrap {
+  position: relative;
+  min-height: 270px;
+  width: 100%;
+}
+
+/* Section Headers (Charter Brass Section Rule) */
+.section-head {
+  border-top: var(--brass-rule);
+  padding-top: var(--space-md);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.section-head h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--primary);
+  margin: 0;
+}
+.section-sub {
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  margin: var(--space-xs) 0 0 0;
+  max-width: 72ch;
+}
+
+/* Filter Bar & Controls */
+.filter-panel {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.control-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.text-input, .select-input {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  width: 100%;
+}
+.select-input { padding-right: 2rem; }
+.text-input:focus, .select-input:focus {
+  border-color: var(--secondary);
+}
+.pill-group-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-pill {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  padding: 0.45rem 0.75rem;
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.filter-pill:hover { background: var(--surface-container); }
+.filter-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.filter-pill.is-teal.is-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.btn-secondary:hover { background: var(--surface-container); }
+.btn-sm {
+  min-height: 38px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+/* Multilingual Typography (Arabic Naskh & Urdu Nastaliq) */
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.45rem;
+  line-height: 2.05;
+  color: var(--on-surface);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+}
+.basmalah-line {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.urdu-text {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.125rem;
+  line-height: 2.3;
+  color: var(--on-surface);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+}
+.surah-header-rtl {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+/* Verse Cards Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.verse-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.verse-card.is-sage { background: var(--surface-container); }
+.verse-card.is-sandy { background: var(--surface-container-high); }
+.verse-card.is-studied { border-left: 4px solid var(--positive); }
+
+.verse-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--hairline);
+}
+.stamp-tag {
+  border: 1px solid var(--outline);
+  color: var(--tertiary);
+  background: var(--surface-container-low);
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--rounded);
+  letter-spacing: 0.03em;
+}
+.stamp-tag.is-teal {
+  border-color: var(--secondary);
+  color: var(--secondary);
+  background: var(--secondary-container);
+}
+.nested-callout {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-right: 3px solid var(--outline);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+.verse-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  border-top: var(--hairline);
+}
+
+/* Scholarly Table View */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+}
+.scholarly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.scholarly-table th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--brass-rule);
+}
+.scholarly-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+.scholarly-table tr:hover td {
+  background: var(--surface-container);
+}
+
+/* Flipcards */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.flip-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-md);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.flip-card.is-flipped {
+  background: var(--surface-container-high);
+}
+
+/* Tabs & Accordions */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: var(--brass-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.tab-btn {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  padding: 0.5rem 0.85rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.accordion-item {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  margin-bottom: var(--space-sm);
+}
+.accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: var(--space-md);
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: left;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.accordion-trigger:hover { background: var(--surface-container); }
+.accordion-panel {
+  padding: 0 var(--space-md) var(--space-md);
+  border-top: var(--hairline);
+  display: none;
+}
+.accordion-panel.is-open { display: block; padding-top: var(--space-md); }
+
+/* Horizontal 5-Question Quiz */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.quiz-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.quiz-q {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin: 0;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.quiz-opt {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 0.5rem 0.65rem;
+  min-height: 44px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.quiz-opt:hover { background: var(--surface-container); }
+.quiz-opt.is-correct {
+  background: var(--surface-container);
+  border-color: var(--positive);
+  color: var(--primary);
+  font-weight: 600;
+}
+.quiz-opt.is-wrong {
+  background: var(--surface-container-high);
+  border-color: var(--error);
+  color: var(--error);
+}
+.quiz-feedback {
+  font-size: 0.8125rem;
+  padding: var(--space-sm);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  margin-top: auto;
+}
+.quiz-feedback.is-error {
+  background: var(--surface-container-high);
+  color: var(--error);
+}
+
+/* Comparison Matrix */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.hidden { display: none !important; }
+.empty-state {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+}
+@media (max-width: 820px) {
+  .title-band-inner { grid-template-columns: 1fr; }
+  .analytics-split { grid-template-columns: 1fr; }
+  .control-row { grid-template-columns: 1fr; }
+  .matrix-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .title-band { padding: var(--space-lg) var(--space-md); }
+}
+</style>
+</head>
+<body>
+
+<header class="title-band">
+  <div class="title-band-inner">
+    <div>
+      <p class="kicker-band">Scholarly Archival Explorer · Sheikh Mufti Syed Hisham Maghrabi</p>
+      <h1>Daura E Tafseer (2024–2026) — Quranic Verses &amp; Urdu Translations</h1>
+      <p class="lede">
+        Rigorous, verbatim index of <span class="arabic-text" style="display:inline;font-size:1.15rem;color:var(--outline);" lang="ar" dir="rtl">آيات قرآنية وترجمة</span> from the 2024–2025 source logs, organized by chronological year, scriptural indexing classification, thematic motif, and classical <em>Tafsir-e-Majidi</em> exegesis.
+      </p>
+    </div>
+    <div class="title-meta-box" aria-label="Archive metadata">
+      <div class="title-meta-row"><span class="title-meta-label">Source File</span><span>Quranic Verses &amp; Urdu Translations.txt</span></div>
+      <div class="title-meta-row"><span class="title-meta-label">Logged Years</span><span>2024 (112 blocks) · 2025 (13 blocks)</span></div>
+      <div class="title-meta-row"><span class="title-meta-label">Exegesis Citation</span><span>Tafsir-e-Majidi (ف 202–206) &amp; Kashshaf</span></div>
+      <div class="title-meta-row"><span class="title-meta-label">Standalone Hadith</span><span>0 in source (Scripture &amp; Tafseer only)</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+
+  <!-- Quick Section Navigation -->
+  <nav class="jump-nav" aria-label="Section shortcuts">
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-overview')">1. Archive Overview</button>
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-explorer')">2. Complete Verse Explorer</button>
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-unlabeled')">3. Unlabeled Citations &amp; Matrix</button>
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-motifs')">4. Thematic Sequences</button>
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-majidi')">5. Tafsir-e-Majidi Study (Ayah 60)</button>
+    <button type="button" class="jump-link" onclick="jumpToSection('sec-quiz')">6. Scholarly Assessment</button>
+  </nav>
+
+  <!-- Section 1: KPI Cards + Analytics Chart -->
+  <section id="sec-overview" aria-labelledby="h-overview">
+    <div class="kpi-grid">
+      <div class="figure-card">
+        <p class="figure-label">Total Source Blocks</p>
+        <p class="figure-value" id="kpi-total">125</p>
+        <p class="figure-delta">112 from 2024 · 13 from 2025</p>
+      </div>
+      <div class="figure-card">
+        <p class="figure-label">Explicitly Indexed Blocks</p>
+        <p class="figure-value" id="kpi-indexed">112</p>
+        <p class="figure-delta">Full Surah &amp; Ayah Arabic headers</p>
+      </div>
+      <div class="figure-card">
+        <p class="figure-label">Unlabeled-Header &amp; Tafsir</p>
+        <p class="figure-value" id="kpi-special">13</p>
+        <p class="figure-delta">12 Unlabeled Citations · 1 Tafsir-e-Majidi</p>
+      </div>
+      <div class="figure-card">
+        <p class="figure-label">Study Progress</p>
+        <p class="figure-value" id="kpi-progress">0%</p>
+        <p class="figure-delta" id="kpi-progress-sub">0 of 125 blocks marked studied</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="analytics-split" style="margin-top: var(--space-lg);">
+      <div class="panel-sage">
+        <div class="section-head" style="margin-bottom: var(--space-sm);">
+          <h2 id="h-overview">Thematic Distribution Across 2024–2025 Source Logs</h2>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="themeChart" aria-label="Bar chart of Quranic verse blocks by thematic classification and year"></canvas>
+        </div>
+      </div>
+      <div class="panel-sandy">
+        <div class="section-head" style="margin-bottom: var(--space-sm);">
+          <h2>Source Classification Audit</h2>
+        </div>
+        <div class="panel-pearl" style="margin-bottom: var(--space-sm);">
+          <strong style="color:var(--primary);">1. Surah-Indexed Scripture &amp; Urdu Translation (112)</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size:0.875rem;">Blocks opening with verbatim <span lang="ar" dir="rtl">القرآن - سورۃ نمبر ... آیت نمبر ...</span>, Ta'awwudh &amp; Basmalah, Arabic Ayah, and Urdu <span lang="ur" dir="rtl">ترجمہ</span>.</p>
+        </div>
+        <div class="panel-pearl" style="margin-bottom: var(--space-sm);">
+          <strong style="color:var(--secondary);">2. Unlabeled-Header Citations (12)</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size:0.875rem;">Passages appearing directly with Arabic &amp; Ayah number (e.g., <bdi>(7)</bdi>, <bdi>(100)</bdi>, <bdi>( النساء ١١٥)</bdi>, and combined <bdi>(43–46)</bdi>) without a Surah header line in the raw log.</p>
+        </div>
+        <div class="panel-pearl">
+          <strong style="color:var(--tertiary);">3. Expository Tafseer &amp; Historical Commentary (1)</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size:0.875rem;">2025 Ayah 60 from <em>Tafsir-e-Majidi</em> containing footnotes <span lang="ur" dir="rtl">ف 202–206</span>, lexical root analysis (<span lang="ar" dir="rtl">استقی</span> / <span lang="ur" dir="rtl">کشاف</span>), Torah &amp; Josephus parallels, and 1904–05 Sinai survey notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Complete Interactive Verse Explorer -->
+  <section id="sec-explorer" aria-labelledby="h-explorer">
+    <div class="section-head">
+      <div>
+        <h2 id="h-explorer">Complete Verse &amp; Translation Explorer</h2>
+        <p class="section-sub">Filter all 125 logged passages by year, source classification, thematic category, or search verbatim Arabic, Urdu, and Surah metadata.</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-urdu" onclick="toggleGlobalUrdu()">Hide Urdu Translations</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportFilteredCsv()">Export Filtered CSV</button>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="control-row">
+        <div class="field-group">
+          <label for="search-input" class="field-label">Search Arabic, Urdu Translation, Surah, or Theme</label>
+          <input type="text" id="search-input" class="text-input" oninput="applyFilters()" placeholder="e.g., البقرة, شفاء, Zaqqum, 185, رمضان, Musa">
+        </div>
+        <div class="field-group">
+          <label for="view-select" class="field-label">Display Mode</label>
+          <select id="view-select" class="select-input" onchange="setViewMode(this.value)">
+            <option value="cards">Book-Style Annotated Cards</option>
+            <option value="table">Scholarly Comparison Table</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetAllFilters()">Clear Filters</button>
+      </div>
+
+      <div class="pill-group-wrap">
+        <span class="field-label">Year Filter</span>
+        <div class="pill-row" id="year-pills">
+          <button type="button" class="filter-pill is-active" onclick="setYearFilter('all', this)">All Years (125)</button>
+          <button type="button" class="filter-pill" onclick="setYearFilter('2024', this)">Year: 2024 (112)</button>
+          <button type="button" class="filter-pill" onclick="setYearFilter('2025', this)">Year: 2025 (13)</button>
+        </div>
+      </div>
+
+      <div class="pill-group-wrap">
+        <span class="field-label">Content Classification</span>
+        <div class="pill-row" id="class-pills">
+          <button type="button" class="filter-pill is-teal is-active" onclick="setClassFilter('all', this)">All Classifications</button>
+          <button type="button" class="filter-pill is-teal" onclick="setClassFilter('indexed', this)">Surah-Indexed Scripture (112)</button>
+          <button type="button" class="filter-pill is-teal" onclick="setClassFilter('unlabeled', this)">Unlabeled-Header Citations (12)</button>
+          <button type="button" class="filter-pill is-teal" onclick="setClassFilter('tafsir', this)">Tafsir &amp; Lexical Breakdown (1)</button>
+        </div>
+      </div>
+
+      <div class="pill-group-wrap">
+        <span class="field-label">Thematic Focus</span>
+        <div class="pill-row" id="theme-pills"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); border-top:var(--hairline); padding-top:var(--space-sm);">
+        <span id="filter-count-label" style="font-size:0.875rem; font-weight:600; color:var(--primary);">Showing 125 of 125 entries</span>
+        <div id="pagination-controls" style="display:flex; gap:var(--space-xs); align-items:center;"></div>
+      </div>
+    </div>
+
+    <div id="explorer-cards-container" class="card-grid" style="margin-top: var(--space-lg);"></div>
+    <div id="explorer-table-container" class="table-wrap hidden" style="margin-top: var(--space-lg);"></div>
+    <div id="explorer-empty" class="empty-state hidden" style="margin-top: var(--space-lg);">
+      <p style="font-weight:600; color:var(--primary); margin:0 0 var(--space-xs);">No verses match the active filters.</p>
+      <p style="color:var(--on-surface-variant); margin:0 0 var(--space-md);">Try clearing the search query or switching back to All Years and All Themes.</p>
+      <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset Filters</button>
+    </div>
+  </section>
+
+  <!-- Section 3: Unlabeled-Header Citations & Parallel Translation Matrix -->
+  <section id="sec-unlabeled" aria-labelledby="h-unlabeled">
+    <div class="section-head">
+      <div>
+        <h2 id="h-unlabeled">Unlabeled-Header Citations &amp; Cross-Year Translation Matrix</h2>
+        <p class="section-sub">Twelve source passages omit the formal Surah header line. Inspect their verbatim text via interactive study flipcards and compare the 2024 vs. 2025 Urdu renderings of the Tree of Zaqqum.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Element 2A: Cross-Year Translation Comparison Matrix -->
+    <div class="panel-sandy" style="margin-bottom: var(--space-lg);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom: var(--space-md);">
+        <div>
+          <span class="stamp-tag is-teal">Cross-Year Textual Matrix</span>
+          <h3 style="font-family:var(--font-headline); font-weight:400; margin:var(--space-xs) 0 0; color:var(--primary);">Ad-Dukhan (44:43–46) — 2024 Individual Verses vs. 2025 Combined Block</h3>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-diff-highlight" onclick="toggleMatrixHighlight()">Highlight Lexical Differences</button>
+      </div>
+      <div class="matrix-grid">
+        <div class="panel-pearl">
+          <p class="figure-label">Year 2024 · Surah 44 Al-Dukhan (Ayahs 43–46 Separate)</p>
+          <p class="arabic-text" lang="ar" dir="rtl">اِنَّ شَجَرَتَ الزَّقُّوۡمِۙ ۞ طَعَامُ الۡاَثِيۡمِ ۚ ۞ كَالۡمُهۡلِ ۚ يَغۡلِىۡ فِى الۡبُطُوۡنِۙ ۞ كَغَلۡىِ الۡحَمِيۡمِ ۞</p>
+          <hr style="border:none; border-top:var(--hairline); margin:var(--space-sm) 0;">
+          <p class="urdu-text" id="matrix-2024-urdu" lang="ur" dir="rtl">ترجمہ: بیشک درخت تھوہڑ کا، کھانا ہے گنہگار کا۔ جیسے پگھلا تانبا، کھولتا ہے پیٹوں میں، جیسے کھولتا ہے گرم پانی۔</p>
+        </div>
+        <div class="panel-pearl">
+          <p class="figure-label">Year 2025 · Unlabeled Header Combined Block (43–46)</p>
+          <p class="arabic-text" lang="ar" dir="rtl">اِنَّ شَجَرَتَ الزَّقُّوْمِ(43)طَعَامُ الْاَثِیْمِ (44)كَالْمُهْلِۚۛ-یَغْلِیْ فِی الْبُطُوْنِ(45)كَغَلْیِ الْحَمِیْمِ(46)</p>
+          <hr style="border:none; border-top:var(--hairline); margin:var(--space-sm) 0;">
+          <p class="urdu-text" id="matrix-2025-urdu" lang="ur" dir="rtl">ترجمہ: بےشک تھوہڑ کا پیڑ گنہگاروں کی خوراک ہے گلے ہوئے تانبے کی طرح پیٹوں میں جوش مارے جیسا کھولتا پانی جوش مارے</p>
+        </div>
+      </div>
+      <p id="matrix-note" style="font-size:0.875rem; color:var(--on-surface-variant); margin:var(--space-md) 0 0;">
+        Analytical observation: Notice the syntactic and lexical shift between the two Urdu translations in the source: <em>دَرَخت تھوہڑ کا</em> vs. <em>تھوہڑ کا پیڑ</em>, <em>کھانا</em> vs. <em>خوراک</em>, <em>پگھلا تانبا</em> vs. <em>گلے ہوئے تانبے</em>, and <em>کھولتا ہے</em> vs. <em>جوش مارے</em>.
+      </p>
+    </div>
+
+    <!-- Interactive Element 2B: Flipcard Study Deck for Unlabeled Citations -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom: var(--space-md);">
+      <h3 style="font-family:var(--font-headline); font-weight:400; margin:0; color:var(--primary);">Interactive Flipcard Deck — 12 Unlabeled-Header Source Passages</h3>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="flipAllDeck()">Flip All Cards</button>
+    </div>
+    <div class="flip-grid" id="unlabeled-flip-grid"></div>
+  </section>
+
+  <!-- Section 4: Thematic Sequences & Recurring Quranic Motifs -->
+  <section id="sec-motifs" aria-labelledby="h-motifs">
+    <div class="section-head">
+      <div>
+        <h2 id="h-motifs">Thematic Sequences &amp; Recurring Quranic Motifs</h2>
+        <p class="section-sub">Explore the source log’s intentional verse clusters—where consecutive or parallel Ayahs illuminate a single theological, legal, or spiritual motif.</p>
+      </div>
+    </div>
+
+    <div class="panel-sage">
+      <!-- Interactive Element 3A: Cluster Tabs -->
+      <div class="tab-bar" role="tablist" aria-label="Thematic clusters" id="motif-tabs"></div>
+      <div id="motif-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- Section 5: Tafsir-e-Majidi Deep Study (Ayah 60) -->
+  <section id="sec-majidi" aria-labelledby="h-majidi">
+    <div class="section-head">
+      <div>
+        <h2 id="h-majidi">Expository Deep Study — Ayah 60 (Tafsir-e-Majidi)</h2>
+        <p class="section-sub">The single multi-layered exegetical entry in the 2025 log: Arabic scripture, Urdu translation with numbered footnotes (<span lang="ur" dir="rtl">ف 202–206</span>), <em>Al-Kashshaf</em> lexical analysis, Torah &amp; Josephus parallels, and 1904–1905 Sinai archaeology.</p>
+      </div>
+    </div>
+
+    <div class="panel-pearl" style="border-top:var(--brass-rule); margin-bottom:var(--space-lg);">
+      <span class="stamp-tag is-teal">Year 2025 · Exegesis &amp; Historical Commentary</span>
+      <p class="arabic-text" lang="ar" dir="rtl" style="margin-top:var(--space-sm);">
+        وَ اِذِ اسۡتَسۡقٰی مُوۡسٰی لِقَوۡمِہٖ فَقُلۡنَا اضۡرِبۡ بِّعَصَاکَ الۡحَجَرَ ؕ فَانۡفَجَرَتۡ مِنۡہُ اثۡنَتَاعَشۡرَۃَ عَیۡنًا ؕ قَدۡ عَلِمَ کُلُّ اُنَاسٍ مَّشۡرَبَہُمۡ ؕ کُلُوۡا وَ اشۡرَبُوۡا مِنۡ رِّزۡقِ اللّٰہِ وَ لَا تَعۡثَوۡا فِی الۡاَرۡضِ مُفۡسِدِیۡنَ ﴿۶۰﴾
+      </p>
+      <div class="nested-callout" style="margin-top:var(--space-md);">
+        <p class="figure-label">ترجمہ : از تفسیر ماجدی</p>
+        <p class="urdu-text" lang="ur" dir="rtl">
+          اور (وہ وقت یاد کرو) جب موسیٰ (علیہ السلام) نے اپنی قوم کے لیے پانی کی دعا مانگی ، ف 202۔ سو ہم نے کہا (اے موسی) اپنا عصا (فلاں) پتھر پر مارو، ف 203۔ تو اس میں سے بارہ چشمے پھوٹ نکلے ، ف 204۔ (اور) ہر گروہ نے اپنا (اپنا) گھاٹ معلوم کرلیا ، ف 205۔ کھاؤ پیواللہ کے (دیئے ہوئے) رزق میں سے، اور زمین پر فسادی بن کر مت پھرو ، ف 206۔
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Element 4A: Subtopic Tabs -->
+    <div class="panel-sandy" style="margin-bottom: var(--space-lg);">
+      <div class="tab-bar" role="tablist" aria-label="Tafsir-e-Majidi analytical layers">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" onclick="setMajidiTab('sinai', this)">Historical Context &amp; Torah Parallels</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="setMajidiTab('josephus', this)">Josephus &amp; Scholarly Dispute</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="setMajidiTab('lexical', this)">Lexical Breakdown (استقی &amp; کشاف)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="setMajidiTab('archaeology', this)">1904–1905 Sinai Archaeology</button>
+      </div>
+      <div id="majidi-tab-content"></div>
+    </div>
+
+    <!-- Interactive Element 4B: Clause-by-Clause Accordion Mapper -->
+    <h3 style="font-family:var(--font-headline); font-weight:400; color:var(--primary); margin:0 0 var(--space-sm);">Clause-by-Clause Footnote Mapper (<span lang="ur" dir="rtl">ف 202–206</span>)</h3>
+    <div id="majidi-accordions"></div>
+  </section>
+
+  <!-- Section 6: Horizontal 5-Question MCQ Quiz -->
+  <section id="sec-quiz" aria-labelledby="h-quiz">
+    <div class="section-head">
+      <div>
+        <h2 id="h-quiz">Source-Grounded Scholarly Assessment</h2>
+        <p class="section-sub">Five verification questions grounded strictly in the 2024–2025 source log. Select an option on each card to inspect immediate textual feedback.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-sm);">
+        <span id="quiz-score-badge" class="stamp-tag is-teal">Score: 0 / 5</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="resetQuizInline(this)">Reset Quiz</button>
+      </div>
+    </div>
+
+    <div class="quiz-grid" id="quiz-grid"></div>
+  </section>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+const BASMALAH_1 = `أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ`;
+const BASMALAH_2 = `أَعـوذُ بِاللهِ مِنَ الشَّيْـطانِ الرَّجيـم بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ`;
+
+/* Complete verbatim dataset of all 125 blocks from the source */
+const VERSES = [
+  { id: 1, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 90`, ar: `يٰۤاَيُّهَا الَّذِيۡنَ اٰمَنُوۡۤا اِنَّمَا الۡخَمۡرُ وَالۡمَيۡسِرُ وَالۡاَنۡصَابُ وَالۡاَزۡلَامُ رِجۡسٌ مِّنۡ عَمَلِ الشَّيۡطٰنِ فَاجۡتَنِبُوۡهُ لَعَلَّكُمۡ تُفۡلِحُوۡنَ ۞`, ur: `ترجمہ: اے ایمان والو یہ جو ہے شراب اور جوا اور بت اور پانسے سب گندے کام ہیں شیطان کے سو ان سے بچتے رہو تاکہ تم نجات پاؤ` },
+  { id: 2, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 43`, ar: `وَاَقِيۡمُوا الصَّلٰوةَ وَاٰتُوا الزَّكٰوةَ وَارۡكَعُوۡا مَعَ الرّٰكِعِيۡنَ ۞`, ur: `ترجمہ: اور قائم رکھو نماز کو اور یاد کرو زکوٰة اور مجھکو نماز میں جھکنے والوں کے ساتھ` },
+  { id: 3, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 24 النور آیت نمبر 2`, ar: `اَلزَّانِيَةُ وَالزَّانِىۡ فَاجۡلِدُوۡا كُلَّ وَاحِدٍ مِّنۡهُمَا مِائَةَ جَلۡدَةٍ‌ ۖ وَّلَا تَاۡخُذۡكُمۡ بِهِمَا رَاۡفَةٌ فِىۡ دِيۡنِ اللّٰهِ اِنۡ كُنۡتُمۡ تُؤۡمِنُوۡنَ بِاللّٰهِ وَالۡيَوۡمِ الۡاٰخِرِ‌ۚ وَلۡيَشۡهَدۡ عَذَابَهُمَا طَآئِفَةٌ مِّنَ الۡمُؤۡمِنِيۡنَ ۞`, ur: `ترجمہ: بدکاری کرنے والی عورت اور مرد سو مارو ہر ایک کو دونوں میں سے سو سو درے اور نہ آوے تم کو ان پر ترس اللہ کے حکم چلانے میں اگر تم یقین رکھتے ہو اللہ پر اور پچھلے دن پر اور دیکھیں ان کا مارنا کچھ لوگ مسلمان` },
+  { id: 4, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 62`, ar: `اِنَّ الَّذِيۡنَ اٰمَنُوۡا وَالَّذِيۡنَ هَادُوۡا وَالنَّصٰرٰى وَالصّٰبِئِـيۡنَ مَنۡ اٰمَنَ بِاللّٰهِ وَالۡيَوۡمِ الۡاٰخِرِ وَعَمِلَ صَالِحًـا فَلَهُمۡ اَجۡرُهُمۡ عِنۡدَ رَبِّهِمۡۚ وَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُوۡنَ ۞`, ur: `ترجمہ: بیشک جو لوگ مسلمان ہوئے اور جو لوگ یہودی ہوئے اور انصاری اور صابئین جو ایمان لایا ( ان میں سے) اللہ پر اور روز قیامت پر اور کام کئے نیک تو ان کے لئے ہے ان کا ثواب ان کے رب کے پاس، اور نہیں ان پر کچھ خوف اور نہ وہ غمگین ہوں گے۔` },
+  { id: 5, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 11 هود آیت نمبر 1`, ar: `الٓرٰ‌ ۚكِتٰبٌ اُحۡكِمَتۡ اٰيٰـتُهٗ ثُمَّ فُصِّلَتۡ مِنۡ لَّدُنۡ حَكِيۡمٍ خَبِيۡرٍۙ ۞`, ur: `ترجمہ: یہ کتاب ہے کہ جانچ لیا ہے اس کی باتوں کو پھر کھولی گئی ہیں ایک حکمت والے خبردار کے پاس سے،` },
+  { id: 6, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 4 النساء آیت نمبر 150`, ar: `اِنَّ الَّذِيۡنَ يَكۡفُرُوۡنَ بِاللّٰهِ وَرُسُلِهٖ وَيُرِيۡدُوۡنَ اَنۡ يُّفَرِّقُوۡا بَيۡنَ اللّٰهِ وَرُسُلِهٖ وَيَقُوۡلُوۡنَ نُؤۡمِنُ بِبَعۡضٍ وَّنَكۡفُرُ بِبَعۡضٍۙ وَّيُرِيۡدُوۡنَ اَنۡ يَّتَّخِذُوۡا بَيۡنَ ذٰ لِكَ سَبِيۡلًا ۞`, ur: `ترجمہ: جو لوگ منکر ہیں اللہ سے اور اس کے رسولوں (علیہ السلام) سے اور چاہتے ہیں کہ فرق نکالیں اللہ میں اور اس کے رسولوں (علیہ السلام) میں اور کہتے ہیں ہم مانتے ہیں بعضوں کو اور نہیں مانتے بعضوں کو اور چاہتے ہیں کہ نکالیں اس کے بیچ میں ایک راہ،` },
+  { id: 7, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 16 النحل آیت نمبر 44`, ar: `بِالۡبَيِّنٰتِ وَالزُّبُرِ‌ؕ وَاَنۡزَلۡنَاۤ اِلَيۡكَ الذِّكۡرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ اِلَيۡهِمۡ وَلَعَلَّهُمۡ يَتَفَكَّرُوۡنَ‏ ۞`, ur: `ترجمہ: بھیجا تھا ان کو نشانیاں دیکر اور ورقے اور اتاری ہم نے تجھ پر یہ یادداشت کہ تو کھول دے لوگوں کے سامنے وہ چیز جو اتری ان کے واسطے تاکہ وہ غور کریں۔` },
+  { id: 8, year: `2024`, cls: `unlabeled`, theme: `Prophethood & Obedience`, b: 0, hdr: `Unlabeled Header · Ayah (7)`, ar: `وَ اعْلَمُوْۤا اَنَّ فِیْكُمْ رَسُوْلَ اللّٰهِؕ-لَوْ یُطِیْعُكُمْ فِیْ كَثِیْرٍ مِّنَ الْاَمْرِ لَعَنِتُّمْ وَ لٰكِنَّ اللّٰهَ حَبَّبَ اِلَیْكُمُ الْاِیْمَانَ وَ زَیَّنَهٗ فِیْ قُلُوْبِكُمْ وَ كَرَّهَ اِلَیْكُمُ الْكُفْرَ وَ الْفُسُوْقَ وَ الْعِصْیَانَؕ-اُولٰٓىِٕكَ هُمُ الرّٰشِدُوْنَؕ(7)`, ur: `ترجمہ:\nاور جان لو کہ تم میں اللہ کے رسول ہیں اگر بہت معاملوں میں وہ تمہاری بات مان لیں تو تم ضرور مشقت میں پڑجاؤ لیکن اللہ نے تمہیں ایمان پیارا کردیا اور اسے تمہارے دلوں میں آراستہ کردیا اور کفر اور حکم عدولی اور نافرمانی تمہیں ناگوار کردی ایسے ہی لوگ ہدایت پر ہیں۔` },
+  { id: 9, year: `2024`, cls: `unlabeled`, theme: `Faith & Eschatology`, b: 0, hdr: `Unlabeled Header · Ayah (100)`, ar: `وَ السّٰبِقُوْنَ الْاَوَّلُوْنَ مِنَ الْمُهٰجِرِیْنَ وَ الْاَنْصَارِ وَ الَّذِیْنَ اتَّبَعُوْهُمْ بِاِحْسَانٍۙ-رَّضِیَ اللّٰهُ عَنْهُمْ وَ رَضُوْا عَنْهُ وَ اَعَدَّ لَهُمْ جَنّٰتٍ تَجْرِیْ تَحْتَهَا الْاَنْهٰرُ خٰلِدِیْنَ فِیْهَآ اَبَدًاؕ-ذٰلِكَ الْفَوْزُ الْعَظِیْمُ(100)`, ur: `ترجمہ:\nاور سب میں اگلے پہلے مہاجر اور انصار اور جو بھلائی کے ساتھ ان کے پیرو ہوئے اللہ ان سے راضی اور وہ اللہ سے راضی اور ان کے لیے تیار کر رکھے ہیں باغ جن کے نیچے نہریں بہیں ہمیشہ ہمیشہ ان میں رہیں یہی بڑی کامیابی ہے۔` },
+  { id: 10, year: `2024`, cls: `unlabeled`, theme: `Worship & Fasting`, b: 0, hdr: `Unlabeled Header · Ayah (158)`, ar: `اِنَّ الصَّفَا وَ الْمَرْوَةَ مِنْ شَعَآىٕرِ اللّٰهِۚ-فَمَنْ حَجَّ الْبَیْتَ اَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَیْهِ اَنْ یَّطَّوَّفَ بِهِمَاؕ-وَ مَنْ تَطَوَّعَ خَیْرًاۙ-فَاِنَّ اللّٰهَ شَاكِرٌ عَلِیْمٌ(158)`, ur: `ترجمہ:\nبےشک صفا اور مروہ اللہ کے نشانوں میں سے ہیں تو جو اس گھر کا حج یا عمرہ کرے اس پر کچھ گناہ نہیں کہ ان دونوں کے طواف کرے اور جو کوئی بھلائی اپنی طرف سے کرے تو بےشک اللہ نیکی کا صلہ دینے والا خبردار ہے` },
+  { id: 11, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 195`, ar: `وَاَنۡفِقُوۡا فِىۡ سَبِيۡلِ اللّٰهِ وَلَا تُلۡقُوۡا بِاَيۡدِيۡكُمۡ اِلَى التَّهۡلُكَةِ ۖ  ۛۚ وَاَحۡسِنُوۡا  ۛۚ اِنَّ اللّٰهَ يُحِبُّ الۡمُحۡسِنِيۡنَ ۞`, ur: `ترجمہ: اور خرچ کرو اللہ کی راہ میں اور نہ ڈالو اپنی جان کو ہلاکت میں، اور نیکی کرو بیشک اللہ دوست رکھتا ہے نیکی کرنے والوں کو۔` },
+  { id: 12, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 33 الأحزاب آیت نمبر 40`, ar: `مَا كَانَ مُحَمَّدٌ اَبَآ اَحَدٍ مِّنۡ رِّجَالِكُمۡ وَلٰكِنۡ رَّسُوۡلَ اللّٰهِ وَخَاتَمَ النَّبِيّٖنَ‌ ؕ وَكَانَ اللّٰهُ بِكُلِّ شَىۡءٍ عَلِيۡمًا ۞`, ur: `ترجمہ: محمد (صلی اللہ علیہ وآلہ وسلم) تمہارے مردوں میں سے کسی کے باپ نہیں ہیں لیکن اللہ کے رسول ہیں اور سب نبیوں کے پچھلے، اور اللہ سب چیز جانتا ہے` },
+  { id: 13, year: `2024`, cls: `unlabeled`, theme: `Prophethood & Obedience`, b: 0, hdr: `Inline Citation · ( النساء ١١٥)`, ar: `وَمَنْ يُّشَاقِقِ الرَّسُوْلَ مِنْ بَعْدِ مَا تَبَيَّنَ لَـهُ الْـهُدٰى وَيَتَّبِــعْ غَيْـرَ سَبِيْلِ الْمُؤْمِنِيْنَ نُوَلِّهٖ مَا تَوَلّـٰى وَنُصْلِهٖ جَهَنَّمَ ۖ وَسَآءَتْ مَصِيْـرًا`, ur: `ترجمہ:\nاور جو شخص باوجود اس کے کہ اس پر ہدایت کی راہ کھل چکی ہے رسول کی مخالفت کرے گا اور مومنین کے راستے کے سوا کسی اور راستے کی پیروی کرے گا تو اس کو ہم اسی طرف چلتا کر دیں گے جدھر وہ خود مڑ گیا ہے اور اسے جہنم میں جھونکیں گے جو بہت ہی برا ٹھکانا ہے ۔ ( النساء ١١٥)` },
+  { id: 14, year: `2024`, cls: `unlabeled`, theme: `Prophethood & Obedience`, b: 0, hdr: `Unlabeled Header · Ayah (143)`, ar: `وَ كَذٰلِكَ جَعَلْنٰكُمْ اُمَّةً وَّسَطًا لِّتَكُوْنُوْا شُهَدَآءَ عَلَى النَّاسِ وَ یَكُوْنَ الرَّسُوْلُ عَلَیْكُمْ شَهِیْدًاؕ-وَ مَا جَعَلْنَا الْقِبْلَةَ الَّتِیْ كُنْتَ عَلَیْهَآ اِلَّا لِنَعْلَمَ مَنْ یَّتَّبِـعُ الرَّسُوْلَ مِمَّنْ یَّنْقَلِبُ عَلٰى عَقِبَیْهِؕ-وَ اِنْ كَانَتْ لَـكَبِیْرَةً اِلَّا عَلَى الَّذِیْنَ هَدَى اللّٰهُؕ-وَ مَا كَانَ اللّٰهُ لِیُضِیْعَ اِیْمَانَكُمْؕ-اِنَّ اللّٰهَ بِالنَّاسِ لَرَءُوْفٌ رَّحِیْمٌ(143)`, ur: `ترجمہ:\nاور بات یوں ہی ہے کہ ہم نے تمہیں کیا سب امتوں میں افضل کہ تم لوگوں پر گواہ ہو اور یہ رسول تمہارے نگہبان اور گواہ اور اے محبوب ہم نے وہ قبلہ نہ بنایا تھا جس پر تم پہلے تھے مگر اسی لیے کہ دیکھیں کون رسول کی پیروی کرتا ہے اور کون الٹے پاؤں پھر جاتا ہے اور بےشک یہ بڑی بھاری تھی مگر ان پر جنہیں اللہ نے ہدایت دی اور اللہ کی شان نہیں کہ تمہارا ایمان بیکار کرے بےشک اللہ لوگوں پر بہت مہربان رحم والا ہے` },
+  { id: 15, year: `2024`, cls: `unlabeled`, theme: `Charity & Economic Ethics`, b: 0, hdr: `Unlabeled Header · Ayah (275)`, ar: `اَلَّذِیْنَ یَاْكُلُوْنَ الرِّبٰوا لَا یَقُوْمُوْنَ اِلَّا كَمَا یَقُوْمُ الَّذِیْ یَتَخَبَّطُهُ الشَّیْطٰنُ مِنَ الْمَسِّؕ-ذٰلِكَ بِاَنَّهُمْ قَالُوْۤا اِنَّمَا الْبَیْعُ مِثْلُ الرِّبٰواۘ-وَ اَحَلَّ اللّٰهُ الْبَیْعَ وَ حَرَّمَ الرِّبٰواؕ-فَمَنْ جَآءَهٗ مَوْعِظَةٌ مِّنْ رَّبِّهٖ فَانْتَهٰى فَلَهٗ مَا سَلَفَؕ-وَ اَمْرُهٗۤ اِلَى اللّٰهِؕ-وَ مَنْ عَادَ فَاُولٰۤىِٕكَ اَصْحٰبُ النَّارِۚ-هُمْ فِیْهَا خٰلِدُوْنَ(275)`, ur: `ترجمہ:\nوہ جو سود کھاتے ہیں قیامت کے دن نہ اٹھیں گے مگر جیسے اٹھتا ہے وہ جسے آسیب نے چھو کر باؤلا (پاگل) بنا دیا ہو یہ اس لیے کہ انہوں نے کہا کہ بیع بھی تو سود ہی کے مانند ہے اور اللہ نے حلال کیا بیع کو اور حرام کیا سود کو تو جسے اس کے رب کے پاس سے نصیحت آئی اور وہ باز رہا تو جو پہلے ہوچکا وہ اس کا ہے اور اس کا کام اللہ کے سپرد ہے اور جو پھر ایسا کرے تو وہ لوگ جہنمی ہیں وہ اس میں ہمیشہ رہیں گے۔` },
+  { id: 16, year: `2024`, cls: `unlabeled`, theme: `Revelation & Preservation`, b: 0, hdr: `Unlabeled Header · Ayah (37)`, ar: `وَ كَذٰلِكَ اَنْزَلْنٰهُ حُكْمًا عَرَبِیًّاؕ-وَ لَىٕنِ اتَّبَعْتَ اَهْوَآءَهُمْ بَعْدَ مَا جَآءَكَ مِنَ الْعِلْمِۙ-مَا لَكَ مِنَ اللّٰهِ مِنْ وَّلِیٍّ وَّ لَا وَاقٍ۠(37)`, ur: `ترجمہ:\nاور یونہی ہم نے اس (قرآن) کو عربی زبان کا حکم اتارا اور (اے مخاطب!) اگر تو ان کی خواہشوں کی پیروی کرے گا بعد اس کے کہ تجھے علم آچکا تو اللہ سے (تجھے بچانے والا) نہ کوئی تیرا حمایتی ہوگا اور نہ کوئی بچانے والا۔` },
+  { id: 17, year: `2024`, cls: `unlabeled`, theme: `Faith & Eschatology`, b: 0, hdr: `Unlabeled Header · Ayah (47)`, ar: `اَوْ یَاْخُذَهُمْ عَلٰى تَخَوُّفٍؕ-فَاِنَّ رَبَّكُمْ لَرَءُوْفٌ رَّحِیْمٌ(47)`, ur: `ترجمہ:\nیا انہیں آہستہ آہستہ نقصان پہنچاتے ہوئے پکڑ نہ لے بیشک تمہارا رب بڑا مہربان نہایت رحم فرمانے والا ہے۔` },
+  { id: 18, year: `2024`, cls: `unlabeled`, theme: `Creation & Cosmic Signs`, b: 0, hdr: `Unlabeled Header · Ayah (39)`, ar: `یَمْحُوا اللّٰهُ مَا یَشَآءُ وَ یُثْبِتُ ۚۖ-وَ عِنْدَهٗۤ اُمُّ الْكِتٰبِ(39)`, ur: `ترجمہ:\nاللہ جو چاہے مٹاتا اور ثابت کرتا ہے اور اصل لکھا ہوا اسی کے پاس ہے۔` },
+  { id: 19, year: `2024`, cls: `unlabeled`, theme: `Prophethood & Obedience`, b: 0, hdr: `Unlabeled Header · Ayah (6)`, ar: `وَ اِذْ قَالَ عِیْسَى ابْنُ مَرْیَمَ یٰبَنِیْۤ اِسْرَآءِیْلَ اِنِّیْ رَسُوْلُ اللّٰهِ اِلَیْكُمْ مُّصَدِّقًا لِّمَا بَیْنَ یَدَیَّ مِنَ التَّوْرٰىةِ وَ مُبَشِّرًام بِرَسُوْلٍ یَّاْتِیْ مِنْ۠ بَعْدِی اسْمُهٗۤ اَحْمَدُؕ-فَلَمَّا جَآءَهُمْ بِالْبَیِّنٰتِ قَالُوْا هٰذَا سِحْرٌ مُّبِیْنٌ(6)`, ur: `ترجمہ:\nاور یاد کرو جب عیسیٰ بن مریم نے فرمایا اے بنی اسرائیل میں تمہاری طرف اللہ کا رسول ہوں اپنے سے پہلی کتاب تورات کی تصدیق کرتا ہوا اور ان رسول کی بشارت دیتا ہوا جو میرے بعد تشریف لائیں گے ان کا نام احمد ہے پھر جب احمد ان کے پاس روشن نشانیاں لے کر تشریف لائے بولے یہ کھلا جادو ہے۔` },
+  { id: 20, year: `2024`, cls: `unlabeled`, theme: `Faith & Eschatology`, b: 0, hdr: `Unlabeled Header · Ayah (27)`, ar: `ثُمَّ قَفَّیْنَا عَلٰۤى اٰثَارِهِمْ بِرُسُلِنَا وَ قَفَّیْنَا بِعِیْسَى ابْنِ مَرْیَمَ وَ اٰتَیْنٰهُ الْاِنْجِیْلَ ﳔ وَ جَعَلْنَا فِیْ قُلُوْبِ الَّذِیْنَ اتَّبَعُوْهُ رَاْفَةً وَّ رَحْمَةًؕ-وَ رَهْبَانِیَّةَ ﹰﰱِ ابْتَدَعُوْهَا مَا كَتَبْنٰهَا عَلَیْهِمْ اِلَّا ابْتِغَآءَ رِضْوَانِ اللّٰهِ فَمَا رَعَوْهَا حَقَّ رِعَایَتِهَاۚ-فَاٰتَیْنَا الَّذِیْنَ اٰمَنُوْا مِنْهُمْ اَجْرَهُمْۚ-وَ كَثِیْرٌ مِّنْهُمْ فٰسِقُوْنَ(27)`, ur: `ترجمہ:\nپھر ہم نے ان کے پیچھے ان کے قدموں پر اپنے اور رسول بھیجے اور ان کے پیچھے عیسیٰ بن مریم کو بھیجا اور ہم نے انہیں انجیل عطا فرمائی اور ان کے پیروکاروں کے دلوں میں نرمی اور رحم رکھ دیا اور انہوں نے ایک نئی بات راہب بننا اپنی طرف سے نکالی، ہم نے ان پر اسے فرض نہ کیا تھا ہاں انہوں نے یہ بات اللہ کی رضا حاصل کرنے کے لیے نکالی پھر انہوں نے اس کی ایسی رعایت نہ کی جیسے اس کی رعایت کا حق تھا تو ان میں سے جو ایمان لائے ہم نے انہیں ان کا ثواب عطا فرمایا اور ان میں سے بہت سے فاسق ہیں۔` },
+  { id: 21, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 8 الأنفال آیت نمبر 24`, ar: `يٰۤاَيُّهَا الَّذِيۡنَ اٰمَنُوا اسۡتَجِيۡبُوۡا لِلّٰهِ وَلِلرَّسُوۡلِ اِذَا دَعَاكُمۡ لِمَا يُحۡيِيۡكُمۡ‌ ۚ وَاعۡلَمُوۡۤا اَنَّ اللّٰهَ يَحُوۡلُ بَيۡنَ الۡمَرۡءِ وَقَلۡبِهٖ وَاَنَّهٗۤ اِلَيۡهِ تُحۡشَرُوۡنَ ۞`, ur: `ترجمہ: اے ایمان والو حکم مانو اللہ کا اور رسول کا جب بلاوے تم کو اس کام کے واسطے جو تم کو زندگی بخشتا ہے، اور جان لو کہ اللہ بیچ میں ہو جاتا ہے آدمی کے اور اس کے دل کے اور یہ کہ اسی کے پاس تم جمع کیے جاؤ گے۔` },
+  { id: 22, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 7 الأعراف آیت نمبر 14`, ar: `قَالَ اَنۡظِرۡنِىۡۤ اِلٰى يَوۡمِ يُبۡعَثُوۡنَ ۞`, ur: `ترجمہ: بولا مہلت دے مجھ کو اس دن تک کہ لوگ اٹھائے جاویں گے۔` },
+  { id: 23, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 15 الحجر آیت نمبر 39`, ar: `قَالَ رَبِّ بِمَاۤ اَغۡوَيۡتَنِىۡ لَاُزَيِّنَنَّ لَهُمۡ فِى الۡاَرۡضِ وَلَاُغۡوِيَنَّهُمۡ اَجۡمَعِيۡنَۙ ۞`, ur: `ترجمہ: بولا اے رب جیسے تو نے مجھے گمراہ کیا اب میں بھی ان کو سجا کر دکھاؤں گا زمین میں اور گمراہ کروں گا ان سب کو،` },
+  { id: 24, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 15 الحجر آیت نمبر 40`, ar: `اِلَّا عِبَادَكَ مِنۡهُمُ الۡمُخۡلَصِيۡنَ ۞`, ur: `ترجمہ: مگر جو ان میں تیرے بندے ہیں چنے ہوئے۔` },
+  { id: 25, year: `2024`, cls: `indexed`, theme: `Divine Names & Invocation`, b: 1, hdr: `القرآن - سورۃ نمبر 11 هود آیت نمبر 41`, ar: `وَقَالَ ارۡكَبُوۡا فِيۡهَا بِسۡمِ اللّٰهِ مَجۡرٰٮهَا وَمُرۡسٰٮهَا ؕ اِنَّ رَبِّىۡ لَغَفُوۡرٌ رَّحِيۡمٌ ۞`, ur: `ترجمہ: اور نوح نے کہا سوار ہو اس میں اللہ کے نام سے ہے اس کا چلنا اور اس کا ٹھہرنا بیشک میرا رب بخشنے والا مہربان ہے۔` },
+  { id: 26, year: `2024`, cls: `indexed`, theme: `Divine Names & Invocation`, b: 1, hdr: `القرآن - سورۃ نمبر 27 النمل آیت نمبر 30`, ar: `اِنَّهٗ مِنۡ سُلَيۡمٰنَ وَاِنَّهٗ بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِۙ ۞`, ur: `ترجمہ: وہ سلیمان کی طرف سے ہے اور وہ یہ ہے شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے،` },
+  { id: 27, year: `2024`, cls: `indexed`, theme: `Divine Names & Invocation`, b: 1, hdr: `القرآن - سورۃ نمبر 73 المزمل آیت نمبر 8`, ar: `وَاذۡكُرِ اسۡمَ رَبِّكَ وَتَبَتَّلۡ اِلَيۡهِ تَبۡتِيۡلًا ۞`, ur: `ترجمہ: اور یاد کر نام اپنے رب کا اور سب سے ٹوٹ کر اسی کا ہو رہ،` },
+  { id: 28, year: `2024`, cls: `indexed`, theme: `Divine Names & Invocation`, b: 1, hdr: `القرآن - سورۃ نمبر 55 الرحمن آیت نمبر 78`, ar: `تَبٰرَكَ اسۡمُ رَبِّكَ ذِى الۡجَلٰلِ وَالۡاِكۡرَامِ ۞`, ur: `ترجمہ: بڑی برکت ہے تیرے رب کے نام میں جو عظمت اور عزّت والا ہے،` },
+  { id: 29, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 7 الأعراف آیت نمبر 156`, ar: `وَاكۡتُبۡ لَنَا فِىۡ هٰذِهِ الدُّنۡيَا حَسَنَةً وَّفِى الۡاٰخِرَةِ اِنَّا هُدۡنَاۤ اِلَيۡكَ‌ ؕ قَالَ عَذَابِىۡۤ اُصِيۡبُ بِهٖ مَنۡ اَشَآءُ‌ ۚ وَرَحۡمَتِىۡ وَسِعَتۡ كُلَّ شَىۡءٍ‌ ؕ فَسَاَكۡتُبُهَا لِلَّذِيۡنَ يَتَّقُوۡنَ وَيُؤۡتُوۡنَ الزَّكٰوةَ وَالَّذِيۡنَ هُمۡ بِاٰيٰتِنَا يُؤۡمِنُوۡنَ ۞`, ur: `ترجمہ: اور لکھ دے ہمارے واسطے اس دنیا میں بھلائی اور آخرت میں، ہم نے رجوع کیا تیری طرف، فرمایا میرا عذاب پہنچاتا ہوں میں جس کو چاہوں اور میری رحمت سمائی ہے ہر چیز میں، سو اب میں لکھوں گا اس کو ان کے واسطے جو ڈرتے ہیں اور دیتے ہیں زکوٰۃ اور جو ہماری آیتوں پر یقین رکھتے ہیں۔` },
+  { id: 30, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 7 الأعراف آیت نمبر 54`, ar: `اِنَّ رَبَّكُمُ اللّٰهُ الَّذِىۡ خَلَقَ السَّمٰوٰتِ وَالۡاَرۡضَ فِىۡ سِتَّةِ اَيَّامٍ ثُمَّ اسۡتَوٰى عَلَى الۡعَرۡشِ يُغۡشِى الَّيۡلَ النَّهَارَ يَطۡلُبُهٗ حَثِيۡثًاۙ وَّالشَّمۡسَ وَالۡقَمَرَ وَالنُّجُوۡمَ مُسَخَّرٰتٍۭ بِاَمۡرِهٖۤ‌ ؕ اَلَا لَـهُ الۡخَلۡقُ وَالۡاَمۡرُ‌ ؕ تَبٰرَكَ اللّٰهُ رَبُّ الۡعٰلَمِيۡنَ ۞`, ur: `ترجمہ: بیشک تمہارا رب اللہ ہے جس نے بنائے آسمان اور زمین چھ دن میں پھر قائم ہوا عرش پر، اوڑھاتا ہے رات سے دن کو کہ چلا آتا ہے اس کے پیچھے جلدی سے اور بنائے سورج اور چاند اور ستارے سب کام میں لگے ہوئے اس کے حکم سے، سن لو اسی کا کام ہے بنانا اور حکم فرمانا، بڑی برکت والا ہے اللہ رب سارے جہان کا۔` },
+  { id: 31, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 56 الواقعة آیت نمبر 63`, ar: `اَفَرَءَيۡتُمۡ مَّا تَـحۡرُثُوۡنَ ۞`, ur: `ترجمہ: بھلا دیکھو تو جو تم بوتے ہو؟` },
+  { id: 32, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 56 الواقعة آیت نمبر 64`, ar: `ءَاَنۡـتُمۡ تَزۡرَعُوۡنَهٗۤ اَمۡ نَحۡنُ الزّٰرِعُوۡنَ ۞`, ur: `ترجمہ: کیا تم اس کو اگاتے ہو یا ہم ہیں اگانے والے؟` },
+  { id: 33, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 56 الواقعة آیت نمبر 65`, ar: `لَوۡ نَشَآءُ لَجَعَلۡنٰهُ حُطَامًا فَظَلۡتُمۡ تَفَكَّهُوۡنَ ۞`, ur: `ترجمہ: اگر ہم چاہیں تو اس کو کر دیں چورا چورا پھر تم باتیں بناتے رہ جاؤ،` },
+  { id: 34, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 67 الملك آیت نمبر 30`, ar: `قُلۡ اَرَءَيۡتُمۡ اِنۡ اَصۡبَحَ مَآؤُكُمۡ غَوۡرًا فَمَنۡ يَّاۡتِيۡكُمۡ بِمَآءٍ مَّعِيۡنٍ ۞`, ur: `ترجمہ: کہہ دیکھو تو اگر صبح کو رہ جائے پانی تمہارا گہرے زمین کے اندر تو کون لائے گا تم کو پانی بہتا ہوا؟` },
+  { id: 35, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 68 القلم آیت نمبر 35`, ar: `اَفَنَجۡعَلُ الۡمُسۡلِمِيۡنَ كَالۡمُجۡرِمِيۡنَ ۞`, ur: `ترجمہ: سو کیا ہم کر دیں گے حکم برداروں کو گنہگاروں کے برابر؟` },
+  { id: 36, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 6 الأنعام آیت نمبر 27`, ar: `وَلَوۡ تَرٰٓى اِذۡ وُقِفُوۡا عَلَى النَّارِ فَقَالُوۡا يٰلَيۡتَنَا نُرَدُّ وَلَا نُكَذِّبَ بِاٰيٰتِ رَبِّنَا وَنَكُوۡنَ مِنَ الۡمُؤۡمِنِيۡنَ ۞`, ur: `ترجمہ: اور اگر تو دیکھے جب وہ کھڑے کیے جائیں گے دوزخ پر تو کہیں گے کاش ہم پھر بھیجے جاویں اور نہ جھٹلائیں ہم اپنے رب کی باتوں کو اور ہو جائیں ہم یقین لانے والوں میں سے۔` },
+  { id: 37, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 186`, ar: `وَاِذَا سَاَلَـكَ عِبَادِىۡ عَنِّىۡ فَاِنِّىۡ قَرِيۡبٌ‌ؕ اُجِيۡبُ دَعۡوَةَ الدَّاعِ اِذَا دَعَانِ‌ فَلۡيَسۡتَجِيۡبُوۡا لِىۡ وَلۡيُؤۡمِنُوۡا بِىۡ لَعَلَّهُمۡ يَرۡشُدُوۡنَ ۞`, ur: `ترجمہ: اور جب پوچھیں تجھ سے میرے بندے میری بابت تو میں نزدیک ہوں، پہنچتا ہوں پکارنے والے کی پکار کو جب مجھ کو پکارتا ہے، سو چاہیے کہ وہ بھی مانیں میرا حکم اور یقین رکھیں مجھ پر تاکہ وہ راہ پاویں۔` },
+  { id: 38, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 22 الحج آیت نمبر 18`, ar: `اَلَمۡ تَرَ اَنَّ اللّٰهَ يَسۡجُدُ لَهٗ مَنۡ فِى السَّمٰوٰتِ وَمَنۡ فِى الۡاَرۡضِ وَالشَّمۡسُ وَالۡقَمَرُ وَالنُّجُوۡمُ وَالۡجِبَالُ وَالشَّجَرُ وَالدَّوَآبُّ وَكَثِيۡرٌ مِّنَ النَّاسِ‌ ؕ وَكَثِيۡرٌ حَقَّ عَلَيۡهِ الۡعَذَابُ‌ ؕ وَمَنۡ يُّهِنِ اللّٰهُ فَمَا لَهٗ مِنۡ مُّكۡرِمٍ‌ ؕ اِنَّ اللّٰهَ يَفۡعَلُ مَا يَشَآءُ ۞`, ur: `ترجمہ: کیا تو نے نہیں دیکھا کہ اللہ کو سجدہ کرتے ہیں جو آسمانوں میں ہیں اور جو زمین میں ہیں اور سورج اور چاند اور ستارے اور پہاڑ اور درخت اور چوپائے اور بہت سے آدمی، اور بہت سے وہ ہیں کہ ثابت ہو چکا ان پر عذاب، اور جس کو اللہ خوار کرے سو اس کو کوئی نہیں عزت دینے والا، بیشک اللہ کرتا ہے جو چاہے۔` },
+  { id: 39, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 87 الأعلى آیت نمبر 1`, ar: `سَبِّحِ اسۡمَ رَبِّكَ الۡاَعۡلَىۙ ۞`, ur: `ترجمہ: پاکی بول اپنے رب کے نام کی جو سب سے اوپر ہے،` },
+  { id: 40, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 87 الأعلى آیت نمبر 2`, ar: `الَّذِىۡ خَلَقَ فَسَوّٰىۙ ۞`, ur: `ترجمہ: جس نے بنایا پھر ٹھیک کیا،` },
+  { id: 41, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 87 الأعلى آیت نمبر 3`, ar: `وَالَّذِىۡ قَدَّرَ فَهَدٰىۙ ۞`, ur: `ترجمہ: اور جس نے ناپ ٹھہرایا پھر راہ دکھائی،` },
+  { id: 42, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 87 الأعلى آیت نمبر 4`, ar: `وَالَّذِىۡۤ اَخۡرَجَ الۡمَرۡعٰىۙ ۞`, ur: `ترجمہ: اور جس نے نکالا چارا،` },
+  { id: 43, year: `2024`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 87 الأعلى آیت نمبر 5`, ar: `فَجَعَلَهٗ غُثَآءً اَحۡوٰىؕ ۞`, ur: `ترجمہ: پھر کر دیا اس کو کوڑا کالا،` },
+  { id: 44, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 25 الفرقان آیت نمبر 43`, ar: `اَرَءَيۡتَ مَنِ اتَّخَذَ اِلٰهَهٗ هَوٰٮهُ ؕ اَفَاَنۡتَ تَكُوۡنُ عَلَيۡهِ وَكِيۡلاً ۞`, ur: `ترجمہ: بھلا دیکھ تو جس نے ٹھہرایا اپنا حاکم اپنی خواہش کو، تو کیا تو ہوگا اس پر حامی؟` },
+  { id: 45, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 25 الفرقان آیت نمبر 44`, ar: `اَمۡ تَحۡسَبُ اَنَّ اَكۡثَرَهُمۡ يَسۡمَعُوۡنَ اَوۡ يَعۡقِلُوۡنَ‌ ؕ اِنۡ هُمۡ اِلَّا كَالۡاَنۡعَامِ بَلۡ هُمۡ اَضَلُّ سَبِيۡلاً ۞`, ur: `ترجمہ: کیا تو سمجھتا ہے کہ ان میں سے بہت سنتے ہیں یا سمجھتے ہیں؟ وہ تو نہیں مگر جیسے چوپائے بلکہ وہ اور بہکے ہوئے ہیں راہ سے۔` },
+  { id: 46, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 44 الدخان آیت نمبر 43`, ar: `اِنَّ شَجَرَتَ الزَّقُّوۡمِۙ ۞`, ur: `ترجمہ: بیشک درخت تھوہڑ کا،` },
+  { id: 47, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 44 الدخان آیت نمبر 44`, ar: `طَعَامُ الۡاَثِيۡمِ ۚ ۞`, ur: `ترجمہ: کھانا ہے گنہگار کا۔` },
+  { id: 48, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 44 الدخان آیت نمبر 45`, ar: `كَالۡمُهۡلِ ۚ يَغۡلِىۡ فِى الۡبُطُوۡنِۙ ۞`, ur: `ترجمہ: جیسے پگھلا تانبا، کھولتا ہے پیٹوں میں،` },
+  { id: 49, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 44 الدخان آیت نمبر 46`, ar: `كَغَلۡىِ الۡحَمِيۡمِ ۞`, ur: `ترجمہ: جیسے کھولتا ہے گرم پانی۔` },
+  { id: 50, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 38`, ar: `كُلُّ نَفۡسٍۭ بِمَا كَسَبَتۡ رَهِيۡنَةٌۙ ۞`, ur: `ترجمہ: ہر جی اپنے کمائے میں گروی ہے،` },
+  { id: 51, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 39`, ar: `اِلَّاۤ اَصۡحٰبَ الۡيَمِيۡنِ ؕ ۞`, ur: `ترجمہ: مگر داہنے ہاتھ والے،` },
+  { id: 52, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 40`, ar: `فِىۡ جَنّٰتٍ ۛ يَتَسَآءَلُوۡنَۙ ۞`, ur: `ترجمہ: باغوں میں ہیں، پوچھتے ہیں،` },
+  { id: 53, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 41`, ar: `عَنِ الۡمُجۡرِمِيۡنَۙ ۞`, ur: `ترجمہ: گنہگاروں کا احوال،` },
+  { id: 54, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 42`, ar: `مَا سَلَـكَمۡ فِىۡ سَقَر ۞`, ur: `ترجمہ: کس چیز نے تم کو ڈالا دوزخ میں؟` },
+  { id: 55, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 43`, ar: `قَالُوۡا لَمۡ نَكُ مِنَ الۡمُصَلِّيۡنَۙ ۞`, ur: `ترجمہ: بولے ہم نہ تھے نماز پڑھنے والوں میں،` },
+  { id: 56, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 44`, ar: `وَلَمۡ نَكُ نُطۡعِمُ الۡمِسۡكِيۡنَۙ ۞`, ur: `ترجمہ: اور نہ تھے ہم کھانا کھلاتے محتاج کو،` },
+  { id: 57, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 45`, ar: `وَكُنَّا نَخُوۡضُ مَعَ الۡخَآئِضِيۡنَۙ ۞`, ur: `ترجمہ: اور ہم گھستے تھے بکنے والوں کے ساتھ،` },
+  { id: 58, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 46`, ar: `وَكُنَّا نُكَذِّبُ بِيَوۡمِ الدِّيۡنِۙ ۞`, ur: `ترجمہ: اور ہم جھٹلاتے تھے انصاف کے دن کو،` },
+  { id: 59, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 74 المدثر آیت نمبر 47`, ar: `حَتّٰىۤ اَتٰٮنَا الۡيَقِيۡنُؕ ۞`, ur: `ترجمہ: یہاں تک کہ ہم پر آئی وہ بات جو یقین ہے،` },
+  { id: 60, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 151`, ar: `كَمَاۤ اَرۡسَلۡنَا فِيۡكُمۡ رَسُوۡلاً مِّنۡكُمۡ يَتۡلُوۡا عَلَيۡكُمۡ اٰيٰتِنَا وَيُزَكِّيۡكُمۡ وَيُعَلِّمُكُمُ الۡكِتٰبَ وَالۡحِكۡمَةَ وَيُعَلِّمُكُمُ مَّا لَمۡ تَكُوۡنُوۡا تَعۡلَمُوۡنَؕ ۞`, ur: `ترجمہ: جیسے بھیجا ہم نے تم میں ایک رسول تمہی میں سے کہ پڑھتا ہے تم پر ہماری آیتیں اور پاک کرتا ہے تم کو اور سکھاتا ہے تم کو کتاب اور پتے کی باتیں اور سکھاتا ہے تم کو جو تم نہ جانتے تھے،` },
+  { id: 61, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 3 آل عمران آیت نمبر 164`, ar: `لَقَدۡ مَنَّ اللّٰهُ عَلَى الۡمُؤۡمِنِيۡنَ اِذۡ بَعَثَ فِيۡهِمۡ رَسُوۡلاً مِّنۡ اَنۡفُسِهِمۡ يَتۡلُوۡا عَلَيۡكُمۡ اٰيٰتِنَا وَيُزَكِّيۡهِمۡ وَيُعَلِّمُهُمُ الۡكِتٰبَ وَالۡحِكۡمَةَ وَاِنۡ كَانُوۡا مِنۡ قَبۡلُ لَفِىۡ ضَلٰلٍ مُّبِيۡنٍ ۞`, ur: `ترجمہ: بیشک احسان کیا اللہ نے مسلمانوں پر کہ بھیجا ان میں ایک رسول ان ہی میں کا، پڑھتا ہے ان پر اس کی آیتیں اور پاک کرتا ہے ان کو اور سکھاتا ہے ان کو کتاب اور عقل کی باتیں، اور تھے وہ اس سے پہلے صریح گمراہی میں۔` },
+  { id: 62, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 62 الجمعة آیت نمبر 2`, ar: `هُوَ الَّذِىۡ بَعَثَ فِى الۡاُمِّيّٖنَ رَسُوۡلاً مِّنۡهُمۡ يَتۡلُوۡا عَلَيۡهِمۡ اٰيٰتِهٖ وَيُزَكِّيۡهِمۡ وَيُعَلِّمُهُمُ الۡكِتٰبَ وَالۡحِكۡمَةَ وَاِنۡ كَانُوۡا مِنۡ قَبۡلُ لَفِىۡ ضَلٰلٍ مُّبِيۡنٍۙ ۞`, ur: `ترجمہ: وہی ہے جس نے اٹھایا ناخواندوں میں ایک رسول ان ہی میں کا، پڑھتا ہے ان پر اس کی آیتیں اور نکھارتا ہے ان کو اور سکھاتا ہے ان کو کتاب اور پتے کی باتیں، اور وہ تھے اس سے پہلے صریح گمراہی میں۔` },
+  { id: 63, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 129`, ar: `رَبَّنَا وَابۡعَثۡ فِيۡهِمۡ رَسُوۡلاً مِّنۡهُمۡ يَتۡلُوۡا عَلَيۡهِمۡ اٰيٰتِكَ وَيُعَلِّمُهُمُ الۡكِتٰبَ وَالۡحِكۡمَةَ وَيُزَكِّيۡهِمۡ‌ ؕ اِنَّكَ اَنۡتَ الۡعَزِيۡزُ الۡحَكِيۡمُ ۞`, ur: `ترجمہ: اے رب ہمارے! اور بھیج ان میں ایک رسول ان ہی میں کا کہ پڑھے ان پر تیری آیتیں اور سکھائے ان کو کتاب اور پتے کی باتیں اور نکھارے ان کو، بیشک تو ہی ہے زبردست حکمت والا،` },
+  { id: 64, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 10 يونس آیت نمبر 57`, ar: `يٰۤاَيُّهَا النَّاسُ قَدۡ جَآءَتۡكُمۡ مَّوۡعِظَةٌ مِّنۡ رَّبِّكُمۡ وَشِفَآءٌ لِّمَا فِى الصُّدُوۡرِۙ وَهُدًى وَّرَحۡمَةٌ لِّلۡمُؤۡمِنِيۡنَ ۞`, ur: `ترجمہ: اے لوگو آئی ہے تمہارے پاس نصیحت تمہارے رب کی طرف سے اور شفا دل کے روگوں کی اور ہدایت اور رحمت مسلمانوں کے واسطے۔` },
+  { id: 65, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 41 فصلت آیت نمبر 44`, ar: `وَلَوۡ جَعَلۡنٰهُ قُرۡاٰنًا اَعۡجَمِيًّا لَّقَالُوۡا لَوۡلَا فُصِّلَتۡ اٰيٰتُهٗ ؕ اَ اَعۡجَمِىٌّ وَّعَرَبِىٌّ ‌ؕ قُلۡ هُوَ لِلَّذِيۡنَ اٰمَنُوۡا هُدًى وَّشِفَآءٌ  ‌ؕ وَالَّذِيۡنَ لَا يُؤۡمِنُوۡنَ فِىۡۤ اٰذَانِهِمۡ وَقۡرٌ وَّهُوَ عَلَيۡهِمۡ عَمًى ‌ؕ اُولٰٓئِكَ يُنَادَوۡنَ مِنۡ مَّكَانٍۭ بَعِيۡدٍ ۞`, ur: `ترجمہ: اور اگر ہم بناتے اس کو قرآن عجمی (غیر عربی) زبان کا تو کہتے کیوں نہ کھولی گئیں آیتیں اس کی؟ کیا عجم کی زبان اور مخاطب عربی؟ تو کہہ وہ قرآن ایمان والوں کو ہدایت ہے اور شفا، اور جو نہیں مانتے ان کے کانوں میں ڈاٹ ہے اور وہ ان پر ہے اندھا پن، وہ لوگ ہیں کہ ان کو پکارتے ہیں دور جگہ سے۔` },
+  { id: 66, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 17 الإسراء آیت نمبر 82`, ar: `وَنُنَزِّلُ مِنَ الۡقُرۡاٰنِ مَا هُوَ شِفَآءٌ وَّرَحۡمَةٌ لِّلۡمُؤۡمِنِيۡنَ‌ۙ وَلَا يَزِيۡدُ الظّٰلِمِيۡنَ اِلَّا خَسَارًا ۞`, ur: `ترجمہ: اور ہم اتارتے ہیں قرآن میں وہ چیز جو شفا ہے اور رحمت مسلمانوں کے واسطے اور اس سے بے انصافوں کو بڑھتا ہے وہی نقصان،` },
+  { id: 67, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 26 الشعراء آیت نمبر 80`, ar: `وَاِذَا مَرِضۡتُ فَهُوَ يَشۡفِيۡنِ ۞`, ur: `ترجمہ: اور جب میں بیمار ہوتا ہوں تو وہی مجھے شفا دیتا ہے،` },
+  { id: 68, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 14`, ar: `قَاتِلُوۡهُمۡ يُعَذِّبۡهُمُ اللّٰهُ بِاَيۡدِيۡكُمۡ وَيُخۡزِهِمۡ وَيَنۡصُرۡكُمۡ عَلَيۡهِمۡ وَيَشۡفِ صُدُوۡرَ قَوۡمٍ مُّؤۡمِنِيۡنَۙ ۞`, ur: `ترجمہ: ان سے لڑو اللہ ان کو عذاب دے گا تمہارے ہاتھوں اور ان کو رسوا کرے گا اور تم کو ان پر فتح دے گا اور ٹھنڈے کرے گا دل مسلمانوں کی قوم کے،` },
+  { id: 69, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 16 النحل آیت نمبر 69`, ar: `ثُمَّ كُلِىۡ مِنۡ كُلِّ الثَّمَرٰتِ فَاسۡلُكِىۡ سُبُلَ رَبِّكِ ذُلُلاً‌ ؕ يَخۡرُجُ مِنۡۢ بُطُوۡنِهَا شَرَابٌ مُّخۡتَلِفٌ اَلۡوَانُهٗ فِيۡهِ شِفَآءٌ لِّلنَّاسِ‌ ؕ اِنَّ فِىۡ ذٰلِكَ لَاٰيَةً لِّقَوۡمٍ يَّتَفَكَّرُوۡنَ ۞`, ur: `ترجمہ: پھر کھا ہر قسم کے میوے پھر چلی جا اپنے رب کی راہوں میں نرم ہو کر، نکلتا ہے ان کے پیٹ سے پینے کا پانی رنگ برنگ کا جس میں شفا ہے لوگوں کو، بیشک اس میں نشانی ہے ان لوگوں کے واسطے جو سوچتے ہیں۔` },
+  { id: 70, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 103`, ar: `خُذۡ مِنۡ اَمۡوَالِهِمۡ صَدَقَةً تُطَهِّرُهُمۡ وَتُزَكِّيۡهِمۡ بِهَا وَصَلِّ عَلَيۡهِمۡ‌ ؕ اِنَّ صَلٰوتَكَ سَكَنٌ لَّهُمۡ‌ ؕ وَاللّٰهُ سَمِيۡعٌ عَلِيۡمٌ ۞`, ur: `ترجمہ: لیجئے ان کے مالوں میں سے زکوۃ کہ پاک کرے تو ان کو اور برکت دے ان کو اس سے اور ان کے حق میں دعا کر، بیشک تیری دعا چین ہے ان کا اور اللہ سنتا ہے جانتا۔` },
+  { id: 71, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 47 محمد آیت نمبر 24`, ar: `اَفَلَا يَتَدَبَّرُوۡنَ الۡقُرۡاٰنَ اَمۡ عَلٰى قُلُوۡبٍ اَقۡفَالُهَا ۞`, ur: `ترجمہ: کیا وہ غور نہیں کرتے قرآن میں یا ان کے دِلوں پر تالے لگ رہے ہیں،` },
+  { id: 72, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 38 ص آیت نمبر 29`, ar: `كِتٰبٌ اَنۡزَلۡنٰهُ اِلَيۡكَ مُبٰرَكٌ لِّيَدَّبَّرُوۤا اٰيٰتِهٖ وَلِيَتَذَكَّرَ اُولُوا الۡاَلۡبَابِ ۞`, ur: `ترجمہ: یہ کتاب ہے اتاری ہم نے تجھ پر برکت والی تاکہ سوچیں اس کی آیتوں میں اور تاکہ نصیحت مانیں عقل والے۔` },
+  { id: 73, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 54 القمر آیت نمبر 17`, ar: `وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ ۞`, ur: `ترجمہ: اور ہم نے آسان کر دیا ہے قرآن کو یاد کرنے کے واسطے، سو ہے کوئی یاد کرنے والا؟` },
+  { id: 74, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 54 القمر آیت نمبر 22`, ar: `وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ ۞`, ur: `ترجمہ: اور ہم نے آسان کر دیا ہے قرآن کو یاد کرنے کے واسطے، سو ہے کوئی یاد کرنے والا؟` },
+  { id: 75, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 54 القمر آیت نمبر 32`, ar: `وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ ۞`, ur: `ترجمہ: اور ہم نے آسان کر دیا ہے قرآن کو یاد کرنے کے واسطے، سو ہے کوئی یاد کرنے والا؟` },
+  { id: 76, year: `2024`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 54 القمر آیت نمبر 40`, ar: `وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ ۞`, ur: `ترجمہ: اور ہم نے آسان کر دیا ہے قرآن کو یاد کرنے کے واسطے، سو ہے کوئی یاد کرنے والا؟` },
+  { id: 77, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 44`, ar: `اِنَّآ اَنۡزَلۡنَا التَّوۡرٰٮةَ فِيۡهَا هُدًى وَّنُوۡرٌ‌ ۚ يَحۡكُمُ بِهَا النَّبِيُّوۡنَ الَّذِيۡنَ اَسۡلَمُوۡا لِلَّذِيۡنَ هَادُوۡا وَالرَّبٰنِيُّوۡنَ وَالۡاَحۡبَارُ بِمَا اسۡتُحۡفِظُوۡا مِنۡ كِتٰبِ اللّٰهِ وَكَانُوۡا عَلَيۡهِ شُهَدَآءَ‌‌ ۚ فَلَا تَخۡشَوُا النَّاسَ وَاخۡشَوۡنِ وَلَا تَشۡتَرُوۡا بِاٰيٰتِىۡ ثَمَنًا قَلِيلاً‌ ؕ وَمَنۡ لَّمۡ يَحۡكُمۡ بِمَاۤ اَنۡزَلَ اللّٰهُ فَاُولٰٓئِكَ هُمُ الۡكٰفِرُوۡنَ ۞`, ur: `ترجمہ: بیشک ہم نے اتاری ہے تورات، اس میں ہدایت ہے اور روشنی، حکم کرتے تھے اس کے موافق انبیا جو فرمانبردار تھے ان کے واسطے جو یہودی تھے اور مشائخ اور علماء اس سبب سے کہ ان کو سپرد کی گئی تھی حفاظت اللہ کی کتاب کی اور تھے وہ اس پر گواہ، سو تم مت ڈرو لوگوں سے اور مجھ سے ڈرو اور نہ لو میری آیتوں کے بدلے دام تھوڑے، اور جو کوئی حکم نہ کرے اس کے موافق جو اتارا اللہ نے سو وہی ہیں منکر،` },
+  { id: 78, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 45`, ar: `وَكَتَبۡنَا عَلَيۡهِمۡ فِيۡهَاۤ اَنَّ النَّفۡسَ بِالنَّفۡسِۙ وَالۡعَيۡنَ بِالۡعَيۡنِ وَالۡاَنۡفَ بِالۡاَنۡفِ وَالۡاُذُنَ بِالۡاُذُنِ وَالسِّنَّ بِالسِّنِّۙ وَالۡجُرُوۡحَ قِصَاصٌ‌ ؕ فَمَنۡ تَصَدَّقَ بِهٖ فَهُوَ كَفَّارَةٌ لَّهٗ‌ ؕ وَمَنۡ لَّمۡ يَحۡكُمۡ بِمَاۤ اَنۡزَلَ اللّٰهُ فَاُولٰٓئِكَ هُمُ الظّٰلِمُوۡنَ ۞`, ur: `ترجمہ: اور لکھ دیا ہم نے ان پر اس کتاب میں کہ جی کے بدلے جی اور آنکھ کے بدلے آنکھ اور ناک کے بدلے ناک اور کان کے بدلے کان اور دانت کے بدلے دانت اور زحموں کا بدلہ ہے، پھر جو کوئی معاف کر دے اس کو تو وہ گناہوں کا کفارہ ہے اس کے واسطے، اور جو کوئی حکم نہ کرے اس کے موافق جو اتارا اللہ نے سو وہی لوگ ہیں بے انصاف،` },
+  { id: 79, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 47`, ar: `وَلۡيَحۡكُمۡ اَهۡلُ الۡاِنۡجِيۡلِ بِمَاۤ اَنۡزَلَ اللّٰهُ فِيۡهِ‌ ؕ وَمَنۡ لَّمۡ يَحۡكُمۡ بِمَاۤ اَنۡزَلَ اللّٰهُ فَاُولٰٓئِكَ هُمُ الۡفٰسِقُوۡنَ ۞`, ur: `ترجمہ: اور چاہیے کہ حکم کریں انجیل والے اس کے موافق جو اتارا اللہ نے اس میں، اور جو نہ حکم کریں اس کے موافق جو اتارا اللہ نے سو وہی ہیں نافرمان۔` },
+  { id: 80, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 45 الجاثية آیت نمبر 18`, ar: `ثُمَّ جَعَلۡنٰكَ عَلٰى شَرِيۡعَةٍ مِّنَ الۡاَمۡرِ فَاتَّبِعۡهَا وَلَا تَتَّبِعۡ اَهۡوَآءَ الَّذِيۡنَ لَا يَعۡلَمُوۡنَ ۞`, ur: `ترجمہ: پھر قائم کیا ہم نے تجھ کو ایک کھلی راہ پر دین کے کام کی سو تو اسی پر چل اور نہ چل ان نادانوں کی خواہشوں پر،` },
+  { id: 81, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 42 الشورى آیت نمبر 13`, ar: `شَرَعَ لَكُمۡ مِّنَ الدِّيۡنِ مَا وَصّٰى بِهٖ نُوۡحًا وَّالَّذِىۡۤ اَوۡحَيۡنَاۤ اِلَيۡكَ وَمَا وَصَّيۡنَا بِهٖۤ اِبۡرٰهِيۡمَ وَمُوۡسٰى وَعِيۡسٰىۤ اَنۡ اَقِيۡمُوا الدِّيۡنَ وَلَا تَتَفَرَّقُوۡا فِيۡهِ‌ ؕ كَبُرَ عَلَى الۡمُشۡرِكِيۡنَ مَا تَدۡعُوۡهُمۡ اِلَيۡهِ‌ ؕ اللّٰهُ يَجۡتَبِىۡۤ اِلَيۡهِ مَنۡ يَّشَآءُ وَيَهۡدِىۡۤ اِلَيۡهِ مَنۡ يُّنِيۡبُ ۞`, ur: `ترجمہ: مقرر کیا تمہارے واسطے وہی دین جس کا حکم دیا نوح کو اور جو بھیجا ہم نے تیری طرف اور جس کا حکم دیا ہم نے ابراہیم کو اور موسیٰ اور عیسیٰ کو، کہ قائم رکھو اس دین کو اور پھوٹ نہ ڈالو اس میں، بھاری لگتا ہے شرک والوں پر جس طرف تو ان کو بلاتا ہے، اللہ چن لیتا ہے اپنی طرف جس کو چاہے اور راہ دیتا ہے اپنی طرف اس کو جو رجوع کرے،` },
+  { id: 82, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 183`, ar: `يٰۤاَيُّهَا الَّذِيۡنَ اٰمَنُوۡا كُتِبَ عَلَيۡكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِيۡنَ مِنۡ قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُوۡنَۙ ۞`, ur: `ترجمہ: اے ایمان والو فرض ہوا تم پر روزہ جیسے فرض ہوا تھا تم سے پہلوں پر تاکہ تم پرہیزگار ہو جاؤ۔` },
+  { id: 83, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 187`, ar: `اُحِلَّ لَـكُمۡ لَيۡلَةَ الصِّيَامِ الرَّفَثُ اِلٰى نِسَآئِكُمۡ‌ؕ هُنَّ لِبَاسٌ لَّكُمۡ وَاَنۡـتُمۡ لِبَاسٌ لَّهُنَّ‌ ؕ عَلِمَ اللّٰهُ اَنَّكُمۡ كُنۡتُمۡ تَخۡتَانُوۡنَ اَنۡفُسَكُمۡ فَتَابَ عَلَيۡكُمۡ وَعَفَا عَنۡكُمۡ‌ ۚ فَالۡـٰنَ بَاشِرُوۡهُنَّ وَابۡتَغُوۡا مَا كَتَبَ اللّٰهُ لَـكُمۡ‌ ۚ وَكُلُوۡا وَاشۡرَبُوۡا حَتّٰى يَتَبَيَّنَ لَـكُمُ الۡخَيۡطُ الۡاَبۡيَضُ مِنَ الۡخَيۡطِ الۡاَسۡوَدِ مِنَ الۡفَجۡرِ‌ۖ ثُمَّ اَتِمُّوا الصِّيَامَ اِلَى الَّيۡلِ‌ۚ وَلَا تُبَاشِرُوۡهُنَّ وَاَنۡـتُمۡ عٰكِفُوۡنَۙ فِى الۡمَسٰجِدِ‌ؕ تِلۡكَ حُدُوۡدُ اللّٰهِ فَلَا تَقۡرَبُوۡهَا‌ؕ كَذٰلِكَ يُبَيِّنُ اللّٰهُ اٰيٰتِهٖ لِلنَّاسِ لَعَلَّهُمۡ يَتَّقُوۡنَ ۞`, ur: `ترجمہ: حلال ہوا تم کو روزوں کی رات میں بے حجاب ہونا اپنی عورتوں سے، وہ لباس ہیں تمہارا اور تم لباس ہو ان کا، معلوم ہوا اللہ کو کہ تم چوری کرتے تھے اپنی جانوں سے سو اس نے معاف کیا تم کو اور درگزر کی تم سے، سو اب ملائے رکھو ان کو اور تلاش کرو جو لکھ دیا اللہ نے تمہاری تقدیر میں، اور کھاؤ اور پیو جب تک کہ ظاہر ہو جائے تم پر سفید ڈورا سیاہ ڈورے سے فجر کا، پھر پورا کرو روزے کو رات تک، اور نہ ملائے رکھو ان کو جس وقت تم اعتکاف میں ہو مسجدوں میں، یہ حدیں ہیں اللہ کی سو ان کے پاس نہ جاؤ، اسی طرح کھول کر بیان کرتا ہے اللہ اپنی آیتیں لوگوں کے واسطے تاکہ وہ پرہیزگار ہو جاؤ۔` },
+  { id: 84, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 185`, ar: `شَهۡرُ رَمَضَانَ الَّذِىۡۤ اُنۡزِلَ فِيۡهِ الۡقُرۡاٰنُ هُدًى لِّلنَّاسِ وَبَيِّنٰتٍ مِّنَ الۡهُدٰى وَالۡفُرۡقَانِۚ فَمَنۡ شَهِدَ مِنۡكُمُ الشَّهۡرَ فَلۡيَصُمۡهُ‌ؕ وَمَنۡ كَانَ مَرِيۡضًا اَوۡ عَلٰى سَفَرٍ فَعِدَّةٌ مِّنۡ اَيَّامٍ اُخَرَ‌ؕ يُرِيۡدُ اللّٰهُ بِكُمُ الۡيُسۡرَ وَلَا يُرِيۡدُ بِكُمُ الۡعُسۡرَ وَلِتُكۡمِلُوا الۡعِدَّةَ وَلِتُكَبِّرُوا اللّٰهَ عَلٰى مَا هَدٰٮكُمۡ وَلَعَلَّكُمۡ تَشۡكُرُوۡنَ ۞`, ur: `ترجمہ: مہینہ رمضان کا ہے جس میں اترا قرآن، ہدایت لوگوں کے واسطے اور کھلی نشانیاں ہدایت کی اور فیصلے کی، سو جو کوئی پاوے تم میں سے اس مہینے کو تو چاہیے کہ روزے رکھے اس کے، اور جو کوئی ہو بیمار یا سفر میں تو گنتی پوری کرے اور دنوں سے، چاہتا ہے اللہ تم پر آسانی اور نہیں چاہتا تم پر دشواری، اور تاکہ تم پوری کرو گنتی اور تاکہ بڑائی بولو اللہ کی اس پر کہ تم کو راہ دکھائی اور تاکہ تم حق مانو۔` },
+  { id: 85, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 97 القدر آیت نمبر 1`, ar: `اِنَّاۤ اَنۡزَلۡنٰهُ فِىۡ لَيۡلَةِ الۡقَدۡرِ ۞`, ur: `ترجمہ: بیشک ہم نے اتارا اس کو قدر کی رات میں،` },
+  { id: 86, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 44 الدخان آیت نمبر 3`, ar: `اِنَّاۤ اَنۡزَلۡنٰهُ فِىۡ لَيۡلَةٍ مُّبٰرَكَةٍ اِنَّا كُنَّا مُنۡذِرِيۡنَ ۞`, ur: `ترجمہ: بیشک ہم نے اتارا اس کو ایک برکت والی رات میں، ہم تھے ڈرانے والے،` },
+  { id: 87, year: `2024`, cls: `indexed`, theme: `Worship & Fasting`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 184`, ar: `اَيَّامًا مَّعۡدُوۡدٰتٍ‌ؕ فَمَنۡ كَانَ مِنۡكُمۡ مَّرِيۡضًا اَوۡ عَلٰى سَفَرٍ فَعِدَّةٌ مِّنۡ اَيَّامٍ اُخَرَ‌ؕ وَعَلَى الَّذِيۡنَ يُطِيۡقُوۡنَهٗ فِدۡيَةٌ طَعَامُ مِسۡكِيۡنٍ‌ؕ فَمَنۡ تَطَوَّعَ خَيۡرًا فَهُوَ خَيۡرٌ لَّهٗ‌ؕ وَاَنۡ تَصُوۡمُوۡا خَيۡرٌ لَّكُمۡ اِنۡ كُنۡتُمۡ تَعۡلَمُوۡنَ ۞`, ur: `ترجمہ: گنتی کے چند دن ہیں، پھر جو کوئی تم میں ہو بیمار یا سفر میں تو گنتی پوری کرے اور دنوں سے، اور جن کو طاقت نہ ہو وہ بدلا دیں ایک مسکین کا کھانا، پھر جو کوئی خوشی سے کرے نیکی تو وہ بہتر ہے اس کے واسطے، اور تم روزے رکھو تو بہتر ہے تمہارے واسطے اگر تم کو سمجھ ہے۔` },
+  { id: 88, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 60`, ar: `اِنَّمَا الصَّدَقٰتُ لِلۡفُقَرَآءِ وَالۡمَسٰكِيۡنِ وَالۡعٰمِلِيۡنَ عَلَيۡهَا وَالۡمُؤَلَّـفَةِ قُلُوۡبُهُمۡ وَفِى الرِّقَابِ وَالۡغٰرِمِيۡنَ وَفِىۡ سَبِيۡلِ اللّٰهِ وَابۡنِ السَّبِيۡلِ‌ؕ فَرِيۡضَةً مِّنَ اللّٰهِ‌ؕ وَاللّٰهُ عَلِيۡمٌ حَكِيۡمٌ ۞`, ur: `ترجمہ: زکوۃ تو ان ہی کا حق ہے جو مفلس ہیں اور محتاج اور جو اس کے کام پر مقرر ہیں اور جن کے دلوں کو پرچانا منظور ہے اور گردنیں چھڑانے میں اور تاوان بھرنے والوں میں اور اللہ کی راہ میں اور مسافر کو، ٹھہرایا ہوا ہے اللہ کا، اور اللہ علم والا حکمت والا ہے۔` },
+  { id: 89, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 177`, ar: `لَّـيۡسَ الۡبِرَّ اَنۡ تُوَلُّوۡا وُجُوۡهَكُمۡ قِبَلَ الۡمَشۡرِقِ وَالۡمَغۡرِبِ وَلٰكِنَّ الۡبِرَّ مَنۡ اٰمَنَ بِاللّٰهِ وَالۡيَوۡمِ الۡاٰخِرِ وَالۡمَلٰٓئِكَةِ وَالۡكِتٰبِ وَالنَّبِيّٖنَ‌ۚ وَاٰتَى الۡمَالَ عَلٰى حُبِّهٖ ذَوِى الۡقُرۡبٰى وَالۡيَتٰمٰى وَالۡمَسٰكِيۡنَ وَابۡنَ السَّبِيۡلِۙ وَالسَّآئِلِيۡنَ وَفِى الرِّقَابِ‌ۚ وَاَقَامَ الصَّلٰوةَ وَاٰتَى الزَّكٰوةَ‌ ۚ وَالۡمُوۡفُوۡنَ بِعَهۡدِهِمۡ اِذَا عٰهَدُوۡا‌ ۚ وَالصّٰبِرِيۡنَ فِى الۡبَاۡسَآءِ وَالضَّرَّآءِ وَحِيۡنَ الۡبَاۡسِ‌ؕ اُولٰٓئِكَ الَّذِيۡنَ صَدَقُوۡا‌ؕ وَاُولٰٓئِكَ هُمُ الۡمُتَّقُوۡنَ ۞`, ur: `ترجمہ: کچھ سچی نیکی یہی نہیں کہ منہ کرو اپنا پورب کو یا پچھم کو لیکن سچی نیکی یہ ہے کہ جو کوئی ایمان لاوے اللہ پر اور پچھلے دن پر اور فرشتوں پر اور کتاب پر اور پیغمبروں پر، اور دے مال اس کی محبت پر ناطے والوں کو اور یتیموں کو اور محتاجوں کو اور مسافر کو اور مانگنے والوں کو اور گردنیں چھڑانے میں، اور قائم رکھے نماز کو اور دے زکوۃ، اور پورا کرنے والے اپنے قول کو جب قول کریں، اور صبر کرنے والے تنگی میں اور تکلیف میں اور وقت جنگ کے، یہی لوگ ہیں جو سچے ہوئے اور یہی ہیں پرہیزگار۔` },
+  { id: 90, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 34`, ar: `يٰۤاَيُّهَا الَّذِيۡنَ اٰمَنُوۡۤا اِنَّ كَثِيۡرًا مِّنَ الۡاَحۡبَارِ وَالرُّهۡبَانِ لَيَاۡكُلُوۡنَ اَمۡوَالَ النَّاسِ بِالۡبَاطِلِ وَيَصُدُّوۡنَ عَنۡ سَبِيۡلِ اللّٰهِ‌ؕ وَالَّذِيۡنَ يَكۡنِزُوۡنَ الذَّهَبَ وَالۡفِضَّةَ وَلَا يُنۡفِقُوۡنَهَا فِىۡ سَبِيۡلِ اللّٰهِۙ فَبَشِّرۡهُمۡ بِعَذَابٍ اَلِيۡمٍۙ ۞`, ur: `ترجمہ: اے ایمان والو بہت سے مشائخ اور پادری کھاتے ہیں مال لوگوں کا ناحق اور روکتے ہیں اللہ کی راہ سے، اور جو لوگ کہ جوڑ کر رکھتے ہیں سونا اور روپیہ اور نہیں خرچ کرتے اس کو اللہ کی راہ میں سو ان کو بشارت دے عذاب دردناک کی۔` },
+  { id: 91, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 35`, ar: `يَّوۡمَ يُحۡمٰى عَلَيۡهَا فِىۡ نَارِ جَهَنَّمَ فَتُكۡوٰى بِهَا جِبَاهُهُمۡ وَجُنُوۡبُهُمۡ وَظُهُوۡرُهُمۡ‌ؕ هٰذَا مَا كَنَزۡتُمۡ لِاَنۡفُسِكُمۡ فَذُوۡقُوۡا مَا كُنۡتُمۡ تَكۡنِزُوۡنَ ۞`, ur: `ترجمہ: جس دن کہ گرم کیا جائے گا ان کو دوزخ کی آگ میں پھر داغی جاویں گی اس سے ان کی پیشانیاں اور ان کی کروٹیں اور ان کی پیٹھیں، یہ ہے جو تم نے جوڑ کر رکھا تھا اپنے واسطے سو اب چکھو مزا اس جوڑنے کا۔` },
+  { id: 92, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 2 البقرة آیت نمبر 267`, ar: `يٰۤاَيُّهَا الَّذِيۡنَ اٰمَنُوۡۤا اَنۡفِقُوۡا مِنۡ طَيِّبٰتِ مَا كَسَبۡتُمۡ وَمِمَّآ اَخۡرَجۡنَا لَـكُمۡ مِّنَ الۡاَرۡضِ‌۪ وَلَا تَيَمَّمُوا الۡخَبِيۡثَ مِنۡهُ تُنۡفِقُوۡنَ وَلَسۡتُمۡ بِاٰخِذِيۡهِ اِلَّاۤ اَنۡ تُغۡمِضُوۡا فِيۡهِ‌ ؕ وَاعۡلَمُوۡۤا اَنَّ اللّٰهَ غَنِىٌّ حَمِيۡدٌ ۞`, ur: `ترجمہ: اے ایمان والو خرچ کرو ستھری چیزیں اپنی کمائی میں سے اور اس میں سے جو نکالا ہم نے تمہارے واسطے زمین سے، اور قصد نہ کرو بری چیز کا کہ اس میں سے خرچ کرنے لگو اور تم خود نہ لو گے اس کو مگر یہ کہ چشم پوشی کر جاؤ اس میں، اور جان لو کہ اللہ بے پروا ہے خوبیوں والا۔` },
+  { id: 93, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 51 الذاريات آیت نمبر 19`, ar: `وَفِىۡۤ اَمۡوَالِهِمۡ حَقٌّ لِّلسَّآئِلِ وَالۡمَحۡرُوۡمِ ۞`, ur: `ترجمہ: اور ان کے مالوں میں حق تھا مانگنے والے کا اور بے نسیب کا۔` },
+  { id: 94, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 70 المعارج آیت نمبر 24`, ar: `وَالَّذِيۡنَ فِىۡۤ اَمۡوَالِهِمۡ حَقٌّ مَّعۡلُوۡمٌ ۞`, ur: `ترجمہ: اور وہ جن کے مالوں میں ایک حق مقرر ہے،` },
+  { id: 95, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 70 المعارج آیت نمبر 25`, ar: `لِّلسَّآئِلِ وَالۡمَحۡرُوۡمِ ۞`, ur: `ترجمہ: مانگنے والے کا اور بے نسیب کا،` },
+  { id: 96, year: `2024`, cls: `indexed`, theme: `Charity & Economic Ethics`, b: 1, hdr: `القرآن - سورۃ نمبر 3 آل عمران آیت نمبر 92`, ar: `لَنۡ تَنَالُوا الۡبِرَّ حَتّٰى تُنۡفِقُوۡا مِمَّا تُحِبُّوۡنَ ‌ؕ وَمَا تُنۡفِقُوۡا مِنۡ شَىۡءٍ فَاِنَّ اللّٰهَ بِٖه عَلِيۡمٌ ۞`, ur: `ترجمہ: ہرگز نہ پہنچو گے تم نیکی کو جب تک نہ خرچ کرو گے اپنی پیاری چیزوں میں سے، اور جو خرچ کرو گے کچھ چیز سو بیشک اللہ کو معلوم ہے۔` },
+  { id: 97, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 10 يونس آیت نمبر 15`, ar: `وَاِذَا تُتۡلٰى عَلَيۡهِمۡ اٰيَاتُنَا بَيِّنٰتٍ‌ۙ قَالَ الَّذِيۡنَ لَا يَرۡجُوۡنَ لِقَآءَنَا ائۡتِ بِقُرۡاٰنٍ غَيۡرِ هٰذَاۤ اَوۡ بَدِّلۡهُ‌ ؕ قُلۡ مَا يَكُوۡنُ لِىۡۤ اَنۡ اُبَدِّلَهٗ مِنۡ تِلۡقَآءِ نَفۡسِىۡ‌ ۚ اِنۡ اَتَّبِعُ اِلَّا مَا يُوۡحٰى اِلَىَّ‌ ۚ اِنِّىۡۤ اَخَافُ اِنۡ عَصَيۡتُ رَبِّىۡ عَذَابَ يَوۡمٍ عَظِيۡمٍ ۞`, ur: `ترجمہ: اور جب پڑھی جاویں ان پر ہماری آیتیں صریح تو کہیں وہ لوگ جو امید نہیں رکھتے ہم سے ملنے کی کہ لے آ کوئی اور قرآن اس کے سوا یا اس کو بدل ڈال، تو کہہ میرا کام نہیں کہ اس کو بدل دوں اپنے جی سے، میں تو اسی پر چلتا ہوں جو حکم آتا ہے مجھ کو، میں ڈرتا ہوں اگر گناہ کروں اپنے رب کا ایک بڑے دن کے عذاب سے۔` },
+  { id: 98, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 17 الإسراء آیت نمبر 73`, ar: `وَاِنۡ كَادُوۡا لَيَفۡتِنُوۡنَكَ عَنِ الَّذِىۡۤ اَوۡحَيۡنَاۤ اِلَيۡكَ لِتَفۡتَرِىَ عَلَيۡنَا غَيۡرَهٗ ‌ ۖ وَاِذًالَّاتَّخَذُوۡكَ خَلِيلاً ۞`, ur: `ترجمہ: اور وہ تو قریب تھے کہ تجھ کو بھیلا دیں اس حکم سے جو ہم نے بھیجا تیری طرف تاکہ تو گھڑ لائے ہم پر اس کے سوا، اور تب تو تجھ کو بنا لیتے اپنا دوست۔` },
+  { id: 99, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 17 الإسراء آیت نمبر 74`, ar: `وَلَوۡلَاۤ اَنۡ ثَبَّتۡنٰكَ لَقَدۡ كِدْتَّ تَرۡكَنُ اِلَيۡهِمۡ شَيۡـئًا قَلِيلاً ۞`, ur: `ترجمہ: اور اگر ہم تجھ کو ثابت قدم نہ رکھتے تو تو جھکنے لگا تھا ان کی طرف تھوڑا سا۔` },
+  { id: 100, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 17 الإسراء آیت نمبر 75`, ar: `اِذًا لَّاَذَقۡنٰكَ ضِعۡفَ الۡحَيٰوةِ وَضِعۡفَ الۡمَمَاتِ ثُمَّ لَا تَجِدُ لَكَ عَلَيۡنَا نَصِيۡرًا ۞`, ur: `ترجمہ: تب ہم تجھ کو چکھاتے دگنا مزا جینے کا اور دگنا مرنے کا پھر نہ پاتا تو اپنے واسطے ہمارے مقابلہ میں کوئی مددگار۔` },
+  { id: 101, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 69 الحاقة آیت نمبر 44`, ar: `وَلَوۡ تَقَوَّلَ عَلَيۡنَا بَعۡضَ الۡاَقَاوِيۡلِۙ ۞`, ur: `ترجمہ: اور اگر وہ بنا لاتا ہم پر کوئی ایک بات،` },
+  { id: 102, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 69 الحاقة آیت نمبر 45`, ar: `لَاَخَذۡنَا مِنۡهُ بِالۡيَمِيۡنِۙ ۞`, ur: `ترجمہ: تو ہم پکڑتے اس کا داہنا ہاتھ،` },
+  { id: 103, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 69 الحاقة آیت نمبر 46`, ar: `ثُمَّ لَقَطَعۡنَا مِنۡهُ الۡوَتِيۡنَ ۞`, ur: `ترجمہ: پھر کاٹ ڈالتے اس کی دل کی رگ۔` },
+  { id: 104, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 10 يونس آیت نمبر 64`, ar: `لَهُمُ الۡبُشۡرٰى فِى الۡحَيٰوةِ الدُّنۡيَا وَفِى الۡاٰخِرَةِ‌ ؕ لَا تَبۡدِيۡلَ لِكَلِمٰتِ اللّٰهِ‌ ؕ ذٰ لِكَ هُوَ الۡفَوۡزُ الۡعَظِيۡمُ ۞`, ur: `ترجمہ: انہی کے واسطے ہے خوشخبری دنیا کی زندگی میں اور آخرت میں، بدلنا نہیں اللہ کی باتوں کو، یہی ہے بڑی مراد ملنی۔` },
+  { id: 105, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 6 الأنعام آیت نمبر 34`, ar: `وَلَقَدۡ كُذِّبَتۡ رُسُلٌ مِّنۡ قَبۡلِكَ فَصَبَرُوۡا عَلٰى مَا كُذِّبُوۡا وَاُوۡذُوۡا حَتّٰىۤ اَتٰٮهُمۡ نَصۡرُنَا‌ ۚ وَلَا مُبَدِّلَ لِكَلِمٰتِ اللّٰهِ‌ ۚ وَلَقَدۡ جَآءَكَ مِنۡ نَّبَاِئ الۡمُرۡسَلِيۡنَ ۞`, ur: `ترجمہ: اور جھٹلائے گئے ہیں بہت رسول تجھ سے پہلے پھر صبر کیا انہوں نے اپنے جھٹلائے جانے پر اور ایذا دیے جانے پر یہاں تک کہ پہنچی ان کو ہماری مدد، اور کوئی بدلنے والا نہیں اللہ کی باتوں کو، اور پہنچ چکی ہے تجھ کو خبریں رسولوں کی،` },
+  { id: 106, year: `2024`, cls: `indexed`, theme: `Revelation & Preservation`, b: 1, hdr: `القرآن - سورۃ نمبر 6 الأنعام آیت نمبر 115`, ar: `وَتَمَّتۡ كَلِمَتُ رَبِّكَ صِدۡقًا وَّعَدۡلاً  ؕ لَا مُبَدِّلَ لِكَلِمٰتِهٖ‌ ۚ وَهُوَ السَّمِيۡعُ الۡعَلِيۡمُ ۞`, ur: `ترجمہ: اور تیرے رب کی بات پوری سچی ہے اور انصاف کی، کوئی بدلنے والا نہیں اس کی بات کو اور وہی ہے سننے والا جاننے والا` },
+  { id: 107, year: `2024`, cls: `indexed`, theme: `Legal Rulings & Shari'ah`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 3`, ar: `حُرِّمَتۡ عَلَيۡكُمُ الۡمَيۡتَةُ وَالدَّمُ وَلَحۡمُ الۡخِنۡزِيۡرِ وَمَاۤ اُهِلَّ لِغَيۡرِ اللّٰهِ بِهٖ وَالۡمُنۡخَنِقَةُ وَالۡمَوۡقُوۡذَةُ وَالۡمُتَرَدِّيَةُ وَالنَّطِيۡحَةُ وَمَاۤ اَكَلَ السَّبُعُ اِلَّا مَا ذَكَّيۡتُمۡ وَمَا ذُ بِحَ عَلَى النُّصُبِ وَاَنۡ تَسۡتَقۡسِمُوۡا بِالۡاَزۡلَامِ‌ ؕ ذٰ لِكُمۡ فِسۡقٌ‌ ؕ اَلۡيَوۡمَ يَئِسَ الَّذِيۡنَ كَفَرُوۡا مِنۡ دِيۡـنِكُمۡ فَلَا تَخۡشَوۡهُمۡ وَاخۡشَوۡنِ‌ ؕ اَ لۡيَوۡمَ اَكۡمَلۡتُ لَـكُمۡ دِيۡنَكُمۡ وَاَ تۡمَمۡتُ عَلَيۡكُمۡ نِعۡمَتِىۡ وَرَضِيۡتُ لَـكُمُ الۡاِسۡلَامَ دِيۡنًا‌ ؕ فَمَنِ اضۡطُرَّ فِىۡ مَخۡمَصَةٍ غَيۡرَ مُتَجَانِفٍ لِّاِثۡمٍ‌ۙ فَاِنَّ اللّٰهَ غَفُوۡرٌ رَّحِيۡمٌ ۞`, ur: `ترجمہ: حرام ہوا تم پر مردہ جانور اور لہو اور گوشت سور کا اور جس جانور پر نام پکارا جائے اللہ کے سوا کسی اور کا اور جو مرگیا ہو گلا گھونٹنے سے یا چوٹ سے یا اونچے سے گر کر یا سینگ مارنے سے اور جس کو کھایا ہو درندہ نے مگر جس کو تم نے ذبح کرلیا اور حرام ہے جو ذبح ہوا کسی تھان پر اور یہ کہ تقسیم کرو جوئے کے تیروں سے یہ گناہ کا کام ہے آج ناامید ہوگئے کافر تمہارے دین سے سو ان سے مت ڈرو اور مجھ سے ڈرو آج میں پورا کرچکا ہوں تمہارے لئے دین تمہارا اور پورا کیا تم پر میں نے احسان اپنا اور پسند کیا میں نے تمہارے واسطے اسلام کو دین پھر جو کوئی لاچار ہوجاوے بھوک میں لیکن گناہ پر مائل نہ ہو تو اللہ بخشنے والا مہربان ہے۔` },
+  { id: 108, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 61 الصف آیت نمبر 5`, ar: `وَاِذۡ قَالَ مُوۡسٰى لِقَوۡمِهٖ يٰقَوۡمِ لِمَ تُؤۡذُوۡنَنِىۡ وَقَد تَّعۡلَمُوۡنَ اَنِّىۡ رَسُوۡلُ اللّٰهِ اِلَيۡكُمۡؕ فَلَمَّا زَاغُوۡۤا اَزَاغَ اللّٰهُ قُلُوۡبَهُمۡ‌ؕ وَاللّٰهُ لَا يَهۡدِى الۡقَوۡمَ الۡفٰسِقِيۡنَ ۞`, ur: `ترجمہ: اور جب کہا موسیٰ نے اپنی قوم کو اے قوم میری کیوں ستاتے ہو مجھ کو اور تم کو معلوم کہ میں اللہ کا بھیجا ہوا آیا ہوں تمہارے پاس پھر جب وہ پھرگئے تو پھیر دیئے اللہ نے ان کے دل اور اللہ راہ نہیں دیتا نافرمان لوگوں کو` },
+  { id: 109, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 5 المائدة آیت نمبر 24`, ar: `قَالُوۡا يٰمُوۡسٰٓى اِنَّا لَنۡ نَّدۡخُلَهَاۤ اَبَدًا مَّا دَامُوۡا فِيۡهَا‌ فَاذۡهَبۡ اَنۡتَ وَرَبُّكَ فَقَاتِلَاۤ اِنَّا هٰهُنَا قَاعِدُوۡنَ ۞`, ur: `ترجمہ: بولے اے موسیٰ ہم ہرگز نہ جاویں گے ساری عمر جب تک وہ رہیں گے اس میں سو تو جا اور تیرا رب اور تم دونوں لڑو ہم تو یہیں بیٹھے ہیں` },
+  { id: 110, year: `2024`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 36 يس آیت نمبر 6`, ar: `لِتُنۡذِرَ قَوۡمًا مَّاۤ اُنۡذِرَ اٰبَآؤُهُمۡ فَهُمۡ غٰفِلُوۡنَ ۞`, ur: `ترجمہ: تاکہ تو ڈرائے ایک قوم کو کہ ڈر نہیں سنا ان کے باپ دادوں نے سو ان کو خبر نہیں` },
+  { id: 111, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 75 القيامة آیت نمبر 31`, ar: `فَلَا صَدَّقَ وَلَا صَلّٰىۙ ۞`, ur: `ترجمہ: پھر نہ یقین لایا اور نہ نماز پڑھی` },
+  { id: 112, year: `2024`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 40 غافر آیت نمبر 7`, ar: `اَلَّذِيۡنَ يَحۡمِلُوۡنَ الۡعَرۡشَ وَمَنۡ حَوۡلَهٗ يُسَبِّحُوۡنَ بِحَمۡدِ رَبِّهِمۡ وَيُؤۡمِنُوۡنَ بِهٖ وَيَسۡتَغۡفِرُوۡنَ لِلَّذِيۡنَ اٰمَنُوۡا‌ ۚ رَبَّنَا وَسِعۡتَ كُلَّ شَىۡءٍ رَّحۡمَةً وَّعِلۡمًا فَاغۡفِرۡ لِلَّذِيۡنَ تَابُوۡا وَاتَّبَعُوۡا سَبِيۡلَكَ وَقِهِمۡ عَذَابَ الۡجَحِيۡمِ ۞`, ur: `ترجمہ: جو لوگ اٹھا رہے ہیں عرش کو اور جو اس کے گرد ہیں پاکی بولتے ہیں اپنے رب کی خوبیاں اور اس پر یقین رکھتے ہیں اور گناہ بخشواتے ہیں ایمان والوں کے اے پروردگار ہمارے ہر چیز سمائی ہوئی ہے تیری بخشش اور خبر میں سو معاف کر ان کو جو توبہ کریں اور چلیں تیری راہ پر اور بچا ان کو آگ کے عذاب سے` },
+  { id: 113, year: `2025`, cls: `indexed`, theme: `Healing & Reflection`, b: 1, hdr: `القرآن - سورۃ نمبر 22 الحج آیت نمبر 46`, ar: `اَفَلَمۡ يَسِيۡرُوۡا فِى الۡاَرۡضِ فَتَكُوۡنَ لَهُمۡ قُلُوۡبٌ يَّعۡقِلُوۡنَ بِهَاۤ اَوۡ اٰذَانٌ يَّسۡمَعُوۡنَ بِهَا‌ ۚ فَاِنَّهَا لَا تَعۡمَى الۡاَبۡصَارُ وَلٰـكِنۡ تَعۡمَى الۡـقُلُوۡبُ الَّتِىۡ فِى الصُّدُوۡرِ ۞`, ur: `ترجمہ: کیا سیر نہیں کی ملک کی جو ان کے دل ہوتے جن سے سمجھتے یا کان ہوتے جن سے سنتے سو کچھ آنکھیں اندھی نہیں ہوتیں پر اندھے ہوجاتے ہیں دل جو سینوں میں ہیں` },
+  { id: 114, year: `2025`, cls: `unlabeled`, theme: `Faith & Eschatology`, b: 0, hdr: `Unlabeled Header · Combined Ayahs (43–46)`, ar: `اِنَّ شَجَرَتَ الزَّقُّوْمِ(43)طَعَامُ الْاَثِیْمِ (44)كَالْمُهْلِۚۛ-یَغْلِیْ فِی الْبُطُوْنِ(45)كَغَلْیِ الْحَمِیْمِ(46)`, ur: `ترجمہ: بےشک تھوہڑ کا پیڑ گنہگاروں کی خوراک ہے گلے ہوئے تانبے کی طرح پیٹوں میں جوش مارےجیسا کھولتا پانی جوش مارے` },
+  { id: 115, year: `2025`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 27 النمل آیت نمبر 64`, ar: `اَمَّنۡ يَّبۡدَؤُا الۡخَـلۡقَ ثُمَّ يُعِيۡدُهٗ وَمَنۡ يَّرۡزُقُكُمۡ مِّنَ السَّمَآءِ وَالۡاَرۡضِ‌ؕ ءَاِلٰـهٌ مَّعَ اللّٰهِ‌ؕ قُلۡ هَاتُوۡا بُرۡهَانَكُمۡ اِنۡ كُنۡتُمۡ صٰدِقِيۡنَ ۞`, ur: `ترجمہ: بھلا کون سرے سے بناتا ہے پھر اس کو دہرائے گا اور کون روزی دیتا ہے تم کو آسمان سے اور زمین سے اب کوئی حاکم ہے اللہ کے ساتھ تو کہہ لاؤ اپنی سند اگر تم سچے ہو۔` },
+  { id: 116, year: `2025`, cls: `indexed`, theme: `Prophethood & Obedience`, b: 1, hdr: `القرآن - سورۃ نمبر 4 النساء آیت نمبر 157`, ar: `وَّقَوۡلِهِمۡ اِنَّا قَتَلۡنَا الۡمَسِيۡحَ عِيۡسَى ابۡنَ مَرۡيَمَ رَسُوۡلَ اللّٰهِ‌ ۚ وَمَا قَتَلُوۡهُ وَمَا صَلَبُوۡهُ وَلٰـكِنۡ شُبِّهَ لَهُمۡ‌ ؕ وَاِنَّ الَّذِيۡنَ اخۡتَلَـفُوۡا فِيۡهِ لَفِىۡ شَكٍّ مِّنۡهُ‌ ؕ مَا لَهُمۡ بِهٖ مِنۡ عِلۡمٍ اِلَّا اتِّبَاعَ الظَّنِّ‌ ۚ وَمَا قَتَلُوۡهُ يَقِيۡنًا ۞`, ur: `ترجمہ: اور ان کے اس کہنے پر کہ ہم نے قتل کیا مسیح عیسیٰ مریم کے بیٹے کو جو رسول (علیہ السلام) تھا اللہ کا اور انہوں نے نہ اس کو مارا اور نہ سولی پر چڑھایا لیکن وہی صورت بن گئی ان کے آگے اور جو لوگ اس میں مختلف باتیں کرتے ہیں تو وہ لوگ اس جگہ شبہ میں پڑے ہوئے ہیں کچھ نہیں ان کو اس کی خبر صرف اٹکل پر چل رہے ہیں اور اس کو قتل نہیں کیا بیشک` },
+  { id: 117, year: `2025`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 36 يس آیت نمبر 38`, ar: `وَالشَّمۡسُ تَجۡرِىۡ لِمُسۡتَقَرٍّ لَّهَا  ‌ؕ ذٰلِكَ تَقۡدِيۡرُ الۡعَزِيۡزِ الۡعَلِيۡمِؕ‏ ۞`, ur: `ترجمہ: اور سورج چلا جاتا ہے اپنے ٹھہرے ہوئے رستہ پر یہ سادھا ہے اس زبردست باخبر نے` },
+  { id: 118, year: `2025`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 36 يس آیت نمبر 39`, ar: `وَالۡقَمَرَ قَدَّرۡنٰهُ مَنَازِلَ حَتّٰى عَادَ كَالۡعُرۡجُوۡنِ الۡقَدِيۡمِ ۞`, ur: `ترجمہ: اور چاند کو ہم نے بانٹ دی ہیں منزلیں یہاں تک کہ پھر آ رہا جیسے ٹہنی پرانی` },
+  { id: 119, year: `2025`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 75 القيامة آیت نمبر 2`, ar: `وَلَاۤ اُقۡسِمُ بِالنَّفۡسِ اللَّوَّامَةِؕ ۞`, ur: `ترجمہ: اور قسم کھاتا ہوں جی کی کہ جو ملامت کرے برائی پر` },
+  { id: 120, year: `2025`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 75 القيامة آیت نمبر 14`, ar: `بَلِ الۡاِنۡسَانُ عَلٰى نَفۡسِهٖ بَصِيۡرَةٌ ۞`, ur: `ترجمہ: بلکہ آدمی اپنے واسطے آپ دلیل ہے` },
+  { id: 121, year: `2025`, cls: `indexed`, theme: `Faith & Eschatology`, b: 1, hdr: `القرآن - سورۃ نمبر 75 القيامة آیت نمبر 15`, ar: `وَّلَوۡ اَلۡقٰى مَعَاذِيۡرَهٗؕ ۞`, ur: `ترجمہ: اور پڑا لاڈالے اپنے بہانے` },
+  { id: 122, year: `2025`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 52 الطور آیت نمبر 35`, ar: `اَمۡ خُلِقُوۡا مِنۡ غَيۡرِ شَىۡءٍ اَمۡ هُمُ الۡخٰلِقُوۡنَؕ ۞`, ur: `ترجمہ: کیا وہ بن گئے ہیں آپ ہی آپ یا وہی ہیں بنانے والے` },
+  { id: 123, year: `2025`, cls: `indexed`, theme: `Creation & Cosmic Signs`, b: 1, hdr: `القرآن - سورۃ نمبر 52 الطور آیت نمبر 36`, ar: `اَمۡ خَلَـقُوا السَّمٰوٰتِ وَالۡاَرۡضَ‌ۚ بَلْ لَّا يُوۡقِنُوۡنَؕ ۞`, ur: `ترجمہ: یا انہوں نے بنایا آسمانوں کو اور زمین کو کوئی نہیں پر وہ یقین نہیں کرتے` },
+  { id: 124, year: `2025`, cls: `indexed`, theme: `Revelation & Preservation`, b: 2, hdr: `القرآن - سورۃ نمبر 9 التوبة آیت نمبر 124-125`, ar: `وَاِذَا مَاۤ اُنۡزِلَتۡ سُوۡرَةٌ فَمِنۡهُمۡ مَّنۡ يَّقُوۡلُ اَيُّكُمۡ زَادَتۡهُ هٰذِهٖۤ اِيۡمَانًا‌ ۚ فَاَمَّا الَّذِيۡنَ اٰمَنُوۡا فَزَادَتۡهُمۡ اِيۡمَانًا وَّهُمۡ يَسۡتَبۡشِرُوۡنَ ۞ وَاَمَّا الَّذِيۡنَ فِىۡ قُلُوۡبِهِمۡ مَّرَضٌ فَزَادَتۡهُمۡ رِجۡسًا اِلٰى رِجۡسِهِمۡ وَمَاتُوۡا وَهُمۡ كٰفِرُوۡنَ ۞`, ur: `ترجمہ: اور جب کوئی سورت نازل ہوتی ہے تو بعض منافق (استہزاء کرتے اور) پوچھتے کہ اس سورت نے تم میں سے کس کا ایمان زیادہ کیا ہے۔ سو جو ایمان والے ہیں ان کا ایمان تو زیادہ کیا اور وہ خوش ہوتے ہیں ۞ اور جن کے دلوں میں مرض ہے، ان کے حق میں خبث پر خبث زیادہ کیا اور وہ مرے بھی تو کافر کے کافر ۞` },
+  { id: 125, year: `2025`, cls: `tafsir`, theme: `Prophethood & Obedience`, b: 0, hdr: `تفسیر ماجدی · Ayah ﴿۶۰﴾ (Detailed Exegesis)`, ar: `وَ اِذِ اسۡتَسۡقٰی مُوۡسٰی لِقَوۡمِہٖ فَقُلۡنَا اضۡرِبۡ بِّعَصَاکَ الۡحَجَرَ ؕ فَانۡفَجَرَتۡ مِنۡہُ اثۡنَتَاعَشۡرَۃَ عَیۡنًا ؕ قَدۡ عَلِمَ کُلُّ اُنَاسٍ مَّشۡرَبَہُمۡ ؕ کُلُوۡا وَ اشۡرَبُوۡا مِنۡ رِّزۡقِ اللّٰہِ وَ لَا تَعۡثَوۡا فِی الۡاَرۡضِ مُفۡسِدِیۡنَ ﴿۶۰﴾`, ur: `ترجمہ : از تفسیر ماجدی\nاور (وہ وقت یاد کرو) جب موسیٰ (علیہ السلام) نے اپنی قوم کے لیے پانی کی دعا مانگی ، ف 202۔ سو ہم نے کہا (اے موسی) اپنا عصا (فلاں) پتھر پر مارو، ف 203۔ تو اس میں سے بارہ چشمے پھوٹ نکلے ، ف 204۔ (اور) ہر گروہ نے اپنا (اپنا) گھاٹ معلوم کرلیا ، ف 205۔ کھاؤ پیواللہ کے (دیئے ہوئے) رزق میں سے، اور زمین پر فسادی بن کر مت پھرو ، ف 206۔` }
+];
+
+const THEMES = [
+  `All Themes`,
+  `Faith & Eschatology`,
+  `Prophethood & Obedience`,
+  `Creation & Cosmic Signs`,
+  `Healing & Reflection`,
+  `Revelation & Preservation`,
+  `Charity & Economic Ethics`,
+  `Worship & Fasting`,
+  `Legal Rulings & Shari'ah`,
+  `Divine Names & Invocation`
+];
+
+const MOTIF_CLUSTERS = [
+  {
+    key: `tazkiyah`,
+    title: `Prophetic Mission & Tazkiyah Quartet`,
+    ids: [60, 61, 62, 63],
+    summary: `Four verses across Al-Baqarah (2:129, 2:151), Aal-Imran (3:164), and Al-Jumu'ah (62:2) articulating the fourfold Prophetic mandate: reciting Allah's signs (يتلوا آياته), purifying souls (يزكيهم), and teaching the Book and Wisdom (يعلمهم الكتاب والحكمة).`,
+    acc: [
+      { q: `1. Ibrahim (AS)'s Supplication (2:129) vs. Fulfilment (2:151, 3:164, 62:2)`, a: `In 2:129 (Ayah ID 63), teaching the Book and Wisdom appears before purification (وَيُعَلِّمُهُمُ الۡكِتٰبَ وَالۡحِكۡمَةَ وَيُزَكِّيۡهِمۡ), whereas in the three fulfilment verses (2:151, 3:164, 62:2), purification (وَيُزَكِّيۡهِمۡ) precedes teaching the Book and Wisdom.` },
+      { q: `2. Lexicon of Tazkiyah in the Urdu Translations`, a: `The 2024 Urdu translations render ويزكيهم as "پاک کرتا ہے ان کو" (2:151, 3:164) and "نکھارتا ہے ان کو" (62:2, 2:129), and render الحكمة as "پتے کی باتیں" or "عقل کی باتیں".` }
+    ]
+  },
+  {
+    key: `shifa`,
+    title: `Healing (Shifa) & Spiritual Cure Sequence`,
+    ids: [64, 65, 66, 67, 68, 69],
+    summary: `Six consecutive verses logged around the root ش-ف-ي (healing/cure): spiritual healing of hearts (10:57, 41:44, 17:82), Prophet Ibrahim's declaration of divine healing (26:80), relief of believers' hearts (9:14), and physical healing in honey (16:69).`,
+    acc: [
+      { q: `1. Spiritual vs. Physical Dimensions of Shifa`, a: `Yunus 10:57 (شِفَآءٌ لِّمَا فِى الصُّدُوۡرِ — "شفا دل کے روگوں کی"), Fussilat 41:44 ("ہدایت ہے اور شفا"), and Al-Isra 17:82 ("شفا ہے اور رحمت مسلمانوں کے واسطے") pair healing with guidance for believers, while An-Nahl 16:69 extends شِفَآءٌ لِّلنَّاسِ to physical sustenance from bees.` },
+      { q: `2. Contrast in Receptivity (17:82 & 41:44)`, a: `Both 41:44 and 17:82 emphasize that the same revelation is guidance and healing for believers yet yields blindness/loss (عَمًى / خَسَارًا) for those who reject or wrong themselves.` }
+    ]
+  },
+  {
+    key: `tadabbur`,
+    title: `Tadabbur & Al-Qamar Fourfold Refrain`,
+    ids: [71, 72, 73, 74, 75, 76],
+    summary: `Pairs two imperatives on deep reflection (47:24, 38:29) with all four occurrences of Surah Al-Qamar's recurring refrain (54:17, 22, 32, 40): "وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ".`,
+    acc: [
+      { q: `1. Diagnosis of Closed Hearts vs. Blessed Reflection`, a: `Muhammad 47:24 asks whether hearts have locks upon them (أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا — "یا ان کے دِلوں پر تالے لگ رہے ہیں"), while Sad 38:29 defines the Quran as a blessed Book revealed specifically for reflection (لِيَدَّبَّرُوا آيَاتِهِ) by people of understanding.` },
+      { q: `2. Why Four Repetitions in Surah Al-Qamar?`, a: `The source logs Ayahs 17, 22, 32, and 40 separately with identical Arabic and Urdu wording ("اور ہم نے آسان کر دیا ہے قرآن کو یاد کرنے کے واسطے، سو ہے کوئی یاد کرنے والا؟"), reflecting the four historical warnings in Surah Al-Qamar.` }
+    ]
+  },
+  {
+    key: `immutability`,
+    title: `Immutability & Preservation of Revelation`,
+    ids: [97, 98, 99, 100, 101, 102, 103, 104, 105, 106],
+    summary: `Ten sequential entries affirming that revelation cannot be altered at human request (10:15), recounting divine safeguarding of the Prophet (17:73–75), stern warning against fabrication (69:44–46), and the permanence of Allah's words (10:64, 6:34, 6:115).`,
+    acc: [
+      { q: `1. Refusal of Textual Alteration (10:15 & 17:73–75)`, a: `When disbelievers demand "ائْتِ بِقُرْآنٍ غَيْرِ هَٰذَا أَوْ بَدِّلْهُ", the Prophet is commanded to declare he follows only what is revealed; 17:73–75 explains how Allah firmly anchored him against temptation.` },
+      { q: `2. Threefold Formula of Non-Alteration`, a: `The sequence closes with three parallel clauses: لَا تَبْدِيلَ لِكَلِمَاتِ اللّٰهِ (10:64), وَلَا مُبَدِّلَ لِكَلِمَاتِ اللّٰهِ (6:34), and لَا مُبَدِّلَ لِكَلِمَاتِهِ (6:115).` }
+    ]
+  },
+  {
+    key: `ramadan`,
+    title: `Ramadan, Fasting & Laylat al-Qadr`,
+    ids: [82, 83, 84, 85, 86, 87, 37],
+    summary: `Combines the fasting legislation of Al-Baqarah (2:183–187, including Du'a in 2:186) with Al-Qadr (97:1) and Ad-Dukhan (44:3) identifying the blessed night in which the Quran was sent down.`,
+    acc: [
+      { q: `1. Ease (Yusr) Over Hardship (Usr)`, a: `Al-Baqarah 2:184–185 details concessions for illness and travel ("گنتی پوری کرے اور دنوں سے") and concludes: يُرِيدُ اللّٰهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ.` },
+      { q: `2. Night of Decree & Blessed Night`, a: `Al-Qadr 97:1 ("فِي لَيْلَةِ الْقَدْرِ") and Ad-Dukhan 44:3 ("فِي لَيْلَةٍ مُّبَارَكَةٍ") reinforce Al-Baqarah 2:185's opening declaration that the Quran was revealed in the month of Ramadan.` }
+    ]
+  },
+  {
+    key: `infaq`,
+    title: `Infaq, Zakah & Economic Ethics`,
+    ids: [88, 89, 90, 91, 92, 93, 94, 95, 96, 70, 15],
+    summary: `Comprehensive economic ethics cluster: the 8 recipients of Zakah (9:60), comprehensive righteousness (2:177), prohibition of hoarding gold & silver (9:34–35) and usury/Riba (Ayah 275), spending pure wealth (2:267), and the established right of the deprived (51:19, 70:24–25, 3:92).`,
+    acc: [
+      { q: `1. Eight Prescribed Categories of Sadaqat (9:60)`, a: `1. الفقراء (مفلس), 2. المساكين (محتاج), 3. العاملين عليها (اس کے کام پر مقرر), 4. المؤلفة قلوبهم (جن کے دلوں کو پرچانا منظور ہے), 5. في الرقاب (گردنیں چھڑانے میں), 6. الغارمين (تاوان بھرنے والے), 7. في سبيل اللّٰه (اللہ کی راہ میں), 8. ابن السبيل (مسافر).` },
+      { q: `2. Quality & Belovedness of Charity (2:267 & 3:92)`, a: `Believers are commanded to spend from pure earnings (مِن طَيِّبَاتِ مَا كَسَبْتُمْ) rather than inferior goods, and 3:92 sets the threshold of righteousness: لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ.` }
+    ]
+  },
+  {
+    key: `cosmic`,
+    title: `Creation, Cosmic Signs & Al-A'la Sequence`,
+    ids: [30, 31, 32, 33, 34, 38, 39, 40, 41, 42, 43, 115, 117, 118, 122, 123],
+    summary: `Spans both 2024 and 2025 logs: six-day creation (7:54), agricultural cultivation & water dependency (56:63–65, 67:30), universal prostration (22:18), Al-A'la 1–5, solar/lunar orbits (36:38–39), and At-Tur's ontological challenge (52:35–36).`,
+    acc: [
+      { q: `1. Ontological & Cosmological Questions (52:35–36 & 27:64)`, a: `At-Tur 52:35–36 asks whether humanity was created from nothing or created themselves or the heavens and earth, while An-Naml 27:64 asks who originates and repeats creation and provides sustenance from heaven and earth.` },
+      { q: `2. Calculated Orbits (36:38–39)`, a: `Logged in 2025: the sun runs to its appointed course (لِمُسْتَقَرٍّ لَّهَا) and the moon is measured in phases until it returns like an old dried palm stalk (كَالْعُرْجُونِ الْقَدِيمِ — "جیسے ٹہنی پرانی").` }
+    ]
+  },
+  {
+    key: `shariah`,
+    title: `Shari'ah, Previous Scriptures & Prohibitions`,
+    ids: [1, 3, 77, 78, 79, 80, 81, 107],
+    summary: `Addresses legal rulings and the continuity of divine law across Noah, Ibrahim, Musa, Isa, and Muhammad (peace be upon them): Al-Ma'idah (5:3, 44, 45, 47, 90), An-Nur (24:2), Al-Jathiyah (45:18), and Ash-Shura (42:13).`,
+    acc: [
+      { q: `1. Continuity of Revealed Law (5:44–47 & 42:13)`, a: `Al-Ma'idah 5:44–47 affirms the guidance and light within the Torah and Injeel and warns against failing to judge by what Allah revealed; Ash-Shura 42:13 unifies the foundational religion ordained for Nuh, Ibrahim, Musa, Isa, and the Final Prophet.` },
+      { q: `2. Specific Dietary & Social Prohibitions (5:3, 5:90, 24:2)`, a: `Covers unlawful meats and perfection of Islam ("اَلْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ") in 5:3, prohibition of intoxicants, gambling, stone altars, and divining arrows in 5:90, and judicial penalty for adultery in 24:2.` }
+    ]
+  }
+];
+
+const MAJIDI_TABS = {
+  sinai: {
+    title: `Historical Context & Torah Parallels (ف 202)`,
+    html: `
+      <p class="urdu-text" lang="ur" dir="rtl" style="margin-bottom:var(--space-md);">
+        اب قوم اسرائیل فلسطین سے دور اور مصر سے الگ ، دونوں کے درمیان معلق ، جزیرہ نمائے سینا کے لق ودق بیابان وریگستان میں اپنے خیمہ وخرگاہ کے ساتھ کوچ درکوچ ایک مقام سے دوسرے مقام اور ایک منزل سے دوسری منزل کو منتقل ہورہی ہے ۔ قدیم گلہ بان قوموں میں یہ دستور عام تھا اور آج بھی بہت سی خانہ بدوش قوموں میں عام ہے ، خشک ملک اور پھر مقامی جغرافیہ سے ناواقفیت ، چلتے چلتے یہ لوگ ایک ایسی جگہ پہنچے جہاں پانی نایاب تھا اور ساتھ کا ذخیرہ ختم ہوچکا تھا ۔
+      </p>
+      <div class="matrix-grid">
+        <div class="nested-callout">
+          <p class="figure-label">Torah Citation 1 · Exodus (خروج ۔ 17: 1۔4)</p>
+          <p class="urdu-text" lang="ur" dir="rtl">
+            ’’ تب سارے بنی اسرائیل کی جماعت نے اپنے سفروں میں خداوند کے فرمان کے مطابق سین کے بیابان سے کوچ کیا ۔ اور رقیدیم میں ڈیرا کیا ، وہاں لوگوں کے پینے کو پانی نہ تھا ۔ سولوگ موسیٰ (علیہ السلام) سے جھگڑنے لگے اور کہا کہ ہم کو پانی دے کہ پیویں ۔ ۔۔ موسیٰ نے خداوند سے فریاد کرکے کہا کہ میں ان لوگوں سے کیا کروں ۔ وہ سب تو مجھے ابھی سنگسار کرنے کو تیار ہیں ‘‘۔
+          </p>
+        </div>
+        <div class="nested-callout">
+          <p class="figure-label">Torah Citation 2 · Numbers (گنتی ۔ 20: 1۔2)</p>
+          <p class="urdu-text" lang="ur" dir="rtl">
+            ’’ بعد اس کے بنی اسرائیل کی ساری جماعت پہلے دشت صین کو آئی اور قادس میں رہنے لگی ۔۔ وہاں جماعت کے لیے پانی نہ تھا ۔ سو وہ جمع ہوکر موسیٰ وہارون کے برخلاف ہوئے اور ان لوگوں نے موسیٰ (علیہ السلام) سے جھگڑا کیا اور کہا ۔۔۔۔ یہاں تو پینے کو پانی ہی نہیں ۔ تب موسیٰ وہارون علیہما السلام جماعت کے سامنے سے جماعت کے خیمہ کے دروازہ پر گئے اور مونہہ کے بل گرے ‘‘
+          </p>
+        </div>
+      </div>`
+  },
+  josephus: {
+    title: `Flavius Josephus Citation & Scholarly Reconciliation`,
+    html: `
+      <div class="nested-callout" style="margin-bottom:var(--space-md);">
+        <p class="figure-label">جوزیفس کی تاریخ آثار یہود (باب 3۔ فصل 2)</p>
+        <p class="urdu-text" lang="ur" dir="rtl">
+          ’’ وہ مقام رقیدیم میں پہنچے جہاں پیاس کی شدت سے بیتاب ہورہے تھے ۔ یہاں کی سرزمین میں پانی کا ایک قطرہ نہ پایا ۔ اس پر یہ لوگ غصہ میں بھر کر پھر موسیٰ پر ٹوٹ پڑے ۔ لیکن وہ خدا کے آگے دعا میں زاری کے ساتھ مشغول ہوگیا ‘‘
+        </p>
+      </div>
+      <div class="panel-pearl">
+        <p class="figure-label">Prophetic Epistemology &amp; Place-Name Divergence</p>
+        <p class="urdu-text" lang="ur" dir="rtl">
+          پیمبر بھی غیب دان ، ہمہ بین نہیں ہوتے ۔ جب تلاش کے بعد مایوسی ہوچکی تھی تو بجز دعا اور مناجات کے اور کیا کرتے ؟ البتہ خود توریت ہی میں ایک دوسری جگہ مقام کا نام بجائے رقیدیم کے قادس (قدیش) درج ہے اور تفصیلات تقریبا سب وہی ... اس بنا پر علماء اہل کتاب میں باہم سخت اختلاف پڑگیا ہے کہ جہاں یہ واقعہ پیش آیا ، وہ مقام کون سا تھا لیکن بہرحال وہ مقام کوئی سا بھی ہو ، اور ایک ہو یا دو ہوں ، نفس اس واقعہ کا وقوع کوئی اختلافی ونزاعی مسئلہ نہیں اور یہ تاریخ بنی اسرائیل کے مسلمات میں سے ہے
+        </p>
+      </div>`
+  },
+  lexical: {
+    title: `Arabic Lexical & Grammatical Breakdown (استقی & کشاف)`,
+    html: `
+      <div class="panel-pearl" style="border-right:4px solid var(--secondary);">
+        <p class="figure-label">Verb Form X (استفعل) — Literal Seeking vs. Supplication</p>
+        <p class="arabic-text" lang="ar" dir="rtl" style="margin-bottom:var(--space-sm);">اِسۡتَسۡقٰی ← دعا لھم موسیٰ بالسقیا (کشاف)</p>
+        <p class="urdu-text" lang="ur" dir="rtl">
+          (آیت) ’’ استقی ‘‘ لفظی معنی ہیں کہ پانی طلب کیا ۔ پانی کی تلاش کی ۔ اور مراد یہ ہے کہ پانی کے لیے دعا کی اے دعا لھم موسیٰ بالسقیا (کشاف)
+        </p>
+        <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:var(--space-sm) 0 0;">
+          Note: Maulana Abdul Majid Daryabadi distinguishes between the primary lexical sense of Form X <em>istisqa</em> (seeking/searching for water) and its exegetical intent here—supplicating to Allah on behalf of the people for water, citing Imam al-Zamakhshari's <em>Al-Kashshaf</em>.
+        </p>
+      </div>`
+  },
+  archaeology: {
+    title: `1904–1905 Sinai Archaeological Expedition`,
+    html: `
+      <div class="panel-pearl">
+        <p class="figure-label">Sir Flinders Petrie (1904–1905) &amp; Sir Charles Marston</p>
+        <p class="urdu-text" lang="ur" dir="rtl">
+          مشہور ماہر اثریات سرفلنڈرزپٹری (Petrir) 30 آدمیوں کے قافلہ کے ساتھ 5۔ 1904 ء امیں اسی جزیرہ نمائے سینا کی تحقیقی مہم پر روانہ ہوئے ، ان کے مشاہدات کا خلاصہ ایک دوسرے ماہر اثریات سرچارلس مارسٹن کی زبان سے سنیے :۔
+          ’’ یہ وسیع بیابانی علاقہ سیاہ اور سرخ رنگ کی پہاڑیوں سے لبریز ہے ۔ جس میں کہیں کہیں سبزہ زار بھی ہیں ۔ اور گہری گہری وادیاں اور شگاف جابجا نخلستان کے ساتھ فاصلے جو نقشہ پر قریب قریب معلوم ہوتے ہیں، ان ہمواریوں کے باعث عملا بڑے لمبے لمبے ہیں، پینے والے پانی کے کافی ذخیرہ کی فراہمی کی مشکلات جو اسرائیلیوں کو اپنی صحرا نوردی کے زمانہ میں پیش آئی تھیں ،، آج بھی ان کا تجربہ ہورہا ہے ‘‘ تفسیر ماجدی
+        </p>
+      </div>`
+  }
+};
+
+const MAJIDI_CLAUSES = [
+  { fn: `ف 202`, ar: `وَ اِذِ اسۡتَسۡقٰی مُوۡسٰی لِقَوۡمِہٖ`, ur: `اور (وہ وقت یاد کرو) جب موسیٰ (علیہ السلام) نے اپنی قوم کے لیے پانی کی دعا مانگی`, note: `Links to the Sinai wilderness crisis (Rephidim / Kadesh), the lexical note on استقی from Al-Kashshaf ("دعا لھم موسیٰ بالسقیا"), and archaeological corroboration of Sinai water scarcity.` },
+  { fn: `ف 203`, ar: `فَقُلۡنَا اضۡرِبۡ بِّعَصَاکَ الۡحَجَرَ`, ur: `سو ہم نے کہا (اے موسی) اپنا عصا (فلاں) پتھر پر مارو`, note: `Divine instruction to strike a specific rock with the staff of Musa (AS) in response to his earnest supplication.` },
+  { fn: `ف 204`, ar: `فَانۡفَجَرَتۡ مِنۡہُ اثۡنَتَاعَشۡرَۃَ عَیۡنًا`, ur: `تو اس میں سے بارہ چشمے پھوٹ نکلے`, note: `Miraculous gushing forth of twelve distinct springs corresponding to the twelve tribes of Banu Israel.` },
+  { fn: `ف 205`, ar: `قَدۡ عَلِمَ کُلُّ اُنَاسٍ مَّشۡرَبَہُمۡ`, ur: `(اور) ہر گروہ نے اپنا (اپنا) گھاٹ معلوم کرلیا`, note: `Each tribal group knew its designated drinking place (مَشْرَب), preventing conflict over water access.` },
+  { fn: `ف 206`, ar: `کُلُوۡا وَ اشۡرَبُوۡا مِنۡ رِّزۡقِ اللّٰہِ وَ لَا تَعۡثَوۡا فِی الۡاَرۡضِ مُفۡسِدِیۡنَ`, ur: `کھاؤ پیواللہ کے (دیئے ہوئے) رزق میں سے، اور زمین پر فسادی بن کر مت پھرو`, note: `Moral injunction accompanying divine provision: partake of Allah's sustenance with gratitude and refrain from spreading corruption upon the earth.` }
+];
+
+const QUIZ_DATA = [
+  {
+    q: `1. Which Surah's refrain "وَلَقَدۡ يَسَّرۡنَا الۡقُرۡاٰنَ لِلذِّكۡرِ فَهَلۡ مِنۡ مُّدَّكِرٍ" appears verbatim four times in the 2024 source log?`,
+    opts: [
+      `Surah Al-Qamar (54:17, 22, 32, 40)`,
+      `Surah Muhammad (47:24)`,
+      `Surah Sad (38:29)`
+    ],
+    correct: 0,
+    fb: [
+      `Correct. The 2024 log preserves all four identical occurrences in Surah Al-Qamar (Ayahs 17, 22, 32, and 40).`,
+      `Incorrect. Surah Muhammad (47:24) in the log asks "اَفَلَا يَتَدَبَّرُوۡنَ الۡقُرۡاٰنَ اَمۡ عَلٰى قُلُوۡبٍ اَقۡفَالُهَا" rather than the Al-Qamar refrain.`,
+      `Incorrect. Surah Sad (38:29) describes the Quran as "كِتٰبٌ اَنۡزَلۡنٰهُ اِلَيۡكَ مُبٰرَكٌ لِّيَدَّبَّرُوۤا اٰيٰتِهٖ", appearing right before the Al-Qamar sequence.`
+    ]
+  },
+  {
+    q: `2. In the 2025 Tafsir-e-Majidi note on Ayah 60, what does Al-Kashshaf (کشاف) say is the exegetical intent of "استقی"?`,
+    opts: [
+      `Praying to Allah for water ("دعا لھم موسیٰ بالسقیا")`,
+      `Digging wells across the Sinai oases`,
+      `Dividing the twelve tribes at Kadesh`
+    ],
+    correct: 0,
+    fb: [
+      `Correct. Tafsir-e-Majidi notes that while literally استقی means seeking/searching for water, its intended meaning citing کشاف is "دعا لھم موسیٰ بالسقیا".`,
+      `Incorrect. The commentary explicitly contrasts literal searching with supplication (دعا) citing Al-Kashshaf, not digging wells.`,
+      `Incorrect. The twelve tribes' drinking places are addressed in the later clause (ف 205), not in the lexical note on استقی.`
+    ]
+  },
+  {
+    q: `3. Which two archaeologists are cited in the 2025 Tafsir-e-Majidi entry regarding the 1904–1905 Sinai Peninsula survey?`,
+    opts: [
+      `Sir Flinders Petrie and Sir Charles Marston`,
+      `Flavius Josephus and Sir Flinders Petrie`,
+      `Imam Zamakhshari and Sir Charles Marston`
+    ],
+    correct: 0,
+    fb: [
+      `Correct. Sir Flinders Petrie ("سرفلنڈرزپٹری") led the 30-man caravan in 1904–1905, and his findings are quoted via Sir Charles Marston ("سرچارلس مارسٹن").`,
+      `Incorrect. Josephus ("جوزیفس") is cited as an ancient Jewish historian (Antiquities, Book 3, Ch. 2), not a 1904–1905 archaeologist.`,
+      `Incorrect. Al-Kashshaf's author is cited for Arabic lexicography, while Sir Flinders Petrie led the 1904–1905 expedition.`
+    ]
+  },
+  {
+    q: `4. Which Quranic passage appears in BOTH 2024 (as 4 separate Ayahs) and 2025 (as 1 combined unlabeled-header block) with distinct Urdu wording?`,
+    opts: [
+      `The Tree of Zaqqum (44:43–46)`,
+      `The Night of Decree (97:1)`,
+      `The Eight Categories of Zakah (9:60)`
+    ],
+    correct: 0,
+    fb: [
+      `Correct. In 2024, 44:43–46 translates شَجَرَتَ الزَّقُّوْمِ as "درخت تھوہڑ کا... جیسے پگھلا تانبا", whereas 2025 combines them as "تھوہڑ کا پیڑ... گلے ہوئے تانبے کی طرح".`,
+      `Incorrect. Surah Al-Qadr (97:1) appears only once in the 2024 log alongside 2:185 and 44:3.`,
+      `Incorrect. Surah At-Tawbah (9:60) appears only in the 2024 log.`
+    ]
+  },
+  {
+    q: `5. Which Surah and Ayah in the 2024 source log enumerates the eight rightful recipients of Sadaqat/Zakah?`,
+    opts: [
+      `Surah At-Tawbah (9), Ayah 60`,
+      `Surah Al-Baqarah (2), Ayah 177`,
+      `Surah Al-Ma'arij (70), Ayahs 24–25`
+    ],
+    correct: 0,
+    fb: [
+      `Correct. At-Tawbah 9:60 ("اِنَّمَا الصَّدَقٰتُ لِلۡفُقَرَآءِ وَالۡمَسٰكِيۡنِ...") specifies all eight categories from the poor to the wayfarer.`,
+      `Incorrect. Al-Baqarah 2:177 defines comprehensive righteousness (Al-Birr) and mentions kin, orphans, and the needy, not the 8 formal Zakah categories.`,
+      `Incorrect. Al-Ma'arij 70:24–25 affirms "حَقٌّ مَّعْلُومٌ لِّلسَّآئِلِ وَالْمَحْرُومِ" rather than listing the 8 recipients.`
+    ]
+  }
+];
+
+/* Application State */
+const PAGE_SIZE = 12;
+let appState = {
+  year: `all`,
+  cls: `all`,
+  theme: `All Themes`,
+  search: ``,
+  view: `cards`,
+  hideUrdu: false,
+  page: 1,
+  studiedIds: [],
+  quizAnswers: {}
+};
+
+let activeMotifKey = MOTIF_CLUSTERS[0].key;
+let activeMajidiTab = `sinai`;
+let matrixHighlighted = false;
+let flipAllState = false;
+let themeChartInstance = null;
+
+/* Persistence helpers */
+async function loadPersistentState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+  try {
+    const saved = await window.notebookAppApi.getAppState();
+    if (saved) {
+      if (Array.isArray(saved.studiedIds)) appState.studiedIds = saved.studiedIds;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+    }
+  } catch (e) {
+    /* Gracefully continue with default empty state */
+  }
+}
+
+async function savePersistentState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+  try {
+    await window.notebookAppApi.setAppState({
+      studiedIds: appState.studiedIds,
+      quizAnswers: appState.quizAnswers
+    });
+  } catch (e) {
+    /* Non-blocking */
+  }
+}
+
+function jumpToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function getBasmalahText(b) {
+  if (b === 1) return BASMALAH_1;
+  if (b === 2) return BASMALAH_2;
+  return ``;
+}
+
+function getFilteredVerses() {
+  const q = appState.search.trim().toLowerCase();
+  return VERSES.filter(v => {
+    if (appState.year !== `all` && v.year !== appState.year) return false;
+    if (appState.cls !== `all` && v.cls !== appState.cls) return false;
+    if (appState.theme !== `All Themes` && v.theme !== appState.theme) return false;
+    if (q) {
+      const hay = `${v.hdr} ${v.ar} ${v.ur} ${v.theme} ${v.year}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderThemePills() {
+  const wrap = document.getElementById(`theme-pills`);
+  if (!wrap) return;
+  wrap.innerHTML = THEMES.map((t, idx) => {
+    const count = t === `All Themes` ? VERSES.length : VERSES.filter(v => v.theme === t).length;
+    const active = appState.theme === t ? `is-active` : ``;
+    return `<button type="button" class="filter-pill ${active}" onclick="setThemeByIndex(${idx})">${t} (${count})</button>`;
+  }).join(``);
+}
+
+function setThemeByIndex(idx) {
+  appState.theme = THEMES[idx] || `All Themes`;
+  appState.page = 1;
+  renderThemePills();
+  renderExplorer();
+}
+
+function setYearFilter(val, btn) {
+  appState.year = val;
+  appState.page = 1;
+  const parent = document.getElementById(`year-pills`);
+  if (parent) parent.querySelectorAll(`.filter-pill`).forEach(b => b.classList.remove(`is-active`));
+  if (btn) btn.classList.add(`is-active`);
+  renderExplorer();
+}
+
+function setClassFilter(val, btn) {
+  appState.cls = val;
+  appState.page = 1;
+  const parent = document.getElementById(`class-pills`);
+  if (parent) parent.querySelectorAll(`.filter-pill`).forEach(b => b.classList.remove(`is-active`));
+  if (btn) btn.classList.add(`is-active`);
+  renderExplorer();
+}
+
+function setThemeFilter(val, btn) {
+  appState.theme = val;
+  appState.page = 1;
+  renderThemePills();
+  renderExplorer();
+}
+
+function applyFilters() {
+  const inp = document.getElementById(`search-input`);
+  appState.search = inp ? inp.value : ``;
+  appState.page = 1;
+  renderExplorer();
+}
+
+function setViewMode(mode) {
+  appState.view = mode;
+  renderExplorer();
+}
+
+function toggleGlobalUrdu() {
+  appState.hideUrdu = !appState.hideUrdu;
+  const btn = document.getElementById(`btn-toggle-urdu`);
+  if (btn) btn.textContent = appState.hideUrdu ? `Show Urdu Translations` : `Hide Urdu Translations`;
+  renderExplorer();
+}
+
+function resetAllFilters() {
+  appState.year = `all`;
+  appState.cls = `all`;
+  appState.theme = `All Themes`;
+  appState.search = ``;
+  appState.page = 1;
+  const inp = document.getElementById(`search-input`);
+  if (inp) inp.value = ``;
+  const yp = document.getElementById(`year-pills`);
+  if (yp) {
+    yp.querySelectorAll(`.filter-pill`).forEach((b, i) => b.classList.toggle(`is-active`, i === 0));
+  }
+  const cp = document.getElementById(`class-pills`);
+  if (cp) {
+    cp.querySelectorAll(`.filter-pill`).forEach((b, i) => b.classList.toggle(`is-active`, i === 0));
+  }
+  renderThemePills();
+  renderExplorer();
+}
+
+function goToPage(p) {
+  appState.page = p;
+  renderExplorer();
+}
+
+function toggleStudied(id) {
+  const idx = appState.studiedIds.indexOf(id);
+  if (idx >= 0) appState.studiedIds.splice(idx, 1);
+  else appState.studiedIds.push(id);
+  updateProgressKpi();
+  renderExplorer();
+  savePersistentState();
+}
+
+function updateProgressKpi() {
+  const count = appState.studiedIds.length;
+  const pct = Math.round((count / VERSES.length) * 100);
+  const elPct = document.getElementById(`kpi-progress`);
+  const elSub = document.getElementById(`kpi-progress-sub`);
+  const elFill = document.getElementById(`progress-fill`);
+  if (elPct) elPct.textContent = `${pct}%`;
+  if (elSub) elSub.textContent = `${count} of ${VERSES.length} blocks marked studied`;
+  if (elFill) elFill.style.width = `${pct}%`;
+}
+
+function renderExplorer() {
+  const list = getFilteredVerses();
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (appState.page > totalPages) appState.page = totalPages;
+  const start = (appState.page - 1) * PAGE_SIZE;
+  const slice = list.slice(start, start + PAGE_SIZE);
+
+  const countEl = document.getElementById(`filter-count-label`);
+  if (countEl) {
+    countEl.textContent = list.length === 0
+      ? `Showing 0 of ${VERSES.length} entries`
+      : `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, list.length)} of ${list.length} matching entries (${VERSES.length} total)`;
+  }
+
+  const pagEl = document.getElementById(`pagination-controls`);
+  if (pagEl) {
+    if (list.length <= PAGE_SIZE) {
+      pagEl.innerHTML = ``;
+    } else {
+      pagEl.innerHTML = `
+        <button type="button" class="btn btn-secondary btn-sm" ${appState.page <= 1 ? `disabled` : ``} onclick="goToPage(${appState.page - 1})">Prev</button>
+        <span style="font-size:0.8125rem; font-weight:600; padding:0 0.4rem;">Page ${appState.page} / ${totalPages}</span>
+        <button type="button" class="btn btn-secondary btn-sm" ${appState.page >= totalPages ? `disabled` : ``} onclick="goToPage(${appState.page + 1})">Next</button>
+      `;
+    }
+  }
+
+  const cardsEl = document.getElementById(`explorer-cards-container`);
+  const tableEl = document.getElementById(`explorer-table-container`);
+  const emptyEl = document.getElementById(`explorer-empty`);
+  if (!cardsEl || !tableEl || !emptyEl) return;
+
+  if (list.length === 0) {
+    cardsEl.classList.add(`hidden`);
+    tableEl.classList.add(`hidden`);
+    emptyEl.classList.remove(`hidden`);
+    return;
+  }
+  emptyEl.classList.add(`hidden`);
+
+  if (appState.view === `cards`) {
+    tableEl.classList.add(`hidden`);
+    cardsEl.classList.remove(`hidden`);
+    cardsEl.innerHTML = slice.map(v => {
+      const studied = appState.studiedIds.includes(v.id);
+      const clsTone = v.cls === `tafsir` ? `is-sandy` : (v.cls === `unlabeled` ? `is-sage` : ``);
+      const basmalah = getBasmalahText(v.b);
+      const urduHtml = appState.hideUrdu
+        ? `<p style="font-size:0.85rem; color:var(--on-surface-variant); margin:0;"><em>Urdu translation hidden (Self-Test Mode)</em></p>`
+        : `<p class="urdu-text" lang="ur" dir="rtl">${v.ur.replace(/\n/g, `<br>`)}</p>`;
+      return `
+        <article class="verse-card ${clsTone} ${studied ? `is-studied` : ``}">
+          <div class="verse-meta-top">
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+              <span class="stamp-tag">#${v.id} · ${v.year}</span>
+              <span class="stamp-tag is-teal">${v.theme}</span>
+            </div>
+            <p class="${v.cls === `indexed` ? `surah-header-rtl` : ``}" style="${v.cls !== `indexed` ? `font-size:0.8125rem;font-weight:600;color:var(--secondary);margin:0;` : ``}">${v.hdr}</p>
+          </div>
+          ${basmalah ? `<p class="basmalah-line" lang="ar" dir="rtl">${basmalah}</p>` : ``}
+          <p class="arabic-text" lang="ar" dir="rtl">${v.ar}</p>
+          <div class="nested-callout">${urduHtml}</div>
+          <div class="verse-footer">
+            <span style="font-size:0.75rem; color:var(--on-surface-variant); font-weight:600; text-transform:uppercase;">${v.cls === `indexed` ? `Surah-Indexed` : (v.cls === `unlabeled` ? `Unlabeled Header` : `Tafsir-e-Majidi`)}</span>
+            <button type="button" class="btn ${studied ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleStudied(${v.id})">${studied ? `Studied ✓` : `Mark Studied`}</button>
+          </div>
+        </article>`;
+    }).join(``);
+  } else {
+    cardsEl.classList.add(`hidden`);
+    tableEl.classList.remove(`hidden`);
+    tableEl.innerHTML = `
+      <table class="scholarly-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Year</th>
+            <th>Header / Citation</th>
+            <th>Theme</th>
+            <th>Arabic Text</th>
+            <th>Urdu Translation</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${slice.map(v => {
+            const studied = appState.studiedIds.includes(v.id);
+            return `
+              <tr>
+                <td style="font-variant-numeric:tabular-nums;">${v.id}</td>
+                <td style="font-variant-numeric:tabular-nums;">${v.year}</td>
+                <td>${v.hdr}</td>
+                <td><span class="stamp-tag is-teal">${v.theme}</span></td>
+                <td><p class="arabic-text" style="font-size:1.15rem; line-height:1.85;" lang="ar" dir="rtl">${v.ar}</p></td>
+                <td>${appState.hideUrdu ? `<em>Hidden</em>` : `<p class="urdu-text" style="font-size:0.95rem; line-height:1.95;" lang="ur" dir="rtl">${v.ur.replace(/\n/g, `<br>`)}</p>`}</td>
+                <td><button type="button" class="btn ${studied ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleStudied(${v.id})">${studied ? `Studied` : `Mark`}</button></td>
+              </tr>`;
+          }).join(``)}
+        </tbody>
+      </table>`;
+  }
+}
+
+function exportFilteredCsv() {
+  const list = getFilteredVerses();
+  const rows = [[`ID`, `Year`, `Classification`, `Theme`, `Header`, `Arabic`, `Urdu`]];
+  list.forEach(v => {
+    const esc = s => `"${String(s).replace(/"/g, `""`).replace(/\n/g, ` `)}"`;
+    rows.push([v.id, v.year, v.cls, esc(v.theme), esc(v.hdr), esc(v.ar), esc(v.ur)]);
+  });
+  const csv = rows.map(r => r.join(`,`)).join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `daura-e-tafseer-filtered.csv`
+    });
+  }
+}
+
+/* Section 3: Unlabeled Flipcards & Matrix */
+function toggleMatrixHighlight() {
+  matrixHighlighted = !matrixHighlighted;
+  const u24 = document.getElementById(`matrix-2024-urdu`);
+  const u25 = document.getElementById(`matrix-2025-urdu`);
+  const btn = document.getElementById(`btn-diff-highlight`);
+  if (!u24 || !u25 || !btn) return;
+  if (matrixHighlighted) {
+    u24.innerHTML = `ترجمہ: بیشک <mark style="background:var(--surface-container);padding:0 3px;">درخت تھوہڑ کا</mark>، <mark style="background:var(--surface-container);padding:0 3px;">کھانا ہے گنہگار کا</mark>۔ جیسے <mark style="background:var(--surface-container);padding:0 3px;">پگھلا تانبا، کھولتا ہے</mark> پیٹوں میں، جیسے <mark style="background:var(--surface-container);padding:0 3px;">کھولتا ہے گرم پانی</mark>۔`;
+    u25.innerHTML = `ترجمہ: بےشک <mark style="background:var(--surface-container-high);padding:0 3px;">تھوہڑ کا پیڑ</mark> <mark style="background:var(--surface-container-high);padding:0 3px;">گنہگاروں کی خوراک ہے</mark> <mark style="background:var(--surface-container-high);padding:0 3px;">گلے ہوئے تانبے کی طرح</mark> پیٹوں میں <mark style="background:var(--surface-container-high);padding:0 3px;">جوش مارے</mark> جیسا <mark style="background:var(--surface-container-high);padding:0 3px;">کھولتا پانی جوش مارے</mark>`;
+    btn.textContent = `Clear Lexical Highlights`;
+  } else {
+    u24.textContent = `ترجمہ: بیشک درخت تھوہڑ کا، کھانا ہے گنہگار کا۔ جیسے پگھلا تانبا، کھولتا ہے پیٹوں میں، جیسے کھولتا ہے گرم پانی۔`;
+    u25.textContent = `ترجمہ: بےشک تھوہڑ کا پیڑ گنہگاروں کی خوراک ہے گلے ہوئے تانبے کی طرح پیٹوں میں جوش مارےجیسا کھولتا پانی جوش مارے`;
+    btn.textContent = `Highlight Lexical Differences`;
+  }
+}
+
+const flippedMap = {};
+function renderUnlabeledFlipcards() {
+  const grid = document.getElementById(`unlabeled-flip-grid`);
+  if (!grid) return;
+  const unlabeled = VERSES.filter(v => v.cls === `unlabeled`);
+  grid.innerHTML = unlabeled.map(v => {
+    const flipped = !!flippedMap[v.id];
+    return `
+      <div class="flip-card ${flipped ? `is-flipped` : ``}">
+        <div class="verse-meta-top">
+          <span class="stamp-tag">#${v.id} · ${v.year}</span>
+          <span class="stamp-tag is-teal">${v.hdr}</span>
+        </div>
+        ${flipped
+          ? `<div class="nested-callout"><p class="urdu-text" lang="ur" dir="rtl">${v.ur.replace(/\n/g, `<br>`)}</p></div>`
+          : `<p class="arabic-text" lang="ar" dir="rtl">${v.ar}</p>`
+        }
+        <div class="verse-footer">
+          <span style="font-size:0.75rem; color:var(--on-surface-variant);">${flipped ? `Urdu Translation` : `Original Arabic`}</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFlipCard(${v.id})">${flipped ? `Show Arabic` : `Flip to Urdu`}</button>
+        </div>
+      </div>`;
+  }).join(``);
+}
+
+function toggleFlipCard(id) {
+  flippedMap[id] = !flippedMap[id];
+  renderUnlabeledFlipcards();
+}
+
+function flipAllDeck() {
+  flipAllState = !flipAllState;
+  VERSES.filter(v => v.cls === `unlabeled`).forEach(v => { flippedMap[v.id] = flipAllState; });
+  renderUnlabeledFlipcards();
+}
+
+/* Section 4: Thematic Motif Tabs & Accordions */
+function renderMotifSection() {
+  const tabsEl = document.getElementById(`motif-tabs`);
+  const panelEl = document.getElementById(`motif-panel`);
+  if (!tabsEl || !panelEl) return;
+
+  tabsEl.innerHTML = MOTIF_CLUSTERS.map(c => `
+    <button type="button" class="tab-btn" role="tab" aria-selected="${c.key === activeMotifKey}" onclick="selectMotifTab('${c.key}')">${c.title} (${c.ids.length})</button>
+  `).join(``);
+
+  const cur = MOTIF_CLUSTERS.find(c => c.key === activeMotifKey) || MOTIF_CLUSTERS[0];
+  const clusterVerses = cur.ids.map(id => VERSES.find(v => v.id === id)).filter(Boolean);
+
+  panelEl.innerHTML = `
+    <p style="margin:0 0 var(--space-md); color:var(--on-surface); font-size:0.95rem;">${cur.summary}</p>
+    <div style="margin-bottom:var(--space-md);">
+      ${cur.acc.map((item, idx) => `
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion(this)">
+            <span>${item.q}</span>
+            <span>${idx === 0 ? `−` : `+`}</span>
+          </button>
+          <div class="accordion-panel ${idx === 0 ? `is-open` : ``}">
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">${item.a}</p>
+          </div>
+        </div>
+      `).join(``)}
+    </div>
+    <div class="card-grid">
+      ${clusterVerses.map(v => `
+        <div class="panel-pearl" style="border-top:var(--brass-rule);">
+          <div class="verse-meta-top">
+            <span class="stamp-tag">#${v.id} · ${v.year}</span>
+            <span class="surah-header-rtl" style="font-size:0.9rem;">${v.hdr}</span>
+          </div>
+          <p class="arabic-text" lang="ar" dir="rtl" style="font-size:1.25rem; margin-top:var(--space-xs);">${v.ar}</p>
+          <p class="urdu-text" lang="ur" dir="rtl" style="font-size:1rem; margin-top:var(--space-xs);">${v.ur.replace(/\n/g, `<br>`)}</p>
+        </div>
+      `).join(``)}
+    </div>`;
+}
+
+function selectMotifTab(key) {
+  activeMotifKey = key;
+  renderMotifSection();
+}
+
+function toggleAccordion(btn) {
+  const panel = btn.nextElementSibling;
+  if (!panel) return;
+  const open = panel.classList.toggle(`is-open`);
+  btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+  const sign = btn.querySelector(`span:last-child`);
+  if (sign) sign.textContent = open ? `−` : `+`;
+}
+
+/* Section 5: Tafsir-e-Majidi Tabs & Clause Accordions */
+function setMajidiTab(key, btn) {
+  activeMajidiTab = key;
+  const parent = btn ? btn.parentElement : null;
+  if (parent) parent.querySelectorAll(`.tab-btn`).forEach(b => b.setAttribute(`aria-selected`, b === btn ? `true` : `false`));
+  renderMajidiTabContent();
+}
+
+function renderMajidiTabContent() {
+  const el = document.getElementById(`majidi-tab-content`);
+  if (!el) return;
+  const data = MAJIDI_TABS[activeMajidiTab] || MAJIDI_TABS.sinai;
+  el.innerHTML = `<h3 style="font-family:var(--font-headline); font-weight:400; color:var(--primary); margin:0 0 var(--space-sm);">${data.title}</h3>${data.html}`;
+}
+
+function renderMajidiAccordions() {
+  const el = document.getElementById(`majidi-accordions`);
+  if (!el) return;
+  el.innerHTML = MAJIDI_CLAUSES.map((c, idx) => `
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion(this)">
+        <span><strong class="stamp-tag is-teal">${c.fn}</strong> &nbsp; <span lang="ar" dir="rtl" style="font-family:var(--font-arabic); font-size:1.15rem;">${c.ar}</span></span>
+        <span>${idx === 0 ? `−` : `+`}</span>
+      </button>
+      <div class="accordion-panel ${idx === 0 ? `is-open` : ``}">
+        <p class="urdu-text" lang="ur" dir="rtl" style="margin-bottom:var(--space-xs);">${c.ur}</p>
+        <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">${c.note}</p>
+      </div>
+    </div>
+  `).join(``);
+}
+
+/* Section 6: Horizontal 5-Question Quiz */
+function renderQuiz() {
+  const grid = document.getElementById(`quiz-grid`);
+  if (!grid) return;
+  let score = 0;
+  grid.innerHTML = QUIZ_DATA.map((item, qi) => {
+    const chosen = appState.quizAnswers[qi];
+    const hasAnswered = chosen !== undefined && chosen !== null;
+    if (hasAnswered && chosen === item.correct) score++;
+    return `
+      <div class="quiz-card">
+        <p class="quiz-q">${item.q}</p>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oi) => {
+            let cls = ``;
+            if (hasAnswered) {
+              if (oi === item.correct) cls = `is-correct`;
+              else if (oi === chosen) cls = `is-wrong`;
+            }
+            return `<button type="button" class="quiz-opt ${cls}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+          }).join(``)}
+        </div>
+        ${hasAnswered
+          ? `<div class="quiz-feedback ${chosen === item.correct ? `` : `is-error`}">${item.fb[chosen]}</div>`
+          : `<div class="quiz-feedback" style="background:var(--background); color:var(--on-surface-variant);">Select one of the three options above to verify against the source log.</div>`
+        }
+      </div>`;
+  }).join(``);
+
+  const badge = document.getElementById(`quiz-score-badge`);
+  if (badge) badge.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+}
+
+function answerQuiz(qi, oi) {
+  appState.quizAnswers[qi] = oi;
+  renderQuiz();
+  savePersistentState();
+}
+
+function resetQuizInline(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Quiz`;
+  appState.quizAnswers = {};
+  renderQuiz();
+  savePersistentState();
+}
+
+/* Chart.js Thematic Breakdown */
+function renderThemeChart() {
+  const canvas = document.getElementById(`themeChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+  const labels = THEMES.filter(t => t !== `All Themes`);
+  const d24 = labels.map(t => VERSES.filter(v => v.year === `2024` && v.theme === t).length);
+  const d25 = labels.map(t => VERSES.filter(v => v.year === `2025` && v.theme === t).length);
+
+  const cs = getComputedStyle(document.documentElement);
+  const cPrimary = cs.getPropertyValue(`--primary`).trim();
+  const cSecondary = cs.getPropertyValue(`--secondary`).trim();
+  const cGrid = cs.getPropertyValue(`--outline-variant`).trim();
+  const cInk = cs.getPropertyValue(`--on-surface`).trim();
+
+  if (themeChartInstance) themeChartInstance.destroy();
+  themeChartInstance = new Chart(canvas.getContext(`2d`), {
+    type: `bar`,
+    data: {
+      labels,
+      datasets: [
+        { label: `Year 2024 (112)`, data: d24, backgroundColor: cPrimary, borderRadius: 2 },
+        { label: `Year 2025 (13)`, data: d25, backgroundColor: cSecondary, borderRadius: 2 }
+      ]
+    },
+    options: {
+      indexAxis: `y`,
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, grid: { color: cGrid }, ticks: { color: cInk, precision: 0 } },
+        y: { stacked: true, grid: { display: false }, ticks: { color: cInk, font: { size: 11 } } }
+      },
+      plugins: {
+        legend: { position: `top`, labels: { color: cInk, boxWidth: 12 } }
+      }
+    }
+  });
+}
+
+async function initApp() {
+  await loadPersistentState();
+  renderThemePills();
+  updateProgressKpi();
+  renderExplorer();
+  renderUnlabeledFlipcards();
+  renderMotifSection();
+  renderMajidiTabContent();
+  renderMajidiAccordions();
+  renderQuiz();
+  renderThemeChart();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
