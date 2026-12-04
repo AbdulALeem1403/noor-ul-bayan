@@ -1,8 +1,8 @@
 /**
- * Dynamic Archive Loader
- * - Formats each HTML page item as "<Part>: <Title>" linking to `HTM-Files/*.html`
- * - Keeps PDFs strictly on Part 1 and Part 2 (no session-level PDF for Tafseer),
- *   falling back to `coverImage` when `pdfFile` is empty.
+- Dynamic Archive Loader
+- - Formats each HTML page item as "<Part>: <Title>" linking to `HTM-Files/*.html`
+- - Keeps PDFs strictly on Part 1 and Part 2 (no session-level PDF for Tafseer),
+-   falling back to `coverImage` when `pdfFile` is empty.
  */
 
 const extraArchiveData = {
@@ -242,7 +242,7 @@ function initArchivePage() {
   dynamicSections.innerHTML = `
     <div class="inner-content-split">
       <div class="inner-main-column">${mainHtml}</div>
-      ${renderPartOnlyPdfSidebar(parts)}
+      ${renderPartOnlyPdfSidebar(parts, topicConfig)}
     </div>
   `;
 }
