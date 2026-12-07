@@ -203,7 +203,7 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا.html" },
               { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا.html" },
               { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا%20(1).html" }
-            ],
+            
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"
