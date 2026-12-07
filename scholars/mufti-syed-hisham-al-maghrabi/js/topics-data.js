@@ -82,7 +82,9 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_7__(_Ilmī_Inkishāf%20(2).html" },
               { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_8__Unmasking_Hidde.html" },
               { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_9__Perfect_Alignme.html" },
-              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_9__Perfect_Alignme%20(1).html" }
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_9__Perfect_Alignme%20(1).html" },
+              { partPrefix: "Part 2", title: "11th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_11__Correction_of_%20Dimension%2011%20english.html" },
+              { partPrefix: "Part 2", title: "12th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_12__Tone___Divine_%20DIMENSION%2012%20English.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Part1Image.jpg"
@@ -126,7 +128,9 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(چھٹا_باب__علمی_انک.html" },
               { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(آٹھواں_باب__کشف_ال.html" },
               { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(نواں_باب__باب_الفط.html" },
-              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(دسواں_باب__خصائص_ا.html" }
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(دسواں_باب__خصائص_ا.html" },
+              { partPrefix: "Part 2", title: "11th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(گیارہواں_باب__تصحی%20Dimention%2011%20Urdu.html" },
+              { partPrefix: "Part 2", title: "12th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(بارہواں_باب__احوالDIMENSION%2012%20Urdu.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Urdu-Book1.jpg"
@@ -170,7 +174,9 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_السا%20(1).html" },
               { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا.html" },
               { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا.html" },
-              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا%20(1).html" }
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا%20(1).html" },
+              { partPrefix: "Part 2", title: "11th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الحا%20Dimension%2011%20Arabic.html" },
+              { partPrefix: "Part 2", title: "12th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا%20DIMENSION%2012%20Arabic.html" }
             
             ],
             pdfFile: "",
