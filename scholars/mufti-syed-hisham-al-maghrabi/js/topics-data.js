@@ -20,13 +20,6 @@ const scholarTopicsConfig = {
             number: "1",
             shortTitle: "Hadith Texts and Narrations (أحاديث نبوية وتخريج)",
             title: "Daura E Tafseer (2024–2026) — Hadith Texts and Narrations (أحاديث نبوية وتخريج)",
-            details: [
-              "Prophetic Traditions & Chains ( Isnad ): Verbatim Arabic Hadith texts with Urdu translations and classical source attributions across 2024–2026.",
-              "Fitan & End-Time Prophecies: Prophetic warnings regarding trials, sectarian divisions, and moral/societal decline.",
-              "Spiritual Purification & Ethics: Guidance on heart purification, Dhikr, repentance, avoiding backbiting (Gheebat), and preserving family ties.",
-              "Sunnah Virtues & Daily Practices: Virtues of specific Surahs (Al-Kahf, Al-Baqarah), etiquettes of Du'a, and Ramadan/Umrah spiritual blessings.",
-              "Scholarly Authentication ( Takhreej ): Hadith authenticity ratings (Sahih, Hasan, Da'if) referencing classical Hadith collections (Sahih Bukhari, Sahih Muslim, Sunan Tirmidhi, Musnad Ahmad, Durar.net)."
-            ],
             href: "HTM-Files/Chat/Daura_E_Tafseer_(2024–2026)_—_Chat_related_to_Hadith_Texts.html",
             linkLabel: "Open Hadith Texts & Narrations HTML"
           },
@@ -34,12 +27,6 @@ const scholarTopicsConfig = {
             number: "2",
             shortTitle: "Linguistic, Rhetorical, and Exegetical Notes (فصاحت و بلاغت، لغوی فروق، معجزہ ہونے کے دلائل)",
             title: "Daura E Tafseer (2024–2026) — Linguistic, Rhetorical, and Exegetical Notes (فصاحت و بلاغت، لغوی فروق، معجزہ ہونے کے دلائل)",
-            details: [
-              "Proofs of Quranic Miraculousness ( Dalail-e-Moujza-e-Quran ): Chronological enumeration of over 340 miraculous proofs from Surah Al-Baqarah to Surah An-Nas categorized into Akhbar-ul-Ghaib (prophecies), Kashf-as-Sarair (unveiling secrets), I'jaz (conciseness), and cosmic/scientific realities.",
-              "Lexical Nuances ( Lughawi Farooq ): Subtle semantic distinctions in Arabic vocabulary (Ya's vs. Qanut, Qu'ud vs. Julus, Khalq vs. Fatir vs. Badi', Iqtiraf vs. Iktisab).",
-              "Rhetoric & Grammar ( Fasahat-o-Balaghat ): Syntactical analysis (I'rab), grammatical categories (Al-Ahad, Al-Jins, Al-Mausulah), and rhetorical eloquence in Quranic diction.",
-              "Lexicon Authority References: Citations from classical linguistic lexicons (Mufradat al-Quran by Imam Raghib Isfahani, Al-Tahrir wa al-Tanwir, I'rab al-Quran wa Bayanuh)."
-            ],
             href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse.html",
             linkLabel: "Open Linguistic & Rhetorical Notes HTML"
           },
@@ -47,12 +34,6 @@ const scholarTopicsConfig = {
             number: "3",
             shortTitle: "Proofs of the Miraculousness of the Qur’an based on the categories (دلائل اعجاز قرآن)",
             title: "Daura E Tafseer (2024–2026) — Proofs of the Miraculousness of the Qur’an based on the categories",
-            details: [
-              "Eloquence & Conciseness (Fasahat & Balaghat): Rhetorical perfection, linguistic purity, mathematical precision (*Ihtisab*), and supreme conciseness (I'jaz).",
-              "Practical System of Life ('Amali Nizam-e-Zindagi & 'Atdal): Balanced legal frameworks, economic justice (prohibiting usury), social equilibrium, and moral education (Tarbiyah)",
-              "Correction & Confirmation of Scriptures (Tashih & Tasdiq-e-Kutub-e-Sabiqah): Correcting theological and historical distortions in prior scriptures while confirming original monotheistic covenants.",
-              "Rational Arguments & Physical Miracles (Burhan-ut-Tamani' & Shaqq-ul-Qamar): Logical proofs for Monotheism, *Huruf-mutaqatta'at, and the historical miracle of the Splitting of the Moon"
-            ],
             href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse%20%20Dalaail.html",
             linkLabel: "Open Proofs of the Miraculousness Notes HTML"
           },
@@ -60,12 +41,6 @@ const scholarTopicsConfig = {
             number: "4",
             shortTitle: "Quranic Verses and Urdu Translations (آيات قرآنية وترجمة)",
             title: "Daura E Tafseer (2024–2026) — Quranic Verses and Urdu Translations (آيات قرآنية وترجمة)",
-            details: [
-              "Verbatim Arabic Scripture: Full Arabic text for major Quranic passages across Surahs (including Al-Baqarah, Al-Ma'idah, Al-An'am, Ya-Sin, Al-Kahf).",
-              "Authentic Urdu Translations ( Tarjuma ): Word-for-word and fluid Urdu renderings grounded in classical exegetical works (Bayan-ul-Quran, Tafseer-e-Usmani, Tafseer Majedi).",
-              "Core Theological Themes: Passages detailing Monotheism (Tawheed), moral prohibitions (e.g., Khamr/gambling in Al-Ma'idah 90), prayer establishment (Salah), and societal ethics.",
-              "Chronological Course Tracking: Year-wise structured records from 2024 to 2026 reflecting the daily progression of the intensive Daura-e-Tafseer program."
-            ],
             href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse%20(1).html",
             linkLabel: "Open Quranic Verses & Translations HTML"
           },
@@ -73,13 +48,6 @@ const scholarTopicsConfig = {
             number: "5",
             shortTitle: "Tafseer, Fiqh, and Scholarly Q&A (مسائل، فتاویٰ و سوال و جواب)",
             title: "Daura E Tafseer (2024–2026) — Tafseer, Fiqh, and Scholarly Q&A (مسائل، فتاویٰ و سوال و جواب)",
-            details: [
-              "Scholarly Q&A & Inquiries: Student questions answered by Sheikh Mufti Syed Hisham Maghrabi spanning everyday religious issues and theological queries.",
-              "Jurisprudential Verdicts ( Fiqh & Fatwas ): Rulings on commercial trade (Kasb-e-Halal), interest/usury (Riba), marriage and divorce (Nikah & Talaq), inheritance (Mawaareeth), and modern issues (digital photography, online classes).",
-              "Exegetical Deep-Dives: Context of revelation (Asbab-un-Nuzul), abrogation (Naskh), and comparative religious analysis (Biblical and Torah cross-references).",
-              "Recommended Exegetical Literature: Guidance on recommended Tafseer volumes (Ma'arif-ul-Quran, Tafseer Usmani) and critical caveats regarding certain modern ideological writings.",
-              "Course Administration & Links: Live Zoom links, YouTube playlist archives, schedules, and group protocols for the annual intensive sessions."
-            ],
             href: "HTM-Files/Chat/Islamic_Studies_and_Quranic_Tafseer_Discourse%20(2).html",
             linkLabel: "Open Tafseer, Fiqh & Q&A HTML"
           }
