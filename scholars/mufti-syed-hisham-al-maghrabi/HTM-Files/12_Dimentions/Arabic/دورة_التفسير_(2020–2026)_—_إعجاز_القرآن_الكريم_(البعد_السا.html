@@ -1,0 +1,3384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="moderne">
+  <title>دورة التفسير (2020–2026) — البُعد السادس: الانكشافات العلمية وأمور الكائنات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette requested by user + WCAG AA accessible contrast tokens */
+      --background: #F4F7F5;               /* Pale Ivory */
+      --surface-container-low: #FAFDFB;    /* Pearl-White nested callouts */
+      --surface-sage: #DCEAE4;             /* Sage Green inner cards */
+      --surface-sand: #EFE6CE;             /* Sandy Gold inner cards */
+      --surface-container: #E7EFEA;        /* Soft emerald-ivory well */
+      --surface-container-high: #D5E2DC;   /* Active table headers & wells */
+
+      /* Ink */
+      --on-surface: #0F3329;               /* Deep Emerald Green primary ink */
+      --on-surface-variant: #314941;       /* Muted emerald-slate captions */
+
+      /* Borders & Rules */
+      --outline: #C8A24A;                  /* Antique Gold hairline & ornament */
+      --outline-variant: #B9CCC3;          /* Subtle emerald-sage hairline */
+
+      /* Brand & Accents */
+      --primary: #0F3329;                  /* Deep Emerald Green */
+      --on-primary: #FAFDFB;
+      --primary-container: #DCEAE4;
+      --on-primary-container: #0F3329;
+      --secondary: #1D4E78;                /* Teal-Blue accent */
+      --secondary-soft: #E3EDF5;           /* Soft Teal wash */
+      --tertiary: #745510;                 /* Text-safe deep antique gold (>=5.8:1 on ivory/pearl) */
+      --gold: #C8A24A;                     /* Antique Gold (for borders & text on #0F3329) */
+      --gold-interactive: #B88E2D;         /* Interactive Gold fill */
+      --on-gold-interactive: #0A221B;      /* High-contrast dark ink on #B88E2D */
+      --error: #9B2C2C;
+      --error-soft: #F9E6E6;
+      --on-error: #FAFDFB;
+
+      /* Semantic */
+      --positive: #155E43;
+      --positive-soft: #DCEEE6;
+      --warning: #8A5A10;
+      --warning-soft: #F5EAD4;
+      --focus: #1D4E78;
+
+      /* Fonts */
+      --font-headline: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      --font-quran: 'Amiri', 'Cairo', serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+
+      /* Type Scale (Dashboard / Explorer) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.78rem;
+
+      /* Shape: Asymmetric diagonally opposite rounded corners + capsule pills */
+      --rounded-diag: 1.5rem 0 1.5rem 0;
+      --rounded-diag-mirror: 0 1.5rem 0 1.5rem;
+      --rounded-diag-sm: 0.875rem 0 0.875rem 0;
+      --rounded-pill: 9999px;
+
+      /* Hairlines */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline);
+      --hairline-emerald: 1px solid var(--primary);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 2px solid var(--gold);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .masthead-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--gold-interactive);
+      color: var(--on-gold-interactive);
+      border-radius: var(--rounded-pill);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .lecturer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: var(--rounded-pill);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .masthead h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-primary);
+    }
+    .masthead-sub {
+      margin: 0;
+      color: var(--surface-sand);
+      font-size: var(--subhead-size);
+      max-width: 75ch;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Asymmetric Containers */
+    .diag-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-lg);
+    }
+    .diag-card-sage {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-lg);
+    }
+    .diag-card-sand {
+      background-color: var(--surface-sand);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diag-mirror);
+      padding: var(--space-lg);
+    }
+    .pearl-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 3px solid var(--secondary);
+      border-radius: var(--rounded-diag-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .pearl-callout-gold {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-right: 3px solid var(--gold-interactive);
+      border-radius: var(--rounded-diag-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Progress & Navigation Command Bar */
+    .command-bar {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag-sm);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Capsule Pill Tabs & Buttons */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-sand);
+      border-color: var(--gold);
+    }
+    .pill-btn[aria-pressed="true"],
+    .pill-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-btn-gold {
+      background-color: var(--gold-interactive);
+      color: var(--on-gold-interactive);
+      border-color: var(--gold-interactive);
+    }
+    .pill-btn-gold:hover {
+      background-color: var(--gold);
+    }
+    .pill-btn-teal {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .pill-btn-teal:hover {
+      background-color: var(--primary);
+    }
+    .pill-btn-done[aria-pressed="true"] {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Unit Cards */
+    .units-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .unit-section {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .unit-section.is-hidden {
+      display: none;
+    }
+    .unit-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .unit-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Quran & Hadith Typography */
+    .quran-box {
+      background-color: var(--surface-sand);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quran-verse {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      line-height: 2.05;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0;
+    }
+    .quran-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--gold);
+      border-radius: var(--rounded-pill);
+      padding: 2px var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .hadith-box {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-right: 4px solid var(--gold-interactive);
+      border-radius: var(--rounded-diag-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hadith-text {
+      font-family: var(--font-quran);
+      font-size: 1.35rem;
+      line-height: 1.95;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Flipcards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flipcard {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-lg);
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: right;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flipcard:hover {
+      border-color: var(--secondary);
+    }
+    .flipcard[data-flipped="true"] {
+      background-color: var(--surface-sand);
+      border-color: var(--gold);
+    }
+    .flipcard-face-back {
+      display: none;
+    }
+    .flipcard[data-flipped="true"] .flipcard-face-front {
+      display: none;
+    }
+    .flipcard[data-flipped="true"] .flipcard-face-back {
+      display: block;
+    }
+    .flip-hint {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      margin-top: var(--space-md);
+    }
+    .tab-panel.is-active {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Accordions */
+    .accordion {
+      border: var(--hairline);
+      border-radius: var(--rounded-diag-sm);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-sage);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--hairline);
+      background-color: var(--surface-container-low);
+    }
+    .accordion[data-open="true"] .accordion-body {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-diag-sm);
+      background-color: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background-color: var(--primary);
+      color: var(--gold);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--gold);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background-color: var(--background);
+    }
+    tbody tr:hover {
+      background-color: var(--surface-sage);
+    }
+
+    /* I'rāb Word Chips & Analyzer */
+    .irab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .irab-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .irab-word {
+      font-family: var(--font-quran);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .irab-parse {
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    /* Case-ending Switcher Box */
+    .case-box {
+      background-color: var(--surface-sand);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .case-phrase {
+      font-family: var(--font-quran);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* SVG Schematic Wrappers */
+    .schematic-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded-diag-sm);
+      background-color: var(--background);
+      border: var(--hairline);
+    }
+
+    /* Dedicated 4 Views Portal */
+    .portal-controls {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-pill);
+      color: var(--on-surface);
+    }
+    .field-select {
+      padding-left: var(--space-xl);
+    }
+
+    .dedicated-view-block {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      background-color: var(--surface-container-low);
+    }
+    .dedicated-view-block.is-hidden {
+      display: none;
+    }
+    .view-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--gold);
+    }
+    .view-badge {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-pill);
+      padding: 2px var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .cards-grid-portal {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .story-card {
+      background-color: var(--surface-sand);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diag-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .story-quote {
+      background-color: var(--surface-container-low);
+      border-right: 3px solid var(--gold-interactive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-diag-sm);
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    /* Horizontal 5-Question MCQ Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--gold);
+      border-radius: var(--rounded-diag);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background-color: var(--background);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-pill.is-current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-pill.is-correct {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .step-pill.is-wrong {
+      background-color: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      text-align: right;
+      border-radius: var(--rounded-diag-sm);
+      border: var(--hairline);
+      background-color: var(--background);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-sage);
+      border-color: var(--secondary);
+    }
+    .quiz-option-btn.selected-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-option-btn.selected-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-option-btn.reveal-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded-diag-sm);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.fb-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--primary);
+    }
+    .quiz-feedback.fb-wrong {
+      background-color: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--primary);
+    }
+
+    /* Tag Chips & Badges */
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-pill);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .gold-label {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-diag);
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .page-footer {
+      max-width: 1240px;
+      margin: 0 auto var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--gold);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .unit-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .unit-section, .quiz-shell { padding: var(--space-md); }
+      .masthead { padding: var(--space-lg) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top-row">
+        <span class="series-pill">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          سلسلة دروس دورة التفسير (<bdi dir="ltr">2020–2026</bdi>)
+        </span>
+        <span class="lecturer-tag">
+          <i data-lucide="graduation-cap" aria-hidden="true"></i>
+          الشيخ المفتي سيد هشام مغربي
+        </span>
+      </div>
+      <h1>البُعد السادس: المؤشرات العلمية والبصائر الكونية (الإنكشافات العلمية / أمور الكائنات)</h1>
+      <p class="masthead-sub">
+        مستكشف علمي وتفسيري متكامل يجمع الإطار المعرفي للتفسير العلمي، والشواهد الكونية والجيولوجية والبحرية والبيولوجية والبيئية، مع التحليل النحوي والصرفي الكامل للآيات والأحاديث والشواهد التاريخية.
+      </p>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Progress Tracker & Quick Navigation -->
+    <section class="command-bar" aria-label="متتبع التقدم والتنقل السريع">
+      <div class="progress-header">
+        <div>
+          <span class="section-kicker">لوحة المتابعة الأكاديمية</span>
+          <h2 class="subhead" style="margin:0;">متتبع الإنجاز العلمي والمحاور التفسيرية</h2>
+        </div>
+        <div class="pill-row">
+          <a href="#explorer-section" class="pill-btn pill-btn-teal" style="text-decoration:none;">
+            <i data-lucide="layers" aria-hidden="true"></i> المحاور السبعة
+          </a>
+          <a href="#portal-section" class="pill-btn pill-btn-gold" style="text-decoration:none;">
+            <i data-lucide="compass" aria-hidden="true"></i> البوابة التحليلية (٤ أقسام)
+          </a>
+          <a href="#quiz-section" class="pill-btn" style="text-decoration:none;">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i> الاختبار التفاعلي (٥ أسئلة)
+          </a>
+          <button type="button" id="reset-progress-btn" class="pill-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> إعادة ضبط التقدم
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-tile">
+          <span class="kpi-label">المحاور المنجزة</span>
+          <span class="kpi-value" id="kpi-units">٠ / ٧</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">درجة الاختبار المباشرة</span>
+          <span class="kpi-value" id="kpi-quiz">٠ / ٥</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">إجمالي الشواهد الموثقة</span>
+          <span class="kpi-value">١٦ آية · ١ حديث · ١٠ قصص</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">نسبة الإتمام الكلية</span>
+          <span class="kpi-value" id="kpi-percent">٠٪</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+          <div class="progress-fill" id="main-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION A: 7 SCIENTIFIC & METHODOLOGICAL UNITS                      -->
+    <!-- =================================================================== -->
+    <section id="explorer-section" aria-label="مستكشف المحاور السبعة">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">أولاً: الدراسة المنهجية والكونية التفصيلية</span>
+          <h2 class="section-title">المحاور السبعة للبعد السادس (الإنكشافات العلمية وأمور الكائنات)</h2>
+        </div>
+        <div class="pill-row" role="group" aria-label="تصفية المحاور السبعة">
+          <button type="button" class="pill-btn is-active" data-unit-filter="all" onclick="filterUnit('all', this)">جميع المحاور (٧)</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-0" onclick="filterUnit('unit-0', this)">٠. الإطار التأسيسي</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-1" onclick="filterUnit('unit-1', this)">١. المنهجية والمعرفة</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-2" onclick="filterUnit('unit-2', this)">٢. الفلك والكائنات</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-3" onclick="filterUnit('unit-3', this)">٣. الأرض والجبال</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-4" onclick="filterUnit('unit-4', this)">٤. البحار والمياه</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-5" onclick="filterUnit('unit-5', this)">٥. الأحياء والأجنة</button>
+          <button type="button" class="pill-btn" data-unit-filter="unit-6" onclick="filterUnit('unit-6', this)">٦. التوازن البيئي</button>
+        </div>
+      </div>
+
+      <div class="units-stack">
+
+        <!-- UNIT 0: EXECUTIVE SUMMARY & FOUNDATIONAL FRAMEWORK -->
+        <article class="unit-section card-wrapper" id="unit-0" data-unit="unit-0">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور التأسيسي (٠)</span>
+              <h3 class="section-title">الملخص التنفيذي والإطار التأسيسي للبعد السادس</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-0" aria-pressed="false" onclick="toggleUnitComplete('unit-0', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <div class="pearl-callout-gold">
+            <h4 class="subhead">التعريف والنطاق وإثبات المصدر الإلهي</h4>
+            <p style="margin:0;">
+              يُرسَّخ بُعد <strong>المؤشرات العلمية والبصائر الكونية (الإنكشافات العلمية / أمور الكائنات)</strong> بوصفه ركناً رئيسياً من وجوه <strong>إعجاز القرآن</strong>؛ وهو يشير إلى الإشارات النصية الصريحة والبصائر الطبيعية والانكشافات العلمية المودعة في النص القرآني التي كانت مجهولة تماماً للبشرية وبعيدة عن القدرة العلمية البشرية في القرن السابع الميلادي وقت الوحي، ثم كُشف عنها وتُحقق منها وفُهمت عبر الملاحظة التجريبية الحديثة والتقدم العلمي. وتؤدي هذه البصائر دور <strong>المؤيِّدات</strong> التي تثبت أن القرآن لا يمكن أن يكون من تأليف النبي محمد ﷺ ولا مستمداً من المعرفة البشرية القائمة.
+            </p>
+          </div>
+
+          <!-- Interactive 1: Flipcards for the 3 Core Universal Observations -->
+          <div>
+            <h4 class="subhead">الملاحظات الكونية الأساسية الثلاث (انقر على البطاقة لقلبها واستعراض الشرح)</h4>
+            <div class="flip-grid">
+              <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                <div class="flipcard-face-front">
+                  <span class="meta-tag">الملاحظة الأولى</span>
+                  <h5 class="subhead" style="margin-top:var(--space-sm);">الخلو التام من الأخطاء العلمية</h5>
+                  <p style="margin:0;color:var(--on-surface-variant);">عبر السور القرآنية الـ ١١٤ كلها، لا توجد عبارة واحدة تناقض الحقائق التجريبية الثابتة.</p>
+                </div>
+                <div class="flipcard-face-back">
+                  <span class="meta-tag">التأكيد التجريبي</span>
+                  <p style="margin:var(--space-sm) 0 0;">خلال ١٤٠٠ عام من التحولات المعرفية، لم يثبت بطلان أي بيان قرآني يتعلق بالظواهر الطبيعية أو الواقع المادي، تصديقاً لقوله تعالى في سورة النساء (٤:٨٢): ﴿وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا﴾.</p>
+                </div>
+                <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> انقر لقلب البطاقة</span>
+              </button>
+
+              <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                <div class="flipcard-face-front">
+                  <span class="meta-tag">الملاحظة الثانية</span>
+                  <h5 class="subhead" style="margin-top:var(--space-sm);">الخلو من أساطير القرن السابع السائدة</h5>
+                  <p style="margin:0;color:var(--on-surface-variant);">تنزيه القرآن التام عن التصورات الخرافية الشائعة عند العرب والحضارات المعاصرة.</p>
+                </div>
+                <div class="flipcard-face-back">
+                  <span class="meta-tag">التنزيه النصي</span>
+                  <p style="margin:var(--space-sm) 0 0;">برئ القرآن تماماً من النماذج الكونية والفيزيائية الخاطئة السائدة في القرن السابع (مثل نماذج الأرض المسطحة المركزية أو السماء الساكنة الصلبة)، رغم شيوعها آنذاك.</p>
+                </div>
+                <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> انقر لقلب البطاقة</span>
+              </button>
+
+              <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                <div class="flipcard-face-front">
+                  <span class="meta-tag">الملاحظة الثالثة</span>
+                  <h5 class="subhead" style="margin-top:var(--space-sm);">انكشافات تتجاوز الوسائل البشرية المعاصرة</h5>
+                  <p style="margin:0;color:var(--on-surface-variant);">التصريح بحقائق فيزيائية استلزم رصدها أدوات ومختبرات طُوّرت بعد قرون.</p>
+                </div>
+                <div class="flipcard-face-back">
+                  <span class="meta-tag">المصدر الإلهي</span>
+                  <p style="margin:var(--space-sm) 0 0;">تطلّبت هذه الحقائق أجهزة رصد وبصريات ومختبرات متطورة لم تُخترع إلا بعد قرون، مما يقطع بأن مصدر القرآن هو العلم غير المخلوق لخالق الكون، ويجعلها مؤيدات لإثبات نبوة محمد ﷺ.</p>
+                </div>
+                <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> انقر لقلب البطاقة</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Tabs for Summary Table & Core Verses -->
+          <div>
+            <div class="pill-row" role="tablist" aria-label="تبويبات المحور التأسيسي">
+              <button type="button" class="pill-btn is-active" onclick="switchTab('u0-tabs', 'u0-tab-table', this)">جدول المبادئ العامة للانكشافات العلمية</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u0-tabs', 'u0-tab-verses', this)">الآيتان المحوريتان (فصلت ٤١:٥٣ والنساء ٤:٨٢)</button>
+            </div>
+            <div id="u0-tabs">
+              <div class="tab-panel is-active" id="u0-tab-table">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>المبدأ / الجانب</th>
+                        <th>السمة الجوهرية</th>
+                        <th>الاستشهاد المصدري</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>الخلو من الأخطاء العلمية</strong></td>
+                        <td>انعدام أي عبارة تتناقض مع الحقائق التجريبية الموثقة</td>
+                        <td>النصوص المفرغة للدورة</td>
+                      </tr>
+                      <tr>
+                        <td><strong>الخلو من الأساطير السائدة</strong></td>
+                        <td>التحرر التام من المغالطات الفيزيائية العربية والقديمة في القرن السابع</td>
+                        <td>النصوص المفرغة للدورة</td>
+                      </tr>
+                      <tr>
+                        <td><strong>الكشف عن حقائق غير قابلة للرصد التقني</strong></td>
+                        <td>ظهور حقائق طبيعية قبل قرون من ابتكار الأدوات التكنولوجية الراصدة لها</td>
+                        <td>النصوص المفرغة للدورة</td>
+                      </tr>
+                      <tr>
+                        <td><strong>البرهنة الموضوعية</strong></td>
+                        <td>الشهادة التاريخية للدكتور موريس بوكاي بعد دراسته المقارنة بالعربية</td>
+                        <td>النصوص المفرغة للدورة</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-panel" id="u0-tab-verses">
+                <div class="unit-grid-2">
+                  <div class="quran-box">
+                    <span class="quran-ref">سورة فصلت (٤١:٥٣)</span>
+                    <p class="quran-verse">سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ</p>
+                    <p style="margin:0;color:var(--on-surface-variant);">«سنريهم علاماتنا في الآفاق (العالم الخارجي) وفي أنفسهم حتى يتضح لهم أنه الحق». (التفصيل الإعرابي الكامل متاح في البوابة التحليلية أدناه).</p>
+                  </div>
+                  <div class="quran-box">
+                    <span class="quran-ref">سورة النساء (٤:٨٢)</span>
+                    <p class="quran-verse">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا</p>
+                    <p style="margin:0;color:var(--on-surface-variant);">«أفلا يتأملون في القرآن؟ ولو كان صادراً من عند غير الله لوجدوا فيه تناقضاً كثيراً».</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIT 1: EPISTEMOLOGICAL & METHODOLOGICAL FRAMEWORK -->
+        <article class="unit-section card-wrapper" id="unit-1" data-unit="unit-1">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور الأول (١)</span>
+              <h3 class="section-title">الإطار المعرفي والمنهجي للتفسير العلمي</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-1" aria-pressed="false" onclick="toggleUnitComplete('unit-1', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <div class="pearl-callout">
+            <h4 class="subhead">القاعدة المعرفية الأولى وتفادي التطرفين المنهجيين</h4>
+            <p style="margin:0;">
+              يمثل <strong>الوحي</strong> المعيار الأعلى غير المخلوق للحقيقة الصادرة عن العلم الإلهي، بينما يُعد <strong>العلم التجريبي</strong> أداة بحث إنسانية متطورة قائمة على ملاحظات ظنية قابلة للمراجعة. والخلط بين الفرضيات العلمية المتغيرة والنص القرآني القطعي يفضي إلى طرفين خطيرين: إما ليّ أعناق الآيات لإقحامها في نظريات مؤقتة قد تُنقض غداً، وإما ردّ الوحي كلما تجاوز القياس التجريبي الراهن.
+            </p>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي للمصطلح المحوري: التفسير العلمي</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u1', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u1', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u1', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u1-case-display">
+              <p class="case-phrase">التَّفْسِيرُ الْعِلْمِيُّ</p>
+              <ul class="bullet-list">
+                <li><strong>التَّفْسِيرُ:</strong> مصدر مرفوع، يقع مبتدأً أو فاعلاً، وعلامة رفعه الضمة الظاهرة (-u) على الحرف الأخير (الراء).</li>
+                <li><strong>الْعِلْمِيُّ:</strong> نعت (صفة) نسبي مرفوع، يتبع المنعوت (التفسيرُ) في الرفع، وعلامة رفعه الضمة الظاهرة فوق الياء المشددة (شدة وضمة).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Methodological Tabs -->
+          <div>
+            <div class="pill-row" role="tablist" aria-label="تبويبات الإطار المعرفي">
+              <button type="button" class="pill-btn is-active" onclick="switchTab('u1-tabs', 'u1-tab-scientism', this)">١. العلم مقابل العلموية والمادية</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u1-tabs', 'u1-tab-matrix', this)">٢. مصفوفة القطعي والظني (٤ حالات)</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u1-tabs', 'u1-tab-hidayah', this)">٣. كتاب الهداية والمؤيدات العلمية</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u1-tabs', 'u1-tab-compare', this)">٤. جدول المقارنة المعرفية</button>
+            </div>
+
+            <div id="u1-tabs">
+              <div class="tab-panel is-active" id="u1-tab-scientism">
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <h4 class="subhead">تعريف العلم التجريبي (العلم)</h4>
+                    <p style="margin:0;">منهج مشروع ومنظم لاستقصاء الكون المادي عبر <strong>المشاهدة</strong> و<strong>التجربة</strong> والقياس الرياضي. وفي المعرفة الإسلامية، يُعد التفكر في الخلق واستقراء الطبيعة وسيلةً مشجَّعاً عليها لإدراك القدرة الإلهية.</p>
+                  </div>
+                  <div class="diag-card-sand">
+                    <h4 class="subhead">تعريف العلموية / المادية (<bdi dir="ltr">Scientism</bdi>)</h4>
+                    <p style="margin:0;">عقيدة أيديولوجية وفلسفية ترفع العلم التجريبي إلى مرتبة العقيدة المطلقة أو الدين البديل، وتزعم أن الظواهر المادية المقاسة مخبرياً هي وحدها الحقيقية، رافضةً ما يخرج عن القياس المخبري (الله، الوحي، الروح، الملائكة، الآخرة).</p>
+                  </div>
+                </div>
+                <div class="pearl-callout" style="margin-top:var(--space-md);">
+                  <h4 class="subhead">المغالطات المعرفية والتناقض الذاتي للعلموية</h4>
+                  <ol class="bullet-list">
+                    <li><strong>حدود الرصد التجريبي:</strong> يعمل العلم حصراً داخل حدود المادة والطاقة والزمان والمكان (عالم المادة). وتطبيق أدوات القياس المادي على الغيبيات وما بعد الطبيعة (الميتافيزيقا) يُعد خطأً فكرياً وتصنيفياً.</li>
+                    <li><strong>مقدمة تنقض نفسها بنفسها (<bdi dir="ltr">Self-Refuting Premise</bdi>):</strong> العقيدة القائلة بأن «الادعاءات المثبتة علمياً وحدها صحيحة» هي ذاتها دعوى فلسفية <strong>لا يمكن</strong> إثباتها بتجربة مخبرية، فتنهار العلموية تحت تناقضها المنطقي الذاتي.</li>
+                    <li><strong>العجز عن الأسئلة الوجودية الجوهرية:</strong> يجيب العلم عن سؤال «كيف» تعمل الآليات الفيزيائية، لكنه عاجز تماماً عن الإجابة عن «لماذا» وُجد الكون، ولماذا ضُبطت القوانين الفيزيائية بدقة، وكيف تنشأ القيم الأخلاقية الموضوعية.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u1-tab-matrix">
+                <div class="pearl-callout-gold" style="margin-bottom:var(--space-md);">
+                  <p style="margin:0;">
+                    العلم الإلهي في الوحي <strong>يقيني قطعي</strong> معصوم من الخطأ، بينما العلم البشري التجريبي <strong>ظني</strong> متطور ومؤقت؛ فقد اعتقدت فيزياء نيوتن ثبات المادة والمكان، ثم عدّلتها نسبية أينشتاين (<bdi dir="ltr">E = mc²</bdi>)، ثم نُقّحت بميكانيكا الكم، وما زالت نماذج الذرة ونظريات نشأة الكون والفرضيات البيولوجية قيد التحديث المستمر.
+                  </p>
+                </div>
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <span class="meta-tag">الحالة ١</span>
+                    <h4 class="subhead" style="margin-top:var(--space-xs);">قطعي عقلي × قطعي نقلي</h4>
+                    <p style="margin:0;">يستحيل وقوع تعارض حقيقي بينهما؛ لأن الوحي الإلهي القطعي والحقيقة العقلية القطعية يصدران عن مصدر واحد لا يتناقض.</p>
+                  </div>
+                  <div class="diag-card-sand">
+                    <span class="meta-tag">الحالة ٢</span>
+                    <h4 class="subhead" style="margin-top:var(--space-xs);">قطعي نقلي × ظني عقلي / علمي</h4>
+                    <p style="margin:0;">الأولوية المطلقة للنص الشرعي القطعي؛ فلا تملك النظريات الظنية (مثل التطور الدارويني الكلي أو النماذج الكونية المتبدلة) أن تنسخ تصريحات القرآن الصريحة.</p>
+                  </div>
+                  <div class="diag-card-sand">
+                    <span class="meta-tag">الحالة ٣</span>
+                    <h4 class="subhead" style="margin-top:var(--space-xs);">ظني نقلي × ظني عقلي</h4>
+                    <p style="margin:0;">يُرجَّح الانتساب النصي لقوة المرجعية النبوية على الظن العقلي البشري المجرد.</p>
+                  </div>
+                  <div class="diag-card-sage">
+                    <span class="meta-tag">الحالة ٤</span>
+                    <h4 class="subhead" style="margin-top:var(--space-xs);">قطعي عقلي × ظني نقلي</h4>
+                    <p style="margin:0;">يُعاد النظر في تأويل الدلالة الظنية للنص لتنسجم مع الواقع الثابت القطعي.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u1-tab-hidayah">
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <h4 class="subhead">القرآن بوصفه كتاب هداية لا كتاباً مدرسياً</h4>
+                    <ul class="bullet-list">
+                      <li>المقصد الأساس للقرآن الكريم هو الهداية الروحية والأخلاقية والوجودية (هداية للناس)، وقيادة البشرية إلى معرفة الربوبية وتحقيق المسؤولية الأخلاقية، لا أن يكون كتاباً مدرسياً في الفيزياء أو الأحياء أو الفلك.</li>
+                      <li>نقد الإقحام العلمي المتكلّف: حشر كل اكتشاف علمي مؤقت أو رسم مدرسي في الآيات ينطوي على خطورة بالغة؛ إذ لو نقض العلم تلك النظرية بعد عقود لظن غير المتبصرين أن القرآن قد نُقض.</li>
+                      <li>دقة التعبير القرآني المتعالي: يستعمل القرآن ألفاظاً محكمة دقيقة تصف الظواهر المادية دون أن تقيّد نفسها بالمصطلحات العلمية القاصرة لعصر بعينه.</li>
+                    </ul>
+                  </div>
+                  <div class="diag-card-sand">
+                    <h4 class="subhead">دور المكتشفات العلمية كمؤيدات داعمة (تأييد)</h4>
+                    <ul class="bullet-list">
+                      <li><strong>وظيفة ثانوية تعضيدية:</strong> ليست المكتشفات الحديثة هي الدليل التأسيسي لصحة القرآن؛ فصدق القرآن بيّن بذاته عبر مصدره الإلهي وإعجازه البياني وكماله الأخلاقي.</li>
+                      <li><strong>زيادة الإيمان (<bdi dir="ltr">Ziyādat-ul-Īmān</bdi>):</strong> حين تكشف الأدوات التجريبية الحديثة حقائق مادية أشار إليها القرآن قبل ١٤٠٠ عام (كمراحل الجنين والحواجز البحرية والانضغاط الجوي)، فإنها تعمل كمؤيدات تعزّز اليقين لدى العقول المعاصرة مصداقاً لقوله تعالى: ﴿سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ﴾.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u1-tab-compare">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>المعيار / البُعد</th>
+                        <th>العلم التجريبي</th>
+                        <th>الوحي الإلهي</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>المصدر</strong></td>
+                        <td>الملاحظة البشرية والتجربة المخبرية</td>
+                        <td>العلم غير المخلوق للخالق سبحانه وتعالى</td>
+                      </tr>
+                      <tr>
+                        <td><strong>المكانة المعرفية</strong></td>
+                        <td>ظني / مؤقت / متطور</td>
+                        <td>يقيني قطعي</td>
+                      </tr>
+                      <tr>
+                        <td><strong>الغاية الأساسية</strong></td>
+                        <td>وصف الآليات الفيزيائية (كيف)</td>
+                        <td>تقديم الهداية الأخلاقية والروحية والوجودية</td>
+                      </tr>
+                      <tr>
+                        <td><strong>النطاق والحدود</strong></td>
+                        <td>محدود بالمادة الفيزيائية والطاقة</td>
+                        <td>يشمل الواقع المادي وعالم الغيب وما بعد الطبيعة</td>
+                      </tr>
+                      <tr>
+                        <td><strong>الثبات التاريخي</strong></td>
+                        <td>خاضع لتحولات النماذج والمراجعات النظرية</td>
+                        <td>سلامة نصية مطلقة عبر ١٤٠٠ عام</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3: Accordion for Textual Integrity Across Era Shifts -->
+          <div class="accordion" data-open="false">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>سلامة النص عبر تحولات العصور: الخلو من أساطير القرن السابع وثبات ١٤٠٠ عام (سورة الزمر ٣٩:٥)</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="unit-grid-2">
+                <div>
+                  <h5 class="subhead">الخلو من خرافات القرن السابع المحلية</h5>
+                  <ul class="bullet-list">
+                    <li>نزل القرآن في بيئة القرن السابع الميلادي التي سادتها الأساطير الكونية اليونانية والرومانية والفارسية والبابلية حول تسطح الأرض ومركزية الجغرافيا الأرضية ونماذج السماء الساكنة وتفسير الخسوف والكسوف الخرافي.</li>
+                    <li>أهمل القرآن أسطورة ارتباط الكسوف بميلاد عظيم أو موته، ووصف الأجرام السابحة في أفلاك متحركة ﴿كُلٌّ فِي فَلَكٍ يَسْبَحُونَ﴾ متجنباً نماذج الجمود السماوي.</li>
+                    <li>وصف تكوير الليل والنهار بلفظ ﴿يُكَوِّرُ﴾ المشتق من لفّ العمامة على جسم كروي في سورة الزمر (٣٩:٥).</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="subhead">انعدام التناقضات الداخلية عبر ٢٣ عاماً و١٤ قرناً</h5>
+                  <p style="margin-top:0;">نزل القرآن منجّماً على مدى ٢٣ عاماً في أحوال متقلبة (حرب، سلم، اضطهاد، نصر، حزن، هجرة)، ومع شموله لأصول الخلق والكون والجيولوجيا والبحار والتاريخ والتشريع والغيبيات، لم يُثبَت خطأ عبارة واحدة فيه طوال ١٤٠٠ عام.</p>
+                  <div class="quran-box">
+                    <span class="quran-ref">سورة الزمر (٣٩:٥)</span>
+                    <p class="quran-verse">خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ ۖ يُكَوِّرُ اللَّيْلَ عَلَى النَّهَارِ وَيُكَوِّرُ النَّهَارَ عَلَى اللَّيْلِ ۖ وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ يَجْرِي لِأَجَلٍ مُّسَمًّى</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIT 2: COSMOLOGICAL & ASTROPHYSICAL INDICATORS -->
+        <article class="unit-section card-wrapper" id="unit-2" data-unit="unit-2">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور الثاني (٢)</span>
+              <h3 class="section-title">المؤشرات الكونية والفيزيائية الفلكية (عُلُومُ الْفَلَكِ وَالْكَائِنَاتِ)</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-2" aria-pressed="false" onclick="toggleUnitComplete('unit-2', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي: عُلُومُ الْفَلَكِ وَالْكَائِنَاتِ</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u2', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u2', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u2', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u2-case-display">
+              <p class="case-phrase">عُلُومُ الْفَلَكِ وَالْكَائِنَاتِ</p>
+              <ul class="bullet-list">
+                <li><strong>عُلُومُ:</strong> جمع تكسير مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم مع حذف التنوين للإضافة.</li>
+                <li><strong>الْفَلَكِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الكاف.</li>
+                <li><strong>وَالْكَائِنَاتِ:</strong> الواو عاطفة + جمع مؤنث سالم معطوف مجرور بالكسرة الظاهرة (-i) تحت التاء.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Tabs for Cosmic Topics -->
+          <div>
+            <div class="pill-row" role="tablist" aria-label="تبويبات الفلك والكائنات">
+              <button type="button" class="pill-btn is-active" onclick="switchTab('u2-tabs', 'u2-tab-genesis', this)">١. الحدوث الزمني وتجربة COBE</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u2-tabs', 'u2-tab-forces', this)">٢. الرتق والفتق ومعايرة القوى الأربع</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u2-tabs', 'u2-tab-motion', this)">٣. جريان الشمس والسباحة المدارية</button>
+              <button type="button" class="pill-btn" onclick="switchTab('u2-tabs', 'u2-tab-shield', this)">٤. السقف المحفوظ ودرع الأوزون</button>
+            </div>
+
+            <div id="u2-tabs">
+              <div class="tab-panel is-active" id="u2-tab-genesis">
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <h4 class="subhead">الأصل الزمني للكون مقابل خرافة الكون الأزلي</h4>
+                    <ul class="bullet-list">
+                      <li>قبل القرن العشرين، افترضت الفلسفة العلمانية والعلم القديم كوناً ساكناً أزلياً (<bdi dir="ltr">Steady-State</bdi> / قديماً).</li>
+                      <li><strong>البرهان المنطقي والفيزيائي:</strong> كل مكون في الكون يخضع للتغيّر المستمر، وفي المنطق الكلاسيكي والفيزياء كل متغير لا يمكن أن يكون أزلياً واجب الوجود، بل لا بد له من بداية زمنية (ابتداء).</li>
+                      <li><strong>التأكيد التجريبي عبر <bdi dir="ltr">COBE (1992)</bdi>:</strong> رصد القمر الصناعي التابع لناسا موجات إشعاع الخلفية الكونية، مثبتاً تجريبياً أن للكون بداية زمنية محددة من العدم (الانفجار العظيم).</li>
+                    </ul>
+                  </div>
+                  <div class="diag-card-sand">
+                    <h4 class="subhead">شهادات العلماء وثلاثية سورة الطور</h4>
+                    <ul class="bullet-list">
+                      <li><strong>جورج سموت (نوبل ١٩٩٢):</strong> «لا شك أن هناك تطابقاً بين الانفجار العظيم كحدث وبين المفهوم النصي الديني للخلق من العدم».</li>
+                      <li><strong>بيتر شينكل (٢٠٠٦):</strong> «في ضوء المكتشفات والبصائر الجديدة، ينبغي أن نعترف بهدوء أن التقديرات القديمة [للكون الأزلي] لم تعد صالحة للبقاء».</li>
+                      <li><strong>فريد هويل:</strong> الذي صاغ مصطلح <bdi dir="ltr">Big Bang</bdi> وكان ملحداً، أقر بأن إطاره الإلحادي اهتز بشدة أمام انكشافات نشأة الكون.</li>
+                    </ul>
+                    <div class="quran-box" style="margin-top:var(--space-sm);">
+                      <span class="quran-ref">سورة الطور (٥٢:٣٥–٣٦)</span>
+                      <p class="quran-verse">أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ ﴿٣٥﴾ أَمْ خَلَقُوا السَّمَاوَاتِ وَالْأَرْضَ</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u2-tab-forces">
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <h4 class="subhead">التفرد الأولي والرتق والفتق والتمدد الكوني</h4>
+                    <p>أثبت علم الكونيات الحديث أن المكان والزمان والمادة والطاقة كانت مضغوطة في نقطة متفردة شديدة الكثافة والالتحام قبل أن تنفصل وتتمدد في جميع الأبعاد (كما أشار إدوارد ميلن وستيفن هوكينج).</p>
+                    <div class="quran-box">
+                      <span class="quran-ref">سورة الأنبياء (٢١:٣٠)</span>
+                      <p class="quran-verse">أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا</p>
+                    </div>
+                  </div>
+                  <div class="diag-card-sand">
+                    <h4 class="subhead">المعايرة الدقيقة للقوى الأساسية الأربع (قاعدة هوكينج)</h4>
+                    <ol class="bullet-list">
+                      <li><strong>قوة الجاذبية</strong></li>
+                      <li><strong>القوة الكهرومغناطيسية وموجاتها</strong></li>
+                      <li><strong>القوة النووية القوية</strong></li>
+                      <li><strong>القوة النووية الضعيفة</strong></li>
+                    </ol>
+                    <p style="margin-top:var(--space-sm);">وثّق الفيزيائي ستيفن هوكينج في «تاريخ موجز للزمن» أن المعايرة الأولية ومعدل التمدد لو اختلفت بمقدار <strong>جزء واحد من مليون من الثانية</strong> (<bdi dir="ltr">1 / 1,000,000</bdi> ثانية) لانهار الكون على نفسه أو تمدد بسرعة تمنع تشكّل النجوم والكواكب والحياة؛ مصداقاً لسورة الملك (٦٧:٣): ﴿مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ﴾.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u2-tab-motion">
+                <div class="unit-grid-2">
+                  <div class="diag-card-sage">
+                    <h4 class="subhead">جريان الشمس إلى مستقر لها (<bdi dir="ltr">220 km/s</bdi>)</h4>
+                    <p>لعدة قرون ظن القدماء وحتى رواد الفضاء الأوائل مبدئياً أن الشمس ثابتة، غير أن القرآن أعلن قبل ١٤٠٠ عام في سورة يس (٣٦:٣٨): ﴿وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا﴾؛ وأثبت الفلك المجري الحديث أن الشمس تندفع بسرعة هائلة (~٢٢٠ كم/ث) في مسار مداري معقد عبر مجرة درب التبانة نحو مستقرها المقدر.</p>
+                  </div>
+                  <div class="diag-card-sand">
+                    <h4 class="subhead">السباحة الهيدروديناميكية ورفض الأفلاك البلورية</h4>
+                    <p>ينحدر الفعل ﴿يَسْبَحُونَ﴾ من «السباحة» أي الطفو والحركة السلسة في وسط مائع؛ فرفض القرآن نظرية اليونان والعصور الوسطى القائلة بأفلاك بلورية صلبة مثبَّت فيها الكواكب، ووصف المجموعة الشمسية ومجرة درب التبانة بأنها تسبح وتجري في مداراتها المنتظمة ﴿وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ﴾.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="u2-tab-shield">
+                <div class="pearl-callout-gold">
+                  <h4 class="subhead">السقف المحفوظ ودرع الأوزون الكوني</h4>
+                  <p>تصرح سورة الأنبياء (٢١:٣٢): ﴿وَجَعَلْنَا السَّمَاءَ سَقْفًا مَّحْفُوظًا﴾؛ إذ يؤدي الغلاف الجوي و<strong>طبقة الأوزون</strong> دور مرشّح انتقائي يحجب الأشعة فوق البنفسجية القاتلة والإشعاعات الكونية الفتاكة والرياح الشمسية المدمرة وحطام الفضاء، بينما يسمح بمرور الضوء المرئي والحرارة النافعة لاستمرار الحياة. ويؤدي التلوث وإتلاف طبقة الأوزون إلى ثقوب تُنفِذ الإشعاعات الضارة وتسبب الاحتباس الحراري وذوبان الأنهار الجليدية واختلال التوازن البيئي.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3: SVG Cosmic Schematic + Summary Table -->
+          <div class="unit-grid-2">
+            <div class="schematic-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <h4 class="subhead" style="margin:0;">مخطط تفاعلي: البنية الكونية والدرع الجوي</h4>
+                <div class="pill-row">
+                  <button type="button" class="pill-btn is-active" onclick="selectCosmicLayer('singularity', this)">الرتق والفتق</button>
+                  <button type="button" class="pill-btn" onclick="selectCosmicLayer('orbit', this)">مدار الشمس</button>
+                  <button type="button" class="pill-btn" onclick="selectCosmicLayer('ozone', this)">السقف المحفوظ</button>
+                </div>
+              </div>
+              <svg class="schematic-svg" viewBox="0 0 560 210" aria-label="رسم توضيحي للبنية الكونية والمدارات والأوزون">
+                <rect x="0" y="0" width="560" height="210" fill="var(--primary)" />
+                <!-- Cosmic Expansion Cone -->
+                <polygon points="45,105 230,35 230,175" fill="var(--secondary)" opacity="0.45" />
+                <circle cx="45" cy="105" r="10" fill="var(--gold)" />
+                <text x="45" y="138" text-anchor="middle" fill="var(--gold)" font-size="11" font-weight="700">الرتق والفتق</text>
+                <!-- Galactic Orbit -->
+                <ellipse cx="325" cy="105" rx="75" ry="42" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4" />
+                <circle cx="270" cy="75" r="11" fill="var(--gold-interactive)" />
+                <circle cx="330" cy="138" r="5" fill="var(--surface-sage)" />
+                <text x="325" y="168" text-anchor="middle" fill="var(--surface-sand)" font-size="11">الشمس تجري في فلكها (220 كم/ث)</text>
+                <!-- Earth & Ozone Shield -->
+                <path d="M 455 150 A 55 55 0 0 1 545 150" fill="none" stroke="var(--gold)" stroke-width="3" />
+                <circle cx="500" cy="155" r="36" fill="var(--secondary)" />
+                <line x1="450" y1="35" x2="480" y2="85" stroke="var(--gold)" stroke-width="1.5" />
+                <line x1="510" y1="30" x2="505" y2="92" stroke="var(--gold)" stroke-width="1.5" />
+                <text x="500" y="22" text-anchor="middle" fill="var(--surface-sand)" font-size="11">الأشعة الكونية والرياح الشمسية</text>
+                <text x="500" y="158" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">الأرض والأوزون</text>
+              </svg>
+              <div class="pearl-callout" id="cosmic-layer-info">
+                <strong>الرتق والفتق والتمدد الكوني:</strong> انطلاق المكان والزمان والمادة من تفرد بدئي ملتحم (رتقاً) ثم فصله (ففتقناهما) وضبط القوى الأربع بنسبة جزء من مليون من الثانية.
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الظاهرة الكونية</th>
+                    <th>التعبير القرآني</th>
+                    <th>التحقق الفيزيائي الفلكي الحديث</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>النشأة الكونية</strong></td>
+                    <td>كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا (الأنبياء ٢١:٣٠)</td>
+                    <td>التفرد الأولي والتمدد (<bdi dir="ltr">COBE 1992</bdi>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ضبط القوى</strong></td>
+                    <td>مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ (الملك ٦٧:٣)</td>
+                    <td>قاعدة هوكينج لمعايرة جزء من مليون من الثانية</td>
+                  </tr>
+                  <tr>
+                    <td><strong>حركية الشمس</strong></td>
+                    <td>وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا (يس ٣٦:٣٨)</td>
+                    <td>دوران المجموعة الشمسية بسرعة عالية عبر المجرة</td>
+                  </tr>
+                  <tr>
+                    <td><strong>المدارات السابحة</strong></td>
+                    <td>وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ (يس ٣٦:٤٠)</td>
+                    <td>سباحة الأجرام في مساراتها دون أفلاك صلبة</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الغلاف الواقي</strong></td>
+                    <td>سَقْفًا مَّحْفُوظًا (الأنبياء ٢١:٣٢)</td>
+                    <td>طبقة الأوزون وترشيح الأشعة الكونية الضارة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIT 3: GEOLOGICAL & EARTH SCIENCE INDICATORS -->
+        <article class="unit-section card-wrapper" id="unit-3" data-unit="unit-3">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور الثالث (٣)</span>
+              <h3 class="section-title">المؤشرات الجيولوجية وعلوم الأرض (عُلُومُ الْأَرْضِ وَالْجِبَالِ)</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-3" aria-pressed="false" onclick="toggleUnitComplete('unit-3', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي: عُلُومُ الْأَرْضِ وَالْجِبَالِ</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u3', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u3', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u3', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u3-case-display">
+              <p class="case-phrase">عُلُومُ الْأَرْضِ وَالْجِبَالِ</p>
+              <ul class="bullet-list">
+                <li><strong>عُلُومُ:</strong> اسم جمع مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم مع حذف التنوين للإضافة.</li>
+                <li><strong>الْأَرْضِ:</strong> اسم مفرد مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الضاد.</li>
+                <li><strong>وَالْجِبَالِ:</strong> الواو عاطفة + اسم جمع معطوف مجرور بالكسرة الظاهرة (-i) تحت اللام.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Vector Mountain Cross-section + Mode Toggle -->
+          <div class="unit-grid-2">
+            <div class="schematic-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <h4 class="subhead" style="margin:0;">المقطع الجيوفيزيائي: الأوتاد والجذور الجبلية</h4>
+                <div class="pill-row">
+                  <button type="button" class="pill-btn is-active" onclick="selectGeoMode('awtad', this)">الجبال أوتاداً (١٠–١٥ ضعفاً)</button>
+                  <button type="button" class="pill-btn" onclick="selectGeoMode('rawasi', this)">تثبيت الصفائح (أن تميد بكم)</button>
+                </div>
+              </div>
+              <svg class="schematic-svg" viewBox="0 0 540 210" aria-label="قطاع عرضي لجذر الجبل كالوتد في الغلاف الصخري">
+                <rect x="0" y="0" width="540" height="75" fill="var(--surface-sage)" />
+                <rect x="0" y="75" width="540" height="45" fill="var(--surface-sand)" />
+                <rect x="0" y="120" width="540" height="90" fill="var(--primary)" />
+                <!-- Visible Peak -->
+                <polygon points="210,75 270,22 330,75" fill="var(--secondary)" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- Deep Subterranean Root (10-15x) -->
+                <polygon points="210,75 245,195 295,195 330,75" fill="var(--gold-interactive)" opacity="0.85" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="270" y="60" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">القمة الظاهرة</text>
+                <text x="270" y="150" text-anchor="middle" fill="var(--on-gold-interactive)" font-size="12" font-weight="700">جذر الوتد العميق (١٠–١٥ ضعفاً)</text>
+                <text x="85" y="102" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">القشرة القارية</text>
+                <text x="85" y="165" text-anchor="middle" fill="var(--gold)" font-size="11">الوشاح المنصهر والغلاف اللدن</text>
+              </svg>
+              <div class="pearl-callout" id="geo-mode-info">
+                <strong>آلية الوتد (سورة النبأ ٧٨:٦–٧):</strong> يمتد الجزء الظاهر للوتد فوق الأرض بنسبة ضئيلة، بينما ينغرس جذره العميق بمقدار ١٠ إلى ١٥ ضعف ارتفاعه السطحي داخل الغلاف الصخري واللدن لتثبيت البنية الأرضية.
+              </div>
+            </div>
+
+            <!-- Interactive 3: Flipcards for Chromatic Mineral Strata -->
+            <div style="display:grid;gap:var(--space-md);">
+              <h4 class="subhead" style="margin:0;">التنوع اللوني والمعدني في سورة فاطر (٣٥:٢٧) — انقر على كل طبقة</h4>
+              <div class="flip-grid">
+                <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                  <div class="flipcard-face-front">
+                    <span class="meta-tag">طرائق بيض</span>
+                    <p class="quran-verse" style="font-size:1.3rem;">جُدَدٌ بِيضٌ</p>
+                  </div>
+                  <div class="flipcard-face-back">
+                    <span class="meta-tag">التركيب الجيولوجي</span>
+                    <p style="margin:var(--space-xs) 0 0;">طبقات الحجر الجيري والكوارتز البيضاء المرتبة في خطوط متوازية (<bdi dir="ltr">Judad</bdi>).</p>
+                  </div>
+                  <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> كشف الطبقة</span>
+                </button>
+
+                <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                  <div class="flipcard-face-front">
+                    <span class="meta-tag">طرائق حمر</span>
+                    <p class="quran-verse" style="font-size:1.3rem;">وَحُمْرٌ مُّخْتَلِفٌ أَلْوَانُهَا</p>
+                  </div>
+                  <div class="flipcard-face-back">
+                    <span class="meta-tag">التركيب الجيولوجي</span>
+                    <p style="margin:var(--space-xs) 0 0;">رواسب الطين الغني بأكاسيد الحديد ذات التدرجات الحمراء المتفاوتة، كالمكتشفة في تضاريس دانكسيا بجنوب الصين.</p>
+                  </div>
+                  <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> كشف الطبقة</span>
+                </button>
+
+                <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                  <div class="flipcard-face-front">
+                    <span class="meta-tag">شديدة السواد</span>
+                    <p class="quran-verse" style="font-size:1.3rem;">وَغَرَابِيبُ سُودٌ</p>
+                  </div>
+                  <div class="flipcard-face-back">
+                    <span class="meta-tag">التركيب الجيولوجي</span>
+                    <p style="margin:var(--space-xs) 0 0;">طبقات البازلت والأردواز السوداء الحالك شديدة الدكنة الموزعة عبر الصدوع الجغرافية العالمية.</p>
+                  </div>
+                  <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> كشف الطبقة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>السمة الجيولوجية</th>
+                  <th>الصياغة القرآنية</th>
+                  <th>التحقق الجيوفيزيائي الحديث</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>جذور الجبال</strong></td>
+                  <td>وَالْجِبَالَ أَوْتَادًا (النبأ ٧٨:٧)</td>
+                  <td>جذور وتدية باطنية تخترق الأعماق نحو الوشاح (١٠–١٥ ضعفاً)</td>
+                </tr>
+                <tr>
+                  <td><strong>تثبيت القشرة</strong></td>
+                  <td>رَوَاسِيَ أَن تَمِيدَ بِكُمْ (النحل ١٦:١٥)</td>
+                  <td>مراسي الجبال تثبّت الصفائح التكتونية المتحركة وتمنع الميدان</td>
+                </tr>
+                <tr>
+                  <td><strong>الجبال المخططة</strong></td>
+                  <td>جُدَدٌ بِيضٌ وَحُمْرٌ... وَغَرَابِيبُ سُودٌ (فاطر ٣٥:٢٧)</td>
+                  <td>تشكيلات دانكسيا الصخرية المخططة متعددة الألوان في جنوب الصين</td>
+                </tr>
+                <tr>
+                  <td><strong>الطبقات الصخرية</strong></td>
+                  <td>جُدَدٌ... مُّخْتَلِفٌ أَلْوَانُهَا (فاطر ٣٥:٢٧)</td>
+                  <td>طبقات معدنية متراصة تشكل أشرطة لونية متمايزة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- UNIT 4: OCEANOGRAPHICAL & HYDROLOGICAL INDICATORS -->
+        <article class="unit-section card-wrapper" id="unit-4" data-unit="unit-4">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور الرابع (٤)</span>
+              <h3 class="section-title">المؤشرات الأوقيانوغرافية والهيدرولوجية (عُلُومُ الْبِحَارِ وَالْمِيَاهِ)</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-4" aria-pressed="false" onclick="toggleUnitComplete('unit-4', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي: عُلُومُ الْبِحَارِ وَالْمِيَاهِ</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u4', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u4', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u4', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u4-case-display">
+              <p class="case-phrase">عُلُومُ الْبِحَارِ وَالْمِيَاهِ</p>
+              <ul class="bullet-list">
+                <li><strong>عُلُومُ:</strong> جمع تكسير مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم دون تنوين للإضافة.</li>
+                <li><strong>الْبِحَارِ:</strong> جمع تكسير مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الراء.</li>
+                <li><strong>وَالْمِيَاهِ:</strong> الواو عاطفة + جمع تكسير معطوف مجرور بالكسرة الظاهرة (-i) تحت الهاء.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Depth & Light Extinction Explorer -->
+          <div class="unit-grid-2">
+            <div class="schematic-card">
+              <h4 class="subhead" style="margin:0;">مستكشف الأعماق البحرية وانقراض ألوان الطيف (سورة النور ٢٤:٤٠)</h4>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="selectDepthLayer(0, this)">السحاب والموج السطحي</button>
+                <button type="button" class="pill-btn" onclick="selectDepthLayer(1, this)">١٠–٥٠م (الأحمر–الأصفر)</button>
+                <button type="button" class="pill-btn" onclick="selectDepthLayer(2, this)">١٠٠–٢٠٠م (الأخضر–الأزرق)</button>
+                <button type="button" class="pill-btn" onclick="selectDepthLayer(3, this)">الأمواج الباطنية و١٠٠٠م+</button>
+              </div>
+              <div class="pearl-callout-gold" id="depth-layer-info">
+                <strong>الطبقتان الأوليان (مِن فَوْقِهِ سَحَابٌ + مَوْجٌ سطحي):</strong> تعكس السحب الجوية وتمتص جزءاً من ضوء الشمس، ثم تعكس الأمواج السطحية المدفوعة بالرياح مزيداً من الإضاءة قبل نفاذها للماء.
+              </div>
+              <div class="quran-box">
+                <span class="quran-ref">سورة النور (٢٤:٤٠)</span>
+                <p class="quran-verse" style="font-size:1.25rem;">أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ ۚ ظُلُمَاتٌ بَعْضُهَا فَوْقَ بَعْضٍ إِذَا أَخْرَجَ يَدَهُ لَمْ يَكَدْ يَرَاهَا</p>
+              </div>
+            </div>
+
+            <!-- Interactive 3: Tabs for Marine Barriers -->
+            <div class="diag-card-sage" style="display:grid;gap:var(--space-md);align-content:start;">
+              <h4 class="subhead" style="margin:0;">الحواجز المائية والبرزخ والحِجر المحجور</h4>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="switchTab('u4-barriers', 'u4-barzakh', this)">البرزخ بين البحرين (الرحمن ٥٥:١٩–٢٠)</button>
+                <button type="button" class="pill-btn" onclick="switchTab('u4-barriers', 'u4-hijr', this)">الحِجر المحجور في المصبات (الفرقان ٢٥:٥٣)</button>
+              </div>
+              <div id="u4-barriers">
+                <div class="tab-panel is-active" id="u4-barzakh">
+                  <p style="margin-top:0;">عند التقاء البحار (مثل التقاء المحيط الأطلسي والبحر الأبيض المتوسط عند مضيق جبل طارق، أو خليج ألاسكا)، تتدفق كتلتان مائيتان جنباً إلى جنب دون ذوبان فوري في مزيج متجانس؛ وذلك بفضل:</p>
+                  <ol class="bullet-list">
+                    <li><strong>تدرجات الملوحة:</strong> اختلاف تركيز الأملاح عبر منطقة الحد الفاصل.</li>
+                    <li><strong>تدرجات الكثافة:</strong> تباين الكتلة الحجمية يُنشئ حدود توتر سطحي تمنع الاختلاط السريع.</li>
+                    <li><strong>تدرجات الحرارة:</strong> احتفاظ كل كتلة بطبقتها الحرارية المميزة.</li>
+                  </ol>
+                  <p style="margin-bottom:0;">وعند عبور جزء من ماء أحد البحرين إلى الآخر يفقد خصائصه السابقة ويكتسب كثافة وملوحة البحر المضيف، فيظل كل بحر محتفظاً بكيانه الكيميائي (لَّا يَبْغِيَانِ).</p>
+                </div>
+                <div class="tab-panel" id="u4-hijr">
+                  <div class="quran-box" style="margin-bottom:var(--space-sm);">
+                    <span class="quran-ref">سورة الفرقان (٢٥:٥٣)</span>
+                    <p class="quran-verse" style="font-size:1.25rem;">وَهُوَ الَّذِي مَرَجَ الْبَحْرَيْنِ هَٰذَا عَذْبٌ فُرَاتٌ وَهَٰذَا مِلْحٌ أُجَاجٌ وَجَعَلَ بَيْنَهُمَا بَرْزَخًا وَحِجْرًا مَّحْجُورًا</p>
+                  </div>
+                  <p style="margin:0;">في مصبّات الأنهار العذبة داخل البحار المالحة (<bdi dir="ltr">Estuaries</bdi>)، تتشكّل منطقة انتقال فيزيائية غير مرئية (برزخاً) وحاجز صارم (حِجراً محجوراً) يحول دون طغيان المياه المالحة على الاحتياطيات العذبة ويحفظ النظم البيئية في المصبات.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الظاهرة البحرية</th>
+                  <th>الصياغة القرآنية</th>
+                  <th>التحقق الأوقيانوغرافي الحديث</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>التقاء البحار</strong></td>
+                  <td>مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ (الرحمن ٥٥:١٩)</td>
+                  <td>التقاء التيارات البحرية المتجاورة جنباً إلى جنب</td>
+                </tr>
+                <tr>
+                  <td><strong>الحواجز غير المرئية</strong></td>
+                  <td>بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ (الرحمن ٥٥:٢٠)</td>
+                  <td>حواجز التوتر السطحي الناتجة عن تدرج الملوحة والحرارة والكثافة</td>
+                </tr>
+                <tr>
+                  <td><strong>فواصل المصبات</strong></td>
+                  <td>وَحِجْرًا مَّحْجُورًا (الفرقان ٢٥:٥٣)</td>
+                  <td>مناطق انتقال فيزيائية تفصل مياه الأنهار العذبة عن البحار المالحة</td>
+                </tr>
+                <tr>
+                  <td><strong>ظلمات الأعماق</strong></td>
+                  <td>ظُلُمَاتٌ فِي بَحْرٍ لُّجِّيٍّ (النور ٢٤:٤٠)</td>
+                  <td>امتصاص الطيف الضوئي تدريجياً وصولاً لظلام دامس تحت ٢٠٠–١٠٠٠م</td>
+                </tr>
+                <tr>
+                  <td><strong>الأمواج الباطنية</strong></td>
+                  <td>مَوْجٌ مِّن فَوْقِهِ مَوْجٌ (النور ٢٤:٤٠)</td>
+                  <td>أمواج داخلية على حدود الكثافة العميقة تعلوها الأمواج السطحية</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- UNIT 5: BIOLOGICAL & EMBRYOLOGICAL INDICATORS -->
+        <article class="unit-section card-wrapper" id="unit-5" data-unit="unit-5">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور الخامس (٥)</span>
+              <h3 class="section-title">المؤشرات البيولوجية والجنينية (عُلُومُ الْأَحْيَاءِ وَتَخْلِيقُ الْإِنْسَانِ)</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-5" aria-pressed="false" onclick="toggleUnitComplete('unit-5', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي: عُلُومُ الْأَحْيَاءِ وَتَخْلِيقُ الْإِنْسَانِ</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u5', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u5', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u5', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u5-case-display">
+              <p class="case-phrase">عُلُومُ الْأَحْيَاءِ وَتَخْلِيقُ الْإِنْسَانِ</p>
+              <ul class="bullet-list">
+                <li><strong>عُلُومُ:</strong> اسم جمع مرفوع، مبتدأ وهو مضاف، بالضمة الظاهرة (-u) دون تنوين للإضافة.</li>
+                <li><strong>الْأَحْيَاءِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الهمزة.</li>
+                <li><strong>وَتَخْلِيقُ:</strong> الواو عاطفة + مصدر معطوف مرفوع بالضمة الظاهرة (-u) على القاف وهو مضاف.</li>
+                <li><strong>الْإِنْسَانِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت النون.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: 6-Stage Human Embryology Stepper -->
+          <div class="diag-card-sage" style="display:grid;gap:var(--space-md);">
+            <h4 class="subhead" style="margin:0;">متتبع مراحل التخليق الجنيني الست في سورة المؤمنون (٢٣:١٢–١٤)</h4>
+            <div class="pill-row">
+              <button type="button" class="pill-btn is-active" onclick="selectEmbryoStage(0, this)">١. النطفة</button>
+              <button type="button" class="pill-btn" onclick="selectEmbryoStage(1, this)">٢. العلقة</button>
+              <button type="button" class="pill-btn" onclick="selectEmbryoStage(2, this)">٣. المضغة</button>
+              <button type="button" class="pill-btn" onclick="selectEmbryoStage(3, this)">٤. العظام</button>
+              <button type="button" class="pill-btn" onclick="selectEmbryoStage(4, this)">٥. كسوة اللحم</button>
+              <button type="button" class="pill-btn" onclick="selectEmbryoStage(5, this)">٦. الخلق الآخر</button>
+            </div>
+            <div class="pearl-callout-gold" id="embryo-stage-info">
+              <span class="meta-tag">المرحلة ١ · المؤمنون (٢٣:١٣)</span>
+              <p class="quran-verse" style="font-size:1.3rem;margin:var(--space-xs) 0;">ثُمَّ جَعَلْنَاهُ نُطْفَةً فِي قَرَارٍ مَّكِينٍ</p>
+              <p style="margin:0;"><strong>الدلالة التشريحية:</strong> تدل «النطفة» على قطرة ضئيلة من السائل الحاوي للأمشاج الذكرية الممزوجة بالإفرازات التناسلية الأنثوية، ويشير «القرار المكين» إلى الاستقرار الآمن المحصن داخل رحم الأم المحمي بجدار البطن والسائل الأمنيوسي.</p>
+            </div>
+          </div>
+
+          <!-- Interactive 3: Botanical Flipcards + Summary Table -->
+          <div class="unit-grid-2">
+            <div>
+              <h4 class="subhead">علم النبات وديناميكا التكاثر (انقر للقلب)</h4>
+              <div class="flip-grid">
+                <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                  <div class="flipcard-face-front">
+                    <span class="meta-tag">الحجر (١٥:٢٢)</span>
+                    <p class="quran-verse" style="font-size:1.25rem;">وَأَرْسَلْنَا الرِّيَاحَ لَوَاقِحَ</p>
+                    <p style="margin:0;color:var(--on-surface-variant);">الرياح الملقّحة للنباتات والسحب.</p>
+                  </div>
+                  <div class="flipcard-face-back">
+                    <span class="meta-tag">الآلية النباتية والجوية</span>
+                    <p style="margin:var(--space-xs) 0 0;">«لواقح» جمع لاقحة (مخصِّبة): تنقل التيارات الهوائية حبوب اللقاح المجهرية من المتك الذكري إلى الميسم الأنثوي (<bdi dir="ltr">Anemophilous Pollination</bdi>)، كما تحمل نوى التكاثف لتلقيح السحب وإنزال المطر.</p>
+                  </div>
+                  <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> انقر للتفصيل</span>
+                </button>
+
+                <button type="button" class="flipcard" data-flipped="false" onclick="toggleFlipcard(this)">
+                  <div class="flipcard-face-front">
+                    <span class="meta-tag">الأنعام (٦:٩٥)</span>
+                    <p class="quran-verse" style="font-size:1.25rem;">إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَىٰ</p>
+                    <p style="margin:0;color:var(--on-surface-variant);">شق البذور ونوى التمر الصلبة.</p>
+                  </div>
+                  <div class="flipcard-face-back">
+                    <span class="meta-tag">الآلية الخلوية والإنبات</span>
+                    <p style="margin:var(--space-xs) 0 0;">تولّد الرطوبة التحت-أرضية والنشاط الإنزيمي ضغطاً امتلائياً داخلياً هائلاً (<bdi dir="ltr">Turgor Pressure</bdi>) يشق الغلاف الصلب (<bdi dir="ltr">Testa</bdi>)، فينفذ الجذير (<bdi dir="ltr">Radicle</bdi>) لأسفل في التربة وتصعد الرويشة (<bdi dir="ltr">Plumule</bdi>) نحو الضوء.</p>
+                  </div>
+                  <span class="flip-hint"><i data-lucide="refresh-cw" aria-hidden="true"></i> انقر للتفصيل</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الظاهرة البيولوجية</th>
+                    <th>الصياغة القرآنية</th>
+                    <th>التأكيد البيولوجي والنباتي الحديث</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>مستقر النطفة</strong></td>
+                    <td>نُطْفَةً فِي قَرَارٍ مَّكِينٍ (المؤمنون ٢٣:١٣)</td>
+                    <td>استقرار اللاقحة المخصبة داخل جدار الرحم المحصن</td>
+                  </tr>
+                  <tr>
+                    <td><strong>العلقة المعلقة</strong></td>
+                    <td>فَخَلَقْنَا النُّطْفَةَ عَلَقَةً (المؤمنون ٢٣:١٤)</td>
+                    <td>انغراس الكيسة الأريمية بهيئة دودة العلقة وكتلة دم متجمد</td>
+                  </tr>
+                  <tr>
+                    <td><strong>النسيج الممضوغ</strong></td>
+                    <td>فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً (المؤمنون ٢٣:١٤)</td>
+                    <td>جنين بقطع جسدية (<bdi dir="ltr">Somites</bdi>) تشبه أثر الأسنان</td>
+                  </tr>
+                  <tr>
+                    <td><strong>العظام وكسوة اللحم</strong></td>
+                    <td>عِظَامًا فَكَسَوْنَا الْعِظَامَ لَحْمًا (المؤمنون ٢٣:١٤)</td>
+                    <td>نموذج غضروفي مسبق للهيكل العظمي تلتف حوله العضلات</td>
+                  </tr>
+                  <tr>
+                    <td><strong>التلقيح بالرياح</strong></td>
+                    <td>وَأَرْسَلْنَا الرِّيَاحَ لَوَاقِحَ (الحجر ١٥:٢٢)</td>
+                    <td>النقل الهوائي لحبوب اللقاح النباتية وتكثيف السحب</td>
+                  </tr>
+                  <tr>
+                    <td><strong>انشقاق البذور والنوى</strong></td>
+                    <td>فَالِقُ الْحَبِّ وَالنَّوَىٰ (الأنعام ٦:٩٥)</td>
+                    <td>الضغط الامتلائي يشق الأغلفة الصلبة للبذور الساكنة في التربة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIT 6: ECOLOGICAL EQUILIBRIUM & NATURAL FINE-TUNING -->
+        <article class="unit-section card-wrapper" id="unit-6" data-unit="unit-6">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">المحور السادس (٦)</span>
+              <h3 class="section-title">التوازن البيئي والضبط الدقيق في الطبيعة (التَّوَازُنُ الْبِيئِيُّ)</h3>
+            </div>
+            <button type="button" class="pill-btn pill-btn-done" id="btn-done-unit-6" aria-pressed="false" onclick="toggleUnitComplete('unit-6', this)">
+              <i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل
+            </button>
+          </div>
+
+          <!-- Interactive 1: 3-Case I'rāb Switcher -->
+          <div class="case-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+              <span class="gold-label">محلل الإعراب الثلاثي: التَّوَازُنُ الْبِيئِيُّ</span>
+              <div class="pill-row">
+                <button type="button" class="pill-btn is-active" onclick="setIrabCase('u6', 'raf', this)">حالة الرفع</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u6', 'nasb', this)">حالة النصب</button>
+                <button type="button" class="pill-btn" onclick="setIrabCase('u6', 'jarr', this)">حالة الجر</button>
+              </div>
+            </div>
+            <div id="u6-case-display">
+              <p class="case-phrase">التَّوَازُنُ الْبِيئِيُّ</p>
+              <ul class="bullet-list">
+                <li><strong>التَّوَازُنُ:</strong> مصدر مرفوع على وزن التفاعُل (جذر و-ز-ن)، يقع مبتدأً أو فاعلاً، بالضمة الظاهرة (-u) على النون.</li>
+                <li><strong>الْبِيئِيُّ:</strong> نعت نسبي مرفوع يتبع المنعوت، بالضمة الظاهرة فوق الياء المشددة (شدة وضمة).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 2: Fine-Tuning Sensitivity Simulator -->
+          <div class="diag-card-sand" style="display:grid;gap:var(--space-md);">
+            <h4 class="subhead" style="margin:0;">مستكشف حساسية الضبط الدقيق والنسب الكونية (بِقَدَرٍ مَّعْلُومٍ)</h4>
+            <div class="pill-row">
+              <button type="button" class="pill-btn is-active" onclick="selectTuningParam('oxygen', this)">نسبة الأكسجين (٢١٪)</button>
+              <button type="button" class="pill-btn" onclick="selectTuningParam('co2', this)">ثاني أكسيد الكربون (٠.٠٤٪)</button>
+              <button type="button" class="pill-btn" onclick="selectTuningParam('goldilocks', this)">منطقة غولديلوكس (٩٣ مليون ميل)</button>
+              <button type="button" class="pill-btn" onclick="selectTuningParam('probability', this)">احتمال ساغان وقانون الإنتروبيا</button>
+            </div>
+            <div class="pearl-callout-gold" id="tuning-param-info">
+              <strong>النيتروجين (~٧٨٪) والأكسجين (~٢١٪) والأرغون والغازات النادرة:</strong> لو ارتفعت نسبة الأكسجين من ٢١٪ إلى ٢٥–٣٠٪ لأصبح الغلاف الجوي شديد القابلية للاشتعال ولأشعلت صاعقة برق واحدة حرائق عالمية لا يمكن إخمادها تلتهم الغابات والحياة العضوية؛ ولو انخفضت دون ٢١٪ لعجزت الكائنات عن التنفس الخلوي واختنقت وانقرضت.
+            </div>
+          </div>
+
+          <!-- Interactive 3: Hydrological Cycle Accordion + Summary Table -->
+          <div class="unit-grid-2">
+            <div class="accordion" data-open="true">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>حوكمة الدورة الهيدرولوجية وخزانات المياه الجوفية (فَأَسْكَنَّاهُ فِي الْأَرْضِ)</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="bullet-list">
+                  <li><strong>نظام مغلق متوازن:</strong> تبخر حرارة الشمس مياه المحيطات فتشكّل سحباً تسوقها الرياح اللواقح إلى اليابسة لتنزل ماءً طهوراً بقدر معلوم.</li>
+                  <li><strong>الإسكان الجوفي (المؤمنون ٢٣:١٨):</strong> لا تنجرف مياه الأمطار كلها للبحر، بل تغوص كميات هائلة في الطبقات الصخرية والخزانات الجوفية (<bdi dir="ltr">Aquifers</bdi>) فتتصفى طبيعياً وتُحفظ لقرون دون تعفن بكتيري.</li>
+                  <li><strong>الهشاشة البشرية المطلقة:</strong> لو انعدم التسرب الجوفي لتبخرت المياه أو تصرفت للبحار المالحة وأصبحت الأرض قاحلة، كما ينبّه القرآن في سورة الملك (٦٧:٣٠): ﴿قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَاءٍ مَّعِينٍ﴾.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المعيار البيئي</th>
+                    <th>الصياغة القرآنية</th>
+                    <th>التأكيد العلمي الحديث</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>الضبط الرياضي</strong></td>
+                    <td>كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ (القمر ٥٤:٤٩)</td>
+                    <td>احتمال ساغان <bdi dir="ltr">1/10²⁰⁰</bdi> وتوازن قوى هوكينج</td>
+                  </tr>
+                  <tr>
+                    <td><strong>النسب الموزونة</strong></td>
+                    <td>مِن كُلِّ شَيْءٍ مَّوْزُونٍ (الحجر ١٥:١٩)</td>
+                    <td>نسب غازات الجو الدقيقة (<bdi dir="ltr">21% O₂, 78% N₂, 0.04% CO₂</bdi>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>المسافة الصالحة للحياة</strong></td>
+                    <td>بِقَدَرٍ مَّعْلُومٍ (الحجر ١٥:٢١)</td>
+                    <td>موقع الأرض الدقيق في منطقة غولديلوكس عن الشمس</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الخزانات الجوفية</strong></td>
+                    <td>فَأَسْكَنَّاهُ فِي الْأَرْضِ (المؤمنون ٢٣:١٨)</td>
+                    <td>استقرار مياه الأمطار العذبة في الطبقات الصخرية الجوفية</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الاعتماد على الماء</strong></td>
+                    <td>مَاؤُكُمْ غَوْرًا (الملك ٦٧:٣٠)</td>
+                    <td>العجز البشري المطلق إذا غارت المياه الجوفية بعيداً عن المتناول</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION B: 4 DEDICATED, FILTERABLE, CLEARLY SEPARATED VIEWS         -->
+    <!-- =================================================================== -->
+    <section id="portal-section" aria-label="البوابة التحليلية للأقسام الأربعة">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ثانياً: العروض المصفّاة والمستقلة للشواهد النصية والتاريخية</span>
+          <h2 class="section-title">البوابة التحليلية للأقسام الأربعة المتخصصة</h2>
+        </div>
+      </div>
+
+      <div class="portal-controls">
+        <div class="pill-row" role="group" aria-label="اختيار القسم التخصصي">
+          <button type="button" class="pill-btn is-active" data-view-filter="all" onclick="setPortalView('all', this)">عرض الأقسام الأربعة منفصلة</button>
+          <button type="button" class="pill-btn" data-view-filter="view-ayah-plain" onclick="setPortalView('view-ayah-plain', this)">١. آيات قرآنية دون توضيح</button>
+          <button type="button" class="pill-btn" data-view-filter="view-ayah-irab" onclick="setPortalView('view-ayah-irab', this)">٢. آيات بالمعنى والإعراب</button>
+          <button type="button" class="pill-btn" data-view-filter="view-hadith" onclick="setPortalView('view-hadith', this)">٣. الأحاديث النبوية</button>
+          <button type="button" class="pill-btn" data-view-filter="view-stories" onclick="setPortalView('view-stories', this)">٤. القصص والشواهد التاريخية</button>
+        </div>
+
+        <div class="filter-fields">
+          <div class="field-group">
+            <label for="portal-unit-select" class="field-label">تصفية حسب المحور العلمي:</label>
+            <select id="portal-unit-select" class="field-select" onchange="applyPortalFilters()">
+              <option value="all">جميع المحاور السبعة</option>
+              <option value="0">٠. الإطار التأسيسي</option>
+              <option value="1">١. الإطار المعرفي والمنهجي</option>
+              <option value="2">٢. الفلك والكائنات</option>
+              <option value="3">٣. الأرض والجبال</option>
+              <option value="4">٤. البحار والمياه</option>
+              <option value="5">٥. الأحياء والأجنة</option>
+              <option value="6">٦. التوازن البيئي</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="portal-search-input" class="field-label">بحث في النصوص والإعراب والأعلام:</label>
+            <input type="search" id="portal-search-input" class="field-input" placeholder="ابحث عن سورة، كلمة إعرابية، عالم..." oninput="applyPortalFilters()">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:var(--space-xl);margin-top:var(--space-lg);">
+
+        <!-- VIEW 1: QURANI AYAH WITHOUT CLARIFICATION -->
+        <div class="dedicated-view-block" id="view-ayah-plain" data-portal-block="view-ayah-plain">
+          <div class="view-banner">
+            <div>
+              <span class="view-badge">القسم التخصصي ١</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">الآيات القرآنية دون توضيح (النص القرآني الصريح مع خيار كشف الإعراب)</h3>
+            </div>
+            <span class="meta-tag" id="count-ayah-plain">٨ شواهد</span>
+          </div>
+          <div class="cards-grid-portal" id="container-ayah-plain"></div>
+        </div>
+
+        <!-- VIEW 2: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+        <div class="dedicated-view-block" id="view-ayah-irab" data-portal-block="view-ayah-irab">
+          <div class="view-banner">
+            <div>
+              <span class="view-badge">القسم التخصصي ٢</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">الآيات القرآنية مع المعنى والتفصيل النحوي والصرفي والبلاغي كلمة بكلمة</h3>
+            </div>
+            <span class="meta-tag" id="count-ayah-irab">٨ شواهد رئيسية + شواهد مساندة</span>
+          </div>
+          <div class="cards-grid-portal" id="container-ayah-irab"></div>
+        </div>
+
+        <!-- VIEW 3: HADITH WITH MEANING -->
+        <div class="dedicated-view-block" id="view-hadith" data-portal-block="view-hadith">
+          <div class="view-banner">
+            <div>
+              <span class="view-badge">القسم التخصصي ٣</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">الأحاديث النبوية مع المعنى والملاحظات التوثيقية للمصدر</h3>
+            </div>
+            <span class="meta-tag" id="count-hadith">حديث نبوي واحد + توثيق المحاور</span>
+          </div>
+          <div class="cards-grid-portal" id="container-hadith"></div>
+        </div>
+
+        <!-- VIEW 4: STORIES & HISTORICAL ANECDOTES -->
+        <div class="dedicated-view-block" id="view-stories" data-portal-block="view-stories">
+          <div class="view-banner">
+            <div>
+              <span class="view-badge">القسم التخصصي ٤</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">القصص والشواهد التاريخية ومناظرات العلماء</h3>
+            </div>
+            <span class="meta-tag" id="count-stories">١٠ شواهد تاريخية</span>
+          </div>
+          <div class="cards-grid-portal" id="container-stories"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION C: HORIZONTAL 5-QUESTION MCQ QUIZ                           -->
+    <!-- =================================================================== -->
+    <section id="quiz-section" aria-label="الاختبار التفاعلي">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ثالثاً: التقييم الأكاديمي الفوري</span>
+          <h2 class="section-title">الاختبار التفاعلي (٥ أسئلة — عرض أفقي سؤالاً بسؤال)</h2>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-stepper" id="quiz-stepper" role="tablist" aria-label="أسئلة الاختبار الخمسة"></div>
+          <div class="pill-row">
+            <span class="series-pill" id="quiz-live-score">النتيجة المباشرة: ٠ / ٥</span>
+            <button type="button" class="pill-btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">إعادة الاختبار</button>
+          </div>
+        </div>
+
+        <div id="quiz-stage"></div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);border-top:var(--hairline);padding-top:var(--space-md);">
+          <button type="button" class="pill-btn" id="quiz-prev-btn" onclick="stepQuiz(-1)">
+            <i data-lucide="arrow-right" aria-hidden="true"></i> السؤال السابق
+          </button>
+          <span class="meta-tag" id="quiz-progress-label">السؤال ١ من ٥</span>
+          <button type="button" class="pill-btn pill-btn-teal" id="quiz-next-btn" onclick="stepQuiz(1)">
+            السؤال التالي <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>المصدر الوحيد المعتمد: سلسلة دروس دورة التفسير — البُعد السادس (الإنكشافات العلمية / أمور الكائنات) للشيخ المفتي سيد هشام مغربي.</span>
+    <span>جميع الآيات القرآنية والأحاديث النبوية والمصطلحات النحوية محفوظة بنصها العربي الدقيق.</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. COMPLETE SOURCE-GROUNDED DATA SETS (Backticks for safe escaping)
+    // =========================================================================
+
+    const IRAB_CASES = {
+      u1: {
+        raf: {
+          phrase: `التَّفْسِيرُ الْعِلْمِيُّ`,
+          bullets: [
+            `<strong>التَّفْسِيرُ:</strong> مصدر مرفوع، يقع مبتدأً أو فاعلاً، وعلامة رفعه الضمة الظاهرة (-u) على الحرف الأخير (الراء).`,
+            `<strong>الْعِلْمِيُّ:</strong> نعت (صفة) نسبي مرفوع، يتبع المنعوت في الرفع، وعلامة رفعه الضمة الظاهرة (-u) فوق الياء المشددة (شدة وضمة).`
+          ]
+        },
+        nasb: {
+          phrase: `التَّفْسِيرَ الْعِلْمِيَّ`,
+          bullets: [
+            `<strong>التَّفْسِيرَ:</strong> مفعول به منصوب، وعلامة نصبه الفتحة الظاهرة (-a) على الحرف الأخير (الراء).`,
+            `<strong>الْعِلْمِيَّ:</strong> نعت منصوب، وعلامة نصبه الفتحة الظاهرة (-a) فوق الياء المشددة (شدة وفتحة).`
+          ]
+        },
+        jarr: {
+          phrase: `فِي التَّفْسِيرِ الْعِلْمِيِّ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>التَّفْسِيرِ:</strong> اسم مجرور بحرف الجر (في)، وعلامة جره الكسرة الظاهرة (-i) تحت الحرف الأخير (الراء).`,
+            `<strong>الْعِلْمِيِّ:</strong> نعت مجرور، وعلامة جره الكسرة الظاهرة (-i) تحت الياء المشددة (شدة وكسرة).`
+          ]
+        }
+      },
+      u2: {
+        raf: {
+          phrase: `عُلُومُ الْفَلَكِ وَالْكَائِنَاتِ`,
+          bullets: [
+            `<strong>عُلُومُ:</strong> اسم جمع مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم مع حذف التنوين للإضافة.`,
+            `<strong>الْفَلَكِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الكاف.`,
+            `<strong>وَالْكَائِنَاتِ:</strong> الواو عاطفة + جمع مؤنث سالم معطوف مجرور بالكسرة الظاهرة (-i) تحت التاء.`
+          ]
+        },
+        nasb: {
+          phrase: `عُلُومَ الْفَلَكِ وَالْكَائِنَاتِ`,
+          bullets: [
+            `<strong>عُلُومَ:</strong> مفعول به منصوب وهو مضاف، وعلامة نصبه الفتحة الظاهرة (-a) على الميم.`,
+            `<strong>الْفَلَكِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الكاف.`,
+            `<strong>وَالْكَائِنَاتِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت التاء.`
+          ]
+        },
+        jarr: {
+          phrase: `فِي عُلُومِ الْفَلَكِ وَالْكَائِنَاتِ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>عُلُومِ:</strong> اسم مجرور بـ(في) وهو مضاف، وعلامة جره الكسرة الظاهرة (-i) تحت الميم.`,
+            `<strong>الْفَلَكِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الكاف.`,
+            `<strong>وَالْكَائِنَاتِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت التاء.`
+          ]
+        }
+      },
+      u3: {
+        raf: {
+          phrase: `عُلُومُ الْأَرْضِ وَالْجِبَالِ`,
+          bullets: [
+            `<strong>عُلُومُ:</strong> اسم جمع مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم مع حذف التنوين للإضافة.`,
+            `<strong>الْأَرْضِ:</strong> اسم مفرد مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الضاد.`,
+            `<strong>وَالْجِبَالِ:</strong> الواو عاطفة + اسم جمع معطوف مجرور بالكسرة الظاهرة (-i) تحت اللام.`
+          ]
+        },
+        nasb: {
+          phrase: `عُلُومَ الْأَرْضِ وَالْجِبَالِ`,
+          bullets: [
+            `<strong>عُلُومَ:</strong> مفعول به منصوب وهو مضاف، وعلامة نصبه الفتحة الظاهرة (-a) على الميم.`,
+            `<strong>الْأَرْضِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الضاد.`,
+            `<strong>وَالْجِبَالِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت اللام.`
+          ]
+        },
+        jarr: {
+          phrase: `فِي عُلُومِ الْأَرْضِ وَالْجِبَالِ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>عُلُومِ:</strong> اسم مجرور بـ(في) وهو مضاف، وعلامة جره الكسرة الظاهرة (-i) تحت الميم.`,
+            `<strong>الْأَرْضِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الضاد.`,
+            `<strong>وَالْجِبَالِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت اللام.`
+          ]
+        }
+      },
+      u4: {
+        raf: {
+          phrase: `عُلُومُ الْبِحَارِ وَالْمِيَاهِ`,
+          bullets: [
+            `<strong>عُلُومُ:</strong> جمع تكسير مرفوع، مبتدأ وهو مضاف، وعلامة رفعه الضمة الظاهرة (-u) على الميم دون تنوين للإضافة.`,
+            `<strong>الْبِحَارِ:</strong> جمع تكسير مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الراء.`,
+            `<strong>وَالْمِيَاهِ:</strong> الواو عاطفة + جمع تكسير معطوف مجرور بالكسرة الظاهرة (-i) تحت الهاء.`
+          ]
+        },
+        nasb: {
+          phrase: `عُلُومَ الْبِحَارِ وَالْمِيَاهِ`,
+          bullets: [
+            `<strong>عُلُومَ:</strong> مفعول به منصوب وهو مضاف، وعلامة نصبه الفتحة الظاهرة (-a) على الميم.`,
+            `<strong>الْبِحَارِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الراء.`,
+            `<strong>وَالْمِيَاهِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت الهاء.`
+          ]
+        },
+        jarr: {
+          phrase: `فِي عُلُومِ الْبِحَارِ وَالْمِيَاهِ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>عُلُومِ:</strong> اسم مجرور بـ(في) وهو مضاف، وعلامة جره الكسرة الظاهرة (-i) تحت الميم.`,
+            `<strong>الْبِحَارِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الراء.`,
+            `<strong>وَالْمِيَاهِ:</strong> اسم معطوف مجرور بالكسرة الظاهرة (-i) تحت الهاء.`
+          ]
+        }
+      },
+      u5: {
+        raf: {
+          phrase: `عُلُومُ الْأَحْيَاءِ وَتَخْلِيقُ الْإِنْسَانِ`,
+          bullets: [
+            `<strong>عُلُومُ:</strong> اسم جمع مرفوع، مبتدأ وهو مضاف، بالضمة الظاهرة (-u) على الميم دون تنوين للإضافة.`,
+            `<strong>الْأَحْيَاءِ:</strong> اسم جمع مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الهمزة.`,
+            `<strong>وَتَخْلِيقُ:</strong> الواو عاطفة + مصدر معطوف مرفوع بالضمة الظاهرة (-u) على القاف وهو مضاف.`,
+            `<strong>الْإِنْسَانِ:</strong> اسم مفرد مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت النون.`
+          ]
+        },
+        nasb: {
+          phrase: `عُلُومَ الْأَحْيَاءِ وَتَخْلِيقَ الْإِنْسَانِ`,
+          bullets: [
+            `<strong>عُلُومَ:</strong> مفعول به منصوب وهو مضاف، بالفتحة الظاهرة (-a) على الميم.`,
+            `<strong>الْأَحْيَاءِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الهمزة.`,
+            `<strong>وَتَخْلِيقَ:</strong> مصدر معطوف منصوب بالفتحة الظاهرة (-a) على القاف وهو مضاف.`,
+            `<strong>الْإِنْسَانِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت النون.`
+          ]
+        },
+        jarr: {
+          phrase: `فِي عُلُومِ الْأَحْيَاءِ وَتَخْلِيقِ الْإِنْسَانِ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>عُلُومِ:</strong> اسم مجرور بـ(في) وهو مضاف، بالكسرة الظاهرة (-i) تحت الميم.`,
+            `<strong>الْأَحْيَاءِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت الهمزة.`,
+            `<strong>وَتَخْلِيقِ:</strong> مصدر معطوف مجرور بالكسرة الظاهرة (-i) تحت القاف وهو مضاف.`,
+            `<strong>الْإِنْسَانِ:</strong> مضاف إليه مجرور بالكسرة الظاهرة (-i) تحت النون.`
+          ]
+        }
+      },
+      u6: {
+        raf: {
+          phrase: `التَّوَازُنُ الْبِيئِيُّ`,
+          bullets: [
+            `<strong>التَّوَازُنُ:</strong> مصدر مرفوع على وزن التفاعُل (جذر و-ز-ن)، مبتدأ أو فاعل، بالضمة الظاهرة (-u) على النون.`,
+            `<strong>الْبِيئِيُّ:</strong> نعت نسبي مرفوع يتبع المنعوت، بالضمة الظاهرة (-u) فوق الياء المشددة (شدة وضمة).`
+          ]
+        },
+        nasb: {
+          phrase: `التَّوَازُنَ الْبِيئِيَّ`,
+          bullets: [
+            `<strong>التَّوَازُنَ:</strong> مفعول به منصوب، بالفتحة الظاهرة (-a) على النون.`,
+            `<strong>الْبِيئِيَّ:</strong> نعت منصوب، بالفتحة الظاهرة (-a) فوق الياء المشددة (شدة وفتحة).`
+          ]
+        },
+        jarr: {
+          phrase: `فِي التَّوَازُنِ الْبِيئِيِّ`,
+          bullets: [
+            `<strong>فِي:</strong> حرف جر.`,
+            `<strong>التَّوَازُنِ:</strong> اسم مجرور بـ(في)، بالكسرة الظاهرة (-i) تحت النون.`,
+            `<strong>الْبِيئِيِّ:</strong> نعت مجرور، بالكسرة الظاهرة (-i) تحت الياء المشددة (شدة وكسرة).`
+          ]
+        }
+      }
+    };
+
+    const COSMIC_LAYERS = {
+      singularity: `<strong>الرتق والفتق والتمدد الكوني:</strong> انطلاق المكان والزمان والمادة من تفرد بدئي ملتحم (رتقاً) ثم فصله (ففتقناهما)، وضبط القوى الأربع بنسبة جزء من مليون من الثانية كما قرر ستيفن هوكينج وأكدته تجربة <bdi dir="ltr">COBE</bdi> عام ١٩٩٢.`,
+      orbit: `<strong>جريان الشمس وسباحة الأجرام:</strong> تجري الشمس بسرعة تقارب <bdi dir="ltr">220 km/s</bdi> داخل مجرة درب التبانة نحو مستقر لها، وتسبح الأجرام في مداراتها بنعومة مائية دون أفلاك بلورية جامدة.`,
+      ozone: `<strong>السقف المحفوظ (طبقة الأوزون):</strong> يعمل الغلاف الجوي وطبقة الأوزون كمرشّح انتقائي يحجب الأشعة فوق البنفسجية القاتلة والرياح الشمسية ويُنفذ الضوء والحرارة اللازمين للحياة.`
+    };
+
+    const GEO_MODES = {
+      awtad: `<strong>آلية الوتد (سورة النبأ ٧٨:٦–٧):</strong> يمتد الجزء الظاهر للوتد فوق الأرض بنسبة ضئيلة، بينما ينغرس جذره العميق بمقدار ١٠ إلى ١٥ ضعف ارتفاعه السطحي داخل الغلاف الصخري واللدن لتثبيت البنية الأرضية.`,
+      rawasi: `<strong>تثبيت الصفائح التكتونية (النحل ١٦:١٥، لقمان ٣١:١٠، الأنبياء ٢١:٣١):</strong> تتكون القشرة الأرضية من صفائح تطفو فوق وشاح منصهر؛ وتعمل الرواسي الجبلية بجذورها العميقة كمثبتات ميكانيكية تمنع اضطراب القشرة واهتزازها العنيف (أَن تَمِيدَ بِكُمْ).`
+    };
+
+    const DEPTH_LAYERS = [
+      `<strong>الطبقتان الأوليان (مِن فَوْقِهِ سَحَابٌ + مَوْجٌ سطحي):</strong> تعكس السحب الجوية وتمتص جزءاً من ضوء الشمس، ثم تعكس الأمواج السطحية المدفوعة بالرياح مزيداً من الإضاءة قبل نفاذها للماء.`,
+      `<strong>العمق ١٠–٥٠ متراً (امتصاص الألوان الطويلة):</strong> تتلاشى ألوان الطيف السبعة بالتدرج؛ يُمتص الأحمر في أول ١٠–١٥ متراً، ثم البرتقالي عند ٣٠ متراً، ثم الأصفر عند ٥٠ متراً.`,
+      `<strong>العمق ١٠٠–٢٠٠ متر (البحر اللجي العميق):</strong> يُمتص اللون الأخضر عند ١٠٠ متر، ثم الأزرق عند ٢٠٠ متر، ليدخل الغواص منطقة الشفق المتلاشية وبداية البحر اللجي العميق.`,
+      `<strong>الأمواج الباطنية وعمق ١٠٠٠ متر+ (ظلمات بعضها فوق بعض):</strong> عند حدود الكثافة العميقة (<bdi dir="ltr">Pycnocline</bdi>) تتشكل أمواج باطنية داخلية تعلوها الأمواج السطحية، وتحت ١٠٠٠ متر يسود ظلام دامس لا يكاد الغواص معه يرى يده إذا أخرجها.`
+    ];
+
+    const EMBRYO_STAGES = [
+      {
+        tag: `المرحلة ١ · المؤمنون (٢٣:١٣)`,
+        verse: `ثُمَّ جَعَلْنَاهُ نُطْفَةً فِي قَرَارٍ مَّكِينٍ`,
+        body: `<strong>الدلالة التشريحية:</strong> تدل «النطفة» على قطرة ضئيلة من السائل الحاوي للأمشاج الذكرية الممزوجة بالإفرازات التناسلية الأنثوية، ويشير «القرار المكين» إلى الاستقرار الآمن المحصن داخل رحم الأم المحمي بجدار البطن والسائل الأمنيوسي.`
+      },
+      {
+        tag: `المرحلة ٢ · المؤمنون (٢٣:١٤)`,
+        verse: `ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً`,
+        body: `<strong>الدلالة اللغوية والتشريحية الثلاثية:</strong> (١) <strong>تشبه دودة العلقة (الجونك):</strong> في اليوم ٢٤–٢٥ يشبه الجنين في شكله وبنيته العلقة الماصة للدم. (٢) <strong>الشيء المعلّق/المتشبث:</strong> تنغرس الكيسة الأريمية في بطانة الرحم متعلقة بجداره. (٣) <strong>مظهر كتلة دم متجمد:</strong> يظهر الجنين بصرياً وبتصوير الموجات ككتلة دم داكنة متماسكة؛ ولم يكن رصده ممكناً (١–٢ ملم) قبل اختراع المجهر عام ١٦٧٧م.`
+      },
+      {
+        tag: `المرحلة ٣ · المؤمنون (٢٣:١٤)`,
+        verse: `فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً`,
+        body: `<strong>المظهر الممضوغ والقطع الجسدية:</strong> تُشتق «المضغة» من مَضَغَ، وتشير في الأسبوع الرابع إلى تشكّل القطع الجسدية (<bdi dir="ltr">Somites</bdi>) على طول الأديم المتوسط المجاور للمحور، مما يمنح الجنين مظهراً يطابق تماماً أثر الأسنان في قطعة لحم أو علكة ممضوغة.`
+      },
+      {
+        tag: `المرحلة ٤ · المؤمنون (٢٣:١٤)`,
+        verse: `فَخَلَقْنَا الْمُضْغَةَ عِظَامًا`,
+        body: `<strong>تكوّن الهيكل الغضروفي الأولي:</strong> في الأسبوع السادس من النمو الجنيني، تبدأ النماذج الغضروفية الممهدة للهيكل العظمي بالتكثف داخل اللحمة المتوسطة، فتتحول الأنسجة اللينة إلى قوام هيكلي عظمي سابق لالتفاف العضلات.`
+      },
+      {
+        tag: `المرحلة ٥ · المؤمنون (٢٣:١٤)`,
+        verse: `فَكَسَوْنَا الْعِظَامَ لَحْمًا`,
+        body: `<strong>التغليف العضلي للهيكل العظمي:</strong> بعد تشكل البنية الغضروفية/العظمية، تهاجر الأرومات العضلية وتتمايز لتغلف وتكسو الأساس العظمي بالعضلات والأوتار والأنسجة الضامة، فتبدأ الحركات الحركية الوظيفية.`
+      },
+      {
+        tag: `المرحلة ٦ · المؤمنون (٢٣:١٤)`,
+        verse: `ثُمَّ أَنشَأْنَاهُ خَلْقًا آخَرَ ۚ فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ`,
+        body: `<strong>تمايز الأعضاء ونفخ الروح:</strong> بحلول الأسبوع الثامن تظهر الملامح البشرية المميزة وتشكل الوجه والتمايز الجنسي وتعمل أجهزة الأعضاء، ليتحول النسيج الجنيني إلى إنسان متميز مع نفخ الروح فيصبح كائناً بشرياً مستقلاً.`
+      }
+    ];
+
+    const TUNING_PARAMS = {
+      oxygen: `<strong>نسبة الأكسجين (~٢١٪) والنيتروجين (~٧٨٪):</strong> لو ارتفعت نسبة الأكسجين من ٢١٪ إلى ٢٥–٣٠٪ لأصبح الغلاف الجوي شديد القابلية للاشتعال، ولأشعل برق واحد حرائق عالمية لا يمكن إخمادها تلتهم الغابات والحياة العضوية. ولو انخفض الأكسجين دون ٢١٪ لعجزت الكائنات عن التنفس الخلوي واختنقت.`,
+      co2: `<strong>نسبة ثاني أكسيد الكربون (~٠.٠٤٪):</strong> توفر هذه النسبة الضئيلة جداً العزل الحراري الدفيء اللازم لمنع تجمد الأرض، مع تزويد النباتات بالكربون الضروري لعملية التمثيل الضوئي؛ وأي اختلال طفيف فيها يؤدي إلى احتباس حراري مدمر أو تجمد عالمي.`,
+      goldilocks: `<strong>معايرة المسافة الكوكبية (منطقة غولديلوكس — ~٩٣ مليون ميل):</strong> تقع الأرض على المسافة المثلى من الشمس؛ فلو اقتربت قليلاً (ككوكب الزهرة) لغلت المحيطات وتبخرت في احتباس حراري قاتل، ولو ابتعدت قليلاً (كالمريخ) لتجمدت المحيطات إلى كتل جليدية صلبة. وقد أقر ستيفن هوكينج بأن هذه القيم مضبوطة بدقة مذهلة لتسمح بنشأة الحياة.`,
+      probability: `<strong>احتمال ساغان الرياضي وقانون الإنتروبيا:</strong> قدّر الفلكي كارل ساغان احتمال توفر كل معايير الحياة صدفة بأقل من <bdi dir="ltr">1 / 10²⁰⁰</bdi>، وفي علم الإحصاء يُعد كل حدث احتماله دون <bdi dir="ltr">1 / 10⁵⁰</bdi> مستحيلاً رياضياً (صفراً). كما ينص قانون الإنتروبيا على أن كل نظام مادي ينحدر نحو الفوضى والتشتت ما لم تحكمه قوى عليا منظِّمة. وقد اعترف الملحد كريستوفر هيتشنز بأن حجة الضبط الدقيق هي أقوى حجة للطرف المؤمن على الإطلاق.`
+    };
+
+    // Portal Dataset 1: Qurani Ayah Without Clarification (all 8 primary entries from source)
+    const PORTAL_AYAH_PLAIN = [
+      {
+        unit: `0`,
+        unitLabel: `المحور التأسيسي (٠)`,
+        ref: `سورة فصلت (٤١:٥٣)`,
+        arabic: `سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ`,
+        meaning: `«سنريهم آياتنا في الآفاق (الكون الخارجي) وفي أنفسهم حتى يتبين لهم أنه الحق».`,
+        irab: [
+          { w: `سَنُرِيهِمْ`, p: `السين حرف استقبال + فعل مضارع مرفوع بضمة مقدرة على الياء (رباعي من أرى، جذر ر-أ-ي) + الضمير المتصل (هم) مفعول به أول منصوب.` },
+          { w: `آيَاتِنَا`, p: `مفعول به ثانٍ منصوب بالكسرة لأنه جمع مؤنث سالم، وهو مضاف + الضمير المتصل (نا) مضاف إليه.` },
+          { w: `فِي الْآفَاقِ`, p: `جار ومجرور (الآفاقِ اسم جمع مجرور بالكسرة) للدلالة على الآفاق والكون الخارجي.` },
+          { w: `وَفِي أَنفُسِهِمْ`, p: `الواو عاطفة + في حرف جر + أنفسِ اسم مجرور + الضمير (هم) مضاف إليه.` },
+          { w: `حَتَّىٰ`, p: `حرف غاية ونصب (أداة نصب للمضارع).` },
+          { w: `يَتَبَيَّنَ`, p: `فعل مضارع منصوب بـ(حتى) وعلامة نصبه الفتحة الظاهرة (-a)، خماسي من جذر (ب-ي-ن).` },
+          { w: `لَهُمْ`, p: `جار ومجرور.` },
+          { w: `أَنَّهُ الْحَقُّ`, p: `(أنَّ) حرف توكيد ونصب + الضمير (ه) اسم أنَّ + (الحقُّ) خبر أنَّ مرفوع بالضمة الظاهرة (-u).` }
+        ]
+      },
+      {
+        unit: `1`,
+        unitLabel: `الإطار المعرفي والمنهجي (١)`,
+        ref: `سورة النساء (٤:٨٢)`,
+        arabic: `أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا`,
+        meaning: `«أفلا يتدبرون القرآن؟ ولو كان من عند غير الله لوجدوا فيه اختلافاً وتناقضاً كثيراً».`,
+        irab: [
+          { w: `أَفَلَا`, p: `الهمزة للاستفهام + الفاء عاطفة + (لا) نافية.` },
+          { w: `يَتَدَبَّرُونَ`, p: `فعل مضارع مرفوع بثبوت النون (خماسي من جذر د-ب-ر)، وواو الجماعة ضمير متصل في محل رفع فاعل.` },
+          { w: `الْقُرْآنَ`, p: `مفعول به منصوب وعلامة نصبه الفتحة الظاهرة (-a).` },
+          { w: `وَلَوْ`, p: `الواو عاطفة + (لو) حرف شرط غير جازم يفيد الامتناع.` },
+          { w: `كَانَ`, p: `فعل ماضٍ ناقص مبني على الفتح.` },
+          { w: `مِنْ عِندِ غَيْرِ اللَّهِ`, p: `جار ومجرور ومضاف ومضاف إليه في محل نصب خبر كان؛ ولفظ الجلالة (اللَّهِ) مجرور بالإضافة بالكسرة (-i).` },
+          { w: `لَوَجَدُوا`, p: `اللام واقعة في جواب الشرط + فعل ماضٍ مبني على الضم لاتصاله بواو الجماعة (جذر و-ج-د)، والواو فاعل.` },
+          { w: `فِيهِ`, p: `جار ومجرور.` },
+          { w: `اخْتِلَافًا`, p: `مفعول به (مصدر) منصوب بالفتحتين (-an).` },
+          { w: `كَثِيرًا`, p: `نعت (صفة) لـ(اختلافاً) منصوب بالفتحتين (-an).` }
+        ]
+      },
+      {
+        unit: `2`,
+        unitLabel: `الفلك والكائنات (٢)`,
+        ref: `سورة الأنبياء (٢١:٣٠)`,
+        arabic: `أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا`,
+        meaning: `«أولم ير الذين كفروا أن السماوات والأرض كانتا ملتحمتين مجتمعتين ففصلناهما؟»`,
+        irab: [
+          { w: `أَوَلَمْ`, p: `همزة الاستفهام + الواو عاطفة + (لم) حرف نفي وجزم.` },
+          { w: `يَرَ`, p: `فعل مضارع مجزوم بـ(لم) وعلامة جزمه حذف حرف العلة (جذر ر-أ-ي)، وفاعله ضمير مستتر تقديره هو (أو الذين التالي).` },
+          { w: `الَّذِينَ`, p: `اسم موصول مبني على الفتح في محل رفع فاعل.` },
+          { w: `كَفَرُوا`, p: `فعل ماضٍ مبني على الضم (جذر ك-ف-ر) وواو الجماعة فاعل.` },
+          { w: `أَنَّ`, p: `حرف توكيد ونصب.` },
+          { w: `السَّمَاوَاتِ`, p: `اسم أنَّ منصوب بالكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم.` },
+          { w: `وَالْأَرْضَ`, p: `معطوف منصوب بالفتحة (-a).` },
+          { w: `كَانَتَا`, p: `فعل ماضٍ ناقص مبني على الفتح (جذر ك-و-ن) + ألف الاثنين ضمير مؤنث اسم كان.` },
+          { w: `رَتْقًا`, p: `خبر كان منصوب بالفتحتين (-an)، بمعنى الكتلة الواحدة الملتحمة المضمومة.` },
+          { w: `فَفَتَقْنَاهُمَا`, p: `الفاء عاطفة + فعل ماضٍ مبني على السكون (جذر ف-ت-ق) + (نا) فاعل + (هما) ضمير مثنى مفعول به، أي فصلناهما وشققناهما.` }
+        ]
+      },
+      {
+        unit: `2`,
+        unitLabel: `الفلك والكائنات (٢)`,
+        ref: `سورة الأنبياء (٢١:٣٢)`,
+        arabic: `وَجَعَلْنَا السَّمَاءَ سَقْفًا مَّحْفُوظًا ۖ وَهُمْ عَنْ آيَاتِهَا مُعْرِضُونَ`,
+        meaning: `«وجعلنا السماء سقفاً محمياً محفوظاً، وهم عن آياتها معرضون».`,
+        irab: [
+          { w: `وَجَعَلْنَا`, p: `الواو عاطفة + فعل ماضٍ مبني على السكون (جذر ج-ع-ل) + (نا) ضمير متصل فاعل.` },
+          { w: `السَّمَاءَ`, p: `مفعول به أول منصوب بالفتحة (-a).` },
+          { w: `سَقْفًا`, p: `مفعول به ثانٍ منصوب بالفتحتين (-an).` },
+          { w: `مَّحْفُوظًا`, p: `نعت (صفة) لـ(سقفاً) منصوب بالفتحتين (-an)، بمعنى محروس ومصون.` },
+          { w: `وَهُمْ`, p: `الواو حالية/عاطفة + ضمير منفصل مبني على السكون في محل رفع مبتدأ.` },
+          { w: `عَنْ آيَاتِهَا`, p: `جار ومجرور ومضاف إليه.` },
+          { w: `مُعْرِضُونَ`, p: `جمع مذكر سالم خبر المبتدأ مرفوع بالواو (-ون).` }
+        ]
+      },
+      {
+        unit: `3`,
+        unitLabel: `الأرض والجبال (٣)`,
+        ref: `سورة النحل (١٦:١٥)`,
+        arabic: `وَأَلْقَىٰ فِي الْأَرْضِ رَوَاسِيَ أَن تَمِيدَ بِكُمْ وَأَنْهَارًا وَسُبُلًا لَّعَلَّكُمْ تَهْتَدُونَ`,
+        meaning: `«وألقى في الأرض جبالاً راسية ثابتة لئلا تضطرب وتميل بكم، وأنهاراً وطرقاً لعلكم تهتدون».`,
+        irab: [
+          { w: `وَأَلْقَىٰ`, p: `الواو عاطفة + فعل ماضٍ مبني على الفتح المقدر على الألف المقصورة (رباعي جذر ل-ق-ي)، والفاعل ضمير مستتر تقديره هو.` },
+          { w: `فِي الْأَرْضِ`, p: `جار ومجرور، الأرضِ اسم مجرور بالكسرة (-i).` },
+          { w: `رَوَاسِيَ`, p: `مفعول به منصوب بالفتحة (-a) دون تنوين (صيغة منتهى الجموع)، أي جبالاً راسية مغروسة.` },
+          { w: `أَن`, p: `حرف نصب ومصدرية (بتقدير كراهة أن أو لئلا).` },
+          { w: `تَمِيدَ`, p: `فعل مضارع منصوب بـ(أن) وعلامة نصبه الفتحة (-a) من جذر (م-ي-د)، أي تميل وتهتز وتضطرب.` },
+          { w: `بِكُمْ`, p: `جار ومجرور بمعنى «بكم».` },
+          { w: `وَأَنْهَارًا وَسُبُلًا`, p: `اسمان معطوفان منصوبان بالفتحتين (-an).` },
+          { w: `لَّعَلَّكُمْ`, p: `حرف ناسخ (لعلَّ) + الضمير (كم) اسمها.` },
+          { w: `تَهْتَدُونَ`, p: `فعل مضارع مرفوع بثبوت النون (جذر ه-د-ي)، وواو الجماعة فاعل.` }
+        ]
+      },
+      {
+        unit: `4`,
+        unitLabel: `البحار والمياه (٤)`,
+        ref: `سورة الرحمن (٥٥:١٩–٢٠)`,
+        arabic: `مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ ﴿١٩﴾ بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ ﴿٢٠﴾`,
+        meaning: `«أرسل البحرين يتلاقيان جنباً إلى جنب، بينهما حاجز فاصل فلا يطغى أحدهما على الآخر».`,
+        irab: [
+          { w: `مَرَجَ`, p: `فعل ماضٍ مبني على الفتح (جذر م-ر-ج)، والفاعل ضمير مستتر تقديره هو.` },
+          { w: `الْبَحْرَيْنِ`, p: `مفعول به مثنى منصوب وعلامة نصبه الياء (-يْنِ).` },
+          { w: `يَلْتَقِيَانِ`, p: `فعل مضارع مثنى مرفوع بثبوت النون (افتعال من ل-ق-ي)، وألف الاثنين فاعل.` },
+          { w: `بَيْنَهُمَا`, p: `ظرف مكان منصوب (بينَ) + ضمير مثنى مضاف إليه (هما) في محل رفع خبر مقدم.` },
+          { w: `بَرْزَخٌ`, p: `مبتدأ مؤخر مرفوع بالضمتين (-un)، بمعنى حاجز ومانع فيزيائي غير مرئي.` },
+          { w: `لَّا`, p: `حرف نفي.` },
+          { w: `يَبْغِيَانِ`, p: `فعل مضارع مثنى مرفوع بثبوت النون (جذر ب-غ-ي) وألف الاثنين فاعل، أي لا يتعدى أحدهما على الآخر ولا يمحو خصائصه.` }
+        ]
+      },
+      {
+        unit: `5`,
+        unitLabel: `الأحياء والأجنة (٥)`,
+        ref: `سورة المؤمنون (٢٣:١٢–١٤)`,
+        arabic: `وَلَقَدْ خَلَقْنَا الْإِنسَانَ مِن سُلَالَةٍ مِّن طِينٍ ﴿١٢﴾ ثُمَّ جَعَلْنَاهُ نُطْفَةً فِي قَرَارٍ مَّكِينٍ ﴿١٣﴾ ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً فَخَلَقْنَا الْمُضْغَةَ عِظَامًا فَكَسَوْنَا الْعِظَامَ لَحْمًا ثُمَّ أَنشَأْنَاهُ خَلْقًا آخَرَ ۚ فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ ﴿١٤﴾`,
+        meaning: `«ولقد خلقنا الإنسان من خلاصة من طين، ثم جعلناه نطفة في مستقر مكين، ثم خلقنا النطفة علقة، فخلقنا العلقة مضغة، فخلقنا المضغة عظاماً، فكسونا العظام لحماً، ثم أنشأناه خلقاً آخر، فتبارك الله أحسن الخالقين».`,
+        irab: [
+          { w: `وَلَقَدْ`, p: `الواو عاطفة + اللام موطئة للقسم + (قد) حرف تحقيق.` },
+          { w: `خَلَقْنَا`, p: `فعل ماضٍ مبني على السكون (جذر خ-ل-ق) + (نا) فاعل.` },
+          { w: `الْإِنسَانَ`, p: `مفعول به منصوب بالفتحة الظاهرة (-a).` },
+          { w: `مِن سُلَالَةٍ`, p: `جار ومجرور بالكسرتين (-in)، بمعنى الخلاصة والجوهر المصفّى.` },
+          { w: `مِّن طِينٍ`, p: `جار ومجرور بالكسرتين (-in).` },
+          { w: `ثُمَّ`, p: `حرف عطف يفيد الترتيب مع التراخي.` },
+          { w: `جَعَلْنَاهُ`, p: `فعل ماضٍ مبني على السكون + (نا) فاعل + (ه) مفعول به أول.` },
+          { w: `نُطْفَةً`, p: `مفعول به ثانٍ منصوب بالفتحتين (-an).` },
+          { w: `فِي قَرَارٍ مَّكِينٍ`, p: `جار ومجرور ونعت مجرور بالكسرتين (-in).` },
+          { w: `ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً`, p: `عطف + فعل وفاعل + مفعول به أول (النطفةَ) + مفعول به ثانٍ (علقةً منصوب بالفتحتين).` },
+          { w: `فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً`, p: `الفاء للترتيب والتعقيب + فعل وفاعل + مفعول أول + مفعول ثانٍ (مضغةً).` },
+          { w: `فَخَلَقْنَا الْمُضْغَةَ عِظَامًا`, p: `الفاء عاطفة + فعل وفاعل + مفعول أول + مفعول ثانٍ جمع منصوب بالفتحتين (عظاماً).` },
+          { w: `فَكَسَوْنَا الْعِظَامَ لَحْمًا`, p: `الفاء عاطفة + فعل ماضٍ مبني على السكون (جذر ك-س-و) + مفعول أول (العظامَ) + مفعول ثانٍ (لحماً).` },
+          { w: `ثُمَّ أَنشَأْنَاهُ خَلْقًا آخَرَ`, p: `عطف + فعل ماضٍ رباعي + مفعول به + مفعول مطلق/حال (خلقاً) + صفة ممنوعة من الصرف منصوبة بالفتحة (-a) (آخَرَ).` },
+          { w: `فَتَبَارَكَ اللَّهُ`, p: `الفاء عاطفة + فعل ماضٍ (تفاعل) + لفظ الجلالة فاعل مرفوع بالضمة (-u).` },
+          { w: `أَحْسَنُ الْخَالِقِينَ`, p: `بدل أو خبر مرفوع (أحسنُ) وهو مضاف + مضاف إليه جمع مذكر سالم مجرور بالياء (-ينَ).` }
+        ]
+      },
+      {
+        unit: `6`,
+        unitLabel: `التوازن البيئي (٦)`,
+        ref: `سورة المؤمنون (٢٣:١٨)`,
+        arabic: `وَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً بِقَدَرٍ فَأَسْكَنَّاهُ فِي الْأَرْضِ ۖ وَإِنَّا عَلَىٰ ذَهَابٍ بِهِ لَقَادِرُونَ`,
+        meaning: `«وأنزلنا من السماء ماءً بمقدار محسوب فأسكنّاه وخزّنّاه في الأرض، وإنا على إذهابه لقادرون».`,
+        irab: [
+          { w: `وَأَنزَلْنَا`, p: `الواو عاطفة + فعل ماضٍ رباعي مبني على السكون (جذر ن-ز-ل) + (نا) فاعل.` },
+          { w: `مِنَ السَّمَاءِ`, p: `جار ومجرور بالكسرة (-i).` },
+          { w: `مَاءً`, p: `مفعول به منصوب بالفتحتين (-an).` },
+          { w: `بِقَدَرٍ`, p: `جار ومجرور بالكسرتين (-in)، بمعنى بمقياس دقيق ومقدار معلوم.` },
+          { w: `فَأَسْكَنَّاهُ`, p: `الفاء للتعقيب + فعل ماضٍ رباعي مبني على السكون (جذر س-ك-ن) + (نا) فاعل + (ه) مفعول به، أي أودعناه وخزّنّاه.` },
+          { w: `فِي الْأَرْضِ`, p: `جار ومجرور للدلالة على الطبقات الأرضية الباطنية.` },
+          { w: `وَإِنَّا`, p: `الواو عاطفة + (إنَّ) حرف توكيد ونصب + (نا) اسمها.` },
+          { w: `عَلَىٰ ذَهَابٍ بِهِ`, p: `جار ومجرور بالكسرتين (على ذهابٍ) + جار ومجرور (به)، أي على سحبه وتجفيفه.` },
+          { w: `لَقَادِرُونَ`, p: `اللام المزحلقة للتوكيد + خبر إنَّ جمع مذكر سالم مرفوع بالواو (-ونَ).` }
+        ]
+      }
+    ];
+
+    // Portal Dataset 2: Qurani Ayah with Meaning & Grammatical Breakdown (8 primary entries + supporting cross-references)
+    const PORTAL_AYAH_IRAB = [
+      {
+        unit: `0`,
+        unitLabel: `المحور التأسيسي (٠)`,
+        ref: `سورة النساء (٤:٨٢)`,
+        arabic: `أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا`,
+        meaning: `«أفلا يتدبرون القرآن؟ ولو كان من عند غير الله لوجدوا فيه اختلافاً وتناقضاً كثيراً».`,
+        rhetoric: `استفهام توبيخي يحفّز على التدبر العقلي والعلمي، متبوعاً بشرط امتناعي يقطع بانتفاء أي تناقض داخلي أو علمي في التنزيل.`,
+        irab: PORTAL_AYAH_PLAIN[1].irab
+      },
+      {
+        unit: `1`,
+        unitLabel: `الإطار المعرفي والمنهجي (١)`,
+        ref: `سورة الزمر (٣٩:٥)`,
+        arabic: `خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ ۖ يُكَوِّرُ اللَّيْلَ عَلَى النَّهَارِ وَيُكَوِّرُ النَّهَارَ عَلَى اللَّيْلِ ۖ وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ يَجْرِي لِأَجَلٍ مُّسَمًّى`,
+        meaning: `«خلق السماوات والأرض بالحق، يكور الليل على النهار ويكور النهار على الليل، وسخر الشمس والقمر كلٌّ يجري إلى أجل مسمى».`,
+        rhetoric: `توظيف الفعل المضارع «يُكَوِّرُ» الدال على التكوير والاستدارة (تدوير العمامة على جسم كروي)، مما ينقض نماذج الأرض المسطحة في القرن السابع.`,
+        irab: [
+          { w: `خَلَقَ`, p: `فعل ماضٍ مبني على الفتح (جذر خ-ل-ق)، وفاعله ضمير مستتر تقديره هو.` },
+          { w: `السَّمَاوَاتِ`, p: `مفعول به جمع مؤنث سالم منصوب بالكسرة (-i).` },
+          { w: `وَالْأَرْضَ`, p: `معطوف منصوب بالفتحة (-a).` },
+          { w: `بِالْحَقِّ`, p: `جار ومجرور.` },
+          { w: `يُكَوِّرُ`, p: `فعل مضارع مرفوع بالضمة (-u)، من باب التفعيل (جذر ك-و-ر)، والمصدر «التكوير» يدل على اللف حول جسم كروي.` },
+          { w: `اللَّيْلَ`, p: `مفعول به منصوب بالفتحة (-a).` },
+          { w: `عَلَى النَّهَارِ`, p: `جار ومجرور.` },
+          { w: `وَيُكَوِّرُ النَّهَارَ عَلَى اللَّيْلِ`, p: `جملة فعلية معطوفة متناظرة.` },
+          { w: `وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ`, p: `عطف + فعل ماضٍ رباعي التضعيف (سخّر) + مفعولان منصوبان (الشمسَ والقمرَ).` },
+          { w: `كُلٌّ يَجْرِي`, p: `مبتدأ مرفوع بالتنوين (كلٌّ) + جملة فعلية خبر (يجري، مضارع مرفوع بضمة مقدرة من جذر ج-ر-ي).` },
+          { w: `لِأَجَلٍ مُّسَمًّى`, p: `جار ومجرور (لأجلٍ) + نعت مجرور بحركة مقدرة (مسمّىً).` }
+        ]
+      },
+      {
+        unit: `2`,
+        unitLabel: `الفلك والكائنات (٢)`,
+        ref: `سورة يس (٣٦:٣٨–٤٠)`,
+        arabic: `وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ۚ ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ﴿٣٨﴾ وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ ﴿٣٩﴾ لَا الشَّمْسُ يَنبَغِي لَهَا أَن تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ ﴿٤٠﴾`,
+        meaning: `«والشمس تجري لمستقر لها، ذلك تقدير العزيز العليم. والقمر قدّرناه منازل حتى عاد كالعرجون القديم. لا الشمس ينبغي لها أن تدرك القمر ولا الليل سابق النهار، وكلٌّ في فلك يسبحون».`,
+        rhetoric: `الجمع بين دقة المسار المتجهي «تَجْرِي لِمُسْتَقَرٍّ» والاستعارة الهيدروديناميكية «يَسْبَحُونَ» لوصف انسيابية الأجرام في الفضاء بعيداً عن الأفلاك البلورية الجامدة.`,
+        irab: [
+          { w: `وَالشَّمْسُ`, p: `الواو عاطفة/استئنافية + مبتدأ مرفوع بالضمة الظاهرة (-u).` },
+          { w: `تَجْرِي`, p: `فعل مضارع مرفوع بضمة مقدرة على الياء (جذر ج-ر-ي)، والجملة الفعلية في محل رفع خبر.` },
+          { w: `لِمُسْتَقَرٍّ`, p: `اللام حرف جر + اسم مجرور بالكسرتين (-in)، بمعنى غاية مقدرة أو مستقر محدد.` },
+          { w: `لَّهَا`, p: `جار ومجرور.` },
+          { w: `ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ`, p: `اسم إشارة مبتدأ (ذلك) + خبر مضاف (تقديرُ) + مضاف إليه (العزيزِ) + نعت ثانٍ (العليمِ).` },
+          { w: `وَكُلٌّ`, p: `الواو عاطفة + مبتدأ مرفوع بتنوين الضم (-un).` },
+          { w: `فِي فَلَكٍ`, p: `جار ومجرور، و«الفلك» هو المدار والمسار السماوي.` },
+          { w: `يَسْبَحُونَ`, p: `فعل مضارع مرفوع بثبوت النون (جذر س-ب-ح)، مشتق من السباحة والطفو السلس في وسط مائع، والواو فاعل.` }
+        ]
+      },
+      {
+        unit: `3`,
+        unitLabel: `الأرض والجبال (٣)`,
+        ref: `سورة فاطر (٣٥:٢٧)`,
+        arabic: `أَلَمْ تَرَ أَنَّ اللَّهَ أَنزَلَ مِنَ السَّمَاءِ مَاءً فَأَخْرَجْنَا بِهِ ثَمَرَاتٍ مُّخْتَلِفًا أَلْوَانُهَا ۚ وَمِنَ الْجِبَالِ جُدَدٌ بِيضٌ وَحُمْرٌ مُّخْتَلِفٌ أَلْوَانُهَا وَغَرَابِيبُ سُودٌ`,
+        meaning: `«ألم تر أن الله أنزل من السماء ماءً فأخرجنا به ثمرات مختلفاً ألوانها، ومن الجبال طرائق وخطوط بيض وحمر مختلف ألوانها وغرابيب سود».`,
+        rhetoric: `استعمال اللفظ النادر «جُدَدٌ» (جمع جُدّة أي الخطوط والطرائق الطبقية) و«غَرَابِيبُ» لتصوير أقصى درجات السواد الحالك في الطبقات الصخرية المعدنية.`,
+        irab: [
+          { w: `أَلَمْ تَرَ`, p: `استفهام + حرف جزم + فعل مضارع مجزوم بحذف حرف العلة الألف (جذر ر-أ-ي).` },
+          { w: `أَنَّ اللَّهَ`, p: `حرف توكيد ونصب + لفظ الجلالة اسم أنَّ منصوب بالفتحة (-a).` },
+          { w: `أَنزَلَ مِنَ السَّمَاءِ مَاءً`, p: `فعل ماضٍ + جار ومجرور + مفعول به منصوب بالفتحتين (-an).` },
+          { w: `فَأَخْرَجْنَا بِهِ ثَمَرَاتٍ`, p: `فاء عاطفة + فعل وفاعل + جار ومجرور + مفعول به جمع مؤنث سالم منصوب بالكسرة (-i).` },
+          { w: `مُّخْتَلِفًا أَلْوَانُهَا`, p: `اسم فاعل نعت منصوب + فاعل اسم الفاعل مرفوع بالضمة (ألوانُها).` },
+          { w: `وَمِنَ الْجِبَالِ`, p: `عطف + جار ومجرور في محل رفع خبر مقدم.` },
+          { w: `جُدَدٌ`, p: `مبتدأ مؤخر مرفوع بالضمتين (-un)، جمع «جُدّة» وهي الخطوط والطرائق الطبقية المخططة.` },
+          { w: `بِيضٌ وَحُمْرٌ`, p: `نعتان مرفوعان بالضمتين (-un) بمعنى خطوط بيضاء وحمراء.` },
+          { w: `مُّخْتَلِفٌ أَلْوَانُهَا`, p: `اسم فاعل نعت مرفوع + فاعل مرفوع (ألوانُها).` },
+          { w: `وَغَرَابِيبُ سُودٌ`, p: `عطف + اسم مرفوع ممنوع من الصرف بضمة واحدة (-u) يفيد شدة السواد الحالك + نعت جمع مرفوع بالضمتين (-un).` }
+        ]
+      },
+      {
+        unit: `4`,
+        unitLabel: `البحار والمياه (٤)`,
+        ref: `سورة النور (٢٤:٤٠)`,
+        arabic: `أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ ۚ ظُلُمَاتٌ بَعْضُهَا فَوْقَ بَعْضٍ إِذَا أَخْرَجَ يَدَهُ لَمْ يَكَدْ يَرَاهَا`,
+        meaning: `«أو كظلمات في بحر عميق يغشاه موج من فوقه موج من فوقه سحاب، ظلمات بعضها فوق بعض، إذا أخرج يده لم يكد يراها».`,
+        rhetoric: `تصوير تدرجي تراكمي من الأسفل إلى الأعلى: البحر اللجي العميق -> الموج الباطني الداخلي -> الموج السطحي -> السحاب المظلم، مما يولّد ظلمات متطبقة.`,
+        irab: [
+          { w: `أَوْ`, p: `حرف عطف للتخيير/التنويع.` },
+          { w: `كَظُلُمَاتٍ`, p: `الكاف حرف جر + اسم جمع مجرور بالكسرتين (-in).` },
+          { w: `فِي بَحْرٍ`, p: `جار ومجرور بالكسرتين (-in).` },
+          { w: `لُّجِّيٍّ`, p: `نعت نسبي مجرور بالكسرتين (-in)، يدل على البحر الواسع العميق اللجة.` },
+          { w: `يَغْشَاهُ`, p: `فعل مضارع مرفوع بضمة مقدرة (جذر غ-ش-و) + الضمير (ه) مفعول به.` },
+          { w: `مَوْجٌ`, p: `فاعل مرفوع بالضمتين (-un) يدل على الأمواج الداخلية العميقة.` },
+          { w: `مِّن فَوْقِهِ مَوْجٌ`, p: `جار ومجرور ومضاف إليه + فاعل ثانٍ/مبتدأ (موجٌ) مرفوع بالضمتين يدل على الأمواج السطحية.` },
+          { w: `مِّن فَوْقِهِ سَحَابٌ`, p: `جار ومجرور ومضاف إليه + مبتدأ (سحابٌ) مرفوع بالضمتين.` },
+          { w: `ظُلُمَاتٌ`, p: `خبر أو بدل جمع مرفوع بالضمتين (-un).` },
+          { w: `بَعْضُهَا فَوْقَ بَعْضٍ`, p: `مبتدأ مرفوع (بعضُ) مضاف + ظرف مكان منصوب (فوقَ) + مضاف إليه مجرور (بعضٍ).` },
+          { w: `إِذَا أَخْرَجَ يَدَهُ`, p: `ظرف لما يستقبل من الزمن + فعل ماضٍ + مفعول به منصوب (يدَه).` },
+          { w: `لَمْ يَكَدْ يَرَاهَا`, p: `حرف جزم + فعل ناقص مجزوم (يكدْ) + جملة مضارعية (يراها) بمعنى لا يكاد يراها مطلقاً.` }
+        ]
+      },
+      {
+        unit: `5`,
+        unitLabel: `الأحياء والأجنة (٥)`,
+        ref: `سورة الحجر (١٥:٢٢)`,
+        arabic: `وَأَرْسَلْنَا الرِّيَاحَ لَوَاقِحَ فَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً فَأَسْقَيْنَاكُمُوهُ`,
+        meaning: `«وأرسلنا الرياح ملقِّحات (مخصِّبات)، فأنزلنا من السماء ماءً فأسقيناكموه».`,
+        rhetoric: `جمع التكسير «لَوَاقِحَ» (من لاقحة) يجمع في لفظة واحدة بين التلقيح النباتي الهوائي وتلقيح السحب لنزول الغيث.`,
+        irab: [
+          { w: `وَأَرْسَلْنَا`, p: `الواو عاطفة + فعل ماضٍ رباعي مبني على السكون (جذر ر-س-ل) + (نا) فاعل.` },
+          { w: `الرِّيَاحَ`, p: `مفعول به جمع منصوب بالفتحة (-a).` },
+          { w: `لَوَاقِحَ`, p: `حال منصوبة (ممنوعة من الصرف بفتحة واحدة -a)، جمع «لاقحة» بمعنى المخصِّبة والملقِّحة.` },
+          { w: `فَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً`, p: `فاء التعقيب + فعل وفاعل + جار ومجرور + مفعول به منصوب بالفتحتين (-an).` },
+          { w: `فَأَسْقَيْنَاكُمُوهُ`, p: `فاء التعقيب + فعل ماضٍ وفاعل (نا) + ضمير المخاطبين مفعول أول (كمو) + ضمير الغائب مفعول ثانٍ (ه).` }
+        ]
+      },
+      {
+        unit: `5`,
+        unitLabel: `الأحياء والأجنة (٥)`,
+        ref: `سورة الأنعام (٦:٩٥)`,
+        arabic: `إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَىٰ ۖ يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَمُخْرِجُ الْمَيِّتِ مِنَ الْحَيِّ`,
+        meaning: `«إن الله فالق الحب والنوى، يخرج الحي من الميت ومخرج الميت من الحي».`,
+        rhetoric: `صيغة اسم الفاعل «فَالِقُ» الدالة على الفعل الحي المستمر لشق القشرة البذرية الصلبة وإبراز الحياة من السكون.`,
+        irab: [
+          { w: `إِنَّ`, p: `حرف توكيد ونصب.` },
+          { w: `اللَّهَ`, p: `لفظ الجلالة اسم إنَّ منصوب بالفتحة (-a).` },
+          { w: `فَالِقُ`, p: `خبر إنَّ مرفوع بالضمة (-u)، اسم فاعل من جذر (ف-ل-ق) وهو مضاف.` },
+          { w: `الْحَبِّ`, p: `مضاف إليه مجرور بالكسرة (-i).` },
+          { w: `وَالنَّوَىٰ`, p: `اسم معطوف مجرور بكسرة مقدرة على الألف المقصورة.` },
+          { w: `يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ`, p: `جملة فعلية خبرية (مضارع مرفوع + مفعول به منصوب + جار ومجرور).` }
+        ]
+      },
+      {
+        unit: `6`,
+        unitLabel: `التوازن البيئي (٦)`,
+        ref: `سورة الحجر (١٥:١٩–٢١)`,
+        arabic: `وَالْأَرْضَ مَدَدْنَاهَا وَأَلْقَيْنَا فِيهَا رَوَاسِيَ وَأَنبَتْنَا فِيهَا مِن كُلِّ شَيْءٍ مَّوْزُونٍ ﴿١٩﴾ وَجَعَلْنَا لَكُمْ فِيهَا مَعَايِشَ وَمَن لَّسْتُمْ لَهُ بِرَازِقِينَ ﴿٢٠﴾ وَإِن مِّن شَيْءٍ إِلَّا عِندَنَا خَزَائِنُهُ وَمَا نُنَزِّلُهُ إِلَّا بِقَدَرٍ مَّعْلُومٍ ﴿٢١﴾`,
+        meaning: `«والأرض مددناها وألقينا فيها رواسي وأنبتنا فيها من كل شيء موزون، وجعلنا لكم فيها معايش ومن لستم له برازقين، وإن من شيء إلا عندنا خزائنه وما ننزله إلا بقدر معلوم».`,
+        rhetoric: `التناظر بين «مَوْزُونٍ» (المقدّر بميزان دقيق) و«بِقَدَرٍ مَّعْلُومٍ» لترسيخ شمولية الضبط الكمي والكيفي في البيئة والطبيعة.`,
+        irab: [
+          { w: `وَالْأَرْضَ`, p: `الواو عاطفة + مفعول به لفعل محذوف يفسره المذكور (اشتغال) منصوب بالفتحة (-a).` },
+          { w: `مَدَدْنَاهَا`, p: `فعل ماضٍ مبني على السكون (جذر م-د-د) + (نا) فاعل + (ها) مفعول به.` },
+          { w: `وَأَلْقَيْنَا فِيهَا رَوَاسِيَ`, p: `عطف + فعل وفاعل + جار ومجرور + مفعول به منصوب بالفتحة (رواسيَ).` },
+          { w: `وَأَنبَتْنَا`, p: `عطف + فعل ماضٍ رباعي مبني على السكون (جذر ن-ب-ت) + (نا) فاعل.` },
+          { w: `فِيهَا`, p: `جار ومجرور.` },
+          { w: `مِن كُلِّ شَيْءٍ`, p: `جار ومجرور ومضاف إليه.` },
+          { w: `مَّوْزُونٍ`, p: `نعت (صفة) لـ(شيءٍ) مجرور بالكسرتين (-in)، بمعنى مقدَّر بميزان وقياس دقيق.` },
+          { w: `وَمَا نُنَزِّلُهُ`, p: `ما نافية + فعل مضارع مرفوع (تفعيل) + الضمير (ه) مفعول به.` },
+          { w: `إِلَّا`, p: `أداة حصر واستثناء.` },
+          { w: `بِقَدَرٍ مَّعْلُومٍ`, p: `جار ومجرور بالكسرتين + نعت اسم مفعول مجرور بالكسرتين (-in).` }
+        ]
+      }
+    ];
+
+    // Supporting Ayahs referenced in source prose (kept verbatim so 100% of scriptural citations appear)
+    const SUPPORTING_AYAHS = [
+      { ref: `الطور (٥٢:٣٥–٣٦)`, text: `أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ ﴿٣٥﴾ أَمْ خَلَقُوا السَّمَاوَاتِ وَالْأَرْضَ` },
+      { ref: `الملك (٦٧:٣)`, text: `مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ` },
+      { ref: `النبأ (٧٨:٦–٧)`, text: `أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا ﴿٦﴾ وَالْجِبَالَ أَوْتَادًا ﴿٧﴾` },
+      { ref: `الفرقان (٢٥:٥٣)`, text: `وَهُوَ الَّذِي مَرَجَ الْبَحْرَيْنِ هَٰذَا عَذْبٌ فُرَاتٌ وَهَٰذَا مِلْحٌ أُجَاجٌ وَجَعَلَ بَيْنَهُمَا بَرْزَخًا وَحِجْرًا مَّحْجُورًا` },
+      { ref: `القمر (٥٤:٤٩)`, text: `إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ` },
+      { ref: `الملك (٦٧:٣٠)`, text: `قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَاءٍ مَّعِينٍ` }
+    ];
+
+    // Portal Dataset 3: Hadith with Meaning + Methodological Transcript Notes
+    const PORTAL_HADITH = [
+      {
+        unit: `1`,
+        unitLabel: `الإطار المعرفي والمنهجي (١)`,
+        title: `الاستعاذة من علم لا ينفع (معيار العلم النافع)`,
+        arabic: `اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ`,
+        fullMeaning: `«اللهم إني أعوذ بك من علم لا ينفع، ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعوة لا يُستجاب لها».`,
+        context: `يُرسّخ هذا الدعاء النبوي المتكرر المعيار الإسلامي لتقويم المعرفة: فالعلم الحقيقي (العلم النافع) لا بد أن يرفع الوعي الروحي، ويتوافق مع الهداية الأخلاقية، ويقود إلى معرفة الله؛ أما النظريات الظنية التي تفرز العدمية الأخلاقية أو الاختزال العلماني المادي فتندرج تحت العلم غير النافع.`
+      },
+      {
+        unit: `0`,
+        unitLabel: `المحور التأسيسي وباقي المحاور (٠، ٢، ٣، ٤، ٥، ٦)`,
+        title: `توثيق المنهج النقدي للمصدر حول الأحاديث في الحقول الفرعية`,
+        arabic: `تنبيه مصدري وتوثيقي دقيق`,
+        fullMeaning: `لم تُسجَّل في النصوص المفرغة لدروس الفيديو روايات حديثية نبوية مستقلة مخصصة حصراً للتعريف العام للبعد السادس، أو للتوسع الكوني وفيزياء الغلاف الجوي، أو لجيوفيزياء الجذور الجبلية ومعادن جنوب الصين، أو لتدرجات الملوحة والأمواج الداخلية، أو لعلم الأجنة المجهري وتشقق البذور، أو لنسب الغازات الجوية والخزانات المائية الجوفية، خارج إطار التفسير القرآني العام.`,
+        context: `التزاماً بالأمانة العلمية التامة للمصدر الأساس، تُثبت هذه الملاحظة كما وردت دون إضافة أحاديث من خارج النصوص المفرغة.`
+      }
+    ];
+
+    // Portal Dataset 4: All 10 Stories & Historical Anecdotes
+    const PORTAL_STORIES = [
+      {
+        unit: `0`,
+        unitLabel: `المحور التأسيسي (٠)`,
+        title: `تحقيق الدكتور موريس بوكاي والملك فيصل في الدقة الطبيعية للقرآن`,
+        figures: `الدكتور موريس بوكاي (كبير الجراحين الفرنسيين والطبيب الشخصي للملك فيصل) والملك فيصل في المملكة العربية السعودية.`,
+        account: `لما ذكر الدكتور موريس بوكاي للملك فيصل أنه قرأ القرآن الكريم، سأله الملك فيصل: هل قرأته مترجماً أم في نصه العربي الأصلي؟ فلما علم أن بوكاي اعتمد على الترجمات، نبّهه الملك فيصل إلى أنه لا يمكن استيعاب دقة القرآن الكريم على وجهها الكامل دون إتقان اللغة العربية. وتحفّز الدكتور بوكاي بهذا الحوار فتعلّم العربية الفصحى ليدرس النص القرآني دراسة مقارنة صارمة مع المعارف العلمية الحديثة والنصوص الدينية القديمة، ونشر نتائجه في كتابه «التوراة والإنجيل والقرآن والعلم» (<bdi dir="ltr">The Bible, The Quran and Science</bdi>)، موثقاً أن بينما تضمنت نصوص تاريخية أخرى عبارات تخالف الحقائق الفيزيائية الثابتة، خلا القرآن من أي خطأ علمي في الظواهر الطبيعية؛ وهي حقيقة أثبتت مصدره الإلهي غير المخلوق.`,
+        significance: `يجسّد التحقق العملي لسورة النساء (٤:٨٢) وسورة فصلت (٤١:٥٣)، ويثبت أن الفحص العلمي النزيه يكشف الدقة المتناهية للبصائر الكونية القرآنية.`
+      },
+      {
+        unit: `1`,
+        unitLabel: `الإطار المعرفي والمنهجي (١)`,
+        title: `اعتراف الدكتور روبرت جاسترو حول حدود العلم التجريبي`,
+        figures: `الدكتور روبرت جاسترو (<bdi dir="ltr">Robert Jastrow</bdi> — عالم الفلك والفيزياء الأمريكي والمدير المؤسس لمعهد جودارد لدراسات الفضاء التابع لناسا).`,
+        account: `وثّق الدكتور روبرت جاسترو في كتابه الشهير «الله والفلكيون» (<bdi dir="ltr">God and the Astronomers</bdi>) كيف صُدم العلماء الذين تعاملوا مع العلم التجريبي بوصفه ديناً مطلقاً مكتفياً بذاته (العلموية) عندما أثبتت الأرصاد الفلكية في القرن العشرين (كالانفجار العظيم والتوسع الكوني) أن للكون بداية محددة من العدم.`,
+        quote: `«بالنسبة للعالم الذي عاش بإيمانه بقوة العقل، تنتهي القصة ككابوس سيء؛ لقد تسلق جبال الجهل، وأوشك أن يقهر أعلى قمة، وحين شدّ نفسه فوق الصخرة الأخيرة، استقبله جمعٌ من علماء اللاهوت الذين كانوا يجلسون هناك منذ قرون».`,
+        significance: `يجلي الطبيعة النسبية الظنية للعلم التجريبي ويؤكد أن الحقائق الوجودية الجوهرية حول الخلق قررها الوحي قبل أن تدركها أدوات الرصد الحديثة.`
+      },
+      {
+        unit: `1`,
+        unitLabel: `الإطار المعرفي والمنهجي (١)`,
+        title: `مناظرة جامعة لومس (<bdi dir="ltr">LUMS</bdi>): برويز هودبوي مقابل حمزة تزورتزيس`,
+        figures: `برويز هودبوي (فيزيائي علماني) وحمزة تزورتزيس (باحث ومناظر إسلامي) في جامعة لومس بمدينة لاهور.`,
+        account: `أثناء مناظرة أكاديمية في جامعة لومس، قاطع برويز هودبوي عرضاً حول إعجاز القرآن قائلاً: «لا يمكنك أن تثبت علمياً أن القرآن معجزة!». فنبّه حمزة تزورتزيس والباحثون إلى الخلل المنهجي الكامن في هذا التحدي: إن المطالبة بـ«إثبات علمي» لمعجزة إلهية يخلط بين مجالين معرفيين متمايزين؛ فالعلم يقيس الآليات المادية المتكررة وفق سنن الكائنات الطبيعية، بينما المعجزة هي بطبيعتها فعل إلهي غير متكرر يتجاوز السنن المألوفة. والمطالبة باختبار مخبري لمعجزة تاريخية أو إلهية تكشف الإفلاس المنطقي للنزعة العلموية.`,
+        significance: `يبرز ضرورة الفصل المنهجي بين النطاق التجريبي للعلم وبين الحجية المتعالية للوحي.`
+      },
+      {
+        unit: `2`,
+        unitLabel: `الفلك والكائنات (٢)`,
+        title: `جورج سموت وتجربة القمر الصناعي <bdi dir="ltr">COBE</bdi> (١٩٩٢)`,
+        figures: `الدكتور جورج سموت (عالم فيزياء لاأدري حائز على جائزة نوبل) وفريق القمر الصناعي <bdi dir="ltr">COBE</bdi> بناسا (١٩٩٢).`,
+        account: `في عام ١٩٩٢، التقطت تجربة القمر الصناعي <bdi dir="ltr">COBE</bdi> التموجات الطفيفة في درجة حرارة إشعاع الخلفية الكونية الميكروي عبر الفضاء السحيق، مقدمةً برهاناً تجريبياً قاطعاً على أن للكون أصلاً مفاجئاً منفرداً (الانفجار العظيم) ومفندةً نظرية الكون الأزلي المستقر.`,
+        quote: `«لا شك أن هناك تطابقاً بين الانفجار العظيم كحدث وبين التصور النصي الديني للخلق من العدم».`,
+        significance: `يجسد تحقق سورة الأنبياء (٢١:٣٠)؛ إذ أكدت الفيزياء الفلكية الحديثة الأصل المفرد للكون بعد ١٤٠٠ عام من النزول.`
+      },
+      {
+        unit: `2`,
+        unitLabel: `الفلك والكائنات (٢)`,
+        title: `ستيفن هوكينج ومعايرة القوى الأساسية الأربع`,
+        figures: `الدكتور ستيفن هوكينج (عالم الفيزياء النظرية ومؤلف كتاب «تاريخ موجز للزمن»).`,
+        account: `حلّل ستيفن هوكينج التوازن البالغ الحساسية لحظة نشأة الكون في الانفجار العظيم، وحسب أن انبثاق القوى الأساسية الأربع (الجاذبية، الكهرومغناطيسية، النووية القوية، النووية الضعيفة) تطلّب معايرة دقيقة للغاية؛ ووثّق أنه لو اختلف معدل التمدد الأولي النسبي بمقدار جزء واحد من مليون من الثانية (<bdi dir="ltr">1 / 1,000,000</bdi> من الثانية)، لانهار الكون عائداً إلى ثقب أسود قبل أن تنشأ المجرات أو الحياة.`,
+        significance: `يبرهن على المصداق التجريبي لسورة الملك (٦٧:٣–٤) في أن نشأة الكون اقتضت ضبطاً إلهياً فائقاً.`
+      },
+      {
+        unit: `3`,
+        unitLabel: `الأرض والجبال (٣)`,
+        title: `اكتشاف الجبال المخططة متعددة الألوان في جنوب الصين`,
+        figures: `علماء التفسير وعلماء الجيولوجيا المعاصرون المتأملون في سورة فاطر (٣٥:٢٧).`,
+        account: `فسّر المفسرون المتقدمون لقرون عبارة ﴿جُدَدٌ بِيضٌ وَحُمْرٌ مُّخْتَلِفٌ أَلْوَانُهَا وَغَرَابِيبُ سُودٌ﴾ تفسيراً عاماً أو إجمالياً لعدم وجود جبال مخططة بهذا الوضوح اللوني في الجزيرة العربية أو حوض المتوسط. وفي العصر الحديث، كشف الاستكشاف الجغرافي والتصوير الفوتوغرافي تشكيلات جبلية مدهشة مخططة بألوان زاهية في جنوب الصين (وتحديداً تضاريس <bdi dir="ltr">Zhangye Danxia</bdi> الجيولوجية)، حيث تبدو طبقات معدنية بيضاء ناصعة وحمراء قانية وصفراء وسوداء حالكة مرتبة في خطوط متوازية (<bdi dir="ltr">Judad</bdi>)، وتداولت الأوساط العلمية والشرعية صورها تأكيداً لدقة الخطاب القرآني.`,
+        significance: `يجسد مصداق سورة فصلت (٤١:٥٣) في تتابع كشف الآيات الجيولوجية في الآفاق البعيدة عن بيئة عرب القرن السابع.`
+      },
+      {
+        unit: `4`,
+        unitLabel: `البحار والمياه (٤)`,
+        title: `إسلام القبطان البحري الفرنسي الدكتور غاري بعد قراءة سورة النور`,
+        figures: `الدكتور غاري (قبطان بحري فرنسي وعالم محيطات) وعلماء مسلمون.`,
+        account: `اطلع القبطان البحري الفرنسي الدكتور غاري، الذي أمضى عقوداً يبحر في المحيطات، على آية سورة النور (٢٤:٤٠) في ظلمات البحر اللجي والأمواج المتطبقة. فلما قرأ وصف الظلمة العميقة وتلاشي الضوء والأمواج الباطنية تحت الأمواج السطحية، علّق قائلاً إن قائل هذا النص لا بد أنه خاض تجارب شخصية واسعة في الملاحة بأعماق البحار؛ وحين أُخبر أن النبي محمداً ﷺ عاش في صحراء مكة والمدينة ولم يركب البحر في حياته قط، أدرك أن هذه المعرفة الدقيقة لم تصدر إلا عن خالق البحار، فاعتنق الإسلام.`,
+        significance: `يؤكد أن الحقائق الأوقيانوغرافية العميقة في القرآن حجة مباشرة على مصدره الإلهي.`
+      },
+      {
+        unit: `4`,
+        unitLabel: `البحار والمياه (٤)`,
+        title: `شهادة نائب أميرال في البحرية الباكستانية حول ظلمات الأعماق`,
+        figures: `الشيخ المفتي سيد هشام مغربي ونائب أميرال متقاعد في البحرية الباكستانية.`,
+        account: `روى المحاضر لقاءً شخصياً مع نائب أميرال متقاعد من البحرية الباكستانية شارك في تدريبات الغواصات في المياه العميقة. وعند سؤاله عن الأحوال الفيزيائية لأعماق المحيطات، شهد نائب الأميرال أنه تحت عتبات عمق معينة تصبح ظلمة المحيط مطلقة وغامرة إلى حد تفقد معه الحواس البشرية التمييز بين البحر والسماء، مؤكداً أن ظلمة البحر اللجي حقيقة فيزيائية مطابقة تماماً لتصوير سورة النور (٢٤:٤٠).`,
+        significance: `يثبت أن الخبرة البحرية المعاصرة تصادق حرفياً على الوصف القرآني لأعماق البحار.`
+      },
+      {
+        unit: `5`,
+        unitLabel: `الأحياء والأجنة (٥)`,
+        title: `تحقيق البروفيسور كيث إل. مور في علم الأجنة القرآني بجدة`,
+        figures: `البروفيسور كيث إل. مور (<bdi dir="ltr">Prof. Keith L. Moore</bdi> — أستاذ التشريح وبيولوجيا الخلية والوكيل المساعد الأسبق للعلوم الأساسية بكلية الطب في جامعة تورونتو بكندا، ومؤلف المرجع الطبي العالمي <bdi dir="ltr">The Developing Human</bdi>) وعلماء المؤتمر الطبي العالمي بجدة.`,
+        account: `خلال المؤتمر الطبي العالمي حول الإشارات العلمية في جدة، قدّم العلماء المسلمون للبروفيسور كيث مور نصوص وترجمات سورة المؤمنون (٢٣:١٢–١٤) ومصطلحات النطفة والعلقة والمضغة والعظام وكسوة اللحم. وبعد تحليل منهجي ومقارنة بالبيانات النسيجية الحديثة، قرر أن لفظ «العلقة» يستوعب بدقة تامة ثلاث حقائق بيولوجية في الجنين المبكر (الشبه بالعلقة، التعلق بجدار الرحم، ومظهر كتلة الدم) لم يكن ممكناً رصدها قبل اختراع المجهر المركب على يد أنطوني فان ليفينهوك عام ١٦٧٧م؛ ثم حدّث كتابه الطبي وأضاف إليه فصولاً عن علم الأجنة في الإسلام.`,
+        quote: `«من الواضح لي أن هذه العبارات لا بد أنها جاءت إلى محمد من عند الله؛ لأن معظم هذه المعرفة لم يُكتشف إلا بعد قرون عديدة، وهذا يثبت لي أن محمداً لا بد أن يكون رسول الله».`,
+        significance: `يجلي التطابق التام بين التشريح المجهري الحديث والمصطلح القرآني قبل عصر المجاهر بأكثر من ألف عام.`
+      },
+      {
+        unit: `6`,
+        unitLabel: `التوازن البيئي (٦)`,
+        title: `موعظة العالم لهارون الرشيد في شربة الماء وأزمة إعصار كاترينا (٢٠٠٥)`,
+        figures: `الخليفة هارون الرشيد وعالم زاهد؛ واستشهاد المحاضر بكارثة إعصار كاترينا في نيو أورلينز (٢٠٠٥) ومجلة تايم.`,
+        account: `في الحكاية التراثية، لما همّ هارون الرشيد بشرب قدح ماء بارد، سأله العالم الجالس بجواره: لو مُنعت هذا القدح عند أشد العطش بكم تفتديه؟ فأجاب: بنصف ملكي! فلما شربه، سأله: لو احتبس هذا الماء في بدنك وتعذر خروجه، بكم تفتدي إخراجه؟ فبكى الرشيد وقال: بالنصف الباقي من ملكي! فبيّن العالم أن مُلكاً لا يساوي في مجموعه شربة ماء وإخراجها لا ينبغي أن يورث غروراً. وفي الشاهد المعاصر، استشهد المحاضر بضربة إعصار كاترينا لمدينة نيو أورلينز عام ٢٠٠٥، حيث انهار السد وغرقت المدينة وتعطلت الكهرباء والمياه العذبة والطوارئ في أعظم قوة تقنية، ونشرت مجلة تايم غلافاً بعنوان «عندما تفشل الأنظمة» (<bdi dir="ltr">When Systems Fail</bdi>).`,
+        significance: `يؤكد اعتماد الإنسان المطلق على حوكمة الدورة الهيدرولوجية والتوازن البيئي الإلهي، مصداقاً لسورة الملك (٦٧:٣٠) وسورة الواقعة (٥٦:٦٨–٧٠).`
+      }
+    ];
+
+    // Quiz Dataset: 5 Horizontal Questions, 3 Options each, with tailored per-option feedback
+    const QUIZ_DATA = [
+      {
+        q: `١. وفقاً للإطار المعرفي للتفسير العلمي، ما الحكم المنهجي الصحيح عند تعارض «نص قرآني قطعي الدلالة» مع «نظرية علمية ظنية»؟`,
+        options: [
+          {
+            text: `تقديم النص القرآني القطعي بصورة مطلقة لأن النظريات العلمية ظنية متغيرة.`,
+            correct: true,
+            feedback: `إجابة دقيقة: في المصفوفة المعرفية الرباعية، إذا التقت الحقيقة النقلية القطعية بالفرضية العلمية الظنية فإن الأولوية المطلقة للنص القطعي؛ لأن العلم التجريبي يتطور ويتبدل من نيوتن إلى أينشتاين فميكانيكا الكم.`
+          },
+          {
+            text: `إعادة تأويل النص القرآني القاطع فوراً ليطابق الفرضية العلمية الظنية السائدة.`,
+            correct: false,
+            feedback: `خيار غير دقيق: إعادة التأويل إنما تقع في الحالة الرابعة (تعارض قطعي عقلي مع ظني نقلي)، أما النص القطعي فلا يُخضَع لنظريات ظنية مؤقتة قد تُنقض غداً.`
+          },
+          {
+            text: `اعتماد النظرية العلمية التجريبية معياراً وحيداً للحقيقة ورفض ما لا يقاس مخبرياً.`,
+            correct: false,
+            feedback: `خيار غير دقيق: هذا هو مذهب «العلموية / المادية» (<bdi dir="ltr">Scientism</bdi>) الذي يقع في خطأ معرفي وتناقض ذاتي؛ إذ إن قاعدة اقتصار الصدق على القياس المخبري لا يمكن إثباتها في المختبر.`
+          }
+        ]
+      },
+      {
+        q: `٢. ما القيمة الدقيقة التي وثّقها الفيزيائي ستيفن هوكينج حول المعايرة الأولية للقوى الأربع وتمدد الكون في كتابه «تاريخ موجز للزمن»؟`,
+        options: [
+          {
+            text: `أن القوى الأربع بدأت في وقت لاحق بعد ملايين السنين من نشأة النجوم الأولى.`,
+            correct: false,
+            feedback: `خيار غير دقيق: القوى الأربع (الجاذبية، الكهرومغناطيسية، النووية القوية، النووية الضعيفة) انبثقت في لحظة النشأة الكونية الأولى لا بعدها.`
+          },
+          {
+            text: `أن الكون أزلي ساكن لا يحتاج إلى معايرة زمنية أو بداية من العدم.`,
+            correct: false,
+            feedback: `خيار غير دقيق: فندت تجربة <bdi dir="ltr">COBE</bdi> عام ١٩٩٢ نظرية الكون الأزلي المستقر، وأثبتت الحدوث الزمني والرتق والفتق كما في سورة الأنبياء (٢١:٣٠).`
+          },
+          {
+            text: `أن اختلاف المعايرة أو التمدد بمقدار جزء واحد من مليون من الثانية (<bdi dir="ltr">1 / 1,000,000</bdi>) كان سيؤدي إلى انهيار الكون أو استحالة الحياة.`,
+            correct: true,
+            feedback: `إجابة دقيقة: هذه هي قاعدة جزء من مليون من الثانية التي قررها ستيفن هوكينج، وهي تشهد للتوازن المحكم في سورة الملك (٦٧:٣): ﴿مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ﴾.`
+          }
+        ]
+      },
+      {
+        q: `٣. أين اكتشفت الجيولوجيا الحديثة الجبال المخططة ذات الطبقات البيضاء والحمراء والسوداء الحالك المطابقة لوصف سورة فاطر (٣٥:٢٧)؟`,
+        options: [
+          {
+            text: `في سلسلة الجبال الداكنة المحيطة بمكة المكرمة والمدينة المنورة في القرن السابع.`,
+            correct: false,
+            feedback: `خيار غير دقيق: كانت جبال الجزيرة العربية معروفة بلونها الداكن أو البني المتجانس، ولذلك لم يرَ المفسرون الأوائل تلك التشكيلات المخططة متعددة الألوان.`
+          },
+          {
+            text: `في جنوب الصين (تضاريس دانكسيا الجيولوجية المخططة — <bdi dir="ltr">Zhangye Danxia</bdi>).`,
+            correct: true,
+            feedback: `إجابة دقيقة: اكتُشفت هذه الجبال المخططة بألوانها البيضاء (الحجر الجيري والكوارتز) والحمراء (أكاسيد الحديد) والسوداء الحالك (البازلت والأردواز) في جنوب الصين بعيداً عن ملاحة العرب في القرن السابع.`
+          },
+          {
+            text: `في قاع المحيط الأطلسي عند التقاء مضيق جبل طارق فقط.`,
+            correct: false,
+            feedback: `خيار غير دقيق: مضيق جبل طارق شاهدٌ على ظاهرة التقاء البحرين والبرزخ المائي في المحور الرابع، لا على ظاهرة الجبال المخططة في سورة فاطر.`
+          }
+        ]
+      },
+      {
+        q: `٤. في سورة النور (٢٤:٤٠): ﴿يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ﴾، ما الحقيقة الأوقيانوغرافية التي يشير إليها تكرار لفظ «مَوْجٌ»؟`,
+        options: [
+          {
+            text: `وجود أمواج باطنية داخلية عند حدود الكثافة العميقة تعلوها الأمواج السطحية المدفوعة بالرياح.`,
+            correct: true,
+            feedback: `إجابة دقيقة: اكتشفت علوم البحار الحديثة وجود «الأمواج الداخلية» (<bdi dir="ltr">Internal Waves</bdi>) على الفواصل العميقة بين طبقات الكثافة المائية، وتعلوها الأمواج السطحية ثم السحب، فتتراكم الظلمات.`
+          },
+          {
+            text: `مجرد تكرار بلاغي لتأكيد ارتفاع موجة سطحية واحدة فوق سطح البحر.`,
+            correct: false,
+            feedback: `خيار غير دقيق: النص القرآني يفرق بدقة بين موج داخلي عميق وموج سطحي فوقه، وهو ما أدهش القبطان الفرنسي الدكتور غاري وأسلم بسببه.`
+          },
+          {
+            text: `التقاء المياه العذبة بالأمطار الساقطة فوق الجزر البركانية الضحلة.`,
+            correct: false,
+            feedback: `خيار غير دقيق: الآية تتحدث عن «بحر لجي» أي عميق سحيق الغور تحت ٢٠٠–١٠٠٠ متر حيث ينقرض الطيف الضوئي ولا يرى الغواص يده.`
+          }
+        ]
+      },
+      {
+        q: `٥. ما أبرز دلالة بيولوجية وثّقها البروفيسور كيث إل. مور حول لفظ «العَلَقَة» في سورة المؤمنون (٢٣:١٤)؟`,
+        options: [
+          {
+            text: `أنه يصف مرحلة تكوّن الهيكل العظمي والعضلات في الشهر السادس فقط.`,
+            correct: false,
+            feedback: `خيار غير دقيق: العظام وكسوة اللحم مرحلتان تاليتان بعد العلقة والمضغة في التسلسل الزمني الدقيق لسورة المؤمنون (٢٣:١٤).`
+          },
+          {
+            text: `أنه يجمع بدقة ثلاث حقائق (الشبه بدودة العلقة، التعلق بجدار الرحم، ومظهر كتلة الدم) ولم يكن رصدها ممكناً قبل اختراع المجهر عام ١٦٧٧م.`,
+            correct: true,
+            feedback: `إجابة دقيقة: حجم الجنين في مرحلة العلقة (١–٢ ملم في اليوم ٢٤–٢٥) استحال رؤيته بالعين المجردة قبل مجهر أنطوني فان ليفينهوك عام ١٦٧٧م، وهو ما دفع كيث مور إلى الإقرار بمصدره الإلهي.`
+          },
+          {
+            text: `أنه يشير إلى عملية التلقيح الهوائي في النباتات وتشقق غلاف البذرة الصلب.`,
+            correct: false,
+            feedback: `خيار غير دقيق: التلقيح الهوائي (الرياح اللواقح) وتشقق البذرة (فالق الحب والنوى) يرتبطان بعلم النبات في الحجر (١٥:٢٢) والأنعام (٦:٩٥)، لا بمرحلة العلقة الجنينية.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    const TOTAL_UNITS = 7;
+    const UNIT_IDS = ['unit-0', 'unit-1', 'unit-2', 'unit-3', 'unit-4', 'unit-5', 'unit-6'];
+
+    let appState = {
+      completedUnits: [],
+      quizIndex: 0,
+      quizAnswers: [null, null, null, null, null],
+      activeUnitFilter: 'all',
+      activePortalView: 'all'
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent graceful fallback if shim unavailable
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE CONTROLLERS (All hoisted `function` declarations)
+    // =========================================================================
+
+    function toggleFlipcard(btn) {
+      if (!btn) return;
+      const isFlipped = btn.getAttribute('data-flipped') === 'true';
+      btn.setAttribute('data-flipped', isFlipped ? 'false' : 'true');
+    }
+
+    function switchTab(containerId, targetPanelId, btn) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const panels = container.querySelectorAll('.tab-panel');
+      panels.forEach(function (p) {
+        p.classList.toggle('is-active', p.id === targetPanelId);
+      });
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll('.pill-btn');
+        siblings.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function toggleAccordion(trigger) {
+      if (!trigger || !trigger.parentElement) return;
+      const acc = trigger.parentElement;
+      const open = acc.getAttribute('data-open') === 'true';
+      acc.setAttribute('data-open', open ? 'false' : 'true');
+    }
+
+    function setIrabCase(unitKey, caseKey, btn) {
+      const display = document.getElementById(unitKey + '-case-display');
+      const data = IRAB_CASES[unitKey] && IRAB_CASES[unitKey][caseKey];
+      if (!display || !data) return;
+      const listHtml = data.bullets.map(function (b) { return `<li>` + b + `</li>`; }).join('');
+      display.innerHTML = `<p class="case-phrase">` + data.phrase + `</p><ul class="bullet-list">` + listHtml + `</ul>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function selectCosmicLayer(key, btn) {
+      const box = document.getElementById('cosmic-layer-info');
+      if (box && COSMIC_LAYERS[key]) box.innerHTML = COSMIC_LAYERS[key];
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function selectGeoMode(key, btn) {
+      const box = document.getElementById('geo-mode-info');
+      if (box && GEO_MODES[key]) box.innerHTML = GEO_MODES[key];
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function selectDepthLayer(idx, btn) {
+      const box = document.getElementById('depth-layer-info');
+      if (box && DEPTH_LAYERS[idx]) box.innerHTML = DEPTH_LAYERS[idx];
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function selectEmbryoStage(idx, btn) {
+      const box = document.getElementById('embryo-stage-info');
+      const st = EMBRYO_STAGES[idx];
+      if (box && st) {
+        box.innerHTML = `<span class="meta-tag">` + st.tag + `</span><p class="quran-verse" style="font-size:1.3rem;margin:var(--space-xs) 0;">` + st.verse + `</p><p style="margin:0;">` + st.body + `</p>`;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function selectTuningParam(key, btn) {
+      const box = document.getElementById('tuning-param-info');
+      if (box && TUNING_PARAMS[key]) box.innerHTML = TUNING_PARAMS[key];
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      }
+    }
+
+    function filterUnit(unitId, btn) {
+      appState.activeUnitFilter = unitId;
+      UNIT_IDS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const show = (unitId === 'all' || id === unitId);
+        el.classList.toggle('is-hidden', !show);
+      });
+      document.querySelectorAll('[data-unit-filter]').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-unit-filter') === unitId);
+      });
+      saveAppState();
+    }
+
+    function toggleUnitComplete(unitId, btn) {
+      const idx = appState.completedUnits.indexOf(unitId);
+      if (idx === -1) {
+        appState.completedUnits.push(unitId);
+      } else {
+        appState.completedUnits.splice(idx, 1);
+      }
+      syncProgressUI();
+      saveAppState();
+    }
+
+    function toArabicDigits(n) {
+      const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(n).replace(/[0-9]/g, function (d) { return digits[Number(d)]; });
+    }
+
+    function syncProgressUI() {
+      UNIT_IDS.forEach(function (id) {
+        const btn = document.getElementById('btn-done-' + id);
+        if (!btn) return;
+        const done = appState.completedUnits.indexOf(id) !== -1;
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        btn.innerHTML = done
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i> محور مكتمل`
+          : `<i data-lucide="check" aria-hidden="true"></i> تحديد المحور كمكتمل`;
+      });
+
+      const unitCount = appState.completedUnits.length;
+      let quizScore = 0;
+      let quizAnswered = 0;
+      appState.quizAnswers.forEach(function (ans, qIdx) {
+        if (ans !== null) {
+          quizAnswered++;
+          if (QUIZ_DATA[qIdx] && QUIZ_DATA[qIdx].options[ans] && QUIZ_DATA[qIdx].options[ans].correct) {
+            quizScore++;
+          }
+        }
+      });
+
+      const kpiUnits = document.getElementById('kpi-units');
+      const kpiQuiz = document.getElementById('kpi-quiz');
+      const kpiPercent = document.getElementById('kpi-percent');
+      const bar = document.getElementById('main-progress-bar');
+      const fill = document.getElementById('main-progress-fill');
+
+      const totalPct = Math.round(((unitCount + quizAnswered) / (TOTAL_UNITS + QUIZ_DATA.length)) * 100);
+      if (kpiUnits) kpiUnits.textContent = toArabicDigits(unitCount) + ` / ٧`;
+      if (kpiQuiz) kpiQuiz.textContent = toArabicDigits(quizScore) + ` / ٥`;
+      if (kpiPercent) kpiPercent.textContent = toArabicDigits(totalPct) + `٪`;
+      if (bar) bar.setAttribute('aria-valuenow', String(totalPct));
+      if (fill) fill.style.width = totalPct + `%`;
+
+      const liveScoreEl = document.getElementById('quiz-live-score');
+      if (liveScoreEl) liveScoreEl.textContent = `النتيجة المباشرة: ` + toArabicDigits(quizScore) + ` / ٥`;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `انقر مرة أخرى لتأكيد المسح`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> إعادة ضبط التقدم`;
+      appState.completedUnits = [];
+      appState.quizAnswers = [null, null, null, null, null];
+      appState.quizIndex = 0;
+      syncProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 4. DEDICATED 4-VIEW PORTAL RENDERING & FILTERING
+    // =========================================================================
+
+    function setPortalView(viewId, btn) {
+      appState.activePortalView = viewId;
+      document.querySelectorAll('[data-portal-block]').forEach(function (blk) {
+        const match = (viewId === 'all' || blk.getAttribute('data-portal-block') === viewId);
+        blk.classList.toggle('is-hidden', !match);
+      });
+      document.querySelectorAll('[data-view-filter]').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-view-filter') === viewId);
+      });
+      saveAppState();
+    }
+
+    function applyPortalFilters() {
+      const unitSelect = document.getElementById('portal-unit-select');
+      const searchInput = document.getElementById('portal-search-input');
+      const unitVal = unitSelect ? unitSelect.value : 'all';
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      renderPortalView1(unitVal, query);
+      renderPortalView2(unitVal, query);
+      renderPortalView3(unitVal, query);
+      renderPortalView4(unitVal, query);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderPortalView1(unitVal, query) {
+      const container = document.getElementById('container-ayah-plain');
+      const badge = document.getElementById('count-ayah-plain');
+      if (!container) return;
+      const items = PORTAL_AYAH_PLAIN.filter(function (item) {
+        const matchUnit = (unitVal === 'all' || item.unit === unitVal);
+        const hay = (item.ref + ' ' + item.arabic + ' ' + item.meaning + ' ' + item.unitLabel).toLowerCase();
+        return matchUnit && (!query || hay.indexOf(query) !== -1);
+      });
+      if (badge) badge.textContent = toArabicDigits(items.length) + ` شواهد`;
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد آيات مطابقة لخيارات التصفية الحالية في هذا القسم.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(function (item) {
+        const irabHtml = item.irab.map(function (entry) {
+          return `<div class="irab-item"><span class="irab-word">` + entry.w + `</span><span class="irab-parse">` + entry.p + `</span></div>`;
+        }).join('');
+        return `
+          <article class="quran-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <span class="quran-ref">` + item.ref + `</span>
+              <span class="meta-tag">` + item.unitLabel + `</span>
+            </div>
+            <p class="quran-verse">` + item.arabic + `</p>
+            <div class="accordion" data-open="false">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>كشف المعنى والإعراب النحوي الكامل لهذه الآية</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p style="margin-top:0;"><strong>المعنى:</strong> ` + item.meaning + `</p>
+                <div class="irab-list">` + irabHtml + `</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderPortalView2(unitVal, query) {
+      const container = document.getElementById('container-ayah-irab');
+      const badge = document.getElementById('count-ayah-irab');
+      if (!container) return;
+      const items = PORTAL_AYAH_IRAB.filter(function (item) {
+        const matchUnit = (unitVal === 'all' || item.unit === unitVal);
+        const irabText = item.irab.map(function (x) { return x.w + ' ' + x.p; }).join(' ');
+        const hay = (item.ref + ' ' + item.arabic + ' ' + item.meaning + ' ' + item.rhetoric + ' ' + irabText).toLowerCase();
+        return matchUnit && (!query || hay.indexOf(query) !== -1);
+      });
+      if (badge) badge.textContent = toArabicDigits(items.length) + ` شواهد رئيسية`;
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد تحليلات نحوية مطابقة لخيارات التصفية الحالية.</div>`;
+        return;
+      }
+      const mainCards = items.map(function (item) {
+        const irabHtml = item.irab.map(function (entry) {
+          return `<div class="irab-item"><span class="irab-word">` + entry.w + `</span><span class="irab-parse">` + entry.p + `</span></div>`;
+        }).join('');
+        return `
+          <article class="diag-card-sage" style="display:grid;gap:var(--space-md);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <span class="quran-ref">` + item.ref + `</span>
+              <span class="meta-tag">` + item.unitLabel + `</span>
+            </div>
+            <p class="quran-verse">` + item.arabic + `</p>
+            <div class="pearl-callout-gold">
+              <p style="margin:0 0 var(--space-xs);"><strong>المعنى التفسيري:</strong> ` + item.meaning + `</p>
+              <p style="margin:0;"><strong>الدلالة الصرفية والبلاغية:</strong> ` + item.rhetoric + `</p>
+            </div>
+            <div>
+              <span class="gold-label">التحليل الإعرابي كلمة بكلمة:</span>
+              <div class="irab-list">` + irabHtml + `</div>
+            </div>
+          </article>`;
+      }).join('');
+
+      const supList = SUPPORTING_AYAHS.map(function (s) {
+        return `<div class="irab-item"><span class="quran-ref" style="margin-bottom:4px;">` + s.ref + `</span><p class="quran-verse" style="font-size:1.15rem;">` + s.text + `</p></div>`;
+      }).join('');
+      const supAccordion = (unitVal === 'all' && !query) ? `
+        <div class="accordion" data-open="false">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>الآيات القرآنية المساندة الواردة في سياق الشرح المنهجي والعلمي</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-body">
+            <div class="irab-list">` + supList + `</div>
+          </div>
+        </div>` : '';
+
+      container.innerHTML = mainCards + supAccordion;
+    }
+
+    function renderPortalView3(unitVal, query) {
+      const container = document.getElementById('container-hadith');
+      const badge = document.getElementById('count-hadith');
+      if (!container) return;
+      const items = PORTAL_HADITH.filter(function (item) {
+        const matchUnit = (unitVal === 'all' || item.unit === unitVal || (item.unit === '0' && unitVal !== '1'));
+        const hay = (item.title + ' ' + item.arabic + ' ' + item.fullMeaning + ' ' + item.context).toLowerCase();
+        return matchUnit && (!query || hay.indexOf(query) !== -1);
+      });
+      if (badge) badge.textContent = toArabicDigits(items.length) + ` بنود موثقة`;
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد روايات أو ملاحظات حديثية مطابقة للبحث.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(function (item) {
+        return `
+          <article class="hadith-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <strong style="color:var(--primary);">` + item.title + `</strong>
+              <span class="meta-tag">` + item.unitLabel + `</span>
+            </div>
+            <p class="hadith-text">` + item.arabic + `</p>
+            <div class="pearl-callout">
+              <p style="margin:0 0 var(--space-xs);"><strong>النص والمعنى الكامل:</strong> ` + item.fullMeaning + `</p>
+              <p style="margin:0;"><strong>السياق التفسيري والمنهجي:</strong> ` + item.context + `</p>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderPortalView4(unitVal, query) {
+      const container = document.getElementById('container-stories');
+      const badge = document.getElementById('count-stories');
+      if (!container) return;
+      const items = PORTAL_STORIES.filter(function (item) {
+        const matchUnit = (unitVal === 'all' || item.unit === unitVal);
+        const hay = (item.title + ' ' + item.figures + ' ' + item.account + ' ' + (item.quote || '') + ' ' + item.significance).toLowerCase();
+        return matchUnit && (!query || hay.indexOf(query) !== -1);
+      });
+      if (badge) badge.textContent = toArabicDigits(items.length) + ` شواهد تاريخية`;
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد قصص أو شواهد تاريخية مطابقة لخيارات البحث.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(function (item) {
+        const quoteHtml = item.quote ? `<blockquote class="story-quote">` + item.quote + `</blockquote>` : '';
+        return `
+          <article class="story-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <h4 class="subhead" style="margin:0;">` + item.title + `</h4>
+              <span class="meta-tag">` + item.unitLabel + `</span>
+            </div>
+            <p style="margin:0;"><strong>السياق والأعلام:</strong> ` + item.figures + `</p>
+            <p style="margin:0;"><strong>الرواية والشاهد:</strong> ` + item.account + `</p>
+            ` + quoteHtml + `
+            <div class="pearl-callout">
+              <strong>الدلالة المصدريّة والتفسيرية:</strong> ` + item.significance + `
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. HORIZONTAL 5-QUESTION QUIZ CONTROLLER
+    // =========================================================================
+
+    function renderQuiz() {
+      const stepper = document.getElementById('quiz-stepper');
+      const stage = document.getElementById('quiz-stage');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const progLabel = document.getElementById('quiz-progress-label');
+      if (!stepper || !stage) return;
+
+      // Render 5 horizontal step pills
+      stepper.innerHTML = QUIZ_DATA.map(function (q, idx) {
+        const ans = appState.quizAnswers[idx];
+        let cls = 'step-pill';
+        if (idx === appState.quizIndex) cls += ' is-current';
+        else if (ans !== null) {
+          cls += q.options[ans].correct ? ' is-correct' : ' is-wrong';
+        }
+        return `<button type="button" class="` + cls + `" onclick="jumpQuiz(` + idx + `)" aria-label="السؤال ` + toArabicDigits(idx + 1) + `">` + toArabicDigits(idx + 1) + `</button>`;
+      }).join('');
+
+      const cur = appState.quizIndex;
+      const qObj = QUIZ_DATA[cur];
+      const chosen = appState.quizAnswers[cur];
+
+      const optionsHtml = qObj.options.map(function (opt, oIdx) {
+        let cls = 'quiz-option-btn';
+        let icon = '';
+        if (chosen !== null) {
+          if (oIdx === chosen) {
+            cls += opt.correct ? ' selected-correct' : ' selected-wrong';
+            icon = opt.correct ? '✓ اختيار صائب' : '✕ اختيار غير دقيق';
+          } else if (opt.correct) {
+            cls += ' reveal-correct';
+            icon = '✓ الإجابة الصحيحة';
+          }
+        }
+        const disabledAttr = chosen !== null ? 'disabled' : '';
+        return `<button type="button" class="` + cls + `" ` + disabledAttr + ` onclick="answerQuiz(` + cur + `, ` + oIdx + `)"><span>` + opt.text + `</span><span style="font-size:var(--label-size);white-space:nowrap;">` + icon + `</span></button>`;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (chosen !== null) {
+        const opt = qObj.options[chosen];
+        const fbClass = opt.correct ? 'quiz-feedback is-visible fb-correct' : 'quiz-feedback is-visible fb-wrong';
+        feedbackHtml = `<div class="` + fbClass + `"><strong>التوضيح الأكاديمي لخيارك:</strong> ` + opt.feedback + `</div>`;
+      }
+
+      stage.innerHTML = `
+        <div style="display:grid;gap:var(--space-md);">
+          <h3 class="subhead" style="margin:0;font-size:1.2rem;">` + qObj.q + `</h3>
+          <div class="quiz-options">` + optionsHtml + `</div>
+          ` + feedbackHtml + `
+        </div>`;
+
+      if (prevBtn) prevBtn.disabled = (cur === 0);
+      if (nextBtn) nextBtn.disabled = (cur === QUIZ_DATA.length - 1);
+      if (progLabel) progLabel.textContent = `السؤال ` + toArabicDigits(cur + 1) + ` من ٥`;
+    }
+
+    function jumpQuiz(idx) {
+      if (idx >= 0 && idx < QUIZ_DATA.length) {
+        appState.quizIndex = idx;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function stepQuiz(delta) {
+      jumpQuiz(appState.quizIndex + delta);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (appState.quizAnswers[qIdx] !== null) return;
+      appState.quizAnswers[qIdx] = oIdx;
+      syncProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `تأكيد إعادة الاختبار`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة الاختبار`;
+      appState.quizAnswers = [null, null, null, null, null];
+      appState.quizIndex = 0;
+      syncProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedUnits)) appState.completedUnits = saved.completedUnits;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (typeof saved.activeUnitFilter === 'string') appState.activeUnitFilter = saved.activeUnitFilter;
+            if (typeof saved.activePortalView === 'string') appState.activePortalView = saved.activePortalView;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      filterUnit(appState.activeUnitFilter, null);
+      setPortalView(appState.activePortalView, null);
+      applyPortalFilters();
+      syncProgressUI();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

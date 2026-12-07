@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Heart Module By Muallima of Jamia Amina Principal — Lecture 18</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surface tokens */
+      --background: #F5F1E6;
+      --surface-container-low: #FAF8F2;
+      --surface-container: #EFE5CE;
+      --surface-container-sage: #DCE5DF;
+      --surface-container-high: #E5DAC0;
+
+      /* Ink tokens */
+      --on-surface: #112236;
+      --on-surface-variant: #374857;
+      --on-dark: #FAF8F2;
+      --on-dark-muted: #DCE5DF;
+
+      /* Border & rule tokens */
+      --outline: #C59B3B;
+      --outline-variant: #D0C5AE;
+      --outline-sage: #B4C4BA;
+      --outline-navy: #2A3F59;
+
+      /* Accent tokens */
+      --primary: #143B2A;
+      --on-primary: #FAF8F2;
+      --primary-container: #DCE5DF;
+      --on-primary-container: #143B2A;
+
+      --secondary: #112236;
+      --on-secondary: #FAF8F2;
+      --secondary-container: #E4E9EF;
+      --on-secondary-container: #112236;
+
+      --tertiary: #B3882B;
+      --gold-foil: #C59B3B;
+      --gold-text-on-light: #7A5812;
+      --gold-wash: #EFE5CE;
+
+      /* Semantic tokens */
+      --positive: #143B2A;
+      --positive-bg: #DCE5DF;
+      --warning: #8C5E14;
+      --warning-bg: #EFE5CE;
+      --error: #8C2323;
+      --error-bg: #F5E1E1;
+      --on-error: #FAF8F2;
+      --focus: #143B2A;
+
+      /* Typography */
+      --font-headline: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      --font-label: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.9rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --arabic-lg: clamp(1.5rem, 1.25rem + 1.1vw, 2.05rem);
+      --arabic-md: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+
+      /* Shapes: modular diagonally-opposite rounded corners + capsule pills */
+      --rounded-diagonal: 18px 0 18px 0;
+      --rounded-diagonal-lg: 24px 0 24px 0;
+      --rounded-diagonal-sm: 12px 0 12px 0;
+      --rounded-pill: 9999px;
+
+      /* Borders: strictly flat vector, zero shadows */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline);
+      --hairline-sage: 1px solid var(--outline-sage);
+      --hairline-emerald: 1px solid var(--primary);
+      --hairline-navy: 1px solid var(--secondary);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Flat vector geometric cover band */
+    .hero-band {
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      border-bottom: 2px solid var(--gold-foil);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-motif-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--rounded-pill);
+      color: var(--gold-foil);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: transparent;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-dark);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: var(--subhead-size);
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .hero-meta-card {
+      background-color: var(--primary);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md);
+    }
+
+    .hero-meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-foil);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .hero-meta-value {
+      color: var(--on-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    /* Progress bar panel inside hero */
+    .study-tracker-bar {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .tracker-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tracker-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .tracker-metrics {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-pill);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Landmark Navigation */
+    .landmark-nav {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline-gold);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .landmark-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--secondary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--tertiary);
+    }
+
+    .nav-pill.is-accent {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Content Container */
+    .page-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Geometric ornamental rule */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+      color: var(--gold-text-on-light);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--gold-foil);
+    }
+
+    /* Section Shell: Diagonal rounded corners, 1px hairline border, zero drop shadow */
+    .lecture-section {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .lecture-section.is-sage {
+      background-color: var(--surface-container-sage);
+      border: var(--hairline-sage);
+    }
+
+    .lecture-section.is-gold {
+      background-color: var(--surface-container);
+      border: var(--hairline-gold);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-gold);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .subtopic-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Mastery toggle button */
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline-emerald);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastery-btn:hover {
+      background-color: var(--surface-container-sage);
+    }
+
+    .mastery-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Modular inner cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .inner-card {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .inner-card.sage {
+      background-color: var(--surface-container-sage);
+      border: var(--hairline-sage);
+    }
+
+    .inner-card.ivory {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+    }
+
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-diagonal-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .nested-callout.navy-accent {
+      border-left-color: var(--secondary);
+    }
+
+    .nested-callout.gold-accent {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Arabic Typography */
+    .arabic-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .arabic-script {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-lg);
+      line-height: 2.05;
+      color: var(--secondary);
+      direction: rtl;
+      unicode-bidi: isolate;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.25em;
+      line-height: 1.6;
+      color: var(--primary);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+
+    .ayah-ref-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-self: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Structured nested bullet lists */
+    .scholar-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 75ch;
+    }
+
+    .scholar-list li {
+      line-height: 1.65;
+    }
+
+    .scholar-list ul {
+      margin-top: var(--space-xs);
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Capsule Pill Tabs & Filters */
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline-navy);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .pill-btn[aria-selected="true"],
+    .pill-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-btn.navy-active.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Action buttons */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.secondary {
+      background-color: transparent;
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .action-btn.secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .action-btn.gold {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Interactive Tab Panels */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .interactive-panel.sage-bg {
+      background-color: var(--surface-container-sage);
+      border-color: var(--outline-sage);
+    }
+
+    /* Flipcards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flipcard-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 170px;
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      align-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flipcard-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .flipcard-btn[aria-pressed="true"] {
+      background-color: var(--surface-container-sage);
+      border-color: var(--primary);
+    }
+
+    .flip-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-text-on-light);
+    }
+
+    .flipcard-btn[aria-pressed="true"] .flip-hint {
+      color: var(--primary);
+    }
+
+    /* Comparison Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal);
+      background-color: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-gold);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.is-highlighted td {
+      background-color: var(--surface-container-sage);
+    }
+
+    /* Accordion / Expandable Notes */
+    .accordion-box {
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-sm);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+    }
+
+    .accordion-trigger[aria-expanded="true"] {
+      background-color: var(--surface-container-sage);
+      border-bottom: var(--hairline-sage);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .accordion-body[hidden] { display: none; }
+
+    /* Range Slider Styling */
+    .slider-control {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    /* Word-by-word grammatical chips */
+    .morph-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      direction: rtl;
+      justify-content: flex-start;
+    }
+
+    .morph-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-sm);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      direction: ltr;
+    }
+
+    .morph-chip:hover,
+    .morph-chip.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .morph-chip .arabic-word {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .morph-chip .translit-word {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.88;
+    }
+
+    /* Quiz Styling */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-diagonal-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-gold);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-option-btn {
+      text-align: left;
+      padding: var(--space-lg);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-diagonal);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 92px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .quiz-option-btn.is-correct {
+      background-color: var(--positive-bg);
+      border: 2px solid var(--positive);
+      color: var(--primary);
+    }
+
+    .quiz-option-btn.is-partial {
+      background-color: var(--warning-bg);
+      border: 2px solid var(--warning);
+      color: var(--secondary);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-feedback-box {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-diagonal);
+      border: var(--hairline-gold);
+      background-color: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback-box.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .quiz-feedback-box.is-partial {
+      background-color: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--secondary);
+      color: var(--on-dark);
+      border-top: 2px solid var(--gold-foil);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Container & Mobile Responsiveness */
+    .card-wrapper { container-type: inline-size; }
+
+    @container (min-width: 560px) {
+      .split-2col {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 559px) {
+      .split-2col {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner { padding: var(--space-lg) var(--space-md); }
+      .page-grid { padding: var(--space-lg) var(--space-md); gap: var(--space-xl); }
+      .lecture-section, .quiz-shell { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Hero Band -->
+  <header class="hero-band">
+    <svg class="hero-motif-bg" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="islamic-star-lattice" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M40 0 L52 28 L80 40 L52 52 L40 80 L28 52 L0 40 L28 28 Z" fill="none" stroke="var(--gold-foil)" stroke-width="1"/>
+          <rect x="20" y="20" width="40" height="40" fill="none" stroke="var(--gold-foil)" stroke-width="0.7" transform="rotate(45 40 40)"/>
+          <circle cx="40" cy="40" r="6" fill="none" stroke="var(--gold-foil)" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="260" fill="url(#islamic-star-lattice)"/>
+    </svg>
+
+    <div class="hero-inner">
+      <div class="hero-kicker-row">
+        <span class="kicker-pill">The Heart Module (Qalbi Framework) • Lecture 18</span>
+        <span class="kicker-pill">Surah Al-Qalam (Chapter 68), Verses 34–50</span>
+      </div>
+
+      <div>
+        <h1 class="hero-title">Heart Module By Muallima of Jamia Amina Principal</h1>
+        <p class="hero-subtitle">A structured analytical study of Lecture 18 by <strong>Muallima Umme Zishan (Muallima Zubeda Baji)</strong>, examining the eternal contrast between the <em>Muttaqeen</em> and <em>Mujrimeen</em>, the terrors of Judgment Day, <em>Istidraj</em>, and the Prophetic parable of Prophet Yunus (AS).</p>
+      </div>
+
+      <div class="hero-meta-grid">
+        <div class="hero-meta-card">
+          <div class="hero-meta-label">Course &amp; Module</div>
+          <div class="hero-meta-value">The Heart Module (<em>Qalbi Framework</em>) — Lecture 18</div>
+        </div>
+        <div class="hero-meta-card">
+          <div class="hero-meta-label">Speaker &amp; Institution</div>
+          <div class="hero-meta-value">Muallima Umme Zishan (Muallima Zubeda Baji) • Jamia Amina Principal</div>
+        </div>
+        <div class="hero-meta-card">
+          <div class="hero-meta-label">Text Focus</div>
+          <div class="hero-meta-value">Surah Al-Qalam (Chapter 68), Verses 34–50</div>
+        </div>
+        <div class="hero-meta-card">
+          <div class="hero-meta-label">Core Theme</div>
+          <div class="hero-meta-value"><em>Muttaqeen</em> vs. <em>Mujrimeen</em>; <em>Kashf 'an Saq</em>; <em>Istidraj</em>; &amp; Prophet Yunus (AS) (<em>Sahib-il-Hoot</em>)</div>
+        </div>
+      </div>
+
+      <!-- Interactive Study Progress Tracker -->
+      <div class="study-tracker-bar">
+        <div class="tracker-top">
+          <span class="tracker-title">Lecture 18 Study Mastery Tracker</span>
+          <div class="pill-bar">
+            <span class="tracker-metrics" id="mastery-summary">0 of 7 Lecture Sections Mastered • Quiz: Not Completed</span>
+            <button type="button" class="action-btn secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progressbar">
+          <div class="progress-fill" id="mastery-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Landmark Navigation -->
+  <nav class="landmark-nav" aria-label="Lecture sections navigation">
+    <div class="landmark-nav-inner">
+      <a class="nav-pill is-accent" href="#overview">Introduction &amp; Framework</a>
+      <a class="nav-pill" href="#sec-1">1. Verses 34–35</a>
+      <a class="nav-pill" href="#sec-2">2. Verses 36–41</a>
+      <a class="nav-pill" href="#sec-3">3. Verses 42–43</a>
+      <a class="nav-pill" href="#sec-4">4. Hadith: Kashf-e-Saq</a>
+      <a class="nav-pill" href="#sec-5">5. Verses 44–45</a>
+      <a class="nav-pill" href="#sec-6">6. Verses 46–47</a>
+      <a class="nav-pill" href="#sec-7">7. Verses 48–50 &amp; Conclusion</a>
+      <a class="nav-pill" href="#ayah-pure">Qurani Ayah Without Clarification</a>
+      <a class="nav-pill" href="#ayah-grammar">Qurani Ayah &amp; Grammar</a>
+      <a class="nav-pill" href="#hadith-section">Hadith with Meaning</a>
+      <a class="nav-pill" href="#stories-section">Stories &amp; Anecdotes</a>
+      <a class="nav-pill" href="#quiz-section">5-Question Quiz</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- GENERAL OVERVIEW / INTRODUCTION TO LECTURE 18 -->
+    <section id="overview" class="lecture-section">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">General Overview &amp; Framework</div>
+          <h2 class="section-title">Introduction to Lecture 18</h2>
+        </div>
+        <span class="kicker-pill" style="color: var(--primary); border-color: var(--primary);">Sole Source Grounding</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="inner-card sage">
+          <h3 class="subtopic-heading">Session Details</h3>
+          <ul class="scholar-list">
+            <li><strong>Course &amp; Module:</strong> The Heart Module (<em>Qalbi Framework</em>)</li>
+            <li><strong>Speaker:</strong> Muallima Umme Zishan (Muallima Zubeda Baji), Principal of Jamia Amina</li>
+            <li><strong>Text Focus:</strong> Surah Al-Qalam (Chapter 68), Verses 34–50 (resuming directly from the previous session's parable of the owners of the garden, <em>bagh walay ka qissa</em>, at Ayah 34)</li>
+            <li><strong>Core Theme:</strong> The Eternal Contrast Between the Pious (<em>Muttaqeen</em>) and the Criminals (<em>Mujrimeen</em>); The Terrors of Judgment Day &amp; The Uncovering of the Shin (<em>Kashf 'an Saq</em>); The Danger of <em>Istidraj</em> (Deceptive Leniency); and The Prophetic Parable of Prophet Yunus (AS) (<em>Sahib-il-Hoot</em>).</li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Interactive Lecture Roadmap</h3>
+          <div class="pill-bar" role="tablist" aria-label="Overview Roadmap Tabs">
+            <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" onclick="switchOverviewTab(0, this)">Thematic Progression</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" onclick="switchOverviewTab(1, this)">Key Authorities Cited</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" onclick="switchOverviewTab(2, this)">Next Session Scope</button>
+          </div>
+          <div id="overview-tab-content" class="nested-callout" style="margin-top: var(--space-sm);">
+            <p style="margin:0;"><strong>Thematic Progression (Verses 34–50):</strong> Lecture 18 transitions from earthly and heavenly punishments for disbelievers to the eternal abode of the <em>Muttaqeen</em> (34–35), refutes pagan analogies by demanding four forms of proof (36–41), depicts the terror of <em>Kashf 'an Saq</em> and inability to prostrate (42–43 &amp; Hadith commentary), warns against <em>Istidraj</em> through the example of Pharaoh and Sufi teachings (44–45), affirms freedom from material greed and unseen claims (46–47), and culminates in the command of <em>Sabr</em> illustrated by Prophet Yunus (AS) and the repentance of Mosul (48–50).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Element 2 in Overview: Core Spiritual & Arabic Terminology Flipcards -->
+      <div>
+        <h3 class="subtopic-heading">Interactive Terminology Primer (Click any card to reveal its Lecture 18 explanation)</h3>
+        <div class="flip-grid">
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleFlipcard(this, 0)">
+            <div>
+              <div class="flip-hint">Term 01 • Click to Flip</div>
+              <div style="font-weight:700; font-size:1.1rem; color:var(--secondary); margin-top:4px;"><em>Taqwa</em> &amp; <em>Naseeb-e-Dervish</em></div>
+            </div>
+            <div class="flip-body" style="font-size:0.92rem; color:var(--on-surface-variant);">Front: Foundational condition for Quranic promises.</div>
+          </button>
+
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleFlipcard(this, 1)">
+            <div>
+              <div class="flip-hint">Term 02 • Click to Flip</div>
+              <div style="font-weight:700; font-size:1.1rem; color:var(--secondary); margin-top:4px;"><em>Istifham-e-Inkari</em> (<span class="arabic-inline">أَ</span>)</div>
+            </div>
+            <div class="flip-body" style="font-size:0.92rem; color:var(--on-surface-variant);">Front: Rhetorical grammatical device in Ayah 35.</div>
+          </button>
+
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleFlipcard(this, 2)">
+            <div>
+              <div class="flip-hint">Term 03 • Click to Flip</div>
+              <div style="font-weight:700; font-size:1.1rem; color:var(--secondary); margin-top:4px;"><em>Kashf 'an Saq</em> (<span class="arabic-inline">كشف عن ساق</span>)</div>
+            </div>
+            <div class="flip-body" style="font-size:0.92rem; color:var(--on-surface-variant);">Front: Classical Arabic idiom &amp; Hadith exegesis in Ayah 42.</div>
+          </button>
+
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleFlipcard(this, 3)">
+            <div>
+              <div class="flip-hint">Term 04 • Click to Flip</div>
+              <div style="font-weight:700; font-size:1.1rem; color:var(--secondary); margin-top:4px;"><em>Istidraj</em> (<span class="arabic-inline">استدراج</span>)</div>
+            </div>
+            <div class="flip-body" style="font-size:0.92rem; color:var(--on-surface-variant);">Front: Gradual, undetected entrapment via worldly blessings.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider">Comprehensive Breakdown of Lecture 18</div>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1" class="lecture-section is-sage card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 1 • Surah Al-Qalam</div>
+          <h2 class="section-title">1. The Reward of the God-Fearing vs. The False Analogies of Disbelievers (Verses 34–35)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec1" aria-pressed="false" onclick="toggleSectionMastery('sec1', this)">Mark Section 1 Complete</button>
+      </div>
+
+      <div class="split-2col">
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 34</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Surah Al-Qalam • Ayah 34</span>
+            <p class="arabic-script">إِنَّ لِلْمُتَّقِينَ عِنْدَ رَبِّهِمْ جَنَّاتِ النَّعِيمِ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Context &amp; Transition:</strong> Having previously detailed the earthly and heavenly punishments reserved for the disbelievers and transgressors, Allah now transitions to the state of the God-fearing (<em>Muttaqeen</em>).</li>
+            <li><strong>Exegesis:</strong> For those who cultivate <em>Taqwa</em> (God-consciousness), there are <em>Jannat-un-Na'eem</em>—gardens bountifully filled with eternal favours in the presence of their Lord. These are not ordinary or empty gardens; their true reality, beauty, and bliss are known to Allah alone, and have never been seen by any human eye, heard by any ear, or conceived by any human heart.</li>
+            <li><strong>Spiritual Insight (<em>Naseeb-e-Dervish</em>):</strong> The seeker's share (<em>Dervish ka naseeb</em>) is to adopt <em>Taqwa</em> as their inner and outer garment (<em>Sha'ar</em>). One must realise that all divine promises of goodness throughout the Quran are exclusively reserved for those who truly fear Allah. They are <strong>not</strong> for scholars (<em>'Ulama</em>), jurists (<em>Muftis</em>), spiritual elders (<em>Mashaikh</em>), ascetics (<em>Zuhhad</em>), pilgrims (<em>Hajjis</em>), or worshippers who consume unlawful (<em>Haram</em>) wealth, commit fraud, or lead people astray.</li>
+            <li><strong>The Delusion of the Makkan Polytheists:</strong> The Makkan pagans used to argue: <em>"If Judgment Day, Paradise, and Hell exist as Muhammad (ﷺ) claims, we will receive far superior gardens than the poor Muslims!"</em> They performed a flawed personal analogy (<em>Qiyas</em>) based on their worldly wealth and social status—assuming that since they were materially superior to Muslims in this world, they would naturally be superior (or at least equal) in the Afterlife.</li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 35</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Surah Al-Qalam • Ayah 35</span>
+            <p class="arabic-script">أَفَنَجْعَلُ الْمُسْلِمِينَ كَالْمُجْرِمِينَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Divine Refutation:</strong> Allah utterly refutes their claim: <em>"Shall We then treat those who submit (Muslims) like the guilty criminals (Mujrimeen)?"</em></li>
+            <li><strong>Linguistic Breakdown:</strong> The opening interrogative <em>Hamza</em> (<span class="arabic-inline">أَ</span>) serves as <em>Istifham-e-Inkari</em> (an emphatic rhetorical rejection). It signifies that it is logically and divinely impossible for Muslims and criminals to be treated equally. Believers will receive Paradise, while disbelievers will receive Hellfire.</li>
+          </ul>
+
+          <!-- Interactive Element 1A: Analogy Deconstructor -->
+          <div class="interactive-panel sage-bg" style="margin-top: var(--space-md);">
+            <div class="section-kicker" style="margin:0;">Interactive Analogy Deconstructor</div>
+            <div class="pill-bar" role="tablist" aria-label="Compare Worldly Qiyas vs Divine Judgment">
+              <button type="button" class="pill-btn is-active" onclick="setSec1Mode('makkan', this)">Makkan Polytheists' False <em>Qiyas</em></button>
+              <button type="button" class="pill-btn" onclick="setSec1Mode('quranic', this)">Quranic Refutation (Ayah 34–35)</button>
+            </div>
+            <div id="sec1-deconstructor" class="nested-callout">
+              <p style="margin:0;"><strong>Makkan Claim:</strong> Measured the Afterlife by worldly wealth and status, claiming superior gardens—or at minimum equality—with the believers.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Element 1B: Criterion Checklist -->
+          <div class="accordion-box">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Check: Who Qualifies for Quranic Promises of Goodness?</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body" hidden>
+              <p style="margin:0;">According to the spiritual insight (<em>Naseeb-e-Dervish</em>), titles such as <em>'Ulama</em>, <em>Muftis</em>, <em>Mashaikh</em>, <em>Zuhhad</em>, <em>Hajjis</em>, or worshippers hold no promise if a person consumes <em>Haram</em> wealth, commits fraud, or misleads people. The Quranic promise of goodness belongs exclusively to those who adopt <em>Taqwa</em> as their <em>Sha'ar</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2" class="lecture-section card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 2 • Surah Al-Qalam</div>
+          <h2 class="section-title">2. Demanding Proofs: Exposing the Disbelievers' Delusions (Verses 36–41)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec2" aria-pressed="false" onclick="toggleSectionMastery('sec2', this)">Mark Section 2 Complete</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="inner-card">
+          <h3 class="subtopic-heading">Ayah 36 — Divine Reprimand (<em>Etab</em>)</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 36</span>
+            <p class="arabic-script">مَا لَكُمْ كَيْفَ تَحْكُمُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Divine Reprimand (<em>Etab</em>):</strong> <em>"What is the matter with you? How do you judge?"</em> How can Paradise and Hell, Allah's pleasure and His wrath, or heavenly bliss and hellish torment ever be considered equal? Their judgement is baseless (<em>batil</em>).</li>
+          </ul>
+        </div>
+
+        <div class="inner-card sage">
+          <h3 class="subtopic-heading">Ayats 37–38 — Challenge 1: Scriptural Proof (<em>Naqli Daleel</em>)</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayats 37–38</span>
+            <p class="arabic-script">أَمْ لَكُمْ كِتَابٌ فِيهِ تَدْرُسُونَ • إِنَّ لَكُمْ فِيهِ لَمَا تَيَخَّرُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Challenge 1 (Scriptural Proof / <em>Naqli Daleel</em>):</strong> Do you possess a divine book revealed from heaven in which you study (<em>Tadrusoon</em>—meaning reading and studying), stating that you will receive whatever your desires choose (<em>Takhayyaroon</em>)? Allah never sent any such writing to you; your claims stem purely from selfish desires (<em>Nafsani Khwahish</em>).</li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 39 — Challenge 2: Binding Divine Oaths</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 39</span>
+            <p class="arabic-script">أَمْ لَكُمْ أَيْمَانٌ عَلَيْنَا بَالِغَةٌ إِلَىٰ يَوْمِ الْقِيَامَةِ ۙ إِنَّ لَكُمْ لَمَا تَحْکُمُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Challenge 2 (Binding Divine Oaths / Covenant):</strong> Or do you possess firm, binding oaths (<em>Ayman-un Balighah</em>) taken from Allah that extend until Judgment Day, guaranteeing you whatever you decide for yourselves? No such oaths exist; their verdict rests entirely on falsehood.</li>
+          </ul>
+        </div>
+
+        <div class="inner-card">
+          <h3 class="subtopic-heading">Ayah 40 — Challenge 3: Guarantor / Sponsor</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 40</span>
+            <p class="arabic-script">سَلْهُمْ أَيُّهُم بِذَٰلِكِ زَعِيمٌ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Challenge 3 (Guarantor / Sponsor):</strong> Ask them, O Prophet (ﷺ): <em>"Which of them will stand as a guarantor (Zaeem / responsible party) for this false claim?"</em> Not a single person among them can fulfil or assume responsibility for such a lie.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inner-card sage">
+        <h3 class="subtopic-heading">Ayah 41 — Challenge 4: Allies &amp; Intercessors</h3>
+        <div class="arabic-box">
+          <span class="ayah-ref-badge">Ayah 41</span>
+          <p class="arabic-script">أَمْ لَهُمْ شُرَكَاءُ فَلْيَأْتُوا بِشُرَكَائِهِمْ إِن كَانُوا صَادِقِينَ</p>
+        </div>
+        <ul class="scholar-list">
+          <li><strong>Challenge 4 (Allies &amp; Intercessors):</strong> Or do they have partners/idols who support their claim? Let them bring their partners on Judgment Day if they are truthful. Yet their idols (made of stone, wood, and inanimate matter) cannot speak or perceive anything.</li>
+          <li><strong>Alternative Interpretation (<em>Tafsir-e-Kashshaf</em>):</strong> Do they have human allies among men of intellect in the world who validate and agree with their claims? None exist; no rational person has made such a claim.</li>
+          <li><strong>Summary of Demanded Evidence:</strong> Allah demands three types of evidence—<strong>Naqli</strong> (Scriptural), <strong>Divine Promise/Oath</strong>, and <strong>'Aqli</strong> (Intellectual/Logical). The disbelievers fail on all three counts and are rendered utterly helpless.</li>
+        </ul>
+      </div>
+
+      <!-- Interactive Element 2A & 2B: Interactive Cross-Examination Inspector + Evidence Table -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive Cross-Examination &amp; Evidence Matrix</div>
+        <div class="pill-bar" role="tablist" aria-label="Filter demanded proofs">
+          <button type="button" class="pill-btn is-active" onclick="highlightProofRow(0, this)">All 3 Evidence Categories</button>
+          <button type="button" class="pill-btn" onclick="highlightProofRow(1, this)">1. Naqli Daleel (Scriptural)</button>
+          <button type="button" class="pill-btn" onclick="highlightProofRow(2, this)">2. Divine Covenant / Oath</button>
+          <button type="button" class="pill-btn" onclick="highlightProofRow(3, this)">3. 'Aqli &amp; Allies / Zaeem</button>
+        </div>
+        <div class="table-wrap">
+          <table id="proofs-table">
+            <thead>
+              <tr>
+                <th>Evidence Type</th>
+                <th>Quranic Verse(s)</th>
+                <th>Question Posed to Disbelievers</th>
+                <th>Outcome Exposed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-proof-row="1">
+                <td><strong>Naqli Daleel</strong> (Scriptural Proof)</td>
+                <td>Ayats 37–38</td>
+                <td>Do you possess a heavenly book you study (<em>Tadrusoon</em>) granting whatever you choose (<em>Takhayyaroon</em>)?</td>
+                <td>No such book was revealed; driven purely by <em>Nafsani Khwahish</em>.</td>
+              </tr>
+              <tr data-proof-row="2">
+                <td><strong>Divine Promise / Oath</strong></td>
+                <td>Ayah 39</td>
+                <td>Do you hold firm, binding oaths from Allah (<em>Ayman-un Balighah</em>) extending to Judgment Day?</td>
+                <td>No divine covenant exists; verdict rests on falsehood.</td>
+              </tr>
+              <tr data-proof-row="3">
+                <td><strong>'Aqli / Guarantor &amp; Allies</strong></td>
+                <td>Ayats 40–41</td>
+                <td>Who stands as <em>Zaeem</em> (guarantor), or what idols / rational allies (<em>Tafsir-e-Kashshaf</em>) endorse this claim?</td>
+                <td>No guarantor exists; idols of wood/stone cannot speak; no men of intellect concur.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3" class="lecture-section is-gold card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 3 • Surah Al-Qalam</div>
+          <h2 class="section-title">3. The Terror of Judgment Day: Uncovering the Shin &amp; Inability to Prostrate (Verses 42–43)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec3" aria-pressed="false" onclick="toggleSectionMastery('sec3', this)">Mark Section 3 Complete</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 42</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 42</span>
+            <p class="arabic-script">يَوْمَ يُكْشَفُ عَن سَاقٍ وَيُدْعَوْنَ إِلَى السُّجُودِ فَلَا يَسْتَطِيعُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Exegesis of "<em>Kashf 'an Saq</em>" (<span class="arabic-inline">كشف عن ساق</span>):</strong>
+              <ul>
+                <li><strong>Linguistic &amp; Rhetorical Idiom:</strong> In classical Arabic rhetoric, <em>Kashf 'an Saq</em> is an idiom used to describe a moment of extreme hardship, severe terror, and intense difficulty (similar to the Urdu expression <em>"paseene chhoot jaana"</em>). In warfare, Arabs say <em>"Kashafat-il-harbu 'an saqiha"</em> when a battle reaches its most violent and severe peak.</li>
+                <li><strong>Historical Proceedings:</strong> On Judgment Day, when the terror of the Account (<em>Hisab</em>) is laid bare, all generations—from the first to the last—will be frozen in fear and face an unprecedented ordeal.</li>
+              </ul>
+            </li>
+            <li><strong>The Inability to Prostrate:</strong>
+              <ul>
+                <li>When humanity is commanded to fall into prostration before Allah, believers will bow easily—just as in worldly life our backbones and foot joints bend naturally so we can go into <em>Sajdah</em>.</li>
+                <li>Disbelievers and hypocrites (<em>Munafiqeen</em>) will be completely unable to bend their backs. Their spine joints will lock into a single, rigid iron-like slab/plate (<em>Tabaqan Tabaqa</em> / <em>Asfafeed</em>—iron spikes/nails).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 43</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 43</span>
+            <p class="arabic-script">خَاشِعَةً أَبْصَارُهُمْ تَرْهَقُهُمْ ذِلَّةٌ ۖ وَقَدْ كَانُوا يُدْعَوْنَ إِلَى السُّجُودِ وَهُمْ سَالِمُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>State of the Disbelievers:</strong> Their eyes will be downcast in terror and shame, covered in humiliation (<em>Zillah</em>), and their faces will be blackened.</li>
+            <li><strong>The Root Cause:</strong> In worldly life, when they were healthy (<em>Salimoon</em>), possessed flexible bodies without rigid spines, and were repeatedly called via the <em>Azan</em> to perform congregational prayer (<em>Salah</em>) in the mosque alongside the believers, they refused to attend.</li>
+            <li><strong>Insight from Ka'b al-Ahbar (RA):</strong> This verse was revealed regarding those who abandon congregational prayers (<em>Ba-Jama'at Salah</em>). Because they refused to bow down when healthy in the world, they will be denied the honour of a single prostration on Judgment Day.</li>
+            <li><strong>Anecdote of the Pious Elder:</strong> An elder among the righteous scholars (<em>Akabireen</em>) suffered from paralysis (<em>Falij</em>). Yet whenever prayer time arrived, he insisted that two men support him by his arms and drag him to the mosque. When asked why he underwent such hardship, he wept: <em>"I fear the terror of Judgment Day when Allah commands creation to prostrate! I drag myself to the mosque so that I am not counted among those who are rendered unable to bow down on that Day!"</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Element 3A: Worldly Health vs Akhirah Accountability Toggle -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive State Comparison: Dunya Call vs. Judgment Day Outcome</div>
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="setSec3Comparison('believers', this)">Obedient Believers (<em>Mu'mineen</em>)</button>
+          <button type="button" class="pill-btn" onclick="setSec3Comparison('hypocrites', this)">Disbelievers &amp; Hypocrites (<em>Munafiqeen</em>)</button>
+        </div>
+        <div id="sec3-comparison-box" class="nested-callout">
+          <p style="margin:0;"><strong>Obedient Believers:</strong> Answered the worldly call (<em>Azan</em>) for <em>Ba-Jama'at Salah</em>. On Judgment Day, when commanded to prostrate, their backs remain supple and they fall effortlessly into prostration.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Element 3B: Linguistic & Anatomical Note Accordion -->
+      <div class="accordion-box">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>Morphological &amp; Rhetorical Note: <em>Asfafeed</em> and the Purpose of the Judgment Day Command</span>
+          <span>+</span>
+        </button>
+        <div class="accordion-body" hidden>
+          <p style="margin:0;">As explained in the lecture, <em>Asfafeed</em> is the plural of <em>usfud</em>, referring to iron spikes or nails—illustrating how the vertebrae of the hypocrites will fuse into unbending boards. Furthermore, the command to prostrate on Judgment Day is issued to expose and punish the disbelievers, hypocrites, and sinners—not to burden believers, since the Hereafter is not an abode of legal obligation (<em>takleef</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4" class="lecture-section is-sage card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 4 • Classical Hadith Exegesis</div>
+          <h2 class="section-title">4. Hadith Commentary on "Kashf-e-Saq" &amp; The Manifestation of Divine Light</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec4" aria-pressed="false" onclick="toggleSectionMastery('sec4', this)">Mark Section 4 Complete</button>
+      </div>
+
+      <div class="inner-card ivory">
+        <h3 class="subtopic-heading">Narrative of Abdullah ibn Mas'ud (RA) &amp; Abu Hurairah (RA)</h3>
+        <p style="margin:0;">Sheikh Abul-Laith (RA) and a group of <em>Mufassireen</em> transmit an alternative exegesis of Ayah 42 grounded in narrations traced to Abdullah ibn Mas'ud (RA) and Abu Hurairah (RA) (also recorded in <em>Masabih</em>, the original source book of <em>Mishkat</em>):</p>
+        <ul class="scholar-list">
+          <li>On Judgment Day, when Allah removes the Veil of Light (<em>Hajab-e-Noor</em>), His Uncreated Majesty will be manifested after the accounting and the restoration of the rights of the oppressed from the oppressors.</li>
+          <li>All sincere, obedient believers (<em>Mu'mineen</em>) will instantly fall into prostration.</li>
+          <li>The hypocrites (<em>Munafiqeen</em>) will attempt to bow, but their backbones will remain stiff as iron sheets studded with iron nails (<em>Asfafeed</em>).</li>
+          <li>A caller will announce that every group must follow what they worshipped in the world: idolaters will follow their idols into Hell, Christians will follow an angelic manifestation of Isa (AS), and Jews will follow an angelic manifestation of Uzair (AS), leaving none of them behind.</li>
+          <li>Only the sincere believers (alongside sinful believers and hypocrites among them) will remain in the plain of Gathering. They will be asked why they remain and told to follow their objects of worship, and they will reply: <em>"We had no Lord except Allah."</em></li>
+          <li>When asked whether they would recognise their Lord if they saw Him, they affirm His transcendent majesty—unseen in the world yet worshipped exclusively. Allah will grant them special spiritual vision. When His Divine Light shines, their faces will light up like the full moon (fourteenth-night moon) upon rising from prostration, while the hypocrites remain unable to bow and their faces turn black.</li>
+          <li><strong>Hazrat Umar's (RA) Reaction:</strong> When Abu Hurairah (RA) narrated this Hadith to Hazrat Umar (RA), Hazrat Umar made him swear three times by Allah that he heard it directly from the Prophet (ﷺ). Upon confirmation, Hazrat Umar (RA) declared: <em>"I have heard no Hadith regarding the virtue of the People of Tawheed more beloved to me than this!"</em></li>
+        </ul>
+      </div>
+
+      <!-- Interactive Element 4A: Chronological Sequence Stepper -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive Sequence: Events of the Plain of Gathering (<em>Hashr</em>)</div>
+        <div class="pill-bar" id="sec4-step-pills">
+          <button type="button" class="pill-btn is-active" onclick="setSec4Step(0, this)">Stage 1: Accounting &amp; Rights</button>
+          <button type="button" class="pill-btn" onclick="setSec4Step(1, this)">Stage 2: Separation of Worshippers</button>
+          <button type="button" class="pill-btn" onclick="setSec4Step(2, this)">Stage 3: Affirmation of Tawheed</button>
+          <button type="button" class="pill-btn" onclick="setSec4Step(3, this)">Stage 4: Hajab-e-Noor &amp; Sajdah</button>
+          <button type="button" class="pill-btn" onclick="setSec4Step(4, this)">Stage 5: Full-Moon Faces</button>
+        </div>
+        <div id="sec4-step-display" class="nested-callout navy-accent">
+          <p style="margin:0;"><strong>Stage 1 — Accounting &amp; Restoration of Rights:</strong> Creation is assembled on the plain of Judgment, <em>Hisab</em> commences, and the rights of the oppressed are reclaimed from the oppressors.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Element 4B: Transmission & Authorities Drawer -->
+      <div class="accordion-box">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>Transmission Notes: Sheikh Abul-Laith (RA), <em>Masabih</em>, &amp; Hazrat Umar's (RA) Three Oaths</span>
+          <span>+</span>
+        </button>
+        <div class="accordion-body" hidden>
+          <p style="margin:0;">The lecture notes that Sheikh Abul-Laith (RA) and a circle of exegetes explain <em>Saq</em> here as the Divine Veil of Light. The narration is preserved in <em>Masabih</em> (identified as the foundational text behind <em>Mishkat</em>) with slight wording variations, and highlights Hazrat Umar's (RA) extraordinary joy and reverence for the People of <em>Tawheed</em> after verifying the Hadith thrice from Abu Hurairah (RA).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5" class="lecture-section card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 5 • Surah Al-Qalam</div>
+          <h2 class="section-title">5. The Concept of "Istidraj" (Deceptive Leniency) &amp; Lessons of Wealth (Verses 44–45)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec5" aria-pressed="false" onclick="toggleSectionMastery('sec5', this)">Mark Section 5 Complete</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="inner-card sage">
+          <h3 class="subtopic-heading">Ayah 44 — Consolation &amp; <em>Istidraj</em></h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 44</span>
+            <p class="arabic-script">فَذَرْنِي وَمَن يُكَذِّبُ بِهَٰذَا الْحَدِيثِ ۖ سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Divine Consolation:</strong> Allah tells Prophet Muhammad (ﷺ): <em>"Leave Me alone to deal with those who reject this Quran (Hadeeth) and call you mad. I Myself will handle them!"</em></li>
+            <li><strong>The Principle of <em>Istidraj</em> (<span class="arabic-inline">استدراج</span>):</strong>
+              <ul>
+                <li><em>Istidraj</em> refers to gradual, undetected entrapment. Whenever a rebellious sinner or disbeliever commits more sins, Allah increases their worldly wealth, status, health, and luxury without afflicting them with trials.</li>
+                <li>The sinner deludes himself into thinking Allah is pleased with him, whereas it is actually a divine setup for a sudden, crushing ruin.</li>
+                <li><strong>Prophetic Maxim:</strong> The Prophet (ﷺ) said: <em>"When you see Allah bestowing worldly blessings upon a servant who persists in sin, know that it is Istidraj."</em></li>
+                <li><strong>Contrast with Believers:</strong> If a believer commits a mistake and Allah sends a hardship, it is a divine favour (<em>Inayat</em>) designed to awaken their heart, remind them of their fault, and prompt immediate repentance (<em>Taubah</em>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="inner-card">
+          <h3 class="subtopic-heading">Ayah 45 — Divine Respite (<em>Imla</em>) &amp; Pharaoh</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 45</span>
+            <p class="arabic-script">وَأُمْلِي لَهُمْ ۚ إِنَّ كَيْدِي مَتِينٌ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Divine Respite (<em>Imla</em>):</strong> Allah grants sinners long life and respite (<em>Imla</em>) so that they pile up transgressions until they become fully deserving of punishment.</li>
+            <li><strong>The Example of Pharaoh:</strong> Pharaoh was granted wealth, dominion, and perfect physical health for <strong>400 years</strong>. He never even suffered a single headache in 400 years, leading him to arrogance and claiming <em>"Ana Rabbukum-ul-A'la"</em> (I am your Supreme Lord). But when Allah's grip came, Pharaoh and his entire army and nation were drowned in an instant; his corpse was preserved as a sign of warning (<em>Ibrat</em>) until Judgment Day, and torment is presented before him morning and evening before further punishment in Hell.</li>
+            <li><strong>Spiritual Insights from Sufi Masters:</strong>
+              <ul>
+                <li><strong>Maulana Rumi (RA) [<em>Masnavi Sharif</em>]:</strong> <em>"As long as you do not see the light of Deen, do not feel fearless, for hidden fire will consume. Consider Light as water, and cling to that water!"</em></li>
+                <li><strong>Hazrat Junayd Baghdadi (RA):</strong> <em>"Were it not for Allah's hidden plan (Tadbeer), the lives of the saints (Awliya) would not be peaceful."</em> Trials come through Poverty (<em>Faqr</em>) and Wealth (<em>Daulat</em>). The trial through wealth carries far greater danger because of the threat of <em>Istidraj</em>.</li>
+                <li><strong>Hazrat Khwaja Abdullah Ansari / Nasai (RA):</strong> <em>"If you fly in the air, you are merely a fly; if you walk on water, you are merely a straw. Master your heart for one single day so that you become a true human being!"</em></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Element 5A: Istidraj vs Inayat Comparator -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive Diagnostic: Distinguishing <em>Istidraj</em> from <em>Inayat</em></div>
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="setSec5Diag('istidraj', this)">Pattern A: <em>Istidraj</em> (Deceptive Ease)</button>
+          <button type="button" class="pill-btn" onclick="setSec5Diag('inayat', this)">Pattern B: <em>Inayat</em> (Corrective Trial)</button>
+        </div>
+        <div id="sec5-diag-box" class="nested-callout gold-accent">
+          <p style="margin:0;"><strong><em>Istidraj</em>:</strong> Persistent sin paired with uninterrupted worldly prosperity, health, and zero calamity. The person misreads comfort as approval while drawing steadily closer to sudden ruin (exemplified by Pharaoh's 400-year respite).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Element 5B: Sufi Masters Flipcards -->
+      <div>
+        <h3 class="subtopic-heading">Sufi Masters' Counsel Flipcards (Click to read each master's core warning)</h3>
+        <div class="flip-grid">
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleSufiFlip(this, 0)">
+            <div>
+              <div class="flip-hint">Sufi Counsel 01 • Click to Flip</div>
+              <div style="font-weight:700; color:var(--secondary); margin-top:4px;">Maulana Rumi (RA) — <em>Masnavi Sharif</em></div>
+            </div>
+            <div class="flip-body" style="font-size:0.9rem; color:var(--on-surface-variant);">Topic: Light of Deen vs. Hidden Fire.</div>
+          </button>
+
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleSufiFlip(this, 1)">
+            <div>
+              <div class="flip-hint">Sufi Counsel 02 • Click to Flip</div>
+              <div style="font-weight:700; color:var(--secondary); margin-top:4px;">Hazrat Junayd Baghdadi (RA)</div>
+            </div>
+            <div class="flip-body" style="font-size:0.9rem; color:var(--on-surface-variant);">Topic: <em>Tadbeer</em>, <em>Faqr</em>, and the peril of <em>Daulat</em>.</div>
+          </button>
+
+          <button type="button" class="flipcard-btn" aria-pressed="false" onclick="toggleSufiFlip(this, 2)">
+            <div>
+              <div class="flip-hint">Sufi Counsel 03 • Click to Flip</div>
+              <div style="font-weight:700; color:var(--secondary); margin-top:4px;">Hazrat Khwaja Abdullah Ansari / Nasai (RA)</div>
+            </div>
+            <div class="flip-body" style="font-size:0.9rem; color:var(--on-surface-variant);">Topic: Miracles of flight/water vs. mastering the heart.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6" class="lecture-section is-sage card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 6 • Surah Al-Qalam</div>
+          <h2 class="section-title">6. Freedom from Material Greed in Divine Service (Verses 46–47)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec6" aria-pressed="false" onclick="toggleSectionMastery('sec6', this)">Mark Section 6 Complete</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 46</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 46</span>
+            <p class="arabic-script">أَمْ تَسْأَلُهُمْ أَجْرًا فَهُم مِّن مَّغْرَمٍ مُّثْقَلُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>No Financial Burden:</strong> <em>"Or do you ask them a payment (Ajr) for delivering the message, such that they feel weighed down by debt?"</em> You ask for no material return whatsoever.</li>
+            <li><strong>Dervish Maxim:</strong> A true seeker (<em>Dervish</em>) must never harbor greed for worldly gain from friends or companions, because human nature recoils from it. Nor should one demand wages for religious work if one aspires to the highest spiritual rank (<em>Azeemat</em>).</li>
+            <li><strong>Rumi's <em>Masnavi</em> Quote:</strong> The Prophet (ﷺ) said: <em>"If you desire Paradise from Allah, ask nothing from any creature. If you refrain from asking anyone, I am your guarantor for Paradise!"</em> Do not place your burden upon anyone; seek spiritual elevation without coveting leadership.</li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayah 47</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayah 47</span>
+            <p class="arabic-script">أَمْ عِندَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُونَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Absence of Unseen Knowledge:</strong> Do they possess knowledge of the Unseen (<em>'Ilm-e-Ghaib</em>) written on the Preserved Tablet (<em>Lauh-e-Mahfuz</em>), allowing them to record that they are on the truth and the Prophet (ﷺ) is on falsehood? They have zero proof; they are foolish enemies blinded by pride in worldly wealth who needlessly hurt the Prophet (ﷺ).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Element 6A & 6B: Integrity Tabs + Dervish Checklist -->
+      <div class="split-2col">
+        <div class="interactive-panel">
+          <div class="section-kicker" style="margin:0;">Interactive Lens: Two Pillars of Prophetic Integrity</div>
+          <div class="pill-bar">
+            <button type="button" class="pill-btn is-active" onclick="setSec6Pillar('ajr', this)">Pillar 1: Zero Financial Burden (Ayah 46)</button>
+            <button type="button" class="pill-btn" onclick="setSec6Pillar('ghaib', this)">Pillar 2: Exposure of False Unseen Claims (Ayah 47)</button>
+          </div>
+          <div id="sec6-pillar-box" class="nested-callout">
+            <p style="margin:0;"><strong>Pillar 1 — Zero Financial Burden:</strong> Rejecting <em>Ajr</em> removes any excuse for the disbelievers' rejection and models <em>Azeemat</em> for the spiritual seeker who asks nothing from creatures.</p>
+          </div>
+        </div>
+
+        <div class="interactive-panel">
+          <div class="section-kicker" style="margin:0;">Seeker's Ethical Self-Audit (Verse 46)</div>
+          <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" onchange="updateAuditNote()">
+            <span>Harbour zero greed for worldly gain from friends and companions</span>
+          </label>
+          <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" onchange="updateAuditNote()">
+            <span>Aspire to <em>Azeemat</em> by not demanding wages for religious service</span>
+          </label>
+          <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" onchange="updateAuditNote()">
+            <span>Place no burden upon creation, trusting the Prophetic guarantee of Paradise</span>
+          </label>
+          <div id="sec6-audit-status" style="font-size:0.86rem; font-weight:600; color:var(--primary);">0 of 3 <em>Dervish</em> principles checked for reflection.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec-7" class="lecture-section is-gold card-wrapper">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Section 7 • Surah Al-Qalam</div>
+          <h2 class="section-title">7. Command of Patience &amp; The Historical Parable of Prophet Yunus (AS) (Verses 48–50)</h2>
+        </div>
+        <button type="button" class="mastery-btn" data-section="sec7" aria-pressed="false" onclick="toggleSectionMastery('sec7', this)">Mark Section 7 Complete</button>
+      </div>
+
+      <!-- Ayah 48 -->
+      <div class="inner-card ivory">
+        <h3 class="subtopic-heading">Ayah 48 — Command of Patience</h3>
+        <div class="arabic-box">
+          <span class="ayah-ref-badge">Ayah 48</span>
+          <p class="arabic-script">فَاصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تَكُن كَصَاحِبِ الْحُوتِ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌ</p>
+        </div>
+        <ul class="scholar-list">
+          <li><strong>Command of <em>Sabr</em>:</strong> Prophet Muhammad (ﷺ) is commanded to remain steadfast with Allah's decree—who has granted the disbelievers a brief worldly respite—and not be hasty like <em>Sahib-il-Hoot</em> (Prophet Yunus AS—the Companion of the Fish) in seeking punishment for enemies or grieving over their harm.</li>
+          <li><strong>Cause of Revelation (<em>Shan-e-Nuzool</em>):</strong> As recorded in <em>Tafsir-e-Kashshaf</em>, during the Battle of Uhud, when the Makkan pagans gained temporary dominance and inflicted severe injuries and oppression upon the Muslims (including wounding the Prophet's ﷺ face), the Prophet (ﷺ) felt an urge to supplicate against them. This verse was revealed instructing him to maintain patience and not hasten punishment like Yunus (AS) when he called out in suppressed grief (<em>Makzoom</em>) inside the prison of the fish's belly.</li>
+        </ul>
+      </div>
+
+      <!-- Interactive Element 7A: Yunus AS Interactive 7-Stage Journey Stepper -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive Chronology: Prophet Yunus (AS) in Mosul (7-Stage Stepper)</div>
+        <div class="slider-control">
+          <label class="slider-label" for="yunus-stage-slider">Slide or click a stage to inspect the historical sequence (Stage <span id="yunus-stage-num">1</span> of 7)</label>
+          <input type="range" id="yunus-stage-slider" min="1" max="7" value="1" oninput="updateYunusStage(this.value)">
+        </div>
+        <div class="pill-bar" id="yunus-stage-pills">
+          <button type="button" class="pill-btn is-active" onclick="setYunusStageBtn(1)">1. Mosul Mission</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(2)">2. Family Tragedy</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(3)">3. Ship &amp; Lots</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(4)">4. Whale &amp; Dulumat</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(5)">5. Barren Shore</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(6)">6. Gourd Moral</button>
+          <button type="button" class="pill-btn" onclick="setYunusStageBtn(7)">7. Mosul Repents</button>
+        </div>
+        <div id="yunus-stage-detail" class="nested-callout">
+          <p style="margin:0;"><strong>Stage 1 — Mission &amp; Hasty Departure:</strong> Sent to a population of over 100,000 in Mosul (Iraq), Prophet Yunus (AS) preached and invited them to faith for a long time, but they rejected and belied him. In frustration, he asked Allah for punishment upon them, received revelation to warn them that torment would arrive after 3 days (or 40 days), and departed the city with his wife and two sons.</p>
+        </div>
+      </div>
+
+      <!-- Full Historical Text Without Truncation -->
+      <div class="card-grid">
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">The Historical Account of Prophet Yunus (AS) in Mosul</h3>
+          <ul class="scholar-list">
+            <li><strong>Mission &amp; Hasty Departure:</strong> Sent to a population of over 100,000 in Mosul (Iraq), Prophet Yunus (AS) preached for a long time, but they rejected him. In frustration, he warned them that divine punishment would arrive in 3 days (or 40 days) and departed the city without waiting for explicit divine permission, accompanied by his wife and two sons.</li>
+            <li><strong>Tragic Sequence of Events:</strong>
+              <ul>
+                <li>At the seashore, a fierce wave swept away his wife and one son into the ocean.</li>
+                <li>A wolf carried away his second son! Yunus (AS) was left entirely alone.</li>
+              </ul>
+            </li>
+            <li><strong>The Ship &amp; Casting Lots (<em>Qur'ah</em>):</strong>
+              <ul>
+                <li>He boarded a ship. In mid-ocean, a violent tempest struck. The sailors declared: <em>"There is a runaway slave onboard who fled his master! The storm will not subside until he is cast overboard."</em></li>
+                <li>They cast lots (<em>Qur'ah</em>) three times, and each time Yunus's (AS) name was drawn. Recognizing Allah's decree after the sailors hesitated because of his prophethood, Yunus (AS) threw himself into the sea.</li>
+              </ul>
+            </li>
+            <li><strong>In the Whale's Belly (<em>Dulumat</em>):</strong>
+              <ul>
+                <li>Allah inspired a large whale: <em>"Yunus is not your food; We have made your belly his prison."</em> Various narrations mention a stay of 1 day, 7 days, 20 days, or 40 days, and a second larger whale swallowed that whale.</li>
+                <li>Yunus (AS) found himself in triple darkness: the darkness of the night, the darkness of the ocean depths, and the darkness of the whale's belly.</li>
+                <li>There, he constantly recited the Supreme Prayer (<em>Ayah Kareema</em>):
+                  <div class="arabic-box" style="margin-top:var(--space-sm); text-align:center;">
+                    <p class="arabic-script" style="font-size:var(--arabic-md);">لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ</p>
+                  </div>
+                  <em>(“There is no deity except You; exalted are You! Indeed, I have been of the wrongdoers.”)</em>
+                </li>
+                <li><strong>Prophetic Promise:</strong> Anyone in distress who recites this prayer will have their affliction removed by Allah.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="inner-card ivory">
+          <h3 class="subtopic-heading">Ayats 49–50 — Restoration, Mosul &amp; Prophetic Mercy</h3>
+          <div class="arabic-box">
+            <span class="ayah-ref-badge">Ayats 49–50</span>
+            <p class="arabic-script">لَّوْلَا أَن تَدَارَكَهُ نِعْمَةٌ مِّن رَّبِّهِ لَنُبِذَ بِالْعَرَاءِ وَهُوَ مَذْمُومٌ • فَاجْتَبَاهُ رَبُّهُ فَجَعَلَهُ مِنَ الصَّالِحِينَ</p>
+          </div>
+          <ul class="scholar-list">
+            <li><strong>Divine Acceptance &amp; Restoration:</strong> Had Allah's special mercy not reached him, he would have been cast onto the barren desert shore (without grass, trees, or shelter) as one blamed. But Allah accepted his repentance (<em>Taubah</em>), chose him (<em>Ijtabahu</em>), bestowed revelation upon him, granted him intercession for his people, and restored him among the righteous.</li>
+            <li><strong>Condition on the Shore:</strong> Cast onto the barren beach (<em>'Araa</em>), he was frail and skinless like a newly hatched chick. Allah caused a Gourd plant (<em>Yaqteen</em>) to grow over him for shade and commanded a wild mountain goat to feed him milk morning and evening until his strength returned and his hair regrew.</li>
+            <li><strong>The Moral of the Gourd Plant:</strong> When the gourd plant later withered and Yunus (AS) grieved over it, Allah inspired him: <em>"You grieve over a plant you did not create or water, yet you wished destruction upon over a hundred thousand human beings!"</em></li>
+            <li><strong>The Unique Repentance of the People of Mosul:</strong>
+              <ul>
+                <li>When dark clouds of punishment descended and hung just above Mosul, turning their faces dark, the people realised their doom.</li>
+                <li>They put on coarse sackcloth/blankets, went out into the wilderness, separated mothers from their babies and animals from their young, returned all stolen rights, sought forgiveness from one another, and wept bitterly, declaring faith in Yunus's (AS) prophethood and praying:
+                  <div class="arabic-box" style="margin-top:var(--space-sm);">
+                    <p class="arabic-script" style="font-size:var(--arabic-md);">يَا حَيُّ حِينَ لَا حَيَّ ، لَا إِلَٰهَ إِلَّا أَنْتَ</p>
+                  </div>
+                </li>
+                <li>Allah accepted their collective repentance and lifted the torment—making them the <strong>only nation in history</strong> whose divine punishment was removed after it appeared! They abandoned disbelief, searched for Prophet Yunus (AS), apologised, honoured him, and followed his guidance.</li>
+              </ul>
+            </li>
+            <li><strong>The Prophetic Standard:</strong> Prophet Muhammad (ﷺ) chose the ultimate path of mercy, praying for his persecutors:
+              <div class="arabic-box" style="margin-top:var(--space-sm);">
+                <p class="arabic-script" style="font-size:var(--arabic-md);">اللَّهُمَّ اهْدِ قَوْمِي فَإِنَّهُمْ لَا يَعْلَمُونَ</p>
+              </div>
+              <em>(“O Allah, guide my people, for they know not!”)</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Element 7B: Comparative Mercy Panel -->
+      <div class="interactive-panel">
+        <div class="section-kicker" style="margin:0;">Interactive Comparison: Prophetic Responses to Rejection</div>
+        <div class="pill-bar">
+          <button type="button" class="pill-btn is-active" onclick="setSec7Compare('yunus', this)">Prophet Yunus (AS) — Haste &amp; <em>Taubah</em></button>
+          <button type="button" class="pill-btn" onclick="setSec7Compare('muhammad', this)">Prophet Muhammad (ﷺ) — <em>Sabr</em> at Uhud</button>
+        </div>
+        <div id="sec7-compare-box" class="nested-callout navy-accent">
+          <p style="margin:0;"><strong>Prophet Yunus (AS):</strong> Departed Mosul in distress prior to explicit leave, endured triple darkness in the whale's belly, repented via <em>Ayah Kareema</em>, and learnt divine compassion through the withered <em>Yaqteen</em> plant while Mosul collectively repented.</p>
+        </div>
+      </div>
+
+      <!-- Lecture Conclusion -->
+      <div class="inner-card sage">
+        <h3 class="subtopic-heading">Lecture Conclusion</h3>
+        <ul class="scholar-list">
+          <li>The lecture concludes at Verse 50. The final two verses of Surah Al-Qalam (Verses 51–52), which carry great virtues, and the final conclusion of the Heart Module will be completed in the next session.</li>
+          <li>Closed with the traditional Sunnah gathering prayer:</li>
+        </ul>
+        <div class="arabic-box">
+          <span class="ayah-ref-badge">Closing Sunnah Gathering Prayer</span>
+          <p class="arabic-script">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider">Dedicated Scriptural &amp; Narrative Explorers</div>
+
+    <!-- DEDICATED SECTION A: QURANI AYAH WITHOUT CLARIFICATION -->
+    <section id="ayah-pure" class="lecture-section">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Dedicated Scriptural Section A</div>
+          <h2 class="section-title">Qurani Ayah Without Clarification</h2>
+        </div>
+        <span class="kicker-pill" style="color:var(--secondary); border-color:var(--secondary);">Pure Verbatim Arabic Text Only</span>
+      </div>
+
+      <p style="margin:0; color:var(--on-surface-variant);">Filter by thematic unit or use the reading size slider to inspect the verbatim Arabic Quranic verses from Lecture 18 without commentary, translation, or clarification.</p>
+
+      <div class="split-2col" style="align-items:end;">
+        <div class="pill-bar" role="tablist" aria-label="Filter pure Quranic verses">
+          <button type="button" class="pill-btn is-active" onclick="filterPureAyahs('all', this)">All Verses</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('34-35', this)">34–35</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('36-41', this)">36–41</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('42-43', this)">42–43</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('44-47', this)">44–47</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('48-50', this)">48–50</button>
+          <button type="button" class="pill-btn" onclick="filterPureAyahs('kareema', this)">Ayah Kareema</button>
+        </div>
+
+        <div class="slider-control">
+          <label class="slider-label" for="arabic-size-slider">Arabic Script Size (<span id="arabic-size-readout">1.75</span>rem)</label>
+          <input type="range" id="arabic-size-slider" min="1.3" max="2.4" step="0.05" value="1.75" oninput="updateArabicSize(this.value)">
+        </div>
+      </div>
+
+      <div id="pure-ayah-container" class="card-grid"></div>
+    </section>
+
+    <!-- DEDICATED SECTION B: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+    <section id="ayah-grammar" class="lecture-section is-sage">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Dedicated Scriptural Section B</div>
+          <h2 class="section-title">Qurani Ayah with Meaning &amp; Grammatical Breakdown</h2>
+        </div>
+        <span class="kicker-pill" style="color:var(--primary); border-color:var(--primary);">Syntax, Morphology &amp; Rhetoric from Source</span>
+      </div>
+
+      <p style="margin:0; color:var(--on-surface-variant);">Filter by rhetorical or grammatical category, then select any Arabic word chip to inspect the exact syntax, morphology, and rhetorical note recorded in Lecture 18.</p>
+
+      <div class="pill-bar" role="tablist" aria-label="Filter grammatical breakdowns">
+        <button type="button" class="pill-btn is-active" onclick="filterGrammar('all', this)">All Breakdowns</button>
+        <button type="button" class="pill-btn" onclick="filterGrammar('rhetoric', this)">Rhetorical Questions &amp; Idioms</button>
+        <button type="button" class="pill-btn" onclick="filterGrammar('morphology', this)">Morphology &amp; Key Terms</button>
+        <button type="button" class="pill-btn" onclick="filterGrammar('theology', this)">Divine Decree &amp; Consolation</button>
+      </div>
+
+      <div id="grammar-container" style="display:grid; gap:var(--space-lg);"></div>
+    </section>
+
+    <!-- DEDICATED SECTION C: HADITH WITH MEANING -->
+    <section id="hadith-section" class="lecture-section">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Dedicated Scriptural Section C</div>
+          <h2 class="section-title">Hadith with Meaning</h2>
+        </div>
+        <span class="kicker-pill" style="color:var(--secondary); border-color:var(--secondary);">Prophetic Narrations &amp; Classical Reports</span>
+      </div>
+
+      <div class="pill-bar" role="tablist" aria-label="Filter Hadith narrations">
+        <button type="button" class="pill-btn is-active" onclick="filterHadith('all', this)">All Narrations (7)</button>
+        <button type="button" class="pill-btn" onclick="filterHadith('judgment', this)">Judgment Day &amp; Salah</button>
+        <button type="button" class="pill-btn" onclick="filterHadith('spiritual', this)">Istidraj &amp; Reliance</button>
+        <button type="button" class="pill-btn" onclick="filterHadith('prayers', this)">Prophetic Prayers</button>
+      </div>
+
+      <div id="hadith-container" class="card-grid"></div>
+    </section>
+
+    <!-- DEDICATED SECTION D: STORIES & HISTORICAL ANECDOTES -->
+    <section id="stories-section" class="lecture-section is-gold">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Dedicated Narrative Section D</div>
+          <h2 class="section-title">Stories &amp; Historical Anecdotes</h2>
+        </div>
+        <span class="kicker-pill" style="color:var(--gold-text-on-light); border-color:var(--gold-foil);">Historical Accounts &amp; Spiritual Parables</span>
+      </div>
+
+      <div class="pill-bar" role="tablist" aria-label="Filter stories and anecdotes">
+        <button type="button" class="pill-btn is-active" onclick="filterStories('all', this)">All Accounts (5)</button>
+        <button type="button" class="pill-btn" onclick="filterStories('prophetic', this)">Prophetic History</button>
+        <button type="button" class="pill-btn" onclick="filterStories('elders', this)">Pious Elders &amp; Pharaoh</button>
+        <button type="button" class="pill-btn" onclick="filterStories('sufi', this)">Sufi Masters' Counsel</button>
+      </div>
+
+      <div id="stories-container" class="card-grid"></div>
+    </section>
+
+    <div class="ornament-divider">Knowledge Verification</div>
+
+    <!-- HORIZONTAL 5-QUESTION MCQ QUIZ -->
+    <section id="quiz-section" class="quiz-shell">
+      <div class="quiz-hud">
+        <div>
+          <div class="section-kicker">Horizontal Assessment</div>
+          <h2 class="section-title">Lecture 18 Comprehension Quiz</h2>
+        </div>
+        <div class="pill-bar">
+          <span class="score-badge" id="quiz-score-indicator">Live Score: 0 / 5</span>
+          <span class="kicker-pill" style="color:var(--primary); border-color:var(--primary);" id="quiz-progress-label">Question 1 of 5</span>
+        </div>
+      </div>
+
+      <div id="quiz-stage"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="arabic-script" style="color:var(--gold-foil); font-size:var(--arabic-md);">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div>
+      <div style="font-size:0.9rem; color:var(--on-dark-muted);">
+        <strong>Heart Module By Muallima of Jamia Amina Principal</strong> — Lecture 18 (Surah Al-Qalam, Verses 34–50) by Muallima Umme Zishan (Muallima Zubeda Baji). Compiled strictly from the Lecture 18 notebook sources.
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const overviewTabsData = [
+      `<strong>Thematic Progression (Verses 34–50):</strong> Lecture 18 transitions from earthly and heavenly punishments for disbelievers to the eternal abode of the <em>Muttaqeen</em> (34–35), refutes pagan analogies by demanding four forms of proof (36–41), depicts the terror of <em>Kashf 'an Saq</em> and inability to prostrate (42–43 &amp; Hadith commentary), warns against <em>Istidraj</em> through the example of Pharaoh and Sufi teachings (44–45), affirms freedom from material greed and unseen claims (46–47), and culminates in the command of <em>Sabr</em> illustrated by Prophet Yunus (AS) and the repentance of Mosul (48–50).`,
+      `<strong>Key Authorities &amp; Works Cited in Lecture 18:</strong> Prophet Muhammad (ﷺ), Abdullah ibn Mas'ud (RA), Abu Hurairah (RA), Hazrat Umar (RA), Ka'b al-Ahbar (RA), Sheikh Abul-Laith (RA), <em>Tafsir-e-Kashshaf</em>, <em>Masabih</em> (source of <em>Mishkat</em>), Maulana Rumi (RA) [<em>Masnavi Sharif</em>], Hazrat Junayd Baghdadi (RA), and Hazrat Khwaja Abdullah Ansari / Nasai (RA).`,
+      `<strong>Next Session Scope:</strong> The lecture concludes at Surah Al-Qalam Verse 50. The final two verses (Verses 51–52), noted for their great virtues, together with the final conclusion of the Heart Module (<em>Qalbi Framework</em>), will be covered in the subsequent session.`
+    ];
+
+    const flipcardDefinitions = [
+      `Back: Adopting God-consciousness as an inner and outer garment (<em>Sha'ar</em>). All Quranic promises of goodness belong solely to the <em>Muttaqeen</em>—not scholars, jurists, ascetics, or worshippers who consume <em>Haram</em> wealth, commit fraud, or mislead people.`,
+      `Back: An emphatic rhetorical rejection carried by the opening interrogative <em>Hamza</em> (<span class="arabic-inline">أَ</span>) in Ayah 35, affirming that treating <em>Muslims</em> and <em>Mujrimeen</em> equally is logically and divinely impossible.`,
+      `Back: Classical Arabic idiom for extreme hardship and terror (comparable to Urdu <em>"paseene chhoot jaana"</em> and war idiom <em>"Kashafat-il-harbu 'an saqiha"</em>), and in Hadith commentary interpreted as uncovering Allah's Veil of Light (<em>Hajab-e-Noor</em>).`,
+      `Back: Gradual, undetected entrapment where Allah increases worldly wealth, status, and health for a persistent sinner without trials—lulling them into delusion before sudden ruin.`
+    ];
+
+    const sufiFlipDefinitions = [
+      `Back (Maulana Rumi RA): "As long as you do not see the light of Deen, do not feel fearless, for hidden fire will consume. Consider Light as water, and cling to that water!" (And on Verse 46: if you desire Paradise, ask nothing from any creature.)`,
+      `Back (Hazrat Junayd Baghdadi RA): "Were it not for Allah's hidden plan (<em>Tadbeer</em>), the lives of the saints (<em>Awliya</em>) would not be peaceful." Trials come through Poverty (<em>Faqr</em>) and Wealth (<em>Daulat</em>), and wealth carries far greater danger due to <em>Istidraj</em>.`,
+      `Back (Hazrat Khwaja Abdullah Ansari / Nasai RA): "If you fly in the air, you are merely a fly; if you walk on water, you are merely a straw. Master your heart for one single day so that you become a true human being!"`
+    ];
+
+    const sec4Stages = [
+      `<strong>Stage 1 — Accounting &amp; Restoration of Rights:</strong> Creation is assembled on the plain of Judgment, <em>Hisab</em> commences, and the rights of the oppressed are reclaimed from the oppressors.`,
+      `<strong>Stage 2 — Separation of Worshippers:</strong> A caller announces that every group must follow what it worshipped: idolaters follow idols into Hell, Christians follow an angelic manifestation of Isa (AS), and Jews follow an angelic manifestation of Uzair (AS).`,
+      `<strong>Stage 3 — Affirmation of Tawheed:</strong> Only believers (alongside sinful believers and hypocrites) remain. Asked why they stay, they reply: <em>"We had no Lord except Allah."</em>`,
+      `<strong>Stage 4 — Hajab-e-Noor &amp; Sajdah:</strong> Allah unveils His Light and grants believers special vision. Sincere <em>Mu'mineen</em> fall prostrate, while <em>Munafiqeen</em> have spines stiff as iron sheets with nails (<em>Asfafeed</em>) and cannot bow.`,
+      `<strong>Stage 5 — Full-Moon Faces &amp; Umar's (RA) Joy:</strong> Believers rise with faces glowing like the full moon while hypocrites' faces turn black. Hazrat Umar (RA) made Abu Hurairah (RA) swear three times and praised this as his most beloved Hadith on the People of <em>Tawheed</em>.`
+    ];
+
+    const yunusStages = [
+      `<strong>Stage 1 — Mission &amp; Hasty Departure:</strong> Sent to over 100,000 people in Mosul (Iraq), Prophet Yunus (AS) preached persistently, was rejected, warned them of punishment after 3 days (or 40 days), and departed with his wife and two sons without waiting for explicit leave.`,
+      `<strong>Stage 2 — Tragic Family Loss:</strong> At the seashore, a fierce wave swept away his wife and one son into the ocean, and a wolf carried away his second son, leaving Prophet Yunus (AS) completely alone.`,
+      `<strong>Stage 3 — The Ship &amp; Casting Lots (<em>Qur'ah</em>):</strong> Boarding a ship caught in a mid-ocean tempest, sailors declared a runaway slave was aboard. Lots were cast three times, drawing Yunus's (AS) name each time; he threw himself into the sea.`,
+      `<strong>Stage 4 — In the Whale's Belly (<em>Dulumat</em>):</strong> Allah commanded a whale to make its belly his prison (narrations mention 1, 7, 20, or 40 days; a second larger whale swallowed it). In triple darkness, Yunus (AS) recited <span class="arabic-inline">لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ</span>.`,
+      `<strong>Stage 5 — Restoration on the Barren Shore (<em>'Araa</em>):</strong> Cast onto a barren beach frail and skinless like a newly hatched chick, Allah sheltered him with a gourd plant (<em>Yaqteen</em>) and sent a wild mountain goat to feed him milk morning and evening.`,
+      `<strong>Stage 6 — The Moral of the Withered Gourd Plant:</strong> When the <em>Yaqteen</em> plant withered and Yunus (AS) grieved, Allah inspired him: <em>"You grieve over a plant you did not create or water, yet you wished destruction upon over a hundred thousand human beings!"</em>`,
+      `<strong>Stage 7 — Unique Repentance of Mosul:</strong> Under dark clouds of torment, the people of Mosul wore sackcloth into the wilderness, separated mothers and young, returned stolen rights, prayed <span class="arabic-inline">يَا حَيُّ حِينَ لَا حَيَّ ، لَا إِلَٰهَ إِلَّا أَنْتَ</span>, and became the only nation in history whose punishment was lifted after appearing.`
+    ];
+
+    const pureAyahsData = [
+      { group: `34-35`, ref: `Surah Al-Qalam • Ayah 34`, arabic: `إِنَّ لِلْمُتَّقِينَ عِنْدَ رَبِّهِمْ جَنَّاتِ النَّعِيمِ` },
+      { group: `34-35`, ref: `Surah Al-Qalam • Ayah 35`, arabic: `أَفَنَجْعَلُ الْمُسْلِمِينَ كَالْمُجْرِمِينَ` },
+      { group: `36-41`, ref: `Surah Al-Qalam • Ayah 36`, arabic: `مَا لَكُمْ كَيْفَ تَحْكُمُونَ` },
+      { group: `36-41`, ref: `Surah Al-Qalam • Ayats 37–38`, arabic: `أَمْ لَكُمْ كِتَابٌ فِيهِ تَدْرُسُونَ • إِنَّ لَكُمْ فِيهِ لَمَا تَيَخَّرُونَ` },
+      { group: `36-41`, ref: `Surah Al-Qalam • Ayah 39`, arabic: `أَمْ لَكُمْ أَيْمَانٌ عَلَيْنَا بَالِغَةٌ إِلَىٰ يَوْمِ الْقِيَامَةِ ۙ إِنَّ لَكُمْ لَمَا تَحْکُمُونَ` },
+      { group: `36-41`, ref: `Surah Al-Qalam • Ayah 40`, arabic: `سَلْهُمْ أَيُّهُم بِذَٰلِكِ زَعِيمٌ` },
+      { group: `36-41`, ref: `Surah Al-Qalam • Ayah 41`, arabic: `أَمْ لَهُمْ شُرَكَاءُ فَلْيَأْتُوا بِشُرَكَائِهِمْ إِن كَانُوا صَادِقِينَ` },
+      { group: `42-43`, ref: `Surah Al-Qalam • Ayah 42`, arabic: `يَوْمَ يُكْشَفُ عَن سَاقٍ وَيُدْعَوْنَ إِلَى السُّجُودِ فَلَا يَسْتَطِيعُونَ` },
+      { group: `42-43`, ref: `Surah Al-Qalam • Ayah 43`, arabic: `خَاشِعَةً أَبْصَارُهُمْ تَرْهَقُهُمْ ذِلَّةٌ ۖ وَقَدْ كَانُوا يُدْعَوْنَ إِلَى السُّجُودِ وَهُمْ سَالِمُونَ` },
+      { group: `44-47`, ref: `Surah Al-Qalam • Ayah 44`, arabic: `فَذَرْنِي وَمَن يُكَذِّبُ بِهَٰذَا الْحَدِيثِ ۖ سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ` },
+      { group: `44-47`, ref: `Surah Al-Qalam • Ayah 45`, arabic: `وَأُمْلِي لَهُمْ ۚ إِنَّ كَيْدِي مَتِينٌ` },
+      { group: `44-47`, ref: `Surah Al-Qalam • Ayah 46`, arabic: `أَمْ تَسْأَلُهُمْ أَجْرًا فَهُم مِّن مَّغْرَمٍ مُّثْقَلُونَ` },
+      { group: `44-47`, ref: `Surah Al-Qalam • Ayah 47`, arabic: `أَمْ عِندَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُونَ` },
+      { group: `48-50`, ref: `Surah Al-Qalam • Ayah 48`, arabic: `فَاصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تَكُن كَصَاحِبِ الْحُوتِ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌ` },
+      { group: `48-50`, ref: `Surah Al-Qalam • Ayats 49–50`, arabic: `لَّوْلَا أَن تَدَارَكَهُ نِعْمَةٌ مِّن رَّبِّهِ لَنُبِذَ بِالْعَرَاءِ وَهُوَ مَذْمُومٌ • فَاجْتَبَاهُ رَبُّهُ فَجَعَلَهُ مِنَ الصَّالِحِينَ` },
+      { group: `kareema`, ref: `Ayah Kareema (Recited by Prophet Yunus AS)`, arabic: `لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ` }
+    ];
+
+    const grammarData = [
+      {
+        id: `g34`,
+        cat: `morphology`,
+        ref: `Ayah 34`,
+        arabic: `إِنَّ لِلْمُتَّقِينَ عِنْدَ رَبِّهِمْ جَنَّاتِ النَّعِيمِ`,
+        meaning: `For those who cultivate Taqwa (God-consciousness), there are Jannat-un-Na'eem—gardens bountifully filled with eternal favours in the presence of their Lord.`,
+        tokens: [
+          { ar: `إِنَّ`, tr: `Inna`, note: `Emphatic particle affirming the certainty of the divine promise to the God-fearing.` },
+          { ar: `لِلْمُتَّقِينَ`, tr: `lil-Muttaqeen`, note: `Those who fear Allah and adopt Taqwa as their inner and outer Sha'ar; Quranic promises of goodness are exclusively for them.` },
+          { ar: `عِنْدَ رَبِّهِمْ`, tr: `'inda Rabbihim`, note: `In the presence of their Lord in the Hereafter.` },
+          { ar: `جَنَّاتِ النَّعِيمِ`, tr: `Jannat-un-Na'eem`, note: `Not ordinary or empty gardens, but gardens filled with blessings whose reality no eye has seen, no ear has heard, and no human heart has conceived.` }
+        ]
+      },
+      {
+        id: `g35`,
+        cat: `rhetoric`,
+        ref: `Ayah 35–36`,
+        arabic: `أَفَنَجْعَلُ الْمُسْلِمِينَ كَالْمُجْرِمِينَ • مَا لَكُمْ كَيْفَ تَحْكُمُونَ`,
+        meaning: `"Shall We then treat those who submit (Muslims) like the guilty criminals (Mujrimeen)?" — "What is the matter with you? How do you judge?"`,
+        tokens: [
+          { ar: `أَ`, tr: `Hamza`, note: `Opening interrogative Hamza functioning as Istifham-e-Inkari (emphatic rhetorical rejection): it is impossible for believers and criminals to be treated alike.` },
+          { ar: `الْمُسْلِمِينَ`, tr: `al-Muslimeen`, note: `Those who submit to Allah; promised Paradise and eternal blessings.` },
+          { ar: `كَالْمُجْرِمِينَ`, tr: `kal-Mujrimeen`, note: `Like the guilty criminals; promised torment and Hellfire—never equal or superior.` },
+          { ar: `مَا لَكُمْ كَيْفَ تَحْكُمُونَ`, tr: `Ma lakum kayfa tahkumoon`, note: `Divine reprimand (Etab) exposing the falsehood (batil) of equating Paradise with Hell or Allah's pleasure with His wrath.` }
+        ]
+      },
+      {
+        id: `g37`,
+        cat: `morphology`,
+        ref: `Ayats 37–41`,
+        arabic: `أَمْ لَكُمْ كِتَابٌ فِيهِ تَدْرُسُونَ • إِنَّ لَكُمْ فِيهِ لَمَا تَيَخَّرُونَ • أَمْ لَكُمْ أَيْمَانٌ عَلَيْنَا بَالِغَةٌ إِلَىٰ يَوْمِ الْقِيَامَةِ ۙ إِنَّ لَكُمْ لَمَا تَحْکُمُونَ • سَلْهُمْ أَيُّهُم بِذَٰلِكِ زَعِيمٌ • أَمْ لَهُمْ شُرَكَاءُ فَلْيَأْتُوا بِشُرَكَائِهِمْ إِن كَانُوا صَادِقِينَ`,
+        meaning: `Four cumulative challenges demanding Naqli (scriptural), Covenant (divine oaths), and 'Aqli (guarantor & allies) evidence for their claim.`,
+        tokens: [
+          { ar: `تَدْرُسُونَ`, tr: `Tadrusoon`, note: `From ad-dars wa dirasah: reading and studying in a heavenly revealed book (Naqli Daleel).` },
+          { ar: `تَيَخَّرُونَ`, tr: `Takhayyaroon`, note: `Choosing whatever one desires—exposing that their claim springs from Nafsani Khwahish.` },
+          { ar: `أَيْمَانٌ عَلَيْنَا بَالِغَةٌ`, tr: `Ayman-un Balighah`, note: `Firm, binding divine oaths extending until Judgment Day—no such covenant exists.` },
+          { ar: `زَعِيمٌ`, tr: `Zaeem`, note: `Guarantor, sponsor, or responsible party (kafeel and zamin)—none can stand surety for their false claim.` },
+          { ar: `شُرَكَاءُ`, tr: `Shuraka'`, note: `Idols of stone/wood unable to speak; or per Tafsir-e-Kashshaf, human allies among men of intellect agreeing with their statement.` }
+        ]
+      },
+      {
+        id: `g42`,
+        cat: `rhetoric`,
+        ref: `Ayats 42–43`,
+        arabic: `يَوْمَ يُكْشَفُ عَن سَاقٍ وَيُدْعَوْنَ إِلَى السُّجُودِ فَلَا يَسْتَطِيعُونَ • خَاشِعَةً أَبْصَارُهُمْ تَرْهَقُهُمْ ذِلَّةٌ ۖ وَقَدْ كَانُوا يُدْعَوْنَ إِلَى السُّجُودِ وَهُمْ سَالِمُونَ`,
+        meaning: `The Day of extreme terror when the shin is uncovered and creation is called to prostrate, yet disbelievers and hypocrites cannot bow, eyes downcast and covered in humiliation (Zillah), because they refused when called while healthy (Salimoon).`,
+        tokens: [
+          { ar: `يُكْشَفُ عَن سَاقٍ`, tr: `Kashf 'an Saq`, note: `Classical Arabic rhetorical idiom for extreme hardship and terror (cf. "Kashafat-il-harbu 'an saqiha" and Urdu "paseene chhoot jaana"); also explained via Hadith as lifting Hajab-e-Noor.` },
+          { ar: `فَلَا يَسْتَطِيعُونَ`, tr: `fa-la yastatee'oon`, note: `Spines fuse into rigid slabs (Tabaqan Tabaqa) studded like Asfafeed (plural of usfud, iron spikes/nails), preventing Sajdah.` },
+          { ar: `تَرْهَقُهُمْ ذِلَّةٌ`, tr: `tarhaquhum zillah`, note: `Covered in humiliation (Zillah) with blackened faces and downcast terrified eyes.` },
+          { ar: `وَهُمْ سَالِمُونَ`, tr: `wa hum Salimoon`, note: `When they were healthy with flexible joints in the world and called via Azan to Ba-Jama'at Salah.` }
+        ]
+      },
+      {
+        id: `g44`,
+        cat: `theology`,
+        ref: `Ayats 44–47`,
+        arabic: `فَذَرْنِي وَمَن يُكَذِّبُ بِهَٰذَا الْحَدِيثِ ۖ سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ • وَأُمْلِي لَهُمْ ۚ إِنَّ كَيْدِي مَتِينٌ • أَمْ تَسْأَلُهُمْ أَجْرًا فَهُم مِّن مَّغْرَمٍ مُّثْقَلُونَ • أَمْ عِندَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُونَ`,
+        meaning: `Divine consolation against those who reject the Quran (Hadeeth), explaining Istidraj and Imla, and refuting excuses regarding material payment (Ajr) or unseen knowledge ('Ilm-e-Ghaib).`,
+        tokens: [
+          { ar: `بِهَٰذَا الْحَدِيثِ`, tr: `bi-hadhal-Hadeeth`, note: `Refers to the Quran, which the disbelievers mocked as stories and rejected.` },
+          { ar: `سَنَسْتَدْرِجُهُم`, tr: `Istidraj`, note: `Gradual, undetected entrapment by multiplying worldly blessings while sins persist.` },
+          { ar: `وَأُمْلِي لَهُمْ`, tr: `Imla`, note: `Granting long life and respite so transgressors accumulate guilt before firm divine seizure.` },
+          { ar: `أَجْرًا`, tr: `Ajr`, note: `Payment/wage; the Prophet (ﷺ) asks no return that would burden them with debt (maghram).` },
+          { ar: `الْغَيْبُ`, tr: `al-Ghaib`, note: `Knowledge of the Unseen ('Ilm-e-Ghaib / Preserved Tablet), which they do not possess.` }
+        ]
+      },
+      {
+        id: `g48`,
+        cat: `theology`,
+        ref: `Ayats 48–50`,
+        arabic: `فَاصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تَكُن كَصَاحِبِ الْحُوتِ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌ • لَّوْلَا أَن تَدَارَكَهُ نِعْمَةٌ مِّن رَّبِّهِ لَنُبِذَ بِالْعَرَاءِ وَهُوَ مَذْمُومٌ • فَاجْتَبَاهُ رَبُّهُ فَجَعَلَهُ مِنَ الصَّالِحِينَ`,
+        meaning: `Command of Sabr to Prophet Muhammad (ﷺ) not to hasten like Sahib-il-Hoot (Yunus AS) when calling out in distress (Makzoom); divine mercy preventing him from being cast upon the barren shore ('Araa) as one blamed, instead choosing and restoring him among the righteous.`,
+        tokens: [
+          { ar: `فَاصْبِرْ`, tr: `fa-sbir`, note: `Imperative of Sabr (patience) revealed in context of Battle of Uhud (Tafsir-e-Kashshaf).` },
+          { ar: `صَاحِبِ الْحُوتِ`, tr: `Sahib-il-Hoot`, note: `Companion of the Fish—title of Prophet Yunus (AS).` },
+          { ar: `مَكْظُومٌ`, tr: `Makzoom`, note: `Filled with grief and distress inside the prison of the fish's belly.` },
+          { ar: `بِالْعَرَاءِ`, tr: `bil-'Araa`, note: `Open, barren desert shore devoid of grass, trees, or shelter.` },
+          { ar: `فَاجْتَبَاهُ`, tr: `Ijtabahu`, note: `Allah chose him, accepted his Taubah, restored prophethood/revelation, and placed him among the righteous.` }
+        ]
+      }
+    ];
+
+    const hadithData = [
+      {
+        id: `h1`,
+        cat: `judgment`,
+        title: `Hadith on "Kashf 'an Saq" & the Veil of Light (Hajab-e-Noor)`,
+        narrators: `Abdullah ibn Mas'ud (RA) & Abu Hurairah (RA) • Cited by Sheikh Abul-Laith (RA) & preserved in Masabih (source of Mishkat)`,
+        arabic: `كشف عن ساق`,
+        meaning: `When Allah removes the Veil of Light (Hajab-e-Noor) on Judgment Day after settling rights, all sincere Mu'mineen will fall into prostration, whereas Munafiqeen will have rigid spines like iron sheets with nails (Asfafeed). Idolaters, Christians (following an angelic form of Isa AS), and Jews (following an angelic form of Uzair AS) will follow what they worshipped. Only believers remain, declaring "We had no Lord except Allah." Granted special spiritual vision, they prostrate before His Light and rise with faces shining like the full moon. Hazrat Umar (RA) made Abu Hurairah (RA) swear three times and declared: "I have heard no Hadith regarding the virtue of the People of Tawheed more beloved to me than this!"`
+      },
+      {
+        id: `h2`,
+        cat: `judgment`,
+        title: `Narration of Ka'b al-Ahbar (RA) on Ayah 43 & Congregational Salah`,
+        narrators: `Ka'b al-Ahbar (RA)`,
+        arabic: `وَقَدْ كَانُوا يُدْعَوْنَ إِلَى السُّجُودِ وَهُمْ سَالِمُونَ`,
+        meaning: `Ka'b al-Ahbar (RA) explained that this verse refers to those who refused to respond to the call to prostrate and perform congregational prayer (Ba-Jama'at Salah) while they were healthy (Salimoon) with supple, flexible bodies in this world.`
+      },
+      {
+        id: `h3`,
+        cat: `spiritual`,
+        title: `Prophetic Maxim on Istidraj vs. Inayat`,
+        narrators: `Prophet Muhammad (ﷺ) • Commentary on Ayah 44`,
+        arabic: `سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ`,
+        meaning: `The Prophet (ﷺ) said: "When you see Allah bestowing worldly blessings upon a servant who persists in sin, know that it is Istidraj." Conversely, if a servant commits a sin and Allah afflicts him with hardship, it is divine favour (Inayat) so that he remembers his fault and turns in repentance (Taubah).`
+      },
+      {
+        id: `h4`,
+        cat: `prayers`,
+        title: `Prophetic Promise on Ayah Kareema`,
+        narrators: `Prophetic Teaching on Surah Al-Anbiya / Yunus (AS) Supplication`,
+        arabic: `لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ`,
+        meaning: `Anyone who is helpless and afflicted with distress and recites this supreme prayer—which Prophet Yunus (AS) recited continuously in the darkness of the night, the ocean depths, and the whale's belly—will have their affliction removed and answered by Allah.`
+      },
+      {
+        id: `h5`,
+        cat: `spiritual`,
+        title: `Prophetic Maxim Quoted in Maulana Rumi's (RA) Masnavi`,
+        narrators: `Prophet Muhammad (ﷺ) • Cited via Maulana Rumi (RA) in Commentary on Ayah 46`,
+        arabic: `أَمْ تَسْأَلُهُمْ أَجْرًا فَهُم مِّن مَّغْرَمٍ مُّثْقَلُونَ`,
+        meaning: `In Rumi's Masnavi, the Prophet (ﷺ) said: "If you desire Paradise from Allah, ask nothing from any creature. If you refrain from asking anyone, I am your guarantor for Paradise!"`
+      },
+      {
+        id: `h6`,
+        cat: `prayers`,
+        title: `Supplication of Prophet Muhammad (ﷺ) for His Persecutors`,
+        narrators: `Prophet Muhammad (ﷺ) • Contrasted with Haste at Uhud (Ayah 48)`,
+        arabic: `اللَّهُمَّ اهْدِ قَوْمِي فَإِنَّهُمْ لَا يَعْلَمُونَ`,
+        meaning: `Instead of cursing his enemies despite severe injury and oppression, Prophet Muhammad (ﷺ) set the supreme standard of mercy: “O Allah, guide my people, for they know not!”`
+      },
+      {
+        id: `h7`,
+        cat: `prayers`,
+        title: `Traditional Sunnah Gathering Closing Prayer`,
+        narrators: `Sunnah Closing Supplication at End of Lecture 18`,
+        arabic: `سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ`,
+        meaning: `Recited to close the Lecture 18 gathering at Verse 50 before deferring Verses 51–52 and the final Heart Module conclusion to the next session.`
+      }
+    ];
+
+    const storiesData = [
+      {
+        id: `s1`,
+        cat: `elders`,
+        title: `The Paralysed Elder Among the Akabireen`,
+        context: `Linked to Ayah 43 (Ba-Jama'at Salah)`,
+        body: `An elder among the righteous scholars (Akabireen) was afflicted with paralysis (Falij). Whenever the time of prayer arrived, he insisted that two men lift him by his arms and carry/drag him to the mosque. Explaining why he endured such hardship in that state, he wept: "I fear the terror of Judgment Day when Allah commands creation to prostrate! I drag myself to the mosque so that I am not counted among those who are rendered unable to bow down on that Day!"`
+      },
+      {
+        id: `s2`,
+        cat: `elders`,
+        title: `Pharaoh's 400 Years of Istidraj & Eternal Ibrat`,
+        context: `Linked to Ayah 45 (Divine Respite / Imla)`,
+        body: `Allah granted Pharaoh wealth, kingdom, and unbroken health for 400 years—he did not suffer even a single headache during those four centuries, emboldening him to proclaim "Ana Rabbukum-ul-A'la" (I am your Supreme Lord). When Allah's seizure finally arrived, Pharaoh was drowned along with his entire army and nation. His corpse was preserved as a sign of warning (Ibrat) until Judgment Day, presented before torment morning and evening, and awaits Hellfire.`
+      },
+      {
+        id: `s3`,
+        cat: `prophetic`,
+        title: `Prophet Yunus (AS) & the Collective Repentance of Mosul`,
+        context: `Linked to Ayats 48–50 (Sahib-il-Hoot)`,
+        body: `Sent to over 100,000 people in Mosul (Iraq), Yunus (AS) warned of punishment after 3 days (or 40 days) and departed with his wife and two sons. A wave drowned his wife and one son; a wolf took his second son. Casting lots (Qur'ah) three times on a storm-tossed ship singled him out; he jumped into the sea and was imprisoned inside a whale (swallowed by a larger whale) for 1, 7, 20, or 40 days in triple darkness, reciting Ayah Kareema. Cast onto the barren shore ('Araa) skinless like a chick, he was shaded by a Yaqteen gourd plant and fed milk morning and evening by a wild mountain goat. When the gourd withered, Allah taught him mercy for over 100,000 souls. Meanwhile, Mosul wore sackcloth into the desert, separated mothers from children and animals from young, returned stolen rights, prayed "يَا حَيُّ حِينَ لَا حَيَّ ، لَا إِلَٰهَ إِلَّا أَنْتَ", and became the only nation in history whose punishment was lifted after appearing.`
+      },
+      {
+        id: `s4`,
+        cat: `prophetic`,
+        title: `The Battle of Uhud (Shan-e-Nuzool of Ayah 48)`,
+        context: `Recorded in Tafsir-e-Kashshaf`,
+        body: `During the Battle of Uhud, when the Makkan disbelievers gained temporary upper hand, oppressed the believers, and wounded the blessed face of Prophet Muhammad (ﷺ), the Prophet (ﷺ) thought of supplicating against them. Ayah 48 was revealed instructing him to observe Sabr under his Lord's decree and not hasten like Sahib-il-Hoot (Yunus AS).`
+      },
+      {
+        id: `s5`,
+        cat: `sufi`,
+        title: `Maxims of Rumi, Junayd Baghdadi, & Khwaja Abdullah Ansari / Nasai (RA)`,
+        context: `Linked to Ayats 45–46 (Fear of Istidraj & Mastery of the Heart)`,
+        body: `Maulana Rumi (RA) warns in the Masnavi: do not feel fearless before seeing the light of Deen, lest hidden fire consume you; cling to Light as water. Hazrat Junayd Baghdadi (RA) notes that trials through wealth (Daulat) carry far greater danger than poverty (Faqr) because of Istidraj. Hazrat Khwaja Abdullah Ansari / Nasai (RA) declares that flying in the air makes one merely a fly and walking on water makes one merely a straw—true humanity is achieved by mastering one's heart for a single day.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `In Lecture 18's commentary on Ayah 34–35, why did the Makkan polytheists claim they would receive superior gardens in the Hereafter, and how does Ayah 35 refute them?`,
+        options: [
+          `They relied on an authentic ancient scripture (Tadrusoon), and Ayah 35 refutes them by warning of physical paralysis.`,
+          `They made a flawed worldly Qiyas based on their wealth and status; Ayah 35 uses the Hamza of Istifham-e-Inkari to categorically reject treating Muslims and Mujrimeen equally.`,
+          `They relied on a binding oath (Ayman-un Balighah) from Allah, and Ayah 35 grants them temporary equality until Judgment Day.`
+        ],
+        correctIdx: 1,
+        feedback: [
+          `Partially related terminology, but inaccurate: Lecture 18 explains in Ayats 37–38 that the Makkans possessed NO revealed scripture (Naqli Daleel) at all, and physical inability to prostrate appears later in Ayah 42.`,
+          `Correct! The Makkan pagans projected their superior worldly wealth onto the Afterlife through flawed Qiyas, and Ayah 35 opens with the Hamza of Istifham-e-Inkari emphatically rejecting any equality between Muslims and Mujrimeen.`,
+          `Partially drawn from Ayah 39, but inaccurate: Allah challenges them to produce Ayman-un Balighah precisely because NO such oath exists, and Ayah 35 denies even equality—never granting temporary equality.`
+        ]
+      },
+      {
+        q: `According to Section 3 & Section 4, what happens to the disbelievers and hypocrites (Munafiqeen) when creation is commanded to prostrate on Judgment Day?`,
+        options: [
+          `Their backbones lock into rigid slabs studded like iron nails (Asfafeed) so they cannot bow, with downcast eyes and humiliation (Zillah) because they ignored congregational Salah when healthy (Salimoon).`,
+          `They are able to bow halfway before rising with faces shining like the full moon alongside the believers.`,
+          `They are excused from the command to prostrate because the Hereafter is not an abode of legal obligation (takleef) for any soul.`
+        ],
+        correctIdx: 0,
+        feedback: [
+          `Correct! Both Ayats 42–43 and the Hadith of Abdullah ibn Mas'ud (RA) & Abu Hurairah (RA) detail rigid spines like iron spikes (Asfafeed), downcast eyes, Zillah, and the root cause of abandoning Ba-Jama'at Salah while Salimoon.`,
+          `Partially borrows imagery from Section 4, but inaccurate: rising with faces shining like the full moon belongs exclusively to sincere believers after falling into prostration, whereas hypocrites cannot bend at all and their faces turn black.`,
+          `Partially recalls a lecture note, but misapplies it: while the Hereafter is not an abode of takleef to burden believers, Lecture 18 explicitly states the command to prostrate is issued specifically to expose and punish the disbelievers, hypocrites, and sinners.`
+        ]
+      },
+      {
+        q: `How does Lecture 18 distinguish between Istidraj (Ayah 44) and Inayat, and which historical ruler exemplifies 400 years of Istidraj?`,
+        options: [
+          `Istidraj is sending hardship after a sin to prompt Taubah, whereas Inayat is Pharaoh's 400-year reign of uninterrupted health.`,
+          `Istidraj is gradual entrapment where blessings increase despite persistent sin—exemplified by Pharaoh enjoying 400 years without even a headache before sudden drowning and eternal Ibrat—whereas Inayat is a corrective hardship sent to awaken a believer to Taubah.`,
+          `Istidraj applies only to poor ascetics tested by Faqr, as explained by Hazrat Junayd Baghdadi (RA), whereas Pharaoh experienced immediate worldly punishment.`
+        ],
+        correctIdx: 1,
+        feedback: [
+          `Reversed definitions: the lecture defines hardship that prompts Taubah as divine favour (Inayat), whereas Pharaoh's 400 years of uninterrupted wealth and health while claiming "Ana Rabbukum-ul-A'la" exemplifies Istidraj.`,
+          `Correct! Lecture 18 pairs the Prophetic maxim on Istidraj with Pharaoh's 400-year respite without a single headache before drowning and becoming an eternal Ibrat, contrasted against Inayat that awakens believers to Taubah.`,
+          `Partially cites Hazrat Junayd Baghdadi (RA), but inaccurate: Junayd Baghdadi (RA) warned that the trial of wealth (Daulat) carries far greater danger than Faqr precisely because of the threat of Istidraj, and Pharaoh was given 400 years of respite before seizure.`
+        ]
+      },
+      {
+        q: `In the historical account of Prophet Yunus (AS) (Ayats 48–50), what occurred immediately after he was cast onto the barren shore ('Araa), and what lesson did the gourd plant (Yaqteen) impart?`,
+        options: [
+          `He immediately sailed back to Mosul in full health, and the gourd plant symbolised the wealth of Pharaoh.`,
+          `Frail and skinless like a newly hatched chick, he was shaded by a Yaqteen gourd plant and fed milk morning and evening by a mountain goat; when it withered and he grieved, Allah reminded him of compassion for over 100,000 human beings.`,
+          `He remained on the shore for 400 years waiting for his wife and sons, while the people of Mosul perished under the dark clouds.`
+        ],
+        correctIdx: 1,
+        feedback: [
+          `Partially mentions Mosul and the gourd plant, but inaccurate: Yunus (AS) was initially weak and skinless on the barren beach ('Araa), and the Yaqteen plant's withering taught divine compassion for over 100,000 souls—not Pharaoh's wealth.`,
+          `Correct! Every detail matches Lecture 18: 'Araa (barren shore), frail like a newly hatched chick, Yaqteen shade, mountain goat's morning/evening milk, and the moral questioning his grief over a single plant versus over 100,000 people.`,
+          `Inaccurate timeline and outcome: 400 years belongs to Pharaoh (Section 5), and Mosul's people famously repented collectively in the desert—making them the only nation in history whose punishment was lifted after appearing.`
+        ]
+      },
+      {
+        q: `What was the cause of revelation (Shan-e-Nuzool) of Ayah 48 according to Tafsir-e-Kashshaf, and which prayer exemplifies the supreme Prophetic standard of Prophet Muhammad (ﷺ)?`,
+        options: [
+          `Revealed during the Battle of Uhud when the Prophet (ﷺ) felt an urge to supplicate against his oppressors after injury; the supreme Prophetic standard is praying "اللَّهُمَّ اهْدِ قَوْمِي فَإِنَّهُمْ لَا يَعْلَمُونَ".`,
+          `Revealed on a ship during a storm, when the Prophet (ﷺ) prayed "يَا حَيُّ حِينَ لَا حَيَّ ، لَا إِلَٰهَ إِلَّا أَنْتَ" for his companions.`,
+          `Revealed at the conclusion of Surah Al-Qalam Verse 52, instructing believers to ask nothing from creatures in exchange for paradise.`
+        ],
+        correctIdx: 0,
+        feedback: [
+          `Correct! Tafsir-e-Kashshaf links Ayah 48 to Uhud when the Prophet (ﷺ) was wounded and restrained from cursing his persecutors, choosing instead the mercy of "O Allah, guide my people, for they know not!"`,
+          `Partially draws from Section 7, but mixes contexts: the ship storm occurred to Prophet Yunus (AS), and "Ya Hayyu heena la hayya..." was the collective repentance prayer of the People of Mosul.`,
+          `Partially references Section 6 and the Conclusion, but inaccurate: asking nothing from creatures belongs to Rumi's Masnavi quote under Ayah 46, and Verses 51–52 are explicitly deferred to the next session.`
+        ]
+      }
+    ];
+
+    /* Persistent State Object (strictly synced via notebookAppApi) */
+    const appState = {
+      mastered: {
+        sec1: false,
+        sec2: false,
+        sec3: false,
+        sec4: false,
+        sec5: false,
+        sec6: false,
+        sec7: false
+      },
+      quiz: {
+        currentIdx: 0,
+        score: 0,
+        answers: [null, null, null, null, null],
+        completed: false
+      }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const keys = Object.keys(appState.mastered);
+      const count = keys.filter((k) => Boolean(appState.mastered[k])).length;
+      const quizBonus = appState.quiz.completed ? 1 : 0;
+      const pct = Math.round(((count + quizBonus) / (keys.length + 1)) * 100);
+
+      const summary = document.getElementById(`mastery-summary`);
+      const bar = document.getElementById(`mastery-progressbar`);
+      const fill = document.getElementById(`mastery-fill`);
+
+      if (summary) {
+        const quizText = appState.quiz.completed
+          ? `Quiz Completed (${appState.quiz.score} / 5)`
+          : `Quiz: ${appState.quiz.answers.filter((a) => a !== null).length} / 5 Answered`;
+        summary.textContent = `${count} of ${keys.length} Lecture Sections Mastered • ${quizText}`;
+      }
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+      if (fill) fill.style.width = `${pct}%`;
+
+      keys.forEach((secKey) => {
+        const btn = document.querySelector(`.mastery-btn[data-section="${secKey}"]`);
+        if (btn) {
+          const isDone = Boolean(appState.mastered[secKey]);
+          btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
+          btn.textContent = isDone ? `Section Mastered` : `Mark Section ${secKey.replace(`sec`, ``)} Complete`;
+        }
+      });
+    }
+
+    function toggleSectionMastery(secKey, btn) {
+      appState.mastered[secKey] = !appState.mastered[secKey];
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      Object.keys(appState.mastered).forEach((k) => { appState.mastered[k] = false; });
+      appState.quiz = { currentIdx: 0, score: 0, answers: [null, null, null, null, null], completed: false };
+      updateProgressUI();
+      renderQuiz();
+      persistState();
+    }
+
+    /* Overview Interactive Handlers */
+    function switchOverviewTab(idx, btn) {
+      const box = document.getElementById(`overview-tab-content`);
+      if (box && overviewTabsData[idx]) {
+        box.innerHTML = `<p style="margin:0;">${overviewTabsData[idx]}</p>`;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-btn`).forEach((b) => {
+          b.classList.remove(`is-active`);
+          b.setAttribute(`aria-selected`, `false`);
+        });
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+    }
+
+    function toggleFlipcard(btn, idx) {
+      if (!btn) return;
+      const pressed = btn.getAttribute(`aria-pressed`) === `true`;
+      const body = btn.querySelector(`.flip-body`);
+      const frontTexts = [
+        `Front: Foundational condition for Quranic promises.`,
+        `Front: Rhetorical grammatical device in Ayah 35.`,
+        `Front: Classical Arabic idiom & Hadith exegesis in Ayah 42.`,
+        `Front: Gradual, undetected entrapment via worldly blessings.`
+      ];
+      btn.setAttribute(`aria-pressed`, pressed ? `false` : `true`);
+      if (body) {
+        body.innerHTML = pressed ? frontTexts[idx] : flipcardDefinitions[idx];
+      }
+    }
+
+    function toggleSufiFlip(btn, idx) {
+      if (!btn) return;
+      const pressed = btn.getAttribute(`aria-pressed`) === `true`;
+      const body = btn.querySelector(`.flip-body`);
+      const fronts = [
+        `Topic: Light of Deen vs. Hidden Fire.`,
+        `Topic: Tadbeer, Faqr, and the peril of Daulat.`,
+        `Topic: Miracles of flight/water vs. mastering the heart.`
+      ];
+      btn.setAttribute(`aria-pressed`, pressed ? `false` : `true`);
+      if (body) {
+        body.innerHTML = pressed ? fronts[idx] : sufiFlipDefinitions[idx];
+      }
+    }
+
+    /* Section 1–7 Interactive Handlers */
+    function setSec1Mode(mode, btn) {
+      const box = document.getElementById(`sec1-deconstructor`);
+      if (box) {
+        box.innerHTML = mode === `makkan`
+          ? `<p style="margin:0;"><strong>Makkan Claim:</strong> Measured the Afterlife by worldly wealth and status, claiming superior gardens—or at minimum equality—with the believers.</p>`
+          : `<p style="margin:0;"><strong>Quranic Refutation:</strong> Uses <em>Istifham-e-Inkari</em> (<span class="arabic-inline">أَ</span>) to declare treating <em>Muslims</em> and <em>Mujrimeen</em> alike impossible; <em>Jannat-un-Na'eem</em> belongs strictly to the <em>Muttaqeen</em>.</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function highlightProofRow(rowIdx, btn) {
+      const table = document.getElementById(`proofs-table`);
+      if (table) {
+        table.querySelectorAll(`tbody tr`).forEach((tr) => {
+          const id = Number(tr.getAttribute(`data-proof-row`));
+          if (rowIdx === 0 || id === rowIdx) {
+            tr.classList.toggle(`is-highlighted`, rowIdx !== 0 && id === rowIdx);
+          } else {
+            tr.classList.remove(`is-highlighted`);
+          }
+        });
+      }
+      activateSiblingPill(btn);
+    }
+
+    function setSec3Comparison(mode, btn) {
+      const box = document.getElementById(`sec3-comparison-box`);
+      if (box) {
+        box.innerHTML = mode === `believers`
+          ? `<p style="margin:0;"><strong>Obedient Believers:</strong> Answered the worldly call (<em>Azan</em>) for <em>Ba-Jama'at Salah</em>. On Judgment Day, when commanded to prostrate, their backs remain supple and they fall effortlessly into prostration.</p>`
+          : `<p style="margin:0;"><strong>Disbelievers &amp; Hypocrites:</strong> Ignored congregational prayer while healthy (<em>Salimoon</em>). On Judgment Day, their spines fuse like rigid plates studded with iron nails (<em>Asfafeed</em>), eyes downcast in <em>Zillah</em>, faces blackened, unable to bow.</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function setSec4Step(idx, btn) {
+      const box = document.getElementById(`sec4-step-display`);
+      if (box && sec4Stages[idx]) {
+        box.innerHTML = `<p style="margin:0;">${sec4Stages[idx]}</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function setSec5Diag(mode, btn) {
+      const box = document.getElementById(`sec5-diag-box`);
+      if (box) {
+        box.innerHTML = mode === `istidraj`
+          ? `<p style="margin:0;"><strong><em>Istidraj</em>:</strong> Persistent sin paired with uninterrupted worldly prosperity, health, and zero calamity. The person misreads comfort as approval while drawing steadily closer to sudden ruin (exemplified by Pharaoh's 400-year respite).</p>`
+          : `<p style="margin:0;"><strong><em>Inayat</em>:</strong> When a believer slips into sin and Allah sends a hardship or trial, it is a merciful awakening reminding the servant of their fault so they turn immediately to <em>Taubah</em>.</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function setSec6Pillar(mode, btn) {
+      const box = document.getElementById(`sec6-pillar-box`);
+      if (box) {
+        box.innerHTML = mode === `ajr`
+          ? `<p style="margin:0;"><strong>Pillar 1 — Zero Financial Burden:</strong> Rejecting <em>Ajr</em> removes any excuse for the disbelievers' rejection and models <em>Azeemat</em> for the spiritual seeker who asks nothing from creatures.</p>`
+          : `<p style="margin:0;"><strong>Pillar 2 — Exposure of False Unseen Claims:</strong> They hold no knowledge of the Unseen (<em>'Ilm-e-Ghaib</em>) from the Preserved Tablet (<em>Lauh-e-Mahfuz</em>); their arrogance rests purely on fleeting worldly wealth.</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function updateAuditNote() {
+      const section = document.getElementById(`sec-6`);
+      const out = document.getElementById(`sec6-audit-status`);
+      if (!section || !out) return;
+      const checked = section.querySelectorAll(`input[type="checkbox"]:checked`).length;
+      out.innerHTML = `${checked} of 3 <em>Dervish</em> principles checked for reflection.`;
+    }
+
+    function updateYunusStage(val) {
+      const num = Number(val);
+      const numEl = document.getElementById(`yunus-stage-num`);
+      const detailEl = document.getElementById(`yunus-stage-detail`);
+      const pillsEl = document.getElementById(`yunus-stage-pills`);
+      if (numEl) numEl.textContent = String(num);
+      if (detailEl && yunusStages[num - 1]) {
+        detailEl.innerHTML = `<p style="margin:0;">${yunusStages[num - 1]}</p>`;
+      }
+      if (pillsEl) {
+        const btns = pillsEl.querySelectorAll(`.pill-btn`);
+        btns.forEach((b, i) => b.classList.toggle(`is-active`, i === num - 1));
+      }
+    }
+
+    function setYunusStageBtn(num) {
+      const slider = document.getElementById(`yunus-stage-slider`);
+      if (slider) slider.value = String(num);
+      updateYunusStage(num);
+    }
+
+    function setSec7Compare(mode, btn) {
+      const box = document.getElementById(`sec7-compare-box`);
+      if (box) {
+        box.innerHTML = mode === `yunus`
+          ? `<p style="margin:0;"><strong>Prophet Yunus (AS):</strong> Departed Mosul in distress prior to explicit leave, endured triple darkness in the whale's belly, repented via <em>Ayah Kareema</em>, and learnt divine compassion through the withered <em>Yaqteen</em> plant while Mosul collectively repented.</p>`
+          : `<p style="margin:0;"><strong>Prophet Muhammad (ﷺ):</strong> Commanded to observe <em>Sabr</em> under Allah's decree at the Battle of Uhud despite severe injury and oppression, choosing supreme mercy by praying: <span class="arabic-inline">اللَّهُمَّ اهْدِ قَوْمِي فَإِنَّهُمْ لَا يَعْلَمُونَ</span>.</p>`;
+      }
+      activateSiblingPill(btn);
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      const body = btn.nextElementSibling;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const iconSpan = btn.querySelector(`span:last-child`);
+      if (iconSpan) iconSpan.textContent = expanded ? `+` : `−`;
+      if (body) body.hidden = expanded;
+    }
+
+    function activateSiblingPill(btn) {
+      if (!btn || !btn.parentElement) return;
+      btn.parentElement.querySelectorAll(`.pill-btn`).forEach((b) => b.classList.remove(`is-active`));
+      btn.classList.add(`is-active`);
+    }
+
+    /* Dedicated Section A: Pure Ayahs */
+    let currentPureFilter = `all`;
+    let currentArabicSize = `1.75`;
+
+    function renderPureAyahs() {
+      const container = document.getElementById(`pure-ayah-container`);
+      if (!container) return;
+      const items = currentPureFilter === `all`
+        ? pureAyahsData
+        : pureAyahsData.filter((a) => a.group === currentPureFilter);
+
+      container.innerHTML = items.map((item) => `
+        <div class="arabic-box">
+          <span class="ayah-ref-badge">${item.ref}</span>
+          <p class="arabic-script" style="font-size:${currentArabicSize}rem;">${item.arabic}</p>
+        </div>
+      `).join(``);
+    }
+
+    function filterPureAyahs(group, btn) {
+      currentPureFilter = group;
+      activateSiblingPill(btn);
+      renderPureAyahs();
+    }
+
+    function updateArabicSize(val) {
+      currentArabicSize = val;
+      const readout = document.getElementById(`arabic-size-readout`);
+      if (readout) readout.textContent = Number(val).toFixed(2);
+      renderPureAyahs();
+    }
+
+    /* Dedicated Section B: Ayahs with Meaning & Grammatical Breakdown */
+    let currentGrammarFilter = `all`;
+
+    function renderGrammarSection() {
+      const container = document.getElementById(`grammar-container`);
+      if (!container) return;
+      const list = currentGrammarFilter === `all`
+        ? grammarData
+        : grammarData.filter((g) => g.cat === currentGrammarFilter);
+
+      container.innerHTML = list.map((item) => `
+        <div class="inner-card ivory">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+            <span class="ayah-ref-badge">${item.ref}</span>
+            <span class="kicker-pill" style="color:var(--primary); border-color:var(--primary);">Click any Arabic word chip below</span>
+          </div>
+          <div class="arabic-box" style="background-color:var(--surface-container);">
+            <p class="arabic-script">${item.arabic}</p>
+          </div>
+          <p style="margin:0;"><strong>Meaning &amp; Scope:</strong> ${item.meaning}</p>
+          <div class="morph-chip-row">
+            ${item.tokens.map((t, idx) => `
+              <button type="button" class="morph-chip ${idx === 0 ? `is-selected` : ``}" onclick="selectMorphToken('${item.id}', ${idx}, this)">
+                <span class="arabic-word">${t.ar}</span>
+                <span class="translit-word">${t.tr}</span>
+              </button>
+            `).join(``)}
+          </div>
+          <div id="morph-note-${item.id}" class="nested-callout">
+            <p style="margin:0;"><strong>${item.tokens[0].tr} (<span class="arabic-inline">${item.tokens[0].ar}</span>):</strong> ${item.tokens[0].note}</p>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function selectMorphToken(groupId, idx, btn) {
+      const entry = grammarData.find((g) => g.id === groupId);
+      const box = document.getElementById(`morph-note-${groupId}`);
+      if (!entry || !entry.tokens[idx] || !box) return;
+      const tok = entry.tokens[idx];
+      box.innerHTML = `<p style="margin:0;"><strong>${tok.tr} (<span class="arabic-inline">${tok.ar}</span>):</strong> ${tok.note}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.morph-chip`).forEach((c) => c.classList.remove(`is-selected`));
+        btn.classList.add(`is-selected`);
+      }
+    }
+
+    function filterGrammar(cat, btn) {
+      currentGrammarFilter = cat;
+      activateSiblingPill(btn);
+      renderGrammarSection();
+    }
+
+    /* Dedicated Section C: Hadith with Meaning */
+    let currentHadithFilter = `all`;
+
+    function renderHadithSection() {
+      const container = document.getElementById(`hadith-container`);
+      if (!container) return;
+      const list = currentHadithFilter === `all`
+        ? hadithData
+        : hadithData.filter((h) => h.cat === currentHadithFilter);
+
+      container.innerHTML = list.map((h) => `
+        <div class="inner-card ivory">
+          <div class="section-kicker" style="margin:0;">${h.narrators}</div>
+          <h3 class="subtopic-heading" style="margin:0;">${h.title}</h3>
+          <div class="arabic-box" style="background-color:var(--surface-container);">
+            <p class="arabic-script" style="font-size:var(--arabic-md);">${h.arabic}</p>
+          </div>
+          <div class="nested-callout">
+            <p style="margin:0;"><strong>Meaning &amp; Commentary:</strong> ${h.meaning}</p>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function filterHadith(cat, btn) {
+      currentHadithFilter = cat;
+      activateSiblingPill(btn);
+      renderHadithSection();
+    }
+
+    /* Dedicated Section D: Stories & Historical Anecdotes */
+    let currentStoriesFilter = `all`;
+
+    function renderStoriesSection() {
+      const container = document.getElementById(`stories-container`);
+      if (!container) return;
+      const list = currentStoriesFilter === `all`
+        ? storiesData
+        : storiesData.filter((s) => s.cat === currentStoriesFilter);
+
+      container.innerHTML = list.map((s) => `
+        <div class="inner-card ivory">
+          <div class="section-kicker" style="margin:0;">${s.context}</div>
+          <h3 class="subtopic-heading" style="margin:0;">${s.title}</h3>
+          <p style="margin:0;">${s.body}</p>
+        </div>
+      `).join(``);
+    }
+
+    function filterStories(cat, btn) {
+      currentStoriesFilter = cat;
+      activateSiblingPill(btn);
+      renderStoriesSection();
+    }
+
+    /* Horizontal 5-Question MCQ Quiz */
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const scoreBadge = document.getElementById(`quiz-score-indicator`);
+      const progressLabel = document.getElementById(`quiz-progress-label`);
+      if (!stage) return;
+
+      if (scoreBadge) scoreBadge.textContent = `Live Score: ${appState.quiz.score} / ${quizQuestions.length}`;
+
+      if (appState.quiz.completed) {
+        if (progressLabel) progressLabel.textContent = `Assessment Complete`;
+        stage.innerHTML = `
+          <div class="nested-callout">
+            <h3 class="subtopic-heading">Quiz Completed — Final Score: ${appState.quiz.score} / ${quizQuestions.length}</h3>
+            <p style="margin:0;">You have reviewed all five analytical questions grounded in Lecture 18 of The Heart Module (Surah Al-Qalam, Verses 34–50).</p>
+            <div style="margin-top:var(--space-sm);">
+              <button type="button" class="action-btn" onclick="restartQuiz()">Retake Quiz</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qIdx = appState.quiz.currentIdx;
+      const item = quizQuestions[qIdx];
+      const chosen = appState.quiz.answers[qIdx];
+      const isAnswered = chosen !== null;
+
+      if (progressLabel) progressLabel.textContent = `Question ${qIdx + 1} of ${quizQuestions.length}`;
+
+      const optionsHtml = item.options.map((optText, oIdx) => {
+        let extraClass = ``;
+        if (isAnswered && chosen === oIdx) {
+          extraClass = oIdx === item.correctIdx ? `is-correct` : `is-partial`;
+        }
+        return `
+          <button type="button" class="quiz-option-btn ${extraClass}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${oIdx})">
+            <span style="font-family:var(--font-label); font-size:var(--label-size); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary);">Option ${String.fromCharCode(65 + oIdx)}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackHtml = isAnswered ? `
+        <div class="quiz-feedback-box ${chosen === item.correctIdx ? `is-correct` : `is-partial`}">
+          <div style="font-family:var(--font-label); font-size:var(--label-size); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">
+            ${chosen === item.correctIdx ? `Accurate Answer (Option ${String.fromCharCode(65 + chosen)})` : `Partially Correct Distractor (Option ${String.fromCharCode(65 + chosen)})`}
+          </div>
+          <p style="margin:0;">${item.feedback[chosen]}</p>
+        </div>
+      ` : ``;
+
+      const nextLabel = qIdx < quizQuestions.length - 1 ? `Next Question` : `Finish &amp; View Score`;
+
+      stage.innerHTML = `
+        <div style="display:grid; gap:var(--space-md);">
+          <h3 class="subtopic-heading" style="color:var(--secondary); margin:0;">Q${qIdx + 1}. ${item.q}</h3>
+          <div class="quiz-options-grid">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Select one of the three options to unlock the next question.</span>
+            <button type="button" class="action-btn" ${isAnswered ? `` : `disabled`} onclick="nextQuizQuestion()">${nextLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(optIdx) {
+      const qIdx = appState.quiz.currentIdx;
+      if (appState.quiz.answers[qIdx] !== null) return;
+      appState.quiz.answers[qIdx] = optIdx;
+      if (optIdx === quizQuestions[qIdx].correctIdx) {
+        appState.quiz.score += 1;
+      }
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quiz.currentIdx < quizQuestions.length - 1) {
+        appState.quiz.currentIdx += 1;
+      } else {
+        appState.quiz.completed = true;
+      }
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function restartQuiz() {
+      appState.quiz = { currentIdx: 0, score: 0, answers: [null, null, null, null, null], completed: false };
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    /* Initialisation */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.mastered) {
+            Object.keys(appState.mastered).forEach((k) => {
+              if (typeof saved.mastered[k] === `boolean`) {
+                appState.mastered[k] = saved.mastered[k];
+              }
+            });
+          }
+          if (saved && saved.quiz) {
+            appState.quiz = saved.quiz;
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderPureAyahs();
+      renderGrammarSection();
+      renderHadithSection();
+      renderStoriesSection();
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -44,6 +44,10 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part III)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2014.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part IV) & Surah Al-Qalam (Part I)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2015.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qalam (Part II)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2016.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part III)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2017%20English.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part IV)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2018%20English.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part V)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2019%20English.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qadr (Part I)", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Lecture%2020%20English.html" },
               { partPrefix: "Part 2", title: "Learnings from Lectures", href: "HTM-Files/HeartModalNext10/English/Divine_Judgment_and_Resurrection_Explained%20Learning%20in%2011%20to%2020%20English.html" }
             ],
             pdfFile: "",
@@ -80,6 +84,10 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part II)", href: "HTM-Files/HeartModalNext10/Arabic/وحدة_القلب_للمعلّمة_أم_زِيشان_-_موقع_تفاعلي%20Lecture%2014.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part IV) & Surah Al-Qalam (Part I)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2015.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qalam (Part II)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Lecture%2016.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part III)", href: "HTM-Files/HeartModalNext10/Arabic/وحدة_القلب_للمعلّمة_أم_زِيشان_-_موقع_تفاعلي%20Lecture%2017%20Arabic.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part IV)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2018%20Arabic.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part V)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2019%20Arabic.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qadr (Part I)", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2020%20Arabic.html" },
               { partPrefix: "Part 2", title: "Learnings from Lectures", href: "HTM-Files/HeartModalNext10/Arabic/Divine_Judgment_and_Resurrection_Explained%20Learning%20in%2011%20to%2020%20Arabic.html" }
             ],
             pdfFile: "",
@@ -116,6 +124,10 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part III)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2014.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qamar (Part IV) & Surah Al-Qalam (Part I)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2015.html" },
               { partPrefix: "Part 2", title: "Surah Al-Qalam (Part II)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2016.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part III)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture%2017%20Malyalam.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part IV)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2018%20Malyalam.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qalam (Part V)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20%20Lecture%2019%20Malyalam.html" },
+              { partPrefix: "Part 2", title: "Surah Al-Qadr (Part I)", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Lecture20%20Malyalam.html" },
               { partPrefix: "Part 2", title: "Learnings from Lectures", href: "HTM-Files/HeartModalNext10/Malayalam/Divine_Judgment_and_Resurrection_Explained%20Learning%20in%2011%20to%2020%20Malyalam.html" }
             ],
             pdfFile: "",

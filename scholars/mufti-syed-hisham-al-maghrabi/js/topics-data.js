@@ -109,7 +109,12 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_The_12_Dimensions_of_Quranic%20Simention%202.html" },
               { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_3__Historical_Acco.html" },
               { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_4__Fulfilled_Proph.html" },
-              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dalīl_e_Moujza_e_Quran.html" }
+              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dalīl_e_Moujza_e_Quran.html" },
+              { partPrefix: "Part 2", title: "6th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_6__(_Ilmī_Inkishāf.html" },
+              { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_7__(_Ilmī_Inkishāf%20(2).html" },
+              { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_8__Unmasking_Hidde.html" },
+              { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_9__Perfect_Alignme.html" },
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/English/Daura_E_Tafseer_(2020–2026)_—_Dimension_9__Perfect_Alignme%20(1).html" }
             ],
             pdfFile: "",
             coverImage: "assets/Part1Image.jpg"
@@ -148,7 +153,12 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_کے_12_ابواب_—_اردو_%20DImention%202.html" },
               { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(تیسرا_باب__تاریخی_.html" },
               { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(چوتھا_باب__اخبار_ا.html" },
-              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/Urdu/Daura_Quran__Faith,_Reason,_and_Divine_Existence.html" }
+              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/Urdu/Daura_Quran__Faith,_Reason,_and_Divine_Existence.html" },
+              { partPrefix: "Part 2", title: "6th Dimension", href: "HTM-Files/12_Dimentions/Urdu/Daura_E_Tafseer_(2020–2026)_—_Dimension_6__(_Ilmī_Inkishāf%20(1).html" },
+              { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(چھٹا_باب__علمی_انک.html" },
+              { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(آٹھواں_باب__کشف_ال.html" },
+              { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(نواں_باب__باب_الفط.html" },
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Urdu/دورۃ_التفسیر_(2020–2026)_—_اعجازِ_قرآن_(دسواں_باب__خصائص_ا.html" }
             ],
             pdfFile: "",
             coverImage: "assets/Urdu-Book1.jpg"
@@ -187,7 +197,13 @@ const scholarTopicsConfig = {
               { partPrefix: "Part 2", title: "2nd Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا%202.html" },
               { partPrefix: "Part 2", title: "3rd Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا%20(1)%203.html" },
               { partPrefix: "Part 2", title: "4th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الرا%204.html" },
-              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_دليل_معجزة_القرآن__البعد_الخامس.html" }
+              { partPrefix: "Part 2", title: "5th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_دليل_معجزة_القرآن__البعد_الخامس.html" },
+              { partPrefix: "Part 2", title: "6th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_السا.html" },
+              { partPrefix: "Part 2", title: "7th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_السا%20(1).html" },
+              { partPrefix: "Part 2", title: "8th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_الثا.html" },
+              { partPrefix: "Part 2", title: "9th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا.html" },
+              { partPrefix: "Part 2", title: "10th Dimension", href: "HTM-Files/12_Dimentions/Arabic/دورة_التفسير_(2020–2026)_—_إعجاز_القرآن_الكريم_(البعد_التا%20(1).html" }
+            ],
             ],
             pdfFile: "",
             coverImage: "assets/Arabic-Part1.jpg"
