@@ -1,0 +1,3779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Daura E Tafseer (2020–2026) — Problems of the Ummah &amp; Quranic Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. User-requested palette harmonized into Charter token architecture */
+      --background: #F4F7F5;               /* Pale ivory background */
+      --surface-container-low: #FFFFFF;    /* Crisp white figure & catalog cards */
+      --surface-container: #DCEAE4;        /* Sage green secondary panels & filter bands */
+      --surface-container-gold: #EFE6CE;   /* Sandy gold inner solution/scriptural cards */
+      --surface-container-high: #D0E1DA;   /* Table headers & hover fill */
+
+      /* Ink */
+      --on-surface: #0F3329;               /* Deep emerald ink */
+      --on-surface-variant: #355249;       /* Muted emerald-slate for captions & labels */
+
+      /* Rules */
+      --outline: #C8A24A;                  /* Antique gold: rules, borders, text on emerald */
+      --outline-variant: #C7D7D0;          /* Pale sage hairline dividers */
+
+      /* Accents */
+      --primary: #0F3329;                  /* Deep emerald green: header band, primary action */
+      --on-primary: #F4F7F5;               /* Pale ivory on deep emerald */
+      --primary-container: #DCEAE4;        /* Sage wash: active filter / selected row */
+      --on-primary-container: #0F3329;
+      --secondary: #1D4E78;                /* Teal-blue accent: links, grammar badges, secondary voice */
+      --on-secondary: #F4F7F5;
+      --secondary-container: #E4EEF6;      /* Pale teal tint */
+      --tertiary: #7A5C12;                 /* Text-safe dark antique gold on light surfaces */
+      --error: #9B2C2C;
+      --error-container: #F9EBEB;
+      --on-error: #F4F7F5;
+
+      /* Data series */
+      --data-1: #0F3329;                   /* Deep emerald */
+      --data-2: #1D4E78;                   /* Teal-blue */
+      --data-3: #7A5C12;                   /* Dark antique gold */
+      --data-4: #2D6A56;                   /* Bottle emerald */
+      --data-context: #BFD0C9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #165B42;
+      --positive-container: #E2F1EA;
+      --warning: #8C5A08;
+      --warning-container: #F6ECD4;
+      --focus: var(--secondary);
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.95;
+      font-weight: 400;
+    }
+    .ar-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 1.12em;
+      padding: 0 var(--space-xs);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Full-bleed Emerald Header Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-heavy);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--outline);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 60%, var(--primary));
+    }
+    .title-lede {
+      margin: var(--space-sm) 0 0 0;
+      color: color-mix(in srgb, var(--on-primary) 86%, var(--primary));
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+    .title-author {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--outline) 85%, var(--on-primary));
+    }
+    .title-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .session-pill {
+      background: color-mix(in srgb, var(--primary) 75%, var(--on-primary) 8%);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .session-pill strong {
+      color: var(--outline);
+    }
+    .header-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      margin-top: var(--space-xs);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .figure-delta.teal { color: var(--secondary); }
+
+    /* Primary Workspace Navigation Tabs */
+    .workspace-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .nav-tab .tab-count {
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.active .tab-count {
+      background: var(--outline);
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-on-dark {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+    }
+    .btn-on-dark:hover {
+      background: color-mix(in srgb, var(--outline) 22%, var(--primary));
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Section Heads */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Proportional Section Distribution Strip */
+    .dist-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .dist-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .dist-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .dist-item:hover {
+      background: var(--surface-container);
+    }
+    .dist-item.active {
+      background: var(--surface-container);
+      box-shadow: inset 0 3px 0 var(--secondary);
+    }
+    .dist-item-num {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .dist-item-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.3;
+    }
+    .dist-meter {
+      height: 5px;
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .dist-meter-fill {
+      height: 100%;
+      background: var(--secondary);
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .lens-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .lens-pill {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lens-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .lens-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Catalog Entries Grid */
+    .catalog-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .entry-card-wrap {
+      container-type: inline-size;
+    }
+    .entry-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+    }
+    .entry-card.reviewed {
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag-stamp {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+    .tag-teal {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .entry-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .entry-ref {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .entry-body-split {
+      display: grid;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    @container (min-width: 520px) {
+      .entry-body-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .issue-box {
+      background: var(--background);
+      border-left: 3px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .solution-box {
+      background: var(--surface-container-gold);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .box-kicker {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .issue-box .box-kicker { color: var(--error); }
+    .solution-box .box-kicker { color: var(--primary); }
+    .box-text {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .entry-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .review-toggle {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .review-toggle.active {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Scriptural & Narrative Lenses Sub-tabs */
+    .lens-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .lens-mode-btn {
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .lens-mode-btn:hover {
+      background: var(--surface-container);
+    }
+    .lens-mode-btn.active {
+      background: var(--surface-container-gold);
+      border-top: 3px solid var(--primary);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .lens-mode-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .lens-mode-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    /* Ayah & Grammar Cards */
+    .ayah-pure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .ayah-pure-card {
+      background: var(--surface-container-gold);
+      border: 1px solid var(--outline);
+      border-top: var(--brass-rule-heavy);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .ayah-arabic-display {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      text-align: right;
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+      line-height: 2.05;
+      color: var(--primary);
+      margin: 0;
+      padding: var(--space-sm) 0;
+    }
+    .ayah-clarification-drawer {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: none;
+    }
+    .ayah-clarification-drawer.open {
+      display: block;
+    }
+
+    /* Grammar Breakdown Card */
+    .grammar-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grammar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .grammar-ayah-band {
+      background: var(--surface-container-gold);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .grammar-meaning {
+      margin: var(--space-sm) 0 0 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      font-style: italic;
+    }
+    .grammar-table-wrap {
+      overflow-x: auto;
+    }
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .charter-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .charter-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .charter-table tr:hover td {
+      background: var(--background);
+    }
+
+    /* Hadith Cards */
+    .hadith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .hadith-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hadith-arabic-box {
+      background: var(--surface-container);
+      border-right: 3px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Accordions (Stories & Sections) */
+    .accordion-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+    }
+    .accordion-trigger:hover {
+      background: var(--background);
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .accordion-meta {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      border-top: var(--hairline);
+      background: var(--background);
+    }
+    .accordion-item.open .accordion-body {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .story-moral-band {
+      background: var(--surface-container-gold);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+    }
+
+    /* Flipcards */
+    .flipcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+    }
+    .flipcard-stage {
+      perspective: 1200px;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .flipcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .flipcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flipcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flipcard-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container-gold);
+      border-top-color: var(--secondary);
+    }
+    .flipcard-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Comparison Matrices */
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .matrix-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    /* Horizontal 5-Question MCQ Quiz */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-hud {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-heavy);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-score-readout {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--outline);
+    }
+    .quiz-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-step-btn {
+      min-height: 48px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--on-surface);
+    }
+    .quiz-step-btn.active {
+      border-top-color: var(--secondary);
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .quiz-step-btn.correct {
+      border-top-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .quiz-step-btn.incorrect {
+      border-top-color: var(--error);
+      background: var(--error-container);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-option-btn {
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn.selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option-btn.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .quiz-option-btn.reveal-correct {
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.45rem;
+      background: var(--surface-container);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .quiz-feedback-panel {
+      background: var(--surface-container-gold);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-feedback-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .option-fb-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .option-fb-item.is-right {
+      border-left: 3px solid var(--positive);
+    }
+    .option-fb-item.is-wrong {
+      border-left: 3px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      max-width: 1240px;
+      margin: var(--space-xl) auto var(--space-2xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--brass-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 900px) {
+      .title-band-inner { grid-template-columns: 1fr; }
+      .title-actions { align-items: flex-start; }
+      .header-btn-row { justify-content: flex-start; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-row { grid-template-columns: 1fr 1fr; }
+      .dist-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lens-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-options-grid, .option-feedback-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); grid-template-columns: 1fr; }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .filter-row { grid-template-columns: 1fr; }
+      .dist-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lens-switcher { grid-template-columns: 1fr; }
+      .quiz-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); }
+      .flipcard-face { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">Daura E Tafseer (2020–2026) · Complete Diagnostic Catalog</p>
+        <h1>The Problems of the Ummah &amp; Their Quranic Solutions</h1>
+        <p class="title-lede">
+          An itemized 1:1 scholarly reference indexing 85 behavioral, societal, economic, political, creedal, and spiritual crises alongside their precise scriptural remedies.
+        </p>
+        <p class="title-author">Delivered by Sheikh Mufti Syed Hisham Maghrabi · Structured Reference Explorer</p>
+      </div>
+      <div class="title-actions">
+        <div class="session-pill" id="session-pill">
+          Reviewed: <strong id="hdr-reviewed">0 / 85</strong> · Flipcards: <strong id="hdr-mastered">0</strong> · Quiz: <strong id="hdr-quiz">0 / 5</strong>
+        </div>
+        <div class="header-btn-row">
+          <button type="button" class="btn btn-on-dark btn-sm" onclick="exportStudyNotes()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Export Study Summary
+          </button>
+          <button type="button" class="btn btn-on-dark btn-sm" id="reset-progress-btn" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid" aria-label="Catalog Summary Metrics">
+      <article class="figure-card">
+        <p class="figure-label">Cataloged Ummah Issues</p>
+        <p class="figure-value">85</p>
+        <p class="figure-delta">Un-grouped 1:1 entries across 6 sections</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Scriptural &amp; Grammar Anchors</p>
+        <p class="figure-value">18</p>
+        <p class="figure-delta teal">Pure Ayah + Grammatical I'rab views</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Hadiths &amp; Case Stories</p>
+        <p class="figure-value">6 &amp; 7</p>
+        <p class="figure-delta teal">Prophetic traditions &amp; historical lessons</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Personal Study Progress</p>
+        <p class="figure-value" id="kpi-reviewed">0 / 85</p>
+        <p class="figure-delta" id="kpi-quiz-status">Quiz score: 0 / 5 answered</p>
+      </article>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="workspace-nav" aria-label="Primary Workspace Views">
+      <button type="button" class="nav-tab active" data-view="catalog" onclick="switchWorkspace('catalog')">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        Catalog Explorer <span class="tab-count">85</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="lenses" onclick="switchWorkspace('lenses')">
+        <i data-lucide="languages" aria-hidden="true"></i>
+        Ayah, Hadith &amp; Stories <span class="tab-count">4 Views</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="study" onclick="switchWorkspace('study')">
+        <i data-lucide="layers" aria-hidden="true"></i>
+        Flipcards &amp; Section Accordions
+      </button>
+      <button type="button" class="nav-tab" data-view="matrices" onclick="switchWorkspace('matrices')">
+        <i data-lucide="table-2" aria-hidden="true"></i>
+        Comparison Matrices
+      </button>
+      <button type="button" class="nav-tab" data-view="quiz" onclick="switchWorkspace('quiz')">
+        <i data-lucide="check-circle-2" aria-hidden="true"></i>
+        5-Question MCQ Quiz <span class="tab-count" id="nav-quiz-badge">0/5</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: CATALOG EXPLORER -->
+    <section id="view-catalog" class="view-panel active" aria-label="Catalog Explorer">
+      <div class="dist-card">
+        <div class="section-head" style="border-top:none; padding-top:0;">
+          <div>
+            <h2>Section Distribution &amp; Quick Cross-Filter</h2>
+            <p class="section-sub">Select any of the six Daura-e-Tafseer domains to filter the 85-entry catalog below.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectSectionFilter('all')">Show All 6 Sections</button>
+        </div>
+        <div class="dist-bars" id="section-dist-bars"></div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-row">
+          <div class="field-group">
+            <label class="field-label" for="catalog-search">Search Issue, Surah, Arabic Term, or Solution</label>
+            <input type="text" id="catalog-search" class="field-input" placeholder="Type Surah, term (e.g. Riba, Tabarruj, Shura)..." oninput="applyCatalogFilters()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="catalog-section">Section Domain</label>
+            <select id="catalog-section" class="field-select" onchange="applyCatalogFilters()">
+              <option value="all">All 6 Sections (85)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="catalog-review-filter">Study Status</label>
+            <select id="catalog-review-filter" class="field-select" onchange="applyCatalogFilters()">
+              <option value="all">All Entries</option>
+              <option value="reviewed">Reviewed Only</option>
+              <option value="unreviewed">Not Yet Reviewed</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="clearCatalogFilters()">Clear Filters</button>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Filter by Dedicated Scriptural &amp; Narrative Lens</span>
+          <div class="lens-pills" id="catalog-lens-pills">
+            <button type="button" class="lens-pill active" data-lens="all" onclick="setCatalogLens('all')">All 85 Entries</button>
+            <button type="button" class="lens-pill" data-lens="ayah_pure" onclick="setCatalogLens('ayah_pure')">Qurani Ayah Without Clarification</button>
+            <button type="button" class="lens-pill" data-lens="ayah_grammar" onclick="setCatalogLens('ayah_grammar')">Qurani Ayah with Meaning &amp; Grammatical Breakdown</button>
+            <button type="button" class="lens-pill" data-lens="hadith" onclick="setCatalogLens('hadith')">Hadith with Meaning</button>
+            <button type="button" class="lens-pill" data-lens="story" onclick="setCatalogLens('story')">Stories &amp; Historical Anecdotes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-meta-bar">
+        <span id="catalog-count-label">Showing 85 of 85 entries</span>
+        <span>Structure: Section &rarr; {Heading of Ummah Issue, Reference, Ummah Issue, Quranic Solution}</span>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- VIEW 2: DEDICATED SCRIPTURAL & NARRATIVE LENSES -->
+    <section id="view-lenses" class="view-panel" aria-label="Dedicated Scriptural and Narrative Views">
+      <div class="section-head">
+        <div>
+          <h2>Scriptural, Grammatical, Hadith &amp; Historical Views</h2>
+          <p class="section-sub">Switch between pure Quranic text, grammatical morphology (<span class="ar-inline" lang="ar" dir="rtl">صرف و نحو</span>), Prophetic Hadith, and Quranic narratives.</p>
+        </div>
+      </div>
+
+      <div class="lens-switcher" role="tablist" aria-label="Scriptural Lens Modes">
+        <button type="button" class="lens-mode-btn active" data-subview="ayah_pure" onclick="switchLensSubview('ayah_pure')">
+          <div class="lens-mode-kicker">View 01 · Pure Text</div>
+          <div class="lens-mode-title">Qurani Ayah Without Clarification</div>
+        </button>
+        <button type="button" class="lens-mode-btn" data-subview="ayah_grammar" onclick="switchLensSubview('ayah_grammar')">
+          <div class="lens-mode-kicker">View 02 · Meaning &amp; I'rab</div>
+          <div class="lens-mode-title">Qurani Ayah with Meaning &amp; Grammatical Breakdown</div>
+        </button>
+        <button type="button" class="lens-mode-btn" data-subview="hadith" onclick="switchLensSubview('hadith')">
+          <div class="lens-mode-kicker">View 03 · Sunnah Anchors</div>
+          <div class="lens-mode-title">Hadith with Meaning</div>
+        </button>
+        <button type="button" class="lens-mode-btn" data-subview="story" onclick="switchLensSubview('story')">
+          <div class="lens-mode-kicker">View 04 · Case Studies</div>
+          <div class="lens-mode-title">Stories &amp; Historical Anecdotes</div>
+        </button>
+      </div>
+
+      <div id="lens-subview-content"></div>
+    </section>
+
+    <!-- VIEW 3: FLIPCARDS & SECTION ACCORDIONS -->
+    <section id="view-study" class="view-panel" aria-label="Flipcards and Section Accordions">
+      <div class="section-head">
+        <div>
+          <h2>Active Recall Flipcards</h2>
+          <p class="section-sub">Click or press Space/Enter on a card to reveal the Ummah Issue and its precise Quranic Solution.</p>
+        </div>
+      </div>
+
+      <div class="flipcard-controls">
+        <div class="field-group" style="min-width: 240px;">
+          <label class="field-label" for="flipcard-section-select">Filter Deck by Section</label>
+          <select id="flipcard-section-select" class="field-select" onchange="changeFlipcardDeck()">
+            <option value="all">All 85 Cards</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <span class="tag-stamp" id="flipcard-counter">Card 1 of 85</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="flipcard-master-btn" onclick="toggleFlipcardMastered()">Mark Mastered</button>
+        </div>
+      </div>
+
+      <div class="flipcard-stage">
+        <div class="flipcard-inner" id="flipcard-inner" tabindex="0" role="button" aria-label="Flip study card" onclick="toggleFlipcard()" onkeydown="handleFlipcardKey(event)">
+          <div class="flipcard-face" id="flipcard-front"></div>
+          <div class="flipcard-face flipcard-back" id="flipcard-back"></div>
+        </div>
+        <div class="flipcard-nav-row">
+          <button type="button" class="btn btn-secondary" onclick="stepFlipcard(-1)">
+            <i data-lucide="arrow-left" aria-hidden="true"></i> Previous Card
+          </button>
+          <button type="button" class="btn btn-primary" onclick="toggleFlipcard()">Flip Card</button>
+          <button type="button" class="btn btn-secondary" onclick="stepFlipcard(1)">
+            Next Card <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: var(--space-lg);">
+        <div>
+          <h2>Section-by-Section Diagnostic Accordions</h2>
+          <p class="section-sub">Expand any of the 6 sections to inspect its thematic arc and browse every numbered issue inside.</p>
+        </div>
+      </div>
+
+      <div class="accordion-list" id="section-accordions"></div>
+    </section>
+
+    <!-- VIEW 4: COMPARISON MATRICES -->
+    <section id="view-matrices" class="view-panel" aria-label="Comparison Matrices">
+      <div class="section-head">
+        <div>
+          <h2>Quranic vs. Deviant Paradigm Matrices</h2>
+          <p class="section-sub">Side-by-side structural comparison of systemic Ummah failures against the revealed Quranic framework.</p>
+        </div>
+        <div class="matrix-tabs">
+          <button type="button" class="lens-pill active" id="matrix-btn-systemic" onclick="switchMatrix('systemic')">6-Domain Systemic Matrix</button>
+          <button type="button" class="lens-pill" id="matrix-btn-heart" onclick="switchMatrix('heart')">Heart Diseases &amp; Spiritual Cures</button>
+        </div>
+      </div>
+
+      <div class="matrix-panel" id="matrix-container"></div>
+    </section>
+
+    <!-- VIEW 5: HORIZONTAL 5-QUESTION MCQ QUIZ -->
+    <section id="view-quiz" class="view-panel" aria-label="5-Question MCQ Quiz">
+      <div class="section-head">
+        <div>
+          <h2>Daura-e-Tafseer Diagnostic Quiz</h2>
+          <p class="section-sub">5 horizontal assessment questions with live score tracking and complete option-by-option scholarly feedback.</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-hud">
+          <div>
+            <div class="title-kicker" style="margin-bottom:2px;">Live Assessment Tracker</div>
+            <div class="quiz-score-readout" id="quiz-live-score">Score: 0 / 5 (0% Accuracy)</div>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+            <span id="quiz-answered-status" style="font-size:0.875rem;">0 of 5 questions answered</span>
+            <button type="button" class="btn btn-on-dark btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+          </div>
+        </div>
+
+        <div class="quiz-stepper" id="quiz-stepper" role="tablist" aria-label="Quiz Questions 1 to 5"></div>
+
+        <div class="quiz-card" id="quiz-card"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="source-footer">
+    <span>Source: <em>Daura-e-Tafseer (2020–2026) — Ummah Issues / Consequences and their precise Quranic Solutions</em>, Sheikh Mufti Syed Hisham Maghrabi.</span>
+    <span>All Quranic verses, Hadiths, and original Arabic/Urdu terms preserved in Arabic script.</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. SECTIONS METADATA (6 Sections, Total = 85 Items)
+    // =========================================================================
+    const SECTIONS = [
+      {
+        id: 1,
+        shortTitle: `Governance & Geopolitics`,
+        title: `Section 1: Civilizational Decline, Geopolitics & Governance`,
+        range: `Issues #1–15`,
+        count: 15,
+        summary: `Diagnoses the causes of civilizational downfall (أسبابِ زوالِ اُمت), secular democracy vs. Divine Sovereignty (حاکمیتِ الٰہیہ), leadership disputes, abandonment of Jihad, foreign dependency, and tyranny (ظلم).`
+      },
+      {
+        id: 2,
+        shortTitle: `Economy & Finance`,
+        title: `Section 2: Economic, Trade & Financial Ethics`,
+        range: `Issues #16–27`,
+        count: 12,
+        summary: `Addresses usury (ربوٰ), commercial fraud (تطفیف), unwritten debt contracts, bribery, usurpation of female/orphan inheritance, hoarding, forced customary gifts (نیوتہ), and loss of Barakah (برکت).`
+      },
+      {
+        id: 3,
+        shortTitle: `Family & Gender Ethics`,
+        title: `Section 3: Social Morality, Family Life & Gender Ethics`,
+        range: `Issues #28–38`,
+        count: 11,
+        summary: `Covers family law literacy (نکاح، طلاق، عدت), commercialization of beauty, secular feminism, Tabarruj (تبرّج), combined-family Purdah, in-law incitement (تخبیب), intoxicants, and monasticism (رہبانیت).`
+      },
+      {
+        id: 4,
+        shortTitle: `Media & Social Cohesion`,
+        title: `Section 4: Media Ethics, Communication & Social Discord`,
+        range: `Issues #39–48`,
+        count: 10,
+        summary: `Examines unverified rumors (خبرِ فاسق), mockery, suspicion (بدگمانی), spying (تجسّس), backbiting (غیبت), un-Islamic media (لہو الحدیث), secret plotting (نجویٰ), civil rebellion (بغاوت), and crisis subversion.`
+      },
+      {
+        id: 5,
+        shortTitle: `Creed & Jurisprudence`,
+        title: `Section 5: Creed, Jurisprudence & Ideological Safeguards`,
+        range: `Issues #49–67`,
+        count: 19,
+        summary: `Confronts whim-based Fiqh switching, materialistic Shirk (شرکِ مادّی), public secularism, modernist Shariah subversion, sectarianism (تفرّق), Hadith denial, selective obedience, textual distortion (تحریف), and abandoning the Quran (ہجرتِ قرآن).`
+      },
+      {
+        id: 6,
+        shortTitle: `Heart & Rectification`,
+        title: `Section 6: Heart Diseases, Worship & Personal Rectification`,
+        range: `Issues #68–85`,
+        count: 18,
+        summary: `Treats spiritual depression (معیشتًا ضنکًا), hard-heartedness (قساوتِ قلب), pride (تکبّر), vanity (عُجب), envy (حسد), fame-seeking (حبِّ جاہ), scholarly hypocrisy, rote learning without Iman, heedlessness (غفلت), and blind obedience in sin.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE 85-ENTRY CATALOG (1:1 Grounded in Source Material)
+    // =========================================================================
+    const CATALOG = [
+      // SECTION 1 (1–15)
+      {
+        id: 1, section: 1,
+        heading: `Civilizational Decline`,
+        arTerm: `أسبابِ زوالِ اُمت · عملي بے اعتدالیاں`,
+        reference: `Surah Al-Baqarah (Para 1)`,
+        issue: `Global humiliation, defeat, adversity, and falling from divine favor despite holding the Quran, caused by practical behavioral deviations (عملي بے اعتدالیاں), moral hypocrisy, and neglecting divine commands.`,
+        solution: `Diagnosing and correcting the causes of decline through the case study of Bani Israel (بني إسرائيل) in Surah Al-Baqarah, and returning to the complete practical system of life (عملی نظامِ زندگی) encompassing worship, ethics, economics, governance, and social relations.`,
+        lenses: [`story`]
+      },
+      {
+        id: 2, section: 1,
+        heading: `Misguidance of Secular Democracy & Popular Sovereignty`,
+        arTerm: `حاکمیتِ الٰہیہ · شوریٰ · حدودُ اللہ`,
+        reference: `Surah Ash-Shura (42:38) · وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ`,
+        issue: `Legalizing moral vices, interest/usury, and social breakdown when human majorities exercise absolute lawmaking power independent of divine revelation.`,
+        solution: `Affirming Divine Sovereignty (حاکمیتِ الٰہیہ), recognizing that absolute legislative authority belongs solely to Allah, and restricting popular consultation (شوریٰ) strictly within divine parameters (حدودُ اللہ).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 3, section: 1,
+        heading: `Equalizing the Vote of the Ignorant with the Pious Scholar`,
+        arTerm: `أَمْرُهُمْ شُورَىٰ بَيْنَهُمْ · أہلُ الحلِّ والعقد`,
+        reference: `Surah Ash-Shura (42:38) / Governance`,
+        issue: `Adopting secular democratic voting systems where an ignorant or corrupt vote equals the vote of a pious, knowledgeable scholar, empowering unqualified leadership.`,
+        solution: `Implementing mutual consultation (أَمْرُهُمْ شُورَىٰ بَيْنَهُمْ) led exclusively by qualified individuals possessing deep religious insight, piety, capability, and sacrifice (أہلُ الحلِّ والعقد).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 4, section: 1,
+        heading: `Physical Oppression of Weak & Vulnerable Muslims`,
+        arTerm: `قِتال / جہاد فی سبیل اللہ · المستضعفین`,
+        reference: `Surah An-Nisa (4:75) · وَالْمُسْتَضْعَفِينَ مِنَ الرِّجَالِ وَالنِّسَاءِ`,
+        issue: `Physical oppression, persecution, and displacement of helpless Muslim men, women, and children under tyrannical rule (e.g., Kashmir, Palestine, Burma).`,
+        solution: `Active military struggle and defense (قتال و جہاد فی سبیل اللہ) to liberate the oppressed, backed by financial support and constant supplication.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 5, section: 1,
+        heading: `Internal Disputes Among Rulers and Leaders`,
+        arTerm: `أولي الأمر · اختلاف · أربابِ اجتہاد`,
+        reference: `Surah An-Nisa (4:59) · فَإِن تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ`,
+        issue: `Conflict and factional disputes (اختلاف) among rulers and leaders (أولي الأمر), causing social instability and political paralysis.`,
+        solution: `Referring all contested matters back to Allah and the Messenger (Quran and Sunnah) through qualified jurists and scholars (أربابِ اجتہاد).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 6, section: 1,
+        heading: `Abandonment of Striving in Allah's Cause`,
+        arTerm: `ترکِ جہاد · فتنہ · فسادِ کبیر`,
+        reference: `Surah Al-Anfal (8:73)`,
+        issue: `Neglecting Jihad, failing to support fellow believers, and dividing into nationalist factions, resulting in massive spiritual tribulation (فتنہ) and widespread corruption (فسادِ کبیر).`,
+        solution: `Fulfilling the command of Jihad in Allah's path, standing together in true faith and migration, offering mutual protection, and breaking the false military monopoly of non-believers.`,
+        lenses: []
+      },
+      {
+        id: 7, section: 1,
+        heading: `Prioritizing Worldly Attachments Over Divine Effort`,
+        arTerm: `جہاد فی سبیل اللہ · محبتِ الٰہی`,
+        reference: `Surah At-Tawbah (9:24)`,
+        issue: `Preferring eight worldly attachments (parents, children, siblings, spouses, clan, hoarded wealth, trade fear, mansions) over love for Allah, His Messenger, and Jihad, incurring divine wrath.`,
+        solution: `Subordinating all personal relationships, accumulated wealth, and commercial interests to the love of Allah, His Prophet (ﷺ), and active effort (جہاد) in His path.`,
+        lenses: []
+      },
+      {
+        id: 8, section: 1,
+        heading: `Lethargy & Hesitation in Religious Duty`,
+        arTerm: `اثّاقلتم إلى الأرض · انفروا خفافًا وثقالًا`,
+        reference: `Surah At-Tawbah (9:38–39, 41–42)`,
+        issue: `Clinging heavily to earthly comforts (اثَّاقَلْتُمْ إِلَى الْأَرْضِ), making excuses to avoid difficult religious efforts, resulting in divine replacement with another nation (يَسْتَبْدِلْ قَوْمًا غَيْرَكُمْ) and painful torment.`,
+        solution: `Marching forth willingly for divine causes whether in ease or hardship (انفِرُوا خِفَافًا وَثِقَالًا) and striving dedicatedly with wealth and lives.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 9, section: 1,
+        heading: `Loss of Political Authority & Pervasive Insecurity`,
+        arTerm: `إیمان · عملِ صالح · استخلاف فی الأرض`,
+        reference: `Surah An-Nur (24:55) & Surah Al-Anbiya (21:105)`,
+        issue: `Subjugation by tyrannical powers and living under constant insecurity due to compromising faith and righteousness.`,
+        solution: `Establishing uncompromised faith (إیمان), engaging in righteous deeds (عملِ صالح), eradicating Shirk (شرک), and fulfilling the condition that earth's governance is granted to Allah's righteous, obedient servants.`,
+        lenses: []
+      },
+      {
+        id: 10, section: 1,
+        heading: `Obeying Disbelieving Ideological/Political Dictates`,
+        arTerm: `خاسرین · مولیٰ`,
+        reference: `Surah Aal e Imran (3:149)`,
+        issue: `Following the dictates and strategic counsel of hostile factions, eroding Muslim sovereignty and turning believers back as total losers (خاسِرين).`,
+        solution: `Do not obey those who disbelieve; rely solely on Allah as your true Guardian (مولیٰ) and the Best of Helpers.`,
+        lenses: []
+      },
+      {
+        id: 11, section: 1,
+        heading: `Foreign Dependency (IMF / World Bank)`,
+        arTerm: `دُعا · رزقِ حلال · توکّل`,
+        reference: `Surah Ghafir & Surah Ash-Shura`,
+        issue: `Placing economic and political reliance on foreign powers instead of Allah, resulting in national debt traps and loss of independence.`,
+        solution: `Turn exclusively to Allah in sincere supplication (دُعا), consume halal sustenance (رزقِ حلال), and build national economic self-reliance.`,
+        lenses: []
+      },
+      {
+        id: 12, section: 1,
+        heading: `Falling for Foreign "Divide & Rule" Strategies`,
+        arTerm: `مزاحمت · إخوۃ · إصلاح`,
+        reference: `Surah Al-Qasas (28:4), Al-Hujurat & Muhammad`,
+        issue: `Falling into foreign ethnic/sectarian division strategies and engaging in violent internal confrontation (مزاحمت) against state structures.`,
+        solution: `Maintain Muslim unity; reconcile fighting Muslim groups with justice; if one group rebels, suppress the aggressor until it submits to Allah's command while avoiding internal armed destabilization.`,
+        lenses: []
+      },
+      {
+        id: 13, section: 1,
+        heading: `Subjugation Caused by Tyranny`,
+        arTerm: `ظُلم · عدل · دعوۃُ المظلوم`,
+        reference: `Tyranny & Civilizational Ruin / Surah Al-A'raf`,
+        issue: `Systemic oppression (ظُلم) inherently invokes swift divine retribution, civilizational decline, and downfall (أسبابِ زوال).`,
+        solution: `Establishing absolute legal justice (عدل), refraining from tyranny, and dreading the supplication of the oppressed (دعوۃُ المظلوم).`,
+        lenses: []
+      },
+      {
+        id: 14, section: 1,
+        heading: `Barring Worship and Desolating Mosques`,
+        arTerm: `خِزی · تعظیمِ مساجد`,
+        reference: `Surah Al-Baqarah (2:114)`,
+        issue: `Barring people from remembering Allah's name in mosques and striving for their physical or spiritual desolation, resulting in worldly humiliation (خِزی).`,
+        solution: `Protect the sanctity of mosques, guarantee freedom of divine worship, and liberate places of worship from oppressive control.`,
+        lenses: []
+      },
+      {
+        id: 15, section: 1,
+        heading: `Subordinating Religious Leadership to Wealthy Elites`,
+        arTerm: `عُلماء · أُمراء · إخلاص`,
+        reference: `Surah An-Nahl / Religious Leadership`,
+        issue: `Scholars or religious leaders subordinating themselves to wealthy elites (أُمراء) for financial gain, causing a total collapse of public trust and spiritual authority.`,
+        solution: `Maintaining financial independence, staying firm on truth regardless of elite pressure, and serving Allah purely.`,
+        lenses: []
+      },
+
+      // SECTION 2 (16–27)
+      {
+        id: 16, section: 2,
+        heading: `Exploitative Interest / Usury`,
+        arTerm: `ربوٰ · برکت · بیع · زکوٰۃ`,
+        reference: `Surah Al-Baqarah (2:275–279) · وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا`,
+        issue: `Economic exploitation, artificial inflation, financial crashes, concentration of wealth among elites, loss of divine blessing (برکت), and an open declaration of war from Allah and His Messenger.`,
+        solution: `Absolute prohibition of usury/interest (ربوٰ), retaining only original principal without injustice, adopting asset-backed commercial trade (بیع), and establishing Zakat (زکوٰۃ).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 17, section: 2,
+        heading: `Commercial Fraud & Micro-Cheating`,
+        arTerm: `تطفیف · کیل و میزان · القسطاس المستقیم`,
+        reference: `Surah Al-Mutaffifin (83:1–6) & Surah Al-An'am (6:151–153)`,
+        issue: `Micro-fractional cheating in weights and measures (کیل و میزان), withholding worker salaries, and demanding full rights while shortchanging others.`,
+        solution: `Total commercial integrity, giving exact weights and measures (وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ), prompt payment of worker dues, and cultivating fear of standing before Allah.`,
+        lenses: []
+      },
+      {
+        id: 18, section: 2,
+        heading: `Informal Debt Contracts & Financial Disputes`,
+        arTerm: `آیتُ المُداینہ · تقویٰ`,
+        reference: `Surah Al-Baqarah (2:282)`,
+        issue: `Unwritten financial transactions leading to commercial disputes, breach of trust, loss of property, and destruction of economic harmony.`,
+        solution: `Formally document all credit/debt transactions in writing (آیتُ المُداینہ), appoint an impartial scribe, produce two reliable witnesses, and exercise Taqwa (تقویٰ).`,
+        lenses: []
+      },
+      {
+        id: 19, section: 2,
+        heading: `Unlawful Consumption of Wealth & Judicial Bribery`,
+        arTerm: `أكلُ الأموال بالباطل · رشوت`,
+        reference: `Surah Al-Baqarah (2:188)`,
+        issue: `Consuming property unlawfully (أَكْلُ الْأَمْوَالِ بِالْبَاطِلِ) and bribing judges to wrongfully appropriate others' wealth.`,
+        solution: `Refrain from consuming unlawful wealth and forbid bribery or legal manipulation to usurp others' property.`,
+        lenses: []
+      },
+      {
+        id: 20, section: 2,
+        heading: `Usurping Inheritance Shares of Females & Orphans`,
+        arTerm: `فرائض · مُفلس · مالِ یتیم`,
+        reference: `Surah An-Nisa (4:10–11, 127) & Surah An-Nahl`,
+        issue: `Withholding statutory inheritance shares of sisters, female relatives, and orphans under the guise of joint-family traditions, leading to spiritual bankruptcy (مُفْلِس) on Judgment Day.`,
+        solution: `Strict enforcement of statutory inheritance shares (فرائض) and transparent handover of orphan property upon maturity.`,
+        lenses: [`hadith`]
+      },
+      {
+        id: 21, section: 2,
+        heading: `Unjust Financial Consumption by Religious Institutions`,
+        arTerm: `زکوٰۃ · احتساب · إنفاق`,
+        reference: `Surah At-Tawbah (9:34–35)`,
+        issue: `Religious leaders or institutions consuming public wealth unjustly and hoarding gold/silver without discharging mandatory Zakat.`,
+        solution: `Discharging full Zakat, spending surplus wealth for public welfare, and implementing strict financial audits in religious organizations.`,
+        lenses: []
+      },
+      {
+        id: 22, section: 2,
+        heading: `Arrogance Over Wealth & Professional Expertise`,
+        arTerm: `قارونیت · إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي`,
+        reference: `Surah Al-Qasas (28:76–82)`,
+        issue: `Amassing wealth through exploitation, withholding Zakat, and arrogantly claiming wealth comes from personal expertise (إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي).`,
+        solution: `Utilizing given wealth to seek the eternal reward of the Afterlife, doing good without spreading corruption, and paying obligatory Zakat.`,
+        lenses: [`story`]
+      },
+      {
+        id: 23, section: 2,
+        heading: `Forced Customary Gift Exchanges`,
+        arTerm: `نیوتہ · ریا · زکوٰۃ`,
+        reference: `Surah Ar-Rum (30:39) & Surah Al-Baqarah`,
+        issue: `Practicing forced gift exchanges (نیوتہ) at weddings expecting equal/greater returns, combining non-consensual wealth extraction, ostentation (رِیا), and hidden usury.`,
+        solution: `Give gifts purely out of sincere love seeking Allah's pleasure without expecting returns, and pay Zakat to purify wealth.`,
+        lenses: []
+      },
+      {
+        id: 24, section: 2,
+        heading: `Double Standards in Business with Non-Muslims`,
+        arTerm: `أُمیّین · أوفیٰ بعہدہٖ`,
+        reference: `Surah Aal e Imran (3:75)`,
+        issue: `Fabricating dogmas justifying dishonesty, theft, or withholding debt from outsiders/non-Muslims (أُمیّین).`,
+        solution: `Fulfill all covenants and contracts (أَوْفَىٰ بِعَهْدِهِ) with all human beings regardless of identity.`,
+        lenses: []
+      },
+      {
+        id: 25, section: 2,
+        heading: `Selling Divine Verses for Worldly Gain`,
+        arTerm: `ثمنًا قلیلًا · عہدِ الٰہی`,
+        reference: `Surah Al-Baqarah (2:40–41)`,
+        issue: `Bartering divine verses and religious rulings (ثَمَنًا قَلِيلًا) for paltry worldly stipends, social leadership, or elite patronage.`,
+        solution: `Fear Allah alone, fulfill divine covenants, and refuse to compromise scriptural rulings for worldly gain.`,
+        lenses: []
+      },
+      {
+        id: 26, section: 2,
+        heading: `Loss of Economic Blessings`,
+        arTerm: `برکت · إیمان و تقویٰ`,
+        reference: `Surah Al-A'raf (7:96) · وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا`,
+        issue: `Widespread loss of divine blessings (برکت) in income, crops, and rain due to open sinfulness and rejection of divine guidance.`,
+        solution: `Establishing sincere Faith (إیمان) and God-consciousness (تقویٰ), which opens abundant blessings from the heavens and earth.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 27, section: 2,
+        heading: `Insurmountable Financial Crises & Deadlocks`,
+        arTerm: `أسباب · یجعل لہٗ مخرجًا · من حیث لا یحتسب`,
+        reference: `Surah At-Talaq (65:2–3) · وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا`,
+        issue: `Facing dead-ends and severe financial crises where material means (أسباب) completely fail.`,
+        solution: `Practicing God-consciousness (تقویٰ), which creates an unseen exit (يَجْعَل لَّهُ مَخْرَجًا) and bestows uncalculated sustenance (يَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+
+      // SECTION 3 (28–38)
+      {
+        id: 28, section: 3,
+        heading: `Systemic Ignorance of Family Laws`,
+        arTerm: `نکاح، طلاق، عدّت · نشوز · قُوا أنفسكم وأہلیكم نارًا`,
+        reference: `Surah An-Nisa (4:128), Surah At-Talaq & At-Tahrim`,
+        issue: `Ignorance of rulings on Marriage, Divorce, and Inheritance; husband's neglect (نشوز), failure in maintenance, or unlawful eviction during waiting periods (عدّت).`,
+        solution: `Adhering strictly to Quranic family directives (إِمْسَاكٌ بِمَعْرُوفٍ أَوْ تَسْرِيحٌ بِإِحْسَانٍ), protecting family from Hellfire (قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا), and executing balanced spousal rights.`,
+        lenses: []
+      },
+      {
+        id: 29, section: 3,
+        heading: `Commercialization of Female Beauty & Voice`,
+        arTerm: `وَقَرْنَ فِي بُيُوتِكُنَّ · قولًا معروفًا`,
+        reference: `Surah Al-Ahzab (33:32–33)`,
+        issue: `Exploiting female beauty and voices for commercial reception desks, advertisements, and media monetization.`,
+        solution: `Women remaining centered in their homes (وَقَرْنَ فِي بُيُوتِكُنَّ) and speaking firmly without softness to non-mahrams (قَوْلًا مَّعْرُوفًا) when necessary.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 30, section: 3,
+        heading: `Adopting Secular Feminist Visions of Female Independence`,
+        arTerm: `حیا · عفت · خُلع`,
+        reference: `Surah Al-Ahzab (33:32–33) & Surah An-Nur`,
+        issue: `Adopting capitalist/secular visions of female "independence" that dismantle family structures, resulting in surges in divorce and Khula (خُلع) cases.`,
+        solution: `Recognizing that true female honor lies in Quranic modesty, domestic stability, and fulfilling complementary gender roles rather than competing with men.`,
+        lenses: []
+      },
+      {
+        id: 31, section: 3,
+        heading: `Display of Adornment & Tight/Transparent Attire`,
+        arTerm: `تبرّج · جِلباب`,
+        reference: `Surah Al-Ahzab (33:33, 59)`,
+        issue: `Public display of adornment (تبرّج), wearing tight or transparent clothing, and exposing beauty to non-mahrams, provoking social corruption.`,
+        solution: `Observing complete outdoor purdah using a Jilbab (جلباب — full body-covering cloak) to be recognized as honorable women and protected from harassment.`,
+        lenses: []
+      },
+      {
+        id: 32, section: 3,
+        heading: `Violating Purdah Within Combined Family Setups`,
+        arTerm: `الحمو الموت · پردہ و حجاب`,
+        reference: `Surah Al-Ahzab (33:53) & Hadith Commentary`,
+        issue: `Free-mixing and violating purdah inside combined family setups with non-mahrams like brothers-in-law (دیور / جیٹھ), despite the Hadith warning that the brother-in-law is "death" (الحَمْوُ الْمَوْتُ).`,
+        solution: `Maintaining strict purdah and privacy boundaries inside home settings from non-mahram in-laws.`,
+        lenses: [`hadith`]
+      },
+      {
+        id: 33, section: 3,
+        heading: `Toxic In-Law Interference & Incitement`,
+        arTerm: `تخبیب · اتّقِ اللہ · أمسک علیک زوجک`,
+        reference: `Surah Al-Ahzab & Hadith`,
+        issue: `Possessive mothers-in-law or sisters-in-law provoking sons/brothers against wives, committing the major sin of Takhbeeb (تخبیب — inciting a spouse against their partner).`,
+        solution: `Fear Allah (اتَّقِ اللَّهَ), maintain marriages (أَمْسِكْ عَلَيْكَ زَوْجَكَ), fulfill mutual rights, and refrain from inciting marital discord.`,
+        lenses: [`hadith`]
+      },
+      {
+        id: 34, section: 3,
+        heading: `Demanding Forced Gender Equality Over Quranic Justice`,
+        arTerm: `جبرِ مساوات · عدلِ قرآنی`,
+        reference: `Surah Az-Zukhruf (43:31–35)`,
+        issue: `Demanding absolute forced equality (جبرِ مساوات) pushed by secular ideologies, which violates human nature and destroys family and economic structures.`,
+        solution: `Recognize that Allah divided livelihoods and elevated degrees to maintain social functionality; adhere to Quranic Justice (عدل) rather than artificial equality.`,
+        lenses: []
+      },
+      {
+        id: 35, section: 3,
+        heading: `Intoxicants, Gambling & Domestic Enmity`,
+        arTerm: `خَمر · مَیسر · اجتناب`,
+        reference: `Surah Al-Ma'idah (5:90–91)`,
+        issue: `Consumption of alcohol (خَمر), gambling (مَیسر), and superstitions breeding hatred, family division, and distraction from prayer.`,
+        solution: `Complete, unconditional abstention (اجتناب) from all intoxicants, gambling, altars, and divination practices.`,
+        lenses: []
+      },
+      {
+        id: 36, section: 3,
+        heading: `Judicial Bias for Relatives or Financial Status`,
+        arTerm: `قِسط · شہادت علی اللہ`,
+        reference: `Surah An-Nisa (4:135)`,
+        issue: `Bending testimony, showing favoritism, or compromising legal justice out of self-interest, familial ties, or financial status (favoring rich or poor).`,
+        solution: `Standing firmly for absolute justice (قِسط) and providing truthful testimony strictly for Allah, regardless of who it affects.`,
+        lenses: []
+      },
+      {
+        id: 37, section: 3,
+        heading: `Temptation Triggers of Sin & Seclusion`,
+        arTerm: `أسبابِ معاصی · خلوۃِ کاملہ · معاذَ اللہ`,
+        reference: `Surah Yusuf (12:23, 32–33, 53)`,
+        issue: `Exposure to three temptation factors: social subordination, complete physical isolation (خلوۃِ کاملہ), and direct explicit solicitation toward illicit sin.`,
+        solution: `Three spiritual remedies: seeking instant divine refuge (مَعَاذَ اللَّهِ), recalling Allah's favors (إِنَّهُ رَبِّي أَحْسَنَ مَثْوَايَ), and reflecting on the ruin of wrongdoers.`,
+        lenses: [`story`]
+      },
+      {
+        id: 38, section: 3,
+        heading: `Unnatural Religious Extremism / Monasticism`,
+        arTerm: `رہبانیت · یُسر و عُسر · نکاح`,
+        reference: `Surah Al-Hadid (57:27)`,
+        issue: `Inventing unnatural monasticism (رہبانیت) and attempting total suppression of innate biological drives, resulting in psychological trauma and covert immorality.`,
+        solution: `Calibrating legal duties to human capacity (یُسر vs. عُسر), rejecting monastic extremism, and lawfully regulating human instincts through marriage (نکاح).`,
+        lenses: []
+      },
+
+      // SECTION 4 (39–48)
+      {
+        id: 39, section: 4,
+        heading: `Circulating Unverified Rumors & Media Panic`,
+        arTerm: `خبرِ فاسق · فَتَبَيَّنُوا · أہلِ استنباط`,
+        reference: `Surah An-Nisa (4:83) & Surah Al-Hujurat (49:6)`,
+        issue: `Accepting unverified news (خبرِ فاسق), spreading panic-inducing reports, and adopting unrestricted "Freedom of Speech" that destabilizes society.`,
+        solution: `Mandatory verification of news (فَتَبَيَّنُوا), and escalating complex public affairs to leadership and expert analytical researchers (أہلِ استنباط).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 40, section: 4,
+        heading: `Mockery, Insults & Offensive Nicknames`,
+        arTerm: `تَنابُز بالألقاب · إخوۃ`,
+        reference: `Surah Al-Hujurat (49:11)`,
+        issue: `Mocking fellow Muslims, insulting others, and using offensive nicknames (تنابز بالألقاب), which breeds resentment and destroys Islamic brotherhood.`,
+        solution: `Refrain from mocking or labeling others; guard the tongue and maintain mutual respect as spiritual brothers.`,
+        lenses: []
+      },
+      {
+        id: 41, section: 4,
+        heading: `Baseless Assumptions & Spying`,
+        arTerm: `بدگمانی · تجسّس · کثیرًا من الظنّ`,
+        reference: `Surah Al-Hujurat (49:12)`,
+        issue: `Harboring baseless negative assumptions (بدگمانی) about others' motives and spying (تجسّس) into private lives, destroying communal trust.`,
+        solution: `Avoid negative suspicion (اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ) and completely abstain from spying into private affairs.`,
+        lenses: []
+      },
+      {
+        id: 42, section: 4,
+        heading: `Backbiting`,
+        arTerm: `غِیبت`,
+        reference: `Surah Al-Hujurat (49:12)`,
+        issue: `Speaking ill of absent brothers/sisters (غیبت), which the Quran compares to eating the raw flesh of one's dead brother.`,
+        solution: `Absolutely refrain from backbiting, protect the honor of fellow Muslims in their absence, and seek forgiveness if committed.`,
+        lenses: [`hadith`]
+      },
+      {
+        id: 43, section: 4,
+        heading: `Consuming Un-Islamic Entertainment`,
+        arTerm: `لَہو الحدیث · تذکیر بالقرآن`,
+        reference: `Surah Luqman (31:6)`,
+        issue: `Consumption of music, un-Islamic media (لہو الحدیث), and televised media shows where anchors pit different sects against each other for views.`,
+        solution: `Stop consuming un-Islamic entertainment, cease taking Deen from unverified media talk shows/anchors, and focus on the serious message of the Quran.`,
+        lenses: []
+      },
+      {
+        id: 44, section: 4,
+        heading: `Secret Councils & Internal Factional Plotting`,
+        arTerm: `نجویٰ · وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ`,
+        reference: `Surah Al-Mujadila (58:7–10) & Surah Al-Ma'idah (5:2)`,
+        issue: `Engaging in secret councils (نجویٰ), internal group gossip, and backroom plotting that fracture institutional unity and spread grief among believers.`,
+        solution: `Absolute prohibition of secret meetings intended for sin, aggression, or disobedience; restricting private consultation strictly to righteousness and piety (تَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 45, section: 4,
+        heading: `Using Ambiguous or Double-Meaning Words`,
+        arTerm: `راعِنا · انظُرنا · سدّ الذرائع`,
+        reference: `Surah Al-Baqarah (2:104) · لَا تَقُولُوا رَاعِنَا وَقُولُوا انظُرْنَا`,
+        issue: `Using ambiguous words that can be twisted by disrespecters to mock sacred teachings or Islamic leaders.`,
+        solution: `Use clear, respectful speech (انظُرْنَا), listen attentively (وَاسْمَعُوا), and apply the principle of blocking pretexts to disrespect (سدّ الذرائع).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 46, section: 4,
+        heading: `Civil Strife & Armed Rebellion`,
+        arTerm: `بغاوت · فأصلحوا بینہما بالعدل · فقاتلوا التي تبغي`,
+        reference: `Surah Al-Hujurat (49:9)`,
+        issue: `Civil fighting, aggression, or armed rebellion (بغاوت) between Muslim factions or against legitimate authorities.`,
+        solution: `Mediating peace between Muslim groups with justice (فَأَصْلِحُوا بَيْنَهُمَا بِالْعَدْلِ وَأَقْسِطُوا), and collectively suppressing the transgressing group (فَقَاتِلُوا الَّتِي تَبْغِي) until it returns to Allah's command.`,
+        lenses: []
+      },
+      {
+        id: 47, section: 4,
+        heading: `Interpersonal Hostility & Personal Insults`,
+        arTerm: `ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ · صَبر`,
+        reference: `Surah Fussilat (41:34–35)`,
+        issue: `Facing hostility, opposition, personal insults, or ridicule while undertaking religious work or navigating personal relationships.`,
+        solution: `Repelling bad behavior with that which is best (ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ), turning enemies into warm friends through patience (صبر) and noble character.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 48, section: 4,
+        heading: `Subversive Rumor-Mongering in Times of Crisis`,
+        arTerm: `مُرجفون فی المدینۃ`,
+        reference: `Surah Al-Ahzab (33:60–61)`,
+        issue: `Spreading false rumors and subversive misinformation (مُرْجِفُونَ فِي الْمَدِينَةِ) to weaken community morale during security threats.`,
+        solution: `Enforce legal and state curbs against subversion and rumor-mongering to safeguard social peace.`,
+        lenses: []
+      },
+
+      // SECTION 5 (49–67)
+      {
+        id: 49, section: 5,
+        heading: `Arbitrary Fiqh Switching`,
+        arTerm: `خواہش پرستی · فقہ · منکرِ حدیث`,
+        reference: `Fiqh Adherence & Modern Intellectual Stability`,
+        issue: `Switching Fiqh schools at will based on personal whims (خواہش پرستی) without scholarly qualification, leading to skepticism, questioning tenets, denial of Hadith (منکرِ حدیث), and spiritual destabilization.`,
+        solution: `Adhering strictly to established scholarly guidance (فقہ), restraining personal desire, and refraining from executing individual intellect in complex legal matters without qualification.`,
+        lenses: []
+      },
+      {
+        id: 50, section: 5,
+        heading: `Materialistic Polytheism`,
+        arTerm: `شرکِ مادّی · مؤثر فی الذات`,
+        reference: `Surah Al-Kahf`,
+        issue: `Treating physical material causes as self-effective (مؤثر فی الذات), believing material means possess independent power apart from Allah.`,
+        solution: `Submitting every sphere of life entirely to divine revelation and recognizing Allah as the ultimate Cause behind all material means.`,
+        lenses: []
+      },
+      {
+        id: 51, section: 5,
+        heading: `Public Secularism`,
+        arTerm: `لادینیت · ربوبیتِ الٰہیہ`,
+        reference: `Surah Al-Kahf & Surah Al-Jathiyah`,
+        issue: `Restricting religion strictly to personal rituals while abandoning public, economic, and political life to secular human desires (لادینیت).`,
+        solution: `Establishing the complete lordship of Allah over governance, economy, law, and social life.`,
+        lenses: []
+      },
+      {
+        id: 52, section: 5,
+        heading: `Modernist Subversion of Shariah`,
+        arTerm: `خواہشات · اتَّخَذَ إِلَٰهَهُ هَوَاهُ · شَرِيعَةٍ مِّنَ الْأَمْرِ`,
+        reference: `Surah Al-Jathiyah (45:18, 23)`,
+        issue: `Distorting Shariah to conform to modern secular trends (خواہشات), adopting Western cultural values without spiritual safeguards, and worshipping personal desires (اتَّخَذَ إِلَٰهَهُ هَوَاهُ).`,
+        solution: `Uncompromising adherence to the divine Shariah path (ثُمَّ جَعَلْنَاكَ عَلَىٰ شَرِيعَةٍ مِّنَ الْأَمْرِ فَاتَّبِعْهَا) and rejecting the desires of those who lack religious knowledge.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 53, section: 5,
+        heading: `Sectarian Splitting`,
+        arTerm: `تَفَرَّقُوا · حَبْلُ اللَّهِ · مسلک`,
+        reference: `Surah Aal e Imran (3:103, 105) & Surah Ar-Rum (30:31–32)`,
+        issue: `Splitting into hostile sects (تَفَرَّقُوا), cutting off from scholarly foundations, declaring fellow Muslims kafir/mushrik over non-essential details, and rejoicing in isolated factions.`,
+        solution: `Hold fast to the Rope of Allah (حَبْلُ اللَّهِ) together, preserve core fundamentals, and maintain mutual tolerance for legitimate jurisprudential differences (مسلک).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 54, section: 5,
+        heading: `Denying Hadith & Sunnah`,
+        arTerm: `انکارِ حدیث · إجماعِ صحابہ`,
+        reference: `Surah Ash-Shura & Surah An-Nisa (4:59)`,
+        issue: `Rejecting the Sunnah/Hadith (انکارِ حدیث) and consensus of the Sahabah, relying on self-proclaimed thinkers or secular motivational speakers.`,
+        solution: `Adhere strictly to the Quran, Sunnah, and consensus of the Sahabah (اجماعِ صحابہ) and established scholars.`,
+        lenses: []
+      },
+      {
+        id: 55, section: 5,
+        heading: `"Buffet Religion" / Selective Obedience`,
+        arTerm: `أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ · خِزی`,
+        reference: `Surah Al-Baqarah (2:85–86)`,
+        issue: `Believing in part of the scripture and rejecting part based on political or worldly self-interest, resulting in worldly humiliation (خِزی).`,
+        solution: `Wholehearted, complete submission to all commands of scripture without picking and choosing.`,
+        lenses: [`story`]
+      },
+      {
+        id: 56, section: 5,
+        heading: `Legal Loopholes & Technical Tricks`,
+        arTerm: `حیلۂ شرعیہ · مسخ`,
+        reference: `Surah Al-Baqarah (2:65–66)`,
+        issue: `Using technical legal tricks (حیلۂ شرعیہ) to bypass divine prohibitions, resulting in spiritual degradation (مسخ).`,
+        solution: `Sincerely honor divine prohibitions without resorting to manipulative legal tricks or technical loopholes.`,
+        lenses: [`story`]
+      },
+      {
+        id: 57, section: 5,
+        heading: `Textual and Semantic Distortion`,
+        arTerm: `تحریف · ویل`,
+        reference: `Surah Al-Baqarah (2:75, 79)`,
+        issue: `Distorting scriptural meanings (تحریف) and fabricating rulings with one's own hands to sell for worldly gain, earning a triple curse (وَيْلٌ).`,
+        solution: `Preserve scripture verbatim, adhere strictly to divine revelation without unauthorized alteration, and reject ill-gotten earnings.`,
+        lenses: [`story`]
+      },
+      {
+        id: 58, section: 5,
+        heading: `Concealing & Mixing Truth`,
+        arTerm: `تلبیس و کتمان`,
+        reference: `Surah Al-Baqarah (2:42) & Surah Aal e Imran (3:71)`,
+        issue: `Scholars mixing divine truth with human falsehood (تلبیس) or concealing revealed commands (کتمان) to protect personal status.`,
+        solution: `Do not mix truth with falsehood, and do not conceal revealed truth when possessing knowledge of it.`,
+        lenses: []
+      },
+      {
+        id: 59, section: 5,
+        heading: `Pursuit of Black Magic & Occultism`,
+        arTerm: `سِحر · رُقیہ · آیۃ الکرسی`,
+        reference: `Surah Al-Baqarah (2:102)`,
+        issue: `Pursuing black magic (سِحر), occult practices, and dark arts, breaking family ties and losing all share in the Hereafter.`,
+        solution: `Reject magic, rely on Allah alone, and seek protection through authentic Quranic Ruqyah (رُقیہ — Ayat-ul-Kursi).`,
+        lenses: []
+      },
+      {
+        id: 60, section: 5,
+        heading: `Abandonment of the Quran`,
+        arTerm: `ہجرتِ قرآن · مَہْجُورًا`,
+        reference: `Surah Al-Furqan (25:30)`,
+        issue: `Treating the Quran as an abandoned book (مَهْجُورًا)—neglecting its recitation, correct pronunciation, deeper understanding, and practical implementation.`,
+        solution: `Fulfill all four rights of the Quran: learn correct recitation, study its meaning under qualified scholars, live a Quran-compliant life, and actively strive to establish its message globally.`,
+        lenses: []
+      },
+      {
+        id: 61, section: 5,
+        heading: `Pursuing Ambiguous Verses Out of Heart Crookedness`,
+        arTerm: `زَیغ · مُحکمات · مُتشابہات · فتنہ`,
+        reference: `Surah Aal e Imran (3:7–8)`,
+        issue: `Bypassing clear verses (مُحکمات) to pursue allegorical expressions (مُتشابہات) out of inner perversion (زَیغ), causing theological discord (فتنہ).`,
+        solution: `Anchor all scriptural understanding to clear, foundational verses (مُحکمات), remain grounded in knowledge, and pray against heart deviation.`,
+        lenses: []
+      },
+      {
+        id: 62, section: 5,
+        heading: `False Sense of Salvation Based on Ancestral Lineage`,
+        arTerm: `مسؤولیتِ فردیہ · أَيَّامًا مَّعْدُودَةً`,
+        reference: `Surah Al-Baqarah (2:80–81) & Surah Aal e Imran (3:24)`,
+        issue: `Falsely believing religious lineage guarantees salvation and Hellfire will only touch one for "a few numbered days" (أَيَّامًا مَّعْدُودَةً), breeding reckless sinning.`,
+        solution: `Accept strict individual accountability (مسؤولیتِ فردیہ) and repent before sin encircles the heart.`,
+        lenses: []
+      },
+      {
+        id: 63, section: 5,
+        heading: `Inherited, Passive Faith`,
+        arTerm: `تقلیدی إیمان · شُعور · شُبہات · تحقیقی إیمان · دلائلِ إعجاز القرآن`,
+        reference: `Inherited Faith vs. Verified Conviction`,
+        issue: `Passive, inherited faith (تقلیدی إیمان) that lacks active intellectual realization (شُعور), leaving believers vulnerable to modern doubts (شُبہات) and atheism.`,
+        solution: `Transition to verified conviction (تحقیقی إیمان) grounded in Quranic proofs (دلائلِ إعجاز القرآن).`,
+        lenses: []
+      },
+      {
+        id: 64, section: 5,
+        heading: `Misidentifying Root Problems (Ignoring Shirk)`,
+        arTerm: `شرک · ہُدہُد`,
+        reference: `Surah An-Naml (27:22–24)`,
+        issue: `Intellectual blindness where Muslims view economic indicators (inflation, GDP) as the main societal crisis while ignoring Shirk (شرک), which even a bird (Hudhud — ہُدہُد) recognized as the ultimate crisis on Earth.`,
+        solution: `Recognize Shirk and rebellion against Allah as the ultimate root crisis of humiliation, and direct all worship strictly to Allah.`,
+        lenses: [`story`]
+      },
+      {
+        id: 65, section: 5,
+        heading: `Captious, Argumentative Questioning`,
+        arTerm: `سُؤالِ بقرہ · تسلیم و رضا`,
+        reference: `Surah Al-Baqarah (2:108)`,
+        issue: `Captious, excessive, or unnecessary questioning regarding Shariah details (سُؤالِ بقرہ), which creates hardship and strays from the straight path.`,
+        solution: `Submit cheerfully and promptly to divine commands without engaging in unnecessary, argumentative questioning.`,
+        lenses: [`story`]
+      },
+      {
+        id: 66, section: 5,
+        heading: `Abstract Spirituality Without Prophetic Following`,
+        arTerm: `اتباعِ رسول ﷺ`,
+        reference: `Surah Aal e Imran (3:31–32)`,
+        issue: `Attempting to claim love for Allah through abstract, self-invented spiritual practices while bypassing the Prophet's Sunnah.`,
+        solution: `Adhere strictly to Ittibā'-e-Rasool (اتباعِ رسول ﷺ — following the Sunnah of Prophet Muhammad ﷺ in creed, worship, and morals).`,
+        lenses: []
+      },
+      {
+        id: 67, section: 5,
+        heading: `Closed-Minded Arrogance Against Truth`,
+        arTerm: `قُلُوبُنَا غُلْفٌ · تعصّب`,
+        reference: `Surah Al-Baqarah (2:88–89)`,
+        issue: `Claiming "our hearts are wrapped in ancestral knowledge" (قُلُوبُنَا غُلْفٌ) and rejecting divine truth out of racial or institutional envy when guidance comes from outside one's group.`,
+        solution: `Accept divine truth impartially regardless of who delivers it, abandon racial/tribal prejudice, and maintain open hearts to revelation.`,
+        lenses: []
+      },
+
+      // SECTION 6 (68–85)
+      {
+        id: 68, section: 6,
+        heading: `Existential Anxiety, Depression & Constricted Life`,
+        arTerm: `مَعِيشَةً ضَنكًا · ذِكرُ اللہ · اطمینانُ القلب · توکّل`,
+        reference: `Surah Taha (20:124) & Surah Ar-Ra'd (13:28)`,
+        issue: `Psychological restlessness, chronic depression, and a constricted life (مَعِيشَةً ضَنكًا) resulting from turning away from divine remembrance.`,
+        solution: `Continuous divine remembrance (ذِكرُ اللہ) which unlocks true heart tranquility (أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ), and practicing absolute divine reliance (توکّل).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 69, section: 6,
+        heading: `Hardening of Hearts During Disasters`,
+        arTerm: `قساوتِ قلب · خشیۃ · تضرّع · توبہ · استغفار`,
+        reference: `Surah Al-Baqarah (2:74) & Surah Al-An'am (6:42–43)`,
+        issue: `Failing to soften when hearing revelation or experiencing inflation, epidemics, and natural disasters, lacking awe of Allah (خشیت).`,
+        solution: `Sincere humble supplication (تضرّع), repentance (توبہ), seeking forgiveness (استغفار), and reflection during afflictions.`,
+        lenses: []
+      },
+      {
+        id: 70, section: 6,
+        heading: `Egoistic Pride`,
+        arTerm: `تکبّر · الْحَمْدُ لِلَّهِ`,
+        reference: `Surah Al-Baqarah (2:10) & Surah Yunus (10:57)`,
+        issue: `Egoistic pride (تکبّر) corrupting good deeds and creating arrogance toward others.`,
+        solution: `Recitation and internal realization of Al-Hamd (الْحَمْدُ لِلَّهِ), attributing all accomplishments directly to Allah.`,
+        lenses: []
+      },
+      {
+        id: 71, section: 6,
+        heading: `Self-Admiration & Vanity`,
+        arTerm: `عُجب · فضلِ الٰہی`,
+        reference: `Heart Diseases / Surah Yunus (10:57)`,
+        issue: `Self-admiration (عُجب)—becoming fascinated by one's own intellect, piety, or organizational achievements.`,
+        solution: `Recognizing that all guidance, knowledge, and success stem strictly from divine grace, not personal virtue.`,
+        lenses: []
+      },
+      {
+        id: 72, section: 6,
+        heading: `Envy & Malice`,
+        arTerm: `حَسد · کینہ · شِفا · قلبِ سلیم`,
+        reference: `Heart Diseases / Surah Yunus (10:57) & Hadith`,
+        issue: `Envy (حسد) toward fellow Muslims' success and harboring hidden malice (کینہ), which consumes good deeds like fire consumes wood.`,
+        solution: `Praying for the success of brothers/sisters, cleansing the heart through Quranic Shifa (شِفا), and seeking a sound heart (قلبِ سلیم).`,
+        lenses: [`hadith`]
+      },
+      {
+        id: 73, section: 6,
+        heading: `Craving for Public Fame & Validation`,
+        arTerm: `حُبِّ جاہ · رضائے خلق · إخلاص · ریا`,
+        reference: `Surah Al-Qasas (28:76–82) & Surah Al-Kahf`,
+        issue: `Craving for public validation, social media monetization metrics, subscribers, and public fame (رضائے خلق / حبِّ جاہ).`,
+        solution: `Perform deeds purely for Allah's pleasure (إخلاص), avoiding ostentation (رِیا) and focusing on sincere, solid religious work.`,
+        lenses: []
+      },
+      {
+        id: 74, section: 6,
+        heading: `Scholarly Hypocrisy`,
+        arTerm: `الْبِرّ · عَقل · أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ`,
+        reference: `Surah Al-Baqarah (2:44)`,
+        issue: `Instructing others to practice righteousness (الْبِرّ) while neglecting one's own practice despite reciting scripture.`,
+        solution: `Aligning personal practice with preached knowledge and scripture through sound intellect (عقل).`,
+        lenses: []
+      },
+      {
+        id: 75, section: 6,
+        heading: `Educational Decay (Rote Learning Without Faith)`,
+        arTerm: `تعلیمِ إیمان · توحید · وصایائے لقمان`,
+        reference: `Surah Luqman (31:12–19)`,
+        issue: `Memorizing scripture without conscious understanding of faith (تعلیمِ إیمان), leading some youth to become deists or atheists due to lack of spiritual grounding.`,
+        solution: `Adopt Luqman's methodology: teach Iman (إیمان), Tawheed (توحید), and spiritual consciousness before/alongside scriptural memorization.`,
+        lenses: [`story`]
+      },
+      {
+        id: 76, section: 6,
+        heading: `Correcting Others While Neglecting Self-Reformation`,
+        arTerm: `عَلَيْكُمْ أَنفُسَكُمْ · محاسبۂ نفس`,
+        reference: `Surah Al-Ma'idah (5:105)`,
+        issue: `Focusing excessively on reforming external audiences or organizational numbers while ignoring personal moral and spiritual deficiencies.`,
+        solution: `Prioritizing personal rectification (عَلَيْكُمْ أَنفُسَكُمْ), self-accountability, and inner spiritual health first.`,
+        lenses: []
+      },
+      {
+        id: 77, section: 6,
+        heading: `Spiritual Defeatism & Grief After Setbacks`,
+        arTerm: `وَہن · حَزن · وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ`,
+        reference: `Surah Aal e Imran (3:139)`,
+        issue: `Losing heart (وَہن) and grieving (حَزن) over lost worldly outcomes or physical injuries following setbacks.`,
+        solution: `Do not weaken (وَلَا تَهِنُوا) and do not grieve (وَلَا تَحْزَنُوا); maintain genuine faith, which guarantees spiritual superiority (الْأَعْلَوْنَ) and ultimate victory.`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 78, section: 6,
+        heading: `Distress in Dark Crises`,
+        arTerm: `ظُلمات · لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ`,
+        reference: `Surah Al-Anbiya (21:87) & Surah Yunus (10:98)`,
+        issue: `Suffering from overwhelming distress, grief, and darknesses (ظُلمات) caused by personal errors or collective transgressions.`,
+        solution: `Reciting the prayer of Dhul-Nun (Prophet Yunus A.S.) in dark times (لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ) and engaging in prompt collective repentance.`,
+        lenses: [`ayah_pure`, `ayah_grammar`, `story`]
+      },
+      {
+        id: 79, section: 6,
+        heading: `Superficial Charity Giving Discarded Items`,
+        arTerm: `الْبِرّ · مِمَّا تُحِبُّونَ`,
+        reference: `Surah Aal e Imran (3:92) · لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ`,
+        issue: `Giving away discarded or unwanted items in charity, failing to achieve supreme spiritual righteousness (الْبِرّ).`,
+        solution: `Spend in the way of Allah from that which you genuinely love and hold dear (مِمَّا تُحِبُّونَ).`,
+        lenses: [`ayah_pure`, `ayah_grammar`]
+      },
+      {
+        id: 80, section: 6,
+        heading: `Perceiving Worship as a Heavy Physical/Psychological Strain`,
+        arTerm: `مشقّت · خُشوع`,
+        reference: `Surah Al-Baqarah (2:45) & Surah Al-Ankabut (29:45)`,
+        issue: `Perceiving ritual prayer and acts of worship as a routine physical or psychological burden (مشقّت).`,
+        solution: `Cultivating heart humility (خُشوع), which neutralizes the strain of worship and turns prayer into a spiritual shield against indecency.`,
+        lenses: []
+      },
+      {
+        id: 81, section: 6,
+        heading: `Spiritual Heedlessness & Materialistic Living`,
+        arTerm: `غفلت · تدبّر`,
+        reference: `Surah Al-A'raf (7:179)`,
+        issue: `Spiritual heedlessness (غفلت), using intellect, sight, and hearing solely for material gain and entertainment, living worse than livestock.`,
+        solution: `Utilizing heart, sight, and hearing for deep spiritual reflection (تدبّر), divine awareness, and fulfilling the ultimate purpose of life.`,
+        lenses: []
+      },
+      {
+        id: 82, section: 6,
+        heading: `Delaying Obligatory Hajj Out of Worldly Excuses`,
+        arTerm: `حج · استطاعت`,
+        reference: `Surah Aal e Imran (3:97)`,
+        issue: `Possessing financial and physical capability for Hajj but delaying or neglecting it out of worldly excuses.`,
+        solution: `Fulfill the binding obligation of Hajj without delay once financial and physical capability (استطاعت) is met.`,
+        lenses: []
+      },
+      {
+        id: 83, section: 6,
+        heading: `Discontent with Divine Grace & Demanding Earthly Substitutes`,
+        arTerm: `مسکنت · قناعت و شُکر`,
+        reference: `Surah Al-Baqarah (2:61)`,
+        issue: `Discontent with unearned divine grace, demanding inferior earthly produce to satisfy material desires, resulting in spiritual indigence (مسکنت).`,
+        solution: `Show gratitude for divine grace, refrain from transgression, and obey divine revelation rather than exchanging superior guidance for inferior worldly substitutes.`,
+        lenses: [`story`]
+      },
+      {
+        id: 84, section: 6,
+        heading: `Ungratefulness for Security & Sustenance`,
+        arTerm: `کُفرانِ نعمِ اللہ · جُوع · خوف · شُکر · حلالِ طیّب`,
+        reference: `Surah An-Nahl (16:112–113)`,
+        issue: `Ungratefulness for divine peace and sustenance (کُفرانِ نعمِ اللہ), resulting in Allah clothing the community in hunger (جُوع) and pervasive fear (خوف).`,
+        solution: `Express active gratitude (شُکر) for divine favors through obedience, eliminate interest-based economics, and establish a pure, lawful economy (حلالِ طیّب).`,
+        lenses: [`story`]
+      },
+      {
+        id: 85, section: 6,
+        heading: `Blind Obedience to Parents or Governments in Sin`,
+        arTerm: `لَا طَاعَةَ لِمَخْلُوقٍ فِي مَعْصِيَةِ الْخَالِقِ`,
+        reference: `Surah Al-Ankabut (29:8, 10–11) & Surah Az-Zukhruf & Hadith`,
+        issue: `Obeying parents, governments, or societal pressure when commanded to commit haram or shirk, making invalid excuses of coercion.`,
+        solution: `Uphold the fundamental principle: No obedience to creation in disobedience to the Creator (لَا طَاعَةَ لِمَخْلُوقٍ فِي مَعْصِيَةِ الْخَالِقِ).`,
+        lenses: [`hadith`]
+      }
+    ];
+
+    // =========================================================================
+    // 3. QURANI AYAHS (Pure View & Meaning + Grammatical Breakdown View)
+    // =========================================================================
+    const AYAH_ENTRIES = [
+      {
+        id: `A1`,
+        issueIds: [2, 3],
+        surah: `Surah Ash-Shura (42:38)`,
+        arabic: `وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ`,
+        meaning: `And whose affair is [determined by] consultation among themselves.`,
+        tafseerContext: `Establishes Shura (شوریٰ) led by qualified, pious scholars (أہلُ الحلِّ والعقد) strictly within Divine Sovereignty (حاکمیتِ الٰہیہ), distinct from unrestrained secular majoritarianism.`,
+        grammar: [
+          { word: `وَأَمْرُهُمْ`, root: `أ-م-ر`, pos: `Noun (Mubtada') + Pronominal Suffix`, analysis: `Nominative (مرفوع) subject meaning "their collective affair/governance"; attached pronoun هُمْ refers to the believers.` },
+          { word: `شُورَىٰ`, root: `ش-و-ر`, pos: `Verbal Noun / Masdar (Khabar)`, analysis: `Indeclinable alif maqsurah noun serving as predicate (خبر) — denotes deliberative mutual counsel, not whimsical voting.` },
+          { word: `بَيْنَهُمْ`, root: `ب-ي-ن`, pos: `Adverbial Place/Relation (Zarf)`, analysis: `Adverbial modifier indicating consultation conducted internally among the qualified community.` }
+        ]
+      },
+      {
+        id: `A2`,
+        issueIds: [4],
+        surah: `Surah An-Nisa (4:75)`,
+        arabic: `وَمَا لَكُمْ لَا تُقَاتِلُونَ فِي سَبِيلِ اللَّهِ وَالْمُسْتَضْعَفِينَ مِنَ الرِّجَالِ وَالنِّسَاءِ وَالْوِلْدَانِ`,
+        meaning: `And what is [the matter] with you that you fight not in the cause of Allah and [for] the oppressed among men, women, and children?`,
+        tafseerContext: `Rhetorical rebuke compelling active defense and liberation of persecuted, vulnerable Muslims under tyrannical rule.`,
+        grammar: [
+          { word: `وَمَا لَكُمْ`, root: `—`, pos: `Interrogative Particle + Prepositional Phrase`, analysis: `Rhetorical interrogative of reproach (استفهام توبيخي): "What excuse holds you back?"` },
+          { word: `لَا تُقَاتِلُونَ`, root: `ق-ت-ل`, pos: `Negation + Imperfect Verb (Form III, Mufā'alah)`, analysis: `Form III (تُقَاتِلُونَ) indicates reciprocal armed defense/combat; indicative present plural.` },
+          { word: `وَالْمُسْتَضْعَفِينَ`, root: `ض-ع-ف`, pos: `Passive Participle (Form X, Istif'āl)`, analysis: `Genitive plural (مجرور) conjoined to سَبِيلِ اللَّهِ — "those rendered weak/oppressed" by tyrants.` }
+        ]
+      },
+      {
+        id: `A3`,
+        issueIds: [5],
+        surah: `Surah An-Nisa (4:59)`,
+        arabic: `فَإِن تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ`,
+        meaning: `And if you disagree over anything, refer it to Allah and the Messenger.`,
+        tafseerContext: `Resolves internal disputes among rulers and scholars by returning contested affairs to Quran and Sunnah via qualified jurists.`,
+        grammar: [
+          { word: `فَإِن تَنَازَعْتُمْ`, root: `ن-ز-ع`, pos: `Conditional Particle + Past Verb (Form VI)`, analysis: `Form VI (تَنَازَعَ) signifies mutual contention/dispute; past tense in condition (شرط) yields future/general scope.` },
+          { word: `فَرُدُّوهُ`, root: `ر-د-د`, pos: `Resultative Fa' + Imperative Verb (Fi'l Amr)`, analysis: `Command (أمر) meaning "return/refer it back" — establishes binding legal obligation to submit disputes to revelation.` },
+          { word: `إِلَى اللَّهِ وَالرَّسُولِ`, root: `—`, pos: `Prepositional Phrase`, analysis: `Designates the two supreme legislative authorities: the Book of Allah and the Sunnah of the Messenger (ﷺ).` }
+        ]
+      },
+      {
+        id: `A4`,
+        issueIds: [8],
+        surah: `Surah At-Tawbah (9:41)`,
+        arabic: `انفِرُوا خِفَافًا وَثِقَالًا وَجَاهِدُوا بِأَمْوَالِكُمْ وَأَنفُسِكُمْ فِي سَبِيلِ اللَّهِ`,
+        meaning: `Go forth, whether light or heavy, and strive with your wealth and your lives in the cause of Allah.`,
+        tafseerContext: `Direct antidote to lethargy and clinging to earthly comfort (اثَّاقَلْتُمْ إِلَى الْأَرْضِ) in religious responsibility.`,
+        grammar: [
+          { word: `انفِرُوا`, root: `ن-ف-ر`, pos: `Imperative Verb (Fi'l Amr, Plural)`, analysis: `Urgent command to mobilize without hesitation or worldly excuses.` },
+          { word: `خِفَافًا وَثِقَالًا`, root: `خ-ف-ف / ث-ق-ل`, pos: `Accusative Circumstantial States (Hāl)`, analysis: `Antonymous pair (حال منصوب) encompassing every condition: young/old, wealthy/poor, ease/hardship.` },
+          { word: `بِأَمْوَالِكُمْ وَأَنفُسِكُمْ`, root: `م-و-ل / ن-ف-س`, pos: `Instrumental Prepositional Phrase`, analysis: `Ba' al-Isti'ānah (باء الاستعانة) — wealth placed first because financial sacrifice precedes bodily exertion.` }
+        ]
+      },
+      {
+        id: `A5`,
+        issueIds: [16],
+        surah: `Surah Al-Baqarah (2:275)`,
+        arabic: `وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا`,
+        meaning: `Whereas Allah has permitted trade and has forbidden interest/usury.`,
+        tafseerContext: `Refutes the false equivalence between asset-backed commerce (بیع) and exploitative interest (ربوٰ).`,
+        grammar: [
+          { word: `وَأَحَلَّ`, root: `ح-ل-ل`, pos: `Past Verb (Form IV, If'āl)`, analysis: `Transitive causative verb declaring commercial exchange (الْبَيْعَ) lawful.` },
+          { word: `الْبَيْعَ`, root: `ب-ي-ع`, pos: `Definite Noun (Direct Object, Mansūb)`, analysis: `Al-Jins (ال الجنسية) encompassing all genuine asset-backed trade involving real value and risk.` },
+          { word: `وَحَرَّمَ الرِّبَا`, root: `ح-ر-م / ر-ب-و`, pos: `Past Verb (Form II, Taf'īl) + Object`, analysis: `Intensive Form II prohibition (حَرَّمَ) categorically outlawing all forms of unearned usurious increase.` }
+        ]
+      },
+      {
+        id: `A6`,
+        issueIds: [26],
+        surah: `Surah Al-A'raf (7:96)`,
+        arabic: `وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا لَفَتَحْنَا عَلَيْهِم بَرَكَاتٍ مِّنَ السَّمَاءِ وَالْأَرْضِ`,
+        meaning: `And if only the people of the cities had believed and feared Allah, We would have opened upon them blessings from the heaven and the earth.`,
+        tafseerContext: `Links societal Iman and Taqwa directly to macroeconomic Barakah (برکت), rain, and sustenance.`,
+        grammar: [
+          { word: `وَلَوْ أَنَّ`, root: `—`, pos: `Hypothetical Conditional Particle`, analysis: `Introduces a conditional premise tying communal righteousness to divine abundance.` },
+          { word: `آمَنُوا وَاتَّقَوْا`, root: `أ-م-ن / و-ق-ي`, pos: `Past Verbs (Form IV & Form VIII)`, analysis: `Pairs inward creed (آمَنُوا) with outward moral/legal restraint (اتَّقَوْا).` },
+          { word: `بَرَكَاتٍ`, root: `ب-ر-ك`, pos: `Feminine Sound Plural (Indefinite, Mansūb)`, analysis: `Indefinite plural signifies immense, unquantifiable multiplication of spiritual and material blessings.` }
+        ]
+      },
+      {
+        id: `A7`,
+        issueIds: [27],
+        surah: `Surah At-Talaq (65:2–3)`,
+        arabic: `وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ`,
+        meaning: `And whoever fears Allah — He will make for him a way out, and will provide for him from where he does not expect.`,
+        tafseerContext: `Offers certainty during insurmountable financial crises where material means (أسباب) collapse.`,
+        grammar: [
+          { word: `يَتَّقِ`, root: `و-ق-ي`, pos: `Jussive Conditional Verb (Majzūm)`, analysis: `Final weak letter dropped (حذف حرف العلة) as condition of مَنْ — continuous God-consciousness.` },
+          { word: `يَجْعَل`, root: `ج-ع-ل`, pos: `Jussive Result Verb (Jawāb al-Shart)`, analysis: `Guaranteed divine response: Allah actively engineers an exit (مَخْرَجًا) out of deadlocks.` },
+          { word: `لَا يَحْتَسِبُ`, root: `ح-س-ب`, pos: `Negated Form VIII Imperfect Verb`, analysis: `From حَسَبَ (to calculate) — sustenance arriving beyond human arithmetic or material forecasting.` }
+        ]
+      },
+      {
+        id: `A8`,
+        issueIds: [29, 31],
+        surah: `Surah Al-Ahzab (33:33)`,
+        arabic: `وَقَرْنَ فِي بُيُوتِكُنَّ وَلَا تَبَرَّجْنَ تَبَرُّجَ الْجَاهِلِيَّةِ الْأُولَىٰ`,
+        meaning: `And abide in your houses and do not display yourselves as [was] the display of the former times of ignorance.`,
+        tafseerContext: `Guards female dignity against commercial exploitation and public display of adornment (تبرّج).`,
+        grammar: [
+          { word: `وَقَرْنَ`, root: `ق-ر-ر / و-ق-ر`, pos: `Feminine Plural Imperative`, analysis: `Command of dignified rootedness and stability centered within the home.` },
+          { word: `وَلَا تَبَرَّجْنَ`, root: `ب-ر-ج`, pos: `Prohibitive Lā + Feminine Plural Verb (Form V)`, analysis: `Prohibits ostentatious self-display before non-mahrams.` },
+          { word: `تَبَرُّجَ الْجَاهِلِيَّةِ`, root: `ب-ر-ج`, pos: `Cognate Accusative (Maf'ūl Mutlaq)`, analysis: `Specifies the forbidden type of display by linking it to pre-Islamic moral ignorance.` }
+        ]
+      },
+      {
+        id: `A9`,
+        issueIds: [39],
+        surah: `Surah Al-Hujurat (49:6)`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا`,
+        meaning: `O you who have believed, if there comes to you a disobedient one with information, verify it.`,
+        tafseerContext: `Quranic media ethics protocol against circulating unverified rumors (خبرِ فاسق) and social panic.`,
+        grammar: [
+          { word: `فَاسِقٌ`, root: `ف-س-ق`, pos: `Active Participle (Indefinite Nominative)`, analysis: `Anyone lacking verified uprightness/reliability — triggers mandatory verification.` },
+          { word: `بِنَبَإٍ`, root: `ن-ب-أ`, pos: `Indefinite Noun (Genitive)`, analysis: `Significant news or public report capable of affecting communal peace or reputations.` },
+          { word: `فَتَبَيَّنُوا`, root: `ب-ي-ن`, pos: `Resultative Fa' + Imperative (Form V)`, analysis: `Command to investigate until truth becomes crystal clear before acting or sharing.` }
+        ]
+      },
+      {
+        id: `A10`,
+        issueIds: [44],
+        surah: `Surah Al-Ma'idah (5:2)`,
+        arabic: `وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ`,
+        meaning: `And cooperate in righteousness and piety, but do not cooperate in sin and aggression.`,
+        tafseerContext: `Governs private consultation (نجویٰ) and collective action, outlawing factional backroom plotting.`,
+        grammar: [
+          { word: `وَتَعَاوَنُوا`, root: `ع-و-ن`, pos: `Imperative Plural (Form VI, Tafā'ul)`, analysis: `Form VI expresses mutual, reciprocal cooperation toward a shared goal.` },
+          { word: `الْبِرِّ وَالتَّقْوَىٰ`, root: `ب-ر-ر / و-ق-ي`, pos: `Genitive Definite Nouns`, analysis: `Pairs outward beneficence (الْبِرّ) with inward God-consciousness (التَّقْوَىٰ).` },
+          { word: `لَا تَعَاوَنُوا`, root: `ع-و-ن`, pos: `Prohibitive Lā + Jussive Form VI`, analysis: `Forbids any collaboration in personal sin (الْإِثْمِ) or violating others' rights (الْعُدْوَانِ).` }
+        ]
+      },
+      {
+        id: `A11`,
+        issueIds: [45],
+        surah: `Surah Al-Baqarah (2:104)`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقُولُوا رَاعِنَا وَقُولُوا انظُرْنَا وَاسْمَعُوا`,
+        meaning: `O you who have believed, say not "Ra'ina" but say "Undhurna" and listen.`,
+        tafseerContext: `Illustrates Sadd al-Dhara'i (سدّ الذرائع): replacing ambiguous expressions with clear, respectful speech.`,
+        grammar: [
+          { word: `لَا تَقُولُوا`, root: `ق-و-ل`, pos: `Prohibitive Lā + Jussive Plural`, analysis: `Prohibits uttering a word susceptible to malicious twisting by hostile listeners.` },
+          { word: `رَاعِنَا`, root: `ر-ع-ي`, pos: `Imperative Form III + Object Pronoun`, analysis: `Ambiguous term ("tend to us") twisted in Hebrew/derisive speech into an insult.` },
+          { word: `انظُرْنَا`, root: `ن-ظ-ر`, pos: `Imperative Form I + Object Pronoun`, analysis: `Unambiguous substitute ("grant us attentive regard") preserving full prophetic honor.` }
+        ]
+      },
+      {
+        id: `A12`,
+        issueIds: [47],
+        surah: `Surah Fussilat (41:34)`,
+        arabic: `ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ`,
+        meaning: `Repel [evil] by that [deed] which is better; and thereupon the one whom between you and him is enmity [will become] as though he was a devoted friend.`,
+        tafseerContext: `Strategic moral prescription for overcoming interpersonal hostility and ridicule during religious work.`,
+        grammar: [
+          { word: `ادْفَعْ`, root: `د-ف-ع`, pos: `Imperative Verb (Singular)`, analysis: `Active moral resistance — not passive weakness, but deliberately countering harm with excellence.` },
+          { word: `أَحْسَنُ`, root: `ح-س-ن`, pos: `Elative / Superlative Noun (Ism al-Tafdīl)`, analysis: `"That which is best" — choosing the noblest possible response over mere retaliation.` },
+          { word: `وَلِيٌّ حَمِيمٌ`, root: `و-ل-ي / ح-م-م`, pos: `Noun + Intensive Adjective`, analysis: `Transforms a bitter adversary into an intimate, protective ally.` }
+        ]
+      },
+      {
+        id: `A13`,
+        issueIds: [52],
+        surah: `Surah Al-Jathiyah (45:18)`,
+        arabic: `ثُمَّ جَعَلْنَاكَ عَلَىٰ شَرِيعَةٍ مِّنَ الْأَمْرِ فَاتَّبِعْهَا وَلَا تَتَّبِعْ أَهْوَاءَ الَّذِينَ لَا يَعْلَمُونَ`,
+        meaning: `Then We put you on an ordained way concerning the matter [of religion]; so follow it and do not follow the inclinations of those who do not know.`,
+        tafseerContext: `Refutes modernist distortion of Shariah and subjugation of revelation to secular whims (خواہشات).`,
+        grammar: [
+          { word: `شَرِيعَةٍ`, root: `ش-ر-ع`, pos: `Indefinite Noun (Genitive)`, analysis: `Literally a clear, well-trodden path to life-giving water — complete revealed law.` },
+          { word: `فَاتَّبِعْهَا`, root: `ت-ب-ع`, pos: `Imperative (Form VIII) + Feminine Pronoun`, analysis: `Direct command to adhere strictly to the Shariah without alteration.` },
+          { word: `أَهْوَاءَ`, root: `ه-و-ي`, pos: `Broken Plural (Direct Object, Mansūb)`, analysis: `Unchecked desires and ideological trends contrasted sharply against revealed knowledge.` }
+        ]
+      },
+      {
+        id: `A14`,
+        issueIds: [53],
+        surah: `Surah Aal e Imran (3:103)`,
+        arabic: `وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا`,
+        meaning: `And hold firmly to the rope of Allah all together and do not become divided.`,
+        tafseerContext: `Command against sectarian splitting (تفرّق) while uniting around the Quran and Sunnah.`,
+        grammar: [
+          { word: `وَاعْتَصِمُوا`, root: `ع-ص-م`, pos: `Imperative Plural (Form VIII)`, analysis: `Form VIII implies gripping tightly for protection from falling into division.` },
+          { word: `بِحَبْلِ اللَّهِ`, root: `ح-ب-ل`, pos: `Idāfah (Possessive Construct)`, analysis: `Metaphor for the Quran and Prophetic covenant binding the Ummah together.` },
+          { word: `وَلَا تَفَرَّقُوا`, root: `ف-ر-ق`, pos: `Prohibitive Lā + Jussive Form V`, analysis: `Original تَتَفَرَّقُوا with one tā' elided — forbids fracturing into hostile factions.` }
+        ]
+      },
+      {
+        id: `A15`,
+        issueIds: [68],
+        surah: `Surah Ar-Ra'd (13:28)`,
+        arabic: `أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ`,
+        meaning: `Unquestionably, by the remembrance of Allah hearts are assured.`,
+        tafseerContext: `Cure for existential anxiety, chronic depression, and constricted life (مَعِيشَةً ضَنكًا).`,
+        grammar: [
+          { word: `أَلَا`, root: `—`, pos: `Particle of Alert & Certitude (Harf Tanbīh)`, analysis: `Commands immediate attention to an unshakeable psychological and spiritual truth.` },
+          { word: `بِذِكْرِ اللَّهِ`, root: `ذ-ك-ر`, pos: `Fronted Prepositional Phrase (Taqdīm)`, analysis: `Fronting بِذِكْرِ اللَّهِ before the verb conveys exclusivity (حصر): true peace comes only through Dhikr.` },
+          { word: `تَطْمَئِنُّ`, root: `ط-م-أ-ن`, pos: `Quadriliteral Verb (Form IV, If'ilāl)`, analysis: `Denotes deep, settled stillness and stability of the heart.` }
+        ]
+      },
+      {
+        id: `A16`,
+        issueIds: [77],
+        surah: `Surah Aal e Imran (3:139)`,
+        arabic: `وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ`,
+        meaning: `So do not weaken and do not grieve, and you will be superior if you are [true] believers.`,
+        tafseerContext: `Remedy for spiritual defeatism (وَہن) and grief (حَزن) following worldly setbacks.`,
+        grammar: [
+          { word: `لَا تَهِنُوا`, root: `و-ه-ن`, pos: `Prohibitive Lā + Jussive Verb`, analysis: `Forbids inner psychological collapse or loss of resolve in adversity.` },
+          { word: `لَا تَحْزَنُوا`, root: `ح-ز-ن`, pos: `Prohibitive Lā + Jussive Verb`, analysis: `Forbids paralyzing sorrow over past losses.` },
+          { word: `الْأَعْلَوْنَ`, root: `ع-ل-و`, pos: `Elative Plural Predicate (Khabar)`, analysis: `Definite superlative confirming believers' inherent spiritual superiority conditional on true Iman.` }
+        ]
+      },
+      {
+        id: `A17`,
+        issueIds: [78],
+        surah: `Surah Al-Anbiya (21:87)`,
+        arabic: `لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ`,
+        meaning: `There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.`,
+        tafseerContext: `Supplication of Dhul-Nun (Prophet Yunus A.S.) in dark crises (ظُلمات), combining Tawheed, Tasbih, and confession of error.`,
+        grammar: [
+          { word: `لَّا إِلَٰهَ إِلَّا أَنتَ`, root: `أ-ل-ه`, pos: `Categorical Negation + Exception`, analysis: `Lā al-Nāfiyah lil-Jins affirming absolute Tawheed in crisis.` },
+          { word: `سُبْحَانَكَ`, root: `س-ب-ح`, pos: `Cognate Accusative Masdar`, analysis: `Exonerates Allah completely from any injustice in the affliction.` },
+          { word: `مِنَ الظَّالِمِينَ`, root: `ظ-ل-م`, pos: `Active Participle Plural (Genitive)`, analysis: `Humble self-indictment unlocking swift divine rescue.` }
+        ]
+      },
+      {
+        id: `A18`,
+        issueIds: [79],
+        surah: `Surah Aal e Imran (3:92)`,
+        arabic: `لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ`,
+        meaning: `Never will you attain the good [reward/righteousness] until you spend [in the way of Allah] from that which you love.`,
+        tafseerContext: `Exposes superficial charity consisting of discarded items and sets the standard for true Al-Birr (الْبِرّ).`,
+        grammar: [
+          { word: `لَن تَنَالُوا`, root: `ن-ي-ل`, pos: `Emphatic Future Negation + Subjunctive Verb`, analysis: `Particle لَنْ emphatically negates attaining true righteousness without genuine sacrifice.` },
+          { word: `الْبِرَّ`, root: `ب-ر-ر`, pos: `Definite Noun (Direct Object)`, analysis: `Comprehensive excellence in piety, nearness to Allah, and Paradise.` },
+          { word: `مِمَّا تُحِبُّونَ`, root: `ح-ب-ب`, pos: `Partitive Min + Relative Pronoun + Verb`, analysis: `Requires parting with cherished wealth or possessions, not unwanted leftovers.` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. HADITHS WITH MEANING (Directly Grounded in Source Catalog)
+    // =========================================================================
+    const HADITH_ENTRIES = [
+      {
+        id: `H1`,
+        issueId: 32,
+        title: `Warning Against Free-Mixing with Non-Mahram In-Laws`,
+        arTerm: `الحَمْوُ الْمَوْتُ`,
+        arabic: `إِيَّاكُمْ وَالدُّخُولَ عَلَى النِّسَاءِ، فَقَالَ رَجُلٌ مِنَ الْأَنْصَارِ: يَا رَسُولَ اللَّهِ أَفَرَأَيْتَ الْحَمْوَ؟ قَالَ: الْحَمْوُ الْمَوْتُ`,
+        meaning: `"Beware of entering upon [non-mahram] women." A man from the Ansar asked: "O Messenger of Allah, what about the brother-in-law (Al-Hamw)?" The Prophet (ﷺ) replied: "The brother-in-law is death."`,
+        sourceRef: `Sahih al-Bukhari & Sahih Muslim · Cited in Issue #32`,
+        lesson: `In combined family setups (مشترکہ خاندانی نظام), casual entry and lack of purdah with brothers-in-law (دیور / جیٹھ) is normalized by culture yet carries the severest prophetic warning because familiarity lowers moral guard.`
+      },
+      {
+        id: `H2`,
+        issueId: 33,
+        title: `Prohibition of Takhbeeb (Inciting Spousal Discord)`,
+        arTerm: `تَخْبِيب`,
+        arabic: `لَيْسَ مِنَّا مَنْ خَبَّبَ امْرَأَةً عَلَى زَوْجِهَا`,
+        meaning: `"He is not of us who incites a wife against her husband [or spoils a marriage through instigation — Takhbeeb]."` ,
+        sourceRef: `Sunan Abi Dawud · Cited in Issue #33`,
+        lesson: `Addresses toxic in-law interference—possessive relatives provoking sons or daughters against their spouses. Islamic ethics demand preserving marriages (أَمْسِكْ عَلَيْكَ زَوْجَكَ) and fearing Allah.`
+      },
+      {
+        id: `H3`,
+        issueId: 20,
+        title: `The Truly Bankrupt Person (Al-Muflis) on Judgment Day`,
+        arTerm: `الْمُفْلِس`,
+        arabic: `أَتَدْرُونَ مَا الْمُفْلِسُ؟ إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي مَنْ يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ، وَيَأْتِي قَدْ شَتَمَ هَذَا وَأَكَلَ مَالَ هَذَا`,
+        meaning: `"Do you know who the bankrupt one (Al-Muflis) is? The truly bankrupt person from my Ummah is one who comes on the Day of Resurrection with prayer, fasting, and Zakat, yet he insulted this one and unlawfully consumed the wealth of that one..."`,
+        sourceRef: `Sahih Muslim · Referenced via Muflis in Issue #20`,
+        lesson: `Directly warns brothers and relatives who usurp the statutory inheritance shares (فرائض) of sisters, female relatives, and orphans under joint-family customs—ritual worship cannot shield against stolen rights.`
+      },
+      {
+        id: `H4`,
+        issueId: 72,
+        title: `Envy Consuming Good Deeds Like Fire Consumes Wood`,
+        arTerm: `حَسد · کینہ`,
+        arabic: `إِيَّاكُمْ وَالْحَسَدَ فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ`,
+        meaning: `"Beware of envy (Hasad), for indeed envy consumes good deeds just as fire consumes firewood."`,
+        sourceRef: `Sunan Abi Dawud · Quoted in Issue #72`,
+        lesson: `Envy (حسد) toward fellow Muslims' success and hidden malice (کینہ) quietly erase spiritual capital; the cure is praying for others' success and seeking a sound heart (قلبِ سلیم) via Quranic Shifa.`
+      },
+      {
+        id: `H5`,
+        issueId: 85,
+        title: `No Obedience to Creation in Disobedience to the Creator`,
+        arTerm: `لَا طَاعَةَ لِمَخْلُوقٍ فِي مَعْصِيَةِ الْخَالِقِ`,
+        arabic: `لَا طَاعَةَ لِمَخْلُوقٍ فِي مَعْصِيَةِ الْخَالِقِ`,
+        meaning: `"There is no obedience to any created being in disobedience to the Creator."`,
+        sourceRef: `Musnad Ahmad · Quoted verbatim in Issue #85`,
+        lesson: `Invalidates excuses of parental coercion, governmental pressure, or societal conformity when commanded to commit Shirk or Haram.`
+      },
+      {
+        id: `H6`,
+        issueId: 42,
+        title: `Definition of Backbiting (Gheebat)`,
+        arTerm: `غِیبت`,
+        arabic: `أَتَدْرُونَ مَا الْغِيبَةُ؟ ذِكْرُكَ أَخَاكَ بِمَا يَكْرَهُ`,
+        meaning: `"Do you know what backbiting (Gheebat) is? It is mentioning about your brother that which he dislikes."`,
+        sourceRef: `Sahih Muslim · Paired with Surah Al-Hujurat (49:12) in Issue #42`,
+        lesson: `Reinforces the Quranic imagery of eating a dead brother's flesh: protecting the honor of absent believers is an absolute communal duty.`
+      }
+    ];
+
+    // =========================================================================
+    // 5. STORIES & HISTORICAL ANECDOTES (Grounded in Source Catalog)
+    // =========================================================================
+    const STORY_ENTRIES = [
+      {
+        id: `S1`,
+        title: `Case Study of Bani Israel — Anatomy of Civilizational Decline`,
+        reference: `Surah Al-Baqarah (Para 1) · Issues #1, #55, #56, #57, #65, #83`,
+        arTerm: `بني إسرائيل · أسبابِ زوالِ اُمت`,
+        narrative: `Surah Al-Baqarah devotes Para 1 to diagnosing why a chosen community holding divine scripture fell into global humiliation (خِزی) and indigence (مسکنت). Their decline unfolded through six documented deviations: selective "buffet" obedience (أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ), inventing legal loopholes around Sabbath prohibitions (حیلۂ شرعیہ leading to مسخ), distorting scriptural meanings for worldly stipends (تحریف), captious argumentative questioning over the cow (سُؤالِ بقرہ), closed-minded racial pride (قُلُوبُنَا غُلْفٌ), and discontent with heavenly grace while demanding inferior earthly substitutes (Issue #83).`,
+        moral: `The Ummah today faces identical decline whenever it holds the Quran ceremonially while mimicking Bani Israel's behavioral deviations. Recovery requires returning to the complete practical system of life (عملی نظامِ زندگی).`
+      },
+      {
+        id: `S2`,
+        title: `Qarun's Arrogance Over Wealth & Professional Expertise`,
+        reference: `Surah Al-Qasas (28:76–82) · Issue #22`,
+        arTerm: `قارونیت · إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي`,
+        narrative: `Qarun amassed vast treasures through exploitation within his own community and refused moral counsel to discharge Zakat and avoid spreading corruption. When warned, he attributed his fortune solely to his personal intellect and technical skill: "I was only given it because of knowledge I possess" (إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي). Allah caused the earth to swallow him and his mansion, demonstrating the fragility of material prowess stripped of humility.`,
+        moral: `Modern "Qaruniat" appears whenever professionals, financiers, or leaders credit personal degrees or market acumen while withholding Zakat and ignoring the Hereafter.`
+      },
+      {
+        id: `S3`,
+        title: `Prophet Yusuf (AS) — Three Triggers of Sin & Three Remedies`,
+        reference: `Surah Yusuf (12:23, 32–33, 53) · Issue #37`,
+        arTerm: `أسبابِ معاصی · خلوۃِ کاملہ · معاذَ اللّٰہ`,
+        narrative: `In Egypt, Prophet Yusuf (AS) faced all three classic triggers of temptation (أسبابِ معاصی) simultaneously: social subordination inside a powerful household, complete physical isolation behind locked doors (خلوۃِ کاملہ), and explicit solicitation to sin. Instead of rationalizing compromise, he deployed three immediate spiritual defenses: instant divine refuge (مَعَاذَ اللَّهِ), grateful remembrance of Allah's past favors (إِنَّهُ رَبِّي أَحْسَنَ مَثْوَايَ), and clear-eyed awareness of the ruin of wrongdoers.`,
+        moral: `Avoiding sin in modern isolation and digital privacy requires pre-emptive barriers against seclusion triggers alongside instant invocation of Allah's refuge.`
+      },
+      {
+        id: `S4`,
+        title: `The Hoopoe (Hudhud) — Diagnosing Shirk as Earth's Ultimate Crisis`,
+        reference: `Surah An-Naml (27:22–24) · Issue #64`,
+        arTerm: `ہُدہُد · شرک`,
+        narrative: `Returning from Sheba to Prophet Sulaiman (AS), the Hoopoe bird (ہُدہُد) did not marvel at Queen Bilqis's GDP, infrastructure, or palace wealth—even though she possessed a magnificent throne. Instead, the bird was deeply disturbed that she and her people prostrated to the sun besides Allah (شرک), recognizing rebellion against Tawheed as the singular civilizational tragedy on Earth.`,
+        moral: `Exposes modern intellectual blindness where Muslims treat inflation or GDP metrics as the supreme crisis while overlooking Shirk and disobedience to Allah as the root cause of humiliation.`
+      },
+      {
+        id: `S5`,
+        title: `Prophet Yunus / Dhul-Nun (AS) — Rescue in the Three Darknesses`,
+        reference: `Surah Al-Anbiya (21:87) & Surah Yunus (10:98) · Issue #78`,
+        arTerm: `ذوالنّون · ظُلمات`,
+        narrative: `Enveloped inside three stacked darknesses (ظُلمات)—the night, the deep sea, and the belly of the whale—Prophet Yunus (AS) cried out with the timeless formula of crisis deliverance: "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers" (لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ). Meanwhile, his people back in Nineveh averted impending torment through prompt collective repentance.`,
+        moral: `Overwhelming collective or personal distress is lifted not by despair, but by Tawheed, glorifying Allah's justice, confessing personal error, and collective Tawbah.`
+      },
+      {
+        id: `S6`,
+        title: `Luqman's (AS) Pedagogical Blueprint — Iman Before Rote Memorization`,
+        reference: `Surah Luqman (31:12–19) · Issue #75`,
+        arTerm: `وصایائے لقمان · تعلیمِ إیمان`,
+        narrative: `In Surah Luqman, the wise sage opens his son's education not with mechanical drills, but by anchoring Tawheed and warning against Shirk ("Do not associate anything with Allah; indeed, Shirk is great injustice"), followed by parental gratitude, divine omniscience (Allah's awareness of a mustard seed inside a rock), establishing prayer, enjoining good, patience, and social humility.`,
+        moral: `Addresses modern educational decay where youth memorize religious texts by rote without conscious faith grounding (تعلیمِ إیمان), leaving them vulnerable to skepticism and atheism.`
+      },
+      {
+        id: `S7`,
+        title: `The Ungrateful Town — How Kufrān Ni'am Invites Hunger and Fear`,
+        reference: `Surah An-Nahl (16:112–113) · Issue #84`,
+        arTerm: `کُفرانِ نعمِ اللّٰہ · جُوع و خوف`,
+        narrative: `Allah cites the parable of a town that enjoyed total security (آمِنَةً) and tranquility (مُّطْمَئِنَّةً), receiving abundant sustenance from every direction. Yet its inhabitants grew ungrateful for Allah's favors (کُفرانِ نعمِ اللّٰہ), so Allah clothed the entire society in the twin garments of hunger (جُوع) and pervasive fear (خوف) because of what they used to do.`,
+        moral: `Security and economic stability are preserved through active gratitude (شُکر), obeying revelation, and purging interest-based exploitation in favor of a Halal Tayyib economy.`
+      }
+    ];
+
+    // =========================================================================
+    // 6. COMPARISON MATRICES
+    // =========================================================================
+    const SYSTEMIC_MATRIX = [
+      {
+        domain: `Governance & Law (Sec. 1)`,
+        deviant: `Secular democracy & popular sovereignty granting majorities absolute lawmaking power; equalizing ignorant and scholarly votes; foreign IMF/political dependency.`,
+        quranic: `Divine Sovereignty (حاکمیتِ الٰہیہ); consultation (شوریٰ) led by pious scholars (أہلُ الحلِّ والعقد) inside Hududullah; self-reliance and liberation of the oppressed.`,
+        anchor: `Surah Ash-Shura (42:38), An-Nisa (4:59, 75), An-Nur (24:55)`
+      },
+      {
+        domain: `Economy & Trade (Sec. 2)`,
+        deviant: `Interest/usury (ربوٰ), micro-cheating (تطفیف), unwritten debt disputes, usurping female inheritance, forced gift exchanges (نیوتہ), and Qarun-like arrogance.`,
+        quranic: `Zero Riba; asset-backed trade (بیع) and Zakat; written debt contracts (آیتُ المُداینہ); exact weights & measures; statutory Fara'id; Taqwa unlocking unseen sustenance.`,
+        anchor: `Surah Al-Baqarah (2:275–282), Al-Mutaffifin (83:1–6), At-Talaq (65:2–3)`
+      },
+      {
+        domain: `Family & Gender (Sec. 3)`,
+        deviant: `Commercializing female beauty, secular feminist dismantling of homes, Tabarruj (تبرّج), combined-family free-mixing, Takhbeeb (تخبیب), and forced gender sameness (جبرِ مساوات).`,
+        quranic: `Home-centered honor (وَقَرْنَ فِي بُيُوتِكُنَّ), outdoor Jilbab, strict in-law privacy boundaries, marital preservation, complementary roles, and Quranic justice (عدل).`,
+        anchor: `Surah Al-Ahzab (33:32–33, 53, 59), Az-Zukhruf (43:31–35), Yusuf (12:23)`
+      },
+      {
+        domain: `Media & Speech (Sec. 4)`,
+        deviant: `Circulating unverified rumors (خبرِ فاسق), offensive nicknames, suspicion (بدگمانی), spying (تجسّس), backbiting (غیبت), sectarian media shows, and secret plotting (نجویٰ).`,
+        quranic: `Mandatory news verification (فَتَبَيَّنُوا), guarding the tongue, respectful unambiguous speech (انظُرْنَا), repelling hostility with excellence (ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ).`,
+        anchor: `Surah Al-Hujurat (49:6, 9–12), Fussilat (41:34), Al-Mujadila (58:7–10)`
+      },
+      {
+        domain: `Creed & Shariah (Sec. 5)`,
+        deviant: `Whim-based Fiqh switching, materialistic Shirk, public secularism, modernist Shariah distortion, sectarianism (تفرّق), Hadith denial, and abandoning the Quran (ہجرتِ قرآن).`,
+        quranic: `Uncompromising adherence to Shariah, holding fast to Habl Allah (حَبْلُ اللَّهِ), verified faith (تحقیقی إیمان), Prophetic following (اتباعِ رسول ﷺ), and fulfilling all 4 rights of the Quran.`,
+        anchor: `Surah Al-Jathiyah (45:18), Aal e Imran (3:103), Al-Furqan (25:30)`
+      },
+      {
+        domain: `Heart & Worship (Sec. 6)`,
+        deviant: `Depression (مَعِيشَةً ضَنكًا), hard hearts, pride, envy, fame-seeking (حبِّ جاہ), rote learning without Iman, defeatism, and blind obedience to parents/states in sin.`,
+        quranic: `Continuous Dhikr (ذِكرُ اللہ) & Tawakkul, Al-Hamd & Ikhlas, Luqman's Iman-first pedagogy, Khushu' in Salah, and "No obedience to creation in disobedience to the Creator."`,
+        anchor: `Surah Ar-Ra'd (13:28), Luqman (31:12–19), Aal e Imran (3:139)`
+      }
+    ];
+
+    const HEART_MATRIX = [
+      {
+        disease: `Existential Anxiety & Constricted Life`,
+        arabic: `مَعِيشَةً ضَنكًا`,
+        symptom: `Chronic restlessness, depression, and spiritual emptiness caused by turning away from revelation.`,
+        remedy: `Continuous Dhikrullah (ذِكرُ اللہ) unlocking heart tranquility (اطمینانُ القلب) and absolute Tawakkul (توکّل).`,
+        ref: `Surah Taha (20:124) & Ar-Ra'd (13:28)`
+      },
+      {
+        disease: `Hardening of Hearts`,
+        arabic: `قساوتِ قلب`,
+        symptom: `Remaining unmoved by revelation, inflation, epidemics, or disasters without awe of Allah (خشیت).`,
+        remedy: `Humble supplication (تضرّع), sincere Tawbah (توبہ), Istighfar (استغفار), and reflection during afflictions.`,
+        ref: `Surah Al-Baqarah (2:74) & Al-An'am (6:42–43)`
+      },
+      {
+        disease: `Egoistic Pride & Vanity`,
+        arabic: `تکبّر و عُجب`,
+        symptom: `Arrogance toward people and fascination with one's own intellect, piety, or organizational success.`,
+        remedy: `Internalizing Al-Hamd (الْحَمْدُ لِلَّهِ) — attributing every achievement and guidance strictly to Allah's grace.`,
+        ref: `Surah Al-Baqarah (2:10) & Yunus (10:57)`
+      },
+      {
+        disease: `Envy & Hidden Malice`,
+        arabic: `حَسد و کینہ`,
+        symptom: `Resenting fellow Muslims' blessings and harboring grudge; consumes good deeds like fire consumes wood.`,
+        remedy: `Praying for brothers/sisters' success, cleansing via Quranic Shifa (شِفا), and seeking Qalb Saleem (قلبِ سلیم).`,
+        ref: `Surah Yunus (10:57) & Sunan Abi Dawud`
+      },
+      {
+        disease: `Craving Public Fame & Validation`,
+        arabic: `حُبِّ جاہ و رِیا`,
+        symptom: `Chasing social media metrics, subscribers, public applause, and pleasing people (رضائے خلق).`,
+        remedy: `Cultivating pure Ikhlas (إخلاص) for Allah's pleasure alone and abandoning ostentation (رِیا).`,
+        ref: `Surah Al-Qasas (28:76–82) & Al-Kahf`
+      },
+      {
+        disease: `Spiritual Heedlessness`,
+        arabic: `غفلت`,
+        symptom: `Using intellect, sight, and hearing purely for entertainment and material gain, living below purposeful humanity.`,
+        remedy: `Engaging heart, sight, and hearing in deep Quranic reflection (تدبّر) and divine awareness.`,
+        ref: `Surah Al-A'raf (7:179)`
+      }
+    ];
+
+    // =========================================================================
+    // 7. HORIZONTAL 5-QUESTION MCQ QUIZ WITH DETAILED FEEDBACK FOR EVERY OPTION
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        sectionLabel: `Section 1 · Governance & Consultation`,
+        prompt: `According to Issue #2 and #3 referencing Surah Ash-Shura (42:38 — وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ), how does the Quranic system of Shura (شوریٰ) differ from secular popular sovereignty?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Absolute lawmaking rests with human majorities as long as an election is held.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #2 explicitly warns that granting human majorities absolute legislative power independent of revelation legalizes moral vices and usury.`
+          },
+          {
+            letter: `B`,
+            text: `Consultation is led by qualified, pious scholars (أہلُ الحلِّ والعقد) strictly within Divine parameters (حدودُ اللہ).`,
+            isCorrect: true,
+            feedback: `Correct! Issue #2 and #3 affirm Divine Sovereignty (حاکمیتِ الٰہیہ) and restrict Shura (شوریٰ) within حدودُ اللہ under qualified, pious leadership rather than equalizing ignorant and scholarly votes.`
+          },
+          {
+            letter: `C`,
+            text: `Every citizen's vote carries equal weight in altering Shariah injunctions.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #3 identifies equalizing an ignorant or corrupt vote with a pious scholar's vote as a core flaw empowering unqualified leadership; Shariah injunctions cannot be altered by vote.`
+          },
+          {
+            letter: `D`,
+            text: `Consultation is abandoned entirely in favor of unilateral authoritarian decree.`,
+            isCorrect: false,
+            feedback: `Incorrect. The Quran commands وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ (mutual consultation), but seats it among qualified, pious jurists and leaders within divine bounds.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        sectionLabel: `Section 2 · Economic & Financial Ethics`,
+        prompt: `In Issue #27 referencing Surah At-Talaq (65:2–3), what Quranic solution unlocks an unseen exit (مَخْرَجًا) and uncalculated sustenance when material means (أسباب) fail?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Practicing God-consciousness (تقویٰ), which creates an unseen exit and sustenance from uncalculated sources.`,
+            isCorrect: true,
+            feedback: `Correct! Surah At-Talaq promises: وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ — Taqwa opens divine exits beyond material calculation.`
+          },
+          {
+            letter: `B`,
+            text: `Taking interest-based loans (ربوٰ) temporarily until business recovers.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #16 states that Ribā (ربوٰ) destroys Barakah (برکت) and constitutes an open declaration of war from Allah and His Messenger.`
+          },
+          {
+            letter: `C`,
+            text: `Relying exclusively on foreign institutions like the IMF to stabilize currency.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #11 diagnoses foreign dependency as a trap causing loss of independence, prescribing Du'a (دُعا), halal sustenance, and self-reliance.`
+          },
+          {
+            letter: `D`,
+            text: `Practicing forced wedding gift exchanges (نیوتہ) to pool community capital.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #23 condemns Neuta (نیوتہ) as a harmful custom combining forced wealth extraction, ostentation (رِیا), and hidden usury.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        sectionLabel: `Section 3 · Family & Gender Ethics`,
+        prompt: `What major sin is addressed in Issue #33 when possessive in-laws provoke a husband or wife against their spouse (لَيْسَ مِنَّا مَنْ خَبَّبَ امْرَأَةً عَلَى زَوْجِهَا)?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Ruhbāniyyah (رہبانیت) — inventing unnatural monastic suppression.`,
+            isCorrect: false,
+            feedback: `Incorrect. Ruhbāniyyah (Issue #38) refers to suppressing lawful biological instincts instead of regulating them through Nikah.`
+          },
+          {
+            letter: `B`,
+            text: `Tatfeef (تطفیف) — micro-cheating in commercial weights and measures.`,
+            isCorrect: false,
+            feedback: `Incorrect. Tatfeef (Issue #17) pertains to shortchanging others in business weights, measures, and worker dues.`
+          },
+          {
+            letter: `C`,
+            text: `Takhbeeb (تخبیب) — inciting a spouse against their partner and sowing marital discord.`,
+            isCorrect: true,
+            feedback: `Correct! Issue #33 identifies toxic in-law provocation as Takhbeeb (تخبیب), prescribing fear of Allah (اتَّقِ اللَّهَ) and maintaining marriages (أَمْسِكْ عَلَيْكَ زَوْجَكَ).`
+          },
+          {
+            letter: `D`,
+            text: `Tabarruj (تبرّج) — public display of adornment before non-mahrams.`,
+            isCorrect: false,
+            feedback: `Incorrect. Tabarruj (Issue #31) concerns immodest public display of beauty and tight/transparent attire rather than in-law marital incitement.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        sectionLabel: `Section 4 & 5 · Media Ethics & Scriptural Safeguards`,
+        prompt: `In Issue #45 (Surah Al-Baqarah 2:104), why were believers commanded to say "Undhurna" (انظُرْنَا) instead of the ambiguous word "Ra'ina" (رَاعِنَا)?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Because "Ra'ina" was grammatically plural while "Undhurna" was singular.`,
+            isCorrect: false,
+            feedback: `Incorrect. Both commands carry the first-person plural object pronoun نَا ("us"); the distinction lies in semantic clarity vs. ambiguity.`
+          },
+          {
+            letter: `B`,
+            text: `To apply Sadd al-Dhara'i (سدّ الذرائع) — blocking pretexts where disrespecters twist ambiguous words to mock sacred teachings.`,
+            isCorrect: true,
+            feedback: `Correct! Issue #45 highlights substituting unambiguous, respectful speech (انظُرْنَا وَاسْمَعُوا) to close any loophole for mockery against sacred figures.`
+          },
+          {
+            letter: `C`,
+            text: `To encourage pursuing allegorical verses (مُتشابہات) over clear verses.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #61 warns that chasing Mutashabihat out of heart crookedness (زَیغ) causes theological Fitnah.`
+          },
+          {
+            letter: `D`,
+            text: `Because secret consultations (نجویٰ) required coded vocabulary.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #44 prohibits sinful secret plotting (نجویٰ) altogether, restricting private counsel to righteousness and piety.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        sectionLabel: `Section 5 & 6 · Diagnosis & Rectification`,
+        prompt: `According to Issue #64 (Surah An-Naml 27:22–24) and Issue #75 (Surah Luqman 31:12–19), what root crisis did the Hoopoe (ہُدہُد) diagnose, and what educational priority did Luqman (AS) establish?`,
+        options: [
+          {
+            letter: `A`,
+            text: `The Hoopoe diagnosed economic inflation; Luqman prioritized commercial accounting skills.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #64 explicitly contrasts Muslims fixating on GDP/inflation while ignoring Shirk, which the Hoopoe identified immediately.`
+          },
+          {
+            letter: `B`,
+            text: `The Hoopoe diagnosed Shirk (شرک) as Earth's ultimate crisis; Luqman taught Iman and Tawheed before/alongside memorization.`,
+            isCorrect: true,
+            feedback: `Correct! Issue #64 underscores Shirk as the true root crisis of humiliation, and Issue #75 prescribes Luqman's Iman-first pedagogy (تعلیمِ إیمان) to prevent youth skepticism.`
+          },
+          {
+            letter: `C`,
+            text: `The Hoopoe diagnosed lack of military hardware; Luqman taught rote memorization alone.`,
+            isCorrect: false,
+            feedback: `Incorrect. Issue #75 specifically warns that rote learning without Iman grounding leads some youth toward deism or atheism.`
+          },
+          {
+            letter: `D`,
+            text: `The Hoopoe diagnosed ancestral lineage pride; Luqman prescribed monastic seclusion (رہبانیت).`,
+            isCorrect: false,
+            feedback: `Incorrect. Ancestral salvation pride is covered in Issue #62, and monasticism is rejected in Issue #38.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 8. PERSISTENT APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      activeView: `catalog`,
+      activeLensSubview: `ayah_pure`,
+      activeMatrix: `systemic`,
+      reviewedIds: [],
+      masteredIds: [],
+      flipcardIndex: 0,
+      flipcardSection: `all`,
+      quizActiveIndex: 0,
+      quizAnswers: {} // { questionId: selectedLetter }
+    };
+
+    let currentCatalogLens = `all`;
+    let isCardFlipped = false;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in non-shim preview environments
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              reviewedIds: Array.isArray(saved.reviewedIds) ? saved.reviewedIds : [],
+              masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        }
+      } catch (e) {
+        // Fall back to default empty state
+      }
+    }
+
+    // =========================================================================
+    // 9. ARABIC SCRIPT ISOLATION & HYDRATION
+    // =========================================================================
+    function formatAr(str) {
+      if (!str) return ``;
+      return String(str).replace(
+        /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFFﷺ]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFFﷺ]+)*)/g,
+        `<span class="ar-inline" lang="ar" dir="rtl">$1</span>`
+      );
+    }
+
+    async function initApp() {
+      await loadState();
+      populateSectionSelects();
+      renderSectionDistributionBars();
+      applyCatalogFilters();
+      renderLensSubview();
+      renderSectionAccordions();
+      renderFlipcard();
+      renderMatrix();
+      renderQuiz();
+      updateProgressIndicators();
+      switchWorkspace(appState.activeView || `catalog`, true);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function populateSectionSelects() {
+      const catSel = document.getElementById(`catalog-section`);
+      const flipSel = document.getElementById(`flipcard-section-select`);
+      SECTIONS.forEach(function(sec) {
+        if (catSel) {
+          const opt = document.createElement(`option`);
+          opt.value = String(sec.id);
+          opt.textContent = `${sec.title} (${sec.count})`;
+          catSel.appendChild(opt);
+        }
+        if (flipSel) {
+          const opt2 = document.createElement(`option`);
+          opt2.value = String(sec.id);
+          opt2.textContent = `${sec.shortTitle} (${sec.count})`;
+          flipSel.appendChild(opt2);
+        }
+      });
+      if (flipSel && appState.flipcardSection) {
+        flipSel.value = String(appState.flipcardSection);
+      }
+    }
+
+    function updateProgressIndicators() {
+      const revCount = appState.reviewedIds.length;
+      const mastCount = appState.masteredIds.length;
+      const quizResult = computeQuizScore();
+
+      const hdrRev = document.getElementById(`hdr-reviewed`);
+      const hdrMast = document.getElementById(`hdr-mastered`);
+      const hdrQuiz = document.getElementById(`hdr-quiz`);
+      const kpiRev = document.getElementById(`kpi-reviewed`);
+      const kpiQuiz = document.getElementById(`kpi-quiz-status`);
+      const navQuiz = document.getElementById(`nav-quiz-badge`);
+
+      if (hdrRev) hdrRev.textContent = `${revCount} / 85`;
+      if (hdrMast) hdrMast.textContent = `${mastCount}`;
+      if (hdrQuiz) hdrQuiz.textContent = `${quizResult.score} / 5`;
+      if (kpiRev) kpiRev.textContent = `${revCount} / 85`;
+      if (kpiQuiz) kpiQuiz.textContent = `Quiz score: ${quizResult.score} / 5 (${quizResult.answered} answered)`;
+      if (navQuiz) navQuiz.textContent = `${quizResult.score}/5`;
+    }
+
+    // =========================================================================
+    // 10. WORKSPACE NAVIGATION
+    // =========================================================================
+    function switchWorkspace(viewName, skipSave) {
+      appState.activeView = viewName;
+      document.querySelectorAll(`.nav-tab`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.view === viewName);
+      });
+      document.querySelectorAll(`.view-panel`).forEach(function(panel) {
+        panel.classList.toggle(`active`, panel.id === `view-${viewName}`);
+      });
+      if (!skipSave) saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 11. CATALOG EXPLORER & CROSS-FILTERING
+    // =========================================================================
+    function renderSectionDistributionBars() {
+      const container = document.getElementById(`section-dist-bars`);
+      if (!container) return;
+      const currentSec = document.getElementById(`catalog-section`) ? document.getElementById(`catalog-section`).value : `all`;
+
+      container.innerHTML = SECTIONS.map(function(sec) {
+        const pct = Math.round((sec.count / 19) * 100);
+        const isActive = String(sec.id) === String(currentSec);
+        return `
+          <button type="button" class="dist-item ${isActive ? `active` : ``}" onclick="selectSectionFilter('${sec.id}')">
+            <div class="dist-item-num">${sec.count} <span style="font-size:0.75rem; color:var(--on-surface-variant);">issues</span></div>
+            <div class="dist-item-title">Sec. ${sec.id}: ${sec.shortTitle}</div>
+            <div class="dist-meter"><div class="dist-meter-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectSectionFilter(secId) {
+      const sel = document.getElementById(`catalog-section`);
+      if (sel) sel.value = String(secId);
+      renderSectionDistributionBars();
+      applyCatalogFilters();
+    }
+
+    function setCatalogLens(lens) {
+      currentCatalogLens = lens;
+      document.querySelectorAll(`#catalog-lens-pills .lens-pill`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.lens === lens);
+      });
+      applyCatalogFilters();
+    }
+
+    function clearCatalogFilters() {
+      const searchEl = document.getElementById(`catalog-search`);
+      const secEl = document.getElementById(`catalog-section`);
+      const revEl = document.getElementById(`catalog-review-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (secEl) secEl.value = `all`;
+      if (revEl) revEl.value = `all`;
+      setCatalogLens(`all`);
+      renderSectionDistributionBars();
+      applyCatalogFilters();
+    }
+
+    function applyCatalogFilters() {
+      const searchEl = document.getElementById(`catalog-search`);
+      const secEl = document.getElementById(`catalog-section`);
+      const revEl = document.getElementById(`catalog-review-filter`);
+      const grid = document.getElementById(`catalog-grid`);
+      const countLbl = document.getElementById(`catalog-count-label`);
+
+      if (!grid) return;
+
+      const q = (searchEl ? searchEl.value : ``).trim().toLowerCase();
+      const secFilter = secEl ? secEl.value : `all`;
+      const revFilter = revEl ? revEl.value : `all`;
+
+      renderSectionDistributionBars();
+
+      const filtered = CATALOG.filter(function(item) {
+        if (secFilter !== `all` && String(item.section) !== String(secFilter)) return false;
+        if (currentCatalogLens !== `all` && item.lenses.indexOf(currentCatalogLens) === -1) return false;
+        const isRev = appState.reviewedIds.indexOf(item.id) !== -1;
+        if (revFilter === `reviewed` && !isRev) return false;
+        if (revFilter === `unreviewed` && isRev) return false;
+        if (q) {
+          const hay = `${item.id} ${item.heading} ${item.arTerm} ${item.reference} ${item.issue} ${item.solution}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      if (countLbl) {
+        countLbl.textContent = `Showing ${filtered.length} of ${CATALOG.length} entries`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="figure-card" style="grid-column: 1 / -1; text-align:center; padding: var(--space-xl);">
+            <p class="figure-label">No Matching Entries</p>
+            <p style="margin: var(--space-sm) 0 var(--space-md);">No Ummah issues match your current search or scriptural lens filter.</p>
+            <button type="button" class="btn btn-primary" onclick="clearCatalogFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const secObj = SECTIONS.find(function(s) { return s.id === item.section; });
+        const isRev = appState.reviewedIds.indexOf(item.id) !== -1;
+        const lensBadges = item.lenses.map(function(l) {
+          if (l === `ayah_grammar`) return `<span class="tag-stamp tag-teal">Ayah + Grammar</span>`;
+          if (l === `hadith`) return `<span class="tag-stamp tag-teal">Hadith</span>`;
+          if (l === `story`) return `<span class="tag-stamp tag-teal">Story</span>`;
+          return ``;
+        }).join(``);
+
+        return `
+          <article class="entry-card-wrap">
+            <div class="entry-card ${isRev ? `reviewed` : ``}">
+              <div class="entry-top">
+                <div class="entry-tags">
+                  <span class="tag-stamp">#${String(item.id).padStart(2, `0`)}</span>
+                  <span class="tag-stamp">Sec. ${item.section}: ${secObj ? secObj.shortTitle : ``}</span>
+                  ${lensBadges}
+                </div>
+              </div>
+              <div>
+                <h3 class="entry-heading">
+                  ${item.heading}
+                  <span class="ar-inline" lang="ar" dir="rtl">${item.arTerm}</span>
+                </h3>
+                <div class="entry-ref">Reference: ${formatAr(item.reference)}</div>
+              </div>
+              <div class="entry-body-split">
+                <div class="issue-box">
+                  <p class="box-kicker">Ummah Issue / Consequence</p>
+                  <p class="box-text">${formatAr(item.issue)}</p>
+                </div>
+                <div class="solution-box">
+                  <p class="box-kicker">Quranic Solution</p>
+                  <p class="box-text">${formatAr(item.solution)}</p>
+                </div>
+              </div>
+              <div class="entry-footer">
+                <button type="button" class="review-toggle ${isRev ? `active` : ``}" onclick="toggleReviewed(${item.id})">
+                  ${isRev ? `Reviewed ✓` : `Mark Reviewed`}
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToFlipcard(${item.id})">
+                  Study Flipcard
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleReviewed(id) {
+      const idx = appState.reviewedIds.indexOf(id);
+      if (idx === -1) {
+        appState.reviewedIds.push(id);
+      } else {
+        appState.reviewedIds.splice(idx, 1);
+      }
+      updateProgressIndicators();
+      applyCatalogFilters();
+      saveState();
+    }
+
+    // =========================================================================
+    // 12. DEDICATED 4 SCRIPTURAL & NARRATIVE VIEWS
+    // =========================================================================
+    function switchLensSubview(mode) {
+      appState.activeLensSubview = mode;
+      document.querySelectorAll(`.lens-mode-btn`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.subview === mode);
+      });
+      renderLensSubview();
+      saveState();
+    }
+
+    function renderLensSubview() {
+      const container = document.getElementById(`lens-subview-content`);
+      if (!container) return;
+      const mode = appState.activeLensSubview || `ayah_pure`;
+
+      if (mode === `ayah_pure`) {
+        container.innerHTML = `
+          <div class="catalog-meta-bar" style="margin-bottom: var(--space-md);">
+            <span><strong>Qurani Ayah Without Clarification</strong> — Pure Arabic revelation text for uninterrupted reflection and memorization (18 anchor verses).</span>
+          </div>
+          <div class="ayah-pure-grid">
+            ${AYAH_ENTRIES.map(function(a) {
+              const linked = a.issueIds.map(function(id) {
+                const it = CATALOG.find(function(x) { return x.id === id; });
+                return it ? `#${it.id} ${it.heading}` : `#${id}`;
+              }).join(` · `);
+              return `
+                <article class="ayah-pure-card">
+                  <div class="entry-top">
+                    <span class="tag-stamp">${a.surah}</span>
+                    <span class="tag-stamp tag-teal">Issue ${a.issueIds.map(function(n) { return `#` + n; }).join(`, `)}</span>
+                  </div>
+                  <p class="ayah-arabic-display" lang="ar" dir="rtl">${a.arabic}</p>
+                  <div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="togglePureDrawer('${a.id}')">Reveal Linked Issue Reference</button>
+                    <div class="ayah-clarification-drawer" id="pure-drawer-${a.id}" style="margin-top:var(--space-sm);">
+                      <strong>Linked Catalog Entry:</strong> ${linked}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      } else if (mode === `ayah_grammar`) {
+        container.innerHTML = `
+          <div class="catalog-meta-bar" style="margin-bottom: var(--space-md);">
+            <span><strong>Qurani Ayah with Meaning &amp; Grammatical Breakdown</strong> — Arabic verse, English rendering, and word-by-word morphology &amp; syntax (<span class="ar-inline" lang="ar" dir="rtl">تحلیلِ صرفی و نحوی</span>).</span>
+          </div>
+          <div style="display:grid; gap:var(--space-lg);">
+            ${AYAH_ENTRIES.map(function(a) {
+              return `
+                <article class="grammar-card">
+                  <div class="grammar-header">
+                    <div>
+                      <span class="tag-stamp">${a.surah}</span>
+                      <span class="tag-stamp tag-teal" style="margin-left:var(--space-xs);">Catalog ${a.issueIds.map(function(n) { return `#` + n; }).join(`, `)}</span>
+                    </div>
+                    <span style="font-size:0.8125rem; color:var(--on-surface-variant);">${formatAr(a.tafseerContext)}</span>
+                  </div>
+                  <div class="grammar-ayah-band">
+                    <p class="ayah-arabic-display" lang="ar" dir="rtl" style="padding:0;">${a.arabic}</p>
+                    <p class="grammar-meaning">"${a.meaning}"</p>
+                  </div>
+                  <div class="grammar-table-wrap">
+                    <table class="charter-table">
+                      <thead>
+                        <tr>
+                          <th>Arabic Phrase</th>
+                          <th>Root (<span class="ar-inline" lang="ar" dir="rtl">مادّہ</span>)</th>
+                          <th>Morphology / Part of Speech</th>
+                          <th>Grammatical &amp; Rhetorical Function</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${a.grammar.map(function(g) {
+                          return `
+                            <tr>
+                              <td><span class="ar" lang="ar" dir="rtl" style="font-size:1.25rem; font-weight:700; color:var(--primary);">${g.word}</span></td>
+                              <td><span class="ar" lang="ar" dir="rtl" style="font-size:1.05rem;">${g.root}</span></td>
+                              <td><strong>${g.pos}</strong></td>
+                              <td>${formatAr(g.analysis)}</td>
+                            </tr>
+                          `;
+                        }).join(``)}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      } else if (mode === `hadith`) {
+        container.innerHTML = `
+          <div class="catalog-meta-bar" style="margin-bottom: var(--space-md);">
+            <span><strong>Hadith with Meaning</strong> — Prophetic narrations cited directly in the Daura-e-Tafseer catalog (6 core narrations).</span>
+          </div>
+          <div class="hadith-grid">
+            ${HADITH_ENTRIES.map(function(h) {
+              return `
+                <article class="hadith-card">
+                  <div class="entry-top">
+                    <span class="tag-stamp tag-teal">Issue #${h.issueId}</span>
+                    <span class="tag-stamp">${h.sourceRef}</span>
+                  </div>
+                  <h3 class="entry-heading">${h.title} <span class="ar-inline" lang="ar" dir="rtl">${h.arTerm}</span></h3>
+                  <div class="hadith-arabic-box">
+                    <p class="ayah-arabic-display" lang="ar" dir="rtl" style="font-size:1.35rem; padding:0;">${h.arabic}</p>
+                  </div>
+                  <div class="solution-box">
+                    <p class="box-kicker">English Meaning</p>
+                    <p class="box-text">${h.meaning}</p>
+                  </div>
+                  <p class="box-text" style="color:var(--on-surface-variant);"><strong>Applied Tafseer Lesson:</strong> ${formatAr(h.lesson)}</p>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      } else if (mode === `story`) {
+        container.innerHTML = `
+          <div class="catalog-meta-bar" style="margin-bottom: var(--space-md);">
+            <span><strong>Stories &amp; Historical Anecdotes</strong> — Expandable Quranic and historical case studies cited by Sheikh Mufti Syed Hisham Maghrabi (7 case studies).</span>
+          </div>
+          <div class="accordion-list">
+            ${STORY_ENTRIES.map(function(st, idx) {
+              return `
+                <div class="accordion-item ${idx === 0 ? `open` : ``}" id="story-acc-${st.id}">
+                  <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion('story-acc-${st.id}', this)">
+                    <div>
+                      <div class="accordion-title">${st.title} <span class="ar-inline" lang="ar" dir="rtl">${st.arTerm}</span></div>
+                      <div class="accordion-meta">${st.reference}</div>
+                    </div>
+                    <span class="tag-stamp">${idx === 0 ? `Collapse` : `Expand`}</span>
+                  </button>
+                  <div class="accordion-body">
+                    <p class="box-text" style="font-size:0.95rem;">${formatAr(st.narrative)}</p>
+                    <div class="story-moral-band">
+                      <p class="box-kicker" style="color:var(--primary);">Diagnostic Takeaway for the Ummah</p>
+                      <p class="box-text">${formatAr(st.moral)}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      }
+    }
+
+    function togglePureDrawer(id) {
+      const el = document.getElementById(`pure-drawer-${id}`);
+      if (el) el.classList.toggle(`open`);
+    }
+
+    function toggleAccordion(domId, btn) {
+      const item = document.getElementById(domId);
+      if (!item) return;
+      const isOpen = item.classList.toggle(`open`);
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        const stamp = btn.querySelector(`.tag-stamp`);
+        if (stamp) stamp.textContent = isOpen ? `Collapse` : `Expand`;
+      }
+    }
+
+    // =========================================================================
+    // 13. FLIPCARDS & SECTION ACCORDIONS
+    // =========================================================================
+    function getFlipcardDeck() {
+      const sec = appState.flipcardSection || `all`;
+      if (sec === `all`) return CATALOG;
+      return CATALOG.filter(function(item) { return String(item.section) === String(sec); });
+    }
+
+    function changeFlipcardDeck() {
+      const sel = document.getElementById(`flipcard-section-select`);
+      appState.flipcardSection = sel ? sel.value : `all`;
+      appState.flipcardIndex = 0;
+      isCardFlipped = false;
+      renderFlipcard();
+      saveState();
+    }
+
+    function jumpToFlipcard(issueId) {
+      const sel = document.getElementById(`flipcard-section-select`);
+      if (sel) sel.value = `all`;
+      appState.flipcardSection = `all`;
+      const idx = CATALOG.findIndex(function(item) { return item.id === issueId; });
+      appState.flipcardIndex = idx >= 0 ? idx : 0;
+      isCardFlipped = false;
+      switchWorkspace(`study`);
+      renderFlipcard();
+      saveState();
+    }
+
+    function renderFlipcard() {
+      const deck = getFlipcardDeck();
+      if (deck.length === 0) return;
+      if (appState.flipcardIndex >= deck.length) appState.flipcardIndex = 0;
+      if (appState.flipcardIndex < 0) appState.flipcardIndex = deck.length - 1;
+
+      const card = deck[appState.flipcardIndex];
+      const secObj = SECTIONS.find(function(s) { return s.id === card.section; });
+      const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+
+      const inner = document.getElementById(`flipcard-inner`);
+      const front = document.getElementById(`flipcard-front`);
+      const back = document.getElementById(`flipcard-back`);
+      const counter = document.getElementById(`flipcard-counter`);
+      const masterBtn = document.getElementById(`flipcard-master-btn`);
+
+      if (inner) inner.classList.toggle(`flipped`, isCardFlipped);
+      if (counter) counter.textContent = `Card ${appState.flipcardIndex + 1} of ${deck.length} (Issue #${card.id})`;
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `Mastered ✓` : `Mark Mastered`;
+        masterBtn.className = isMastered ? `btn btn-primary btn-sm` : `btn btn-secondary btn-sm`;
+      }
+
+      if (front) {
+        front.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag-stamp">${secObj ? secObj.title : ``}</span>
+            <span class="tag-stamp tag-teal">Issue #${card.id}</span>
+          </div>
+          <div style="text-align:center; padding: var(--space-md) 0;">
+            <p class="figure-label">Heading of Ummah Issue</p>
+            <h3 style="font-family:var(--font-headline); font-size:1.55rem; font-weight:400; margin:var(--space-xs) 0;">${card.heading}</h3>
+            <p class="ar" lang="ar" dir="rtl" style="font-size:1.45rem; color:var(--secondary); margin:var(--space-sm) 0;">${card.arTerm}</p>
+            <p style="font-size:0.875rem; font-weight:600; color:var(--tertiary);">Reference: ${formatAr(card.reference)}</p>
+          </div>
+          <div style="text-align:center; font-size:0.8125rem; color:var(--on-surface-variant); border-top:var(--hairline); padding-top:var(--space-sm);">
+            Click or press Space to reveal Ummah Issue &amp; Quranic Solution
+          </div>
+        `;
+      }
+
+      if (back) {
+        back.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag-stamp">Issue #${card.id} · ${card.heading}</span>
+            <span class="tag-stamp tag-teal">${formatAr(card.reference)}</span>
+          </div>
+          <div style="display:grid; gap:var(--space-md); margin: var(--space-sm) 0;">
+            <div class="issue-box" style="background:var(--surface-container-low);">
+              <p class="box-kicker">Ummah Issue / Consequence</p>
+              <p class="box-text">${formatAr(card.issue)}</p>
+            </div>
+            <div class="solution-box" style="background:var(--surface-container);">
+              <p class="box-kicker">Quranic Solution</p>
+              <p class="box-text">${formatAr(card.solution)}</p>
+            </div>
+          </div>
+          <div style="text-align:center; font-size:0.8125rem; color:var(--on-surface-variant);">
+            Click to flip back to Front
+          </div>
+        `;
+      }
+    }
+
+    function toggleFlipcard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById(`flipcard-inner`);
+      if (inner) inner.classList.toggle(`flipped`, isCardFlipped);
+    }
+
+    function handleFlipcardKey(ev) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        toggleFlipcard();
+      }
+    }
+
+    function stepFlipcard(delta) {
+      const deck = getFlipcardDeck();
+      if (deck.length === 0) return;
+      appState.flipcardIndex = (appState.flipcardIndex + delta + deck.length) % deck.length;
+      isCardFlipped = false;
+      renderFlipcard();
+      saveState();
+    }
+
+    function toggleFlipcardMastered() {
+      const deck = getFlipcardDeck();
+      if (deck.length === 0) return;
+      const card = deck[appState.flipcardIndex];
+      const idx = appState.masteredIds.indexOf(card.id);
+      if (idx === -1) {
+        appState.masteredIds.push(card.id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      updateProgressIndicators();
+      renderFlipcard();
+      saveState();
+    }
+
+    function renderSectionAccordions() {
+      const container = document.getElementById(`section-accordions`);
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map(function(sec, idx) {
+        const items = CATALOG.filter(function(c) { return c.section === sec.id; });
+        return `
+          <div class="accordion-item ${idx === 0 ? `open` : ``}" id="sec-acc-${sec.id}">
+            <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleAccordion('sec-acc-${sec.id}', this)">
+              <div>
+                <div class="accordion-title">${sec.title}</div>
+                <div class="accordion-meta">${sec.range} · ${sec.count} Itemized Entries</div>
+              </div>
+              <span class="tag-stamp">${idx === 0 ? `Collapse` : `Expand`}</span>
+            </button>
+            <div class="accordion-body">
+              <p class="box-text">${formatAr(sec.summary)}</p>
+              <div style="overflow-x:auto;">
+                <table class="charter-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Heading &amp; Term</th>
+                      <th>Reference</th>
+                      <th>Quranic Solution</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${items.map(function(it) {
+                      return `
+                        <tr>
+                          <td style="font-variant-numeric:tabular-nums; font-weight:600;">${it.id}</td>
+                          <td><strong>${it.heading}</strong><br><span class="ar" lang="ar" dir="rtl" style="color:var(--secondary);">${it.arTerm}</span></td>
+                          <td style="font-size:0.8125rem;">${formatAr(it.reference)}</td>
+                          <td>${formatAr(it.solution)}</td>
+                        </tr>
+                      `;
+                    }).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 14. COMPARISON MATRICES
+    // =========================================================================
+    function switchMatrix(matrixType) {
+      appState.activeMatrix = matrixType;
+      const btnSys = document.getElementById(`matrix-btn-systemic`);
+      const btnHrt = document.getElementById(`matrix-btn-heart`);
+      if (btnSys) btnSys.classList.toggle(`active`, matrixType === `systemic`);
+      if (btnHrt) btnHrt.classList.toggle(`active`, matrixType === `heart`);
+      renderMatrix();
+      saveState();
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById(`matrix-container`);
+      if (!container) return;
+
+      if (appState.activeMatrix === `heart`) {
+        container.innerHTML = `
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Heart Disease</th>
+                <th>Arabic / Urdu Term</th>
+                <th>Spiritual Symptom &amp; Consequence</th>
+                <th>Quranic &amp; Prophetic Remedy</th>
+                <th>Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${HEART_MATRIX.map(function(row) {
+                return `
+                  <tr>
+                    <td><strong>${row.disease}</strong></td>
+                    <td><span class="ar" lang="ar" dir="rtl" style="font-size:1.15rem; font-weight:700; color:var(--primary);">${row.arabic}</span></td>
+                    <td>${formatAr(row.symptom)}</td>
+                    <td style="background:var(--surface-container-gold);">${formatAr(row.remedy)}</td>
+                    <td style="font-size:0.8125rem; color:var(--secondary); font-weight:600;">${row.ref}</td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        `;
+      } else {
+        container.innerHTML = `
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Ummah Deviation / Secular Reality</th>
+                <th>Quranic Solution &amp; Revealed Framework</th>
+                <th>Anchor Surahs</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${SYSTEMIC_MATRIX.map(function(row) {
+                return `
+                  <tr>
+                    <td><strong>${row.domain}</strong></td>
+                    <td style="border-left: 3px solid var(--error);">${formatAr(row.deviant)}</td>
+                    <td style="background:var(--surface-container-gold); border-left: 3px solid var(--primary);">${formatAr(row.quranic)}</td>
+                    <td style="font-size:0.8125rem; color:var(--secondary); font-weight:600;">${row.anchor}</td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 15. HORIZONTAL 5-QUESTION MCQ QUIZ WITH LIVE SCORE & ALL-OPTION FEEDBACK
+    // =========================================================================
+    function computeQuizScore() {
+      let score = 0;
+      let answered = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        if (chosen) {
+          answered += 1;
+          const opt = q.options.find(function(o) { return o.letter === chosen; });
+          if (opt && opt.isCorrect) score += 1;
+        }
+      });
+      return { score: score, answered: answered };
+    }
+
+    function selectQuizQuestion(idx) {
+      appState.quizActiveIndex = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function answerQuizOption(qId, letter) {
+      appState.quizAnswers[qId] = letter;
+      updateProgressIndicators();
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const stepper = document.getElementById(`quiz-stepper`);
+      const card = document.getElementById(`quiz-card`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const statusEl = document.getElementById(`quiz-answered-status`);
+      if (!stepper || !card) return;
+
+      const stats = computeQuizScore();
+      const pct = stats.answered > 0 ? Math.round((stats.score / 5) * 100) : 0;
+      if (scoreEl) scoreEl.textContent = `Score: ${stats.score} / 5 (${pct}% Total)`;
+      if (statusEl) statusEl.textContent = `${stats.answered} of 5 questions answered`;
+
+      stepper.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const opt = chosen ? q.options.find(function(o) { return o.letter === chosen; }) : null;
+        let cls = ``;
+        let stateTxt = `Unanswered`;
+        if (opt) {
+          cls = opt.isCorrect ? `correct` : `incorrect`;
+          stateTxt = opt.isCorrect ? `Correct (${chosen})` : `Missed (${chosen})`;
+        }
+        if (idx === appState.quizActiveIndex) cls += ` active`;
+        return `
+          <button type="button" class="quiz-step-btn ${cls}" onclick="selectQuizQuestion(${idx})">
+            <span style="font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Question ${idx + 1}</span>
+            <span style="font-size:0.78rem; color:var(--on-surface-variant);">${stateTxt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const q = QUIZ_QUESTIONS[appState.quizActiveIndex] || QUIZ_QUESTIONS[0];
+      const chosen = appState.quizAnswers[q.id] || null;
+      const chosenOpt = chosen ? q.options.find(function(o) { return o.letter === chosen; }) : null;
+
+      card.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="tag-stamp tag-teal">${q.sectionLabel}</span>
+          <span class="tag-stamp">Question ${appState.quizActiveIndex + 1} of 5</span>
+        </div>
+        <h3 style="font-family:var(--font-headline); font-size:1.25rem; font-weight:400; margin:0; line-height:1.4;">${formatAr(q.prompt)}</h3>
+
+        <div class="quiz-options-grid">
+          ${q.options.map(function(opt) {
+            let cls = ``;
+            if (chosen) {
+              if (opt.letter === chosen) {
+                cls = opt.isCorrect ? `selected-correct` : `selected-wrong`;
+              } else if (opt.isCorrect) {
+                cls = `reveal-correct`;
+              }
+            }
+            return `
+              <button type="button" class="quiz-option-btn ${cls}" onclick="answerQuizOption(${q.id}, '${opt.letter}')">
+                <span class="option-letter">${opt.letter}</span>
+                <span>${formatAr(opt.text)}</span>
+              </button>
+            `;
+          }).join(``)}
+        </div>
+
+        ${chosenOpt ? `
+          <div class="quiz-feedback-panel">
+            <div>
+              <p class="box-kicker" style="color:${chosenOpt.isCorrect ? `var(--positive)` : `var(--error)`};">
+                Your Selection (${chosenOpt.letter}): ${chosenOpt.isCorrect ? `Correct Answer` : `Incorrect Selection`}
+              </p>
+              <p class="box-text">${formatAr(chosenOpt.feedback)}</p>
+            </div>
+            <div style="border-top:var(--hairline); padding-top:var(--space-sm);">
+              <p class="box-kicker" style="color:var(--primary);">Detailed Scholarly Feedback for All 4 Options</p>
+              <div class="option-feedback-list">
+                ${q.options.map(function(o) {
+                  return `
+                    <div class="option-fb-item ${o.isCorrect ? `is-right` : `is-wrong`}">
+                      <strong>Option ${o.letter}:</strong> ${formatAr(o.feedback)}
+                    </div>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div style="background:var(--background); border:var(--hairline); padding:var(--space-md); font-size:0.875rem; color:var(--on-surface-variant);">
+            Select an option (A–D) above to score this question and inspect detailed feedback for every choice.
+          </div>
+        `}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+          <button type="button" class="btn btn-secondary" ${appState.quizActiveIndex === 0 ? `disabled` : ``} onclick="selectQuizQuestion(${Math.max(0, appState.quizActiveIndex - 1)})">
+            Previous Question
+          </button>
+          <button type="button" class="btn btn-primary" ${appState.quizActiveIndex === 4 ? `disabled` : ``} onclick="selectQuizQuestion(${Math.min(4, appState.quizActiveIndex + 1)})">
+            Next Question
+          </button>
+        </div>
+      `;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset quiz`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Quiz`;
+      }
+      appState.quizAnswers = {};
+      appState.quizActiveIndex = 0;
+      updateProgressIndicators();
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================================
+    // 16. EXPORT & FULL RESET
+    // =========================================================================
+    function exportStudyNotes() {
+      const stats = computeQuizScore();
+      const lines = [
+        `DAURA E TAFSEER (2020-2026) — STUDY SUMMARY`,
+        `Sheikh Mufti Syed Hisham Maghrabi`,
+        `Reviewed Issues: ${appState.reviewedIds.length} / 85`,
+        `Mastered Flipcards: ${appState.masteredIds.length} / 85`,
+        `Quiz Score: ${stats.score} / 5 (${stats.answered} answered)`,
+        ``,
+        `--- REVIEWED ENTRIES ---`
+      ];
+      appState.reviewedIds.forEach(function(id) {
+        const it = CATALOG.find(function(x) { return x.id === id; });
+        if (it) {
+          lines.push(`#${it.id} ${it.heading} [${it.reference}]`);
+          lines.push(`  Issue: ${it.issue}`);
+          lines.push(`  Solution: ${it.solution}`);
+          lines.push(``);
+        }
+      });
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `daura_e_tafseer_study_summary.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `daura_e_tafseer_study_summary.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Progress`;
+      }
+      appState.reviewedIds = [];
+      appState.masteredIds = [];
+      appState.quizAnswers = {};
+      appState.quizActiveIndex = 0;
+      appState.flipcardIndex = 0;
+      isCardFlipped = false;
+      updateProgressIndicators();
+      applyCatalogFilters();
+      renderFlipcard();
+      renderQuiz();
+      saveState();
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

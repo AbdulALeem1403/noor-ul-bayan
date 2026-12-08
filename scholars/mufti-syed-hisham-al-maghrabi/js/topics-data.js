@@ -287,6 +287,52 @@ const scholarTopicsConfig = {
       }
     },
     {
+      topic: "Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions",
+      languages: [
+        { label: "English", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=Urdu" }
+      ],
+      partsByLanguage: {
+          English: [
+            {
+            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(3).html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+
+          ],
+          Arabic: [
+            
+            {
+            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(2).html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ],
+          Urdu: [
+            
+            {
+            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            pages: [
+              
+              { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(1).html" }
+            ],
+            pdfFile: "",
+            coverImage: "assets/Arabic-Part1.jpg"
+          }
+          ]
+      }
+    },
+    {
       topic: "Syntactic-Compression-in-Single-Verses",
       languages: [
         { label: "English", href: "archive.html?topic=Syntactic-Compression-in-Single-Verses&lang=English" },
