@@ -287,11 +287,11 @@ const scholarTopicsConfig = {
       }
     },
     {
-      topic: "Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions",
+      topic: "Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions",
       languages: [
-        { label: "English", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=English" },
-        { label: "Arabic", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=Arabic" },
-        { label: "Urdu", href: "archive.html?topic=Tafseer-TheProblemsOfTheUmmah&TheirQuranicSolutions&lang=Urdu" }
+        { label: "English", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=Urdu" }
       ],
       partsByLanguage: {
           English: [
