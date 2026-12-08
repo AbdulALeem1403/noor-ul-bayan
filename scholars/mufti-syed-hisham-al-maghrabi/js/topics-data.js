@@ -287,16 +287,16 @@ const scholarTopicsConfig = {
       }
     },
     {
-      topic: "Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions",
+      topic: "Problems-Of-Ummah-And-Their-Quranic-Solutions",
       languages: [
-        { label: "English", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=English" },
-        { label: "Arabic", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=Arabic" },
-        { label: "Urdu", href: "archive.html?topic=Tafseer-The_Problems_Of_The_Ummah&Their_QuranicSolutions&lang=Urdu" }
+        { label: "English", href: "archive.html?topic=Problems-Of-Ummah-And-Their-Quranic-Solutions&lang=English" },
+        { label: "Arabic", href: "archive.html?topic=Problems-Of-Ummah-And-Their-Quranic-Solutions&lang=Arabic" },
+        { label: "Urdu", href: "archive.html?topic=Problems-Of-Ummah-And-Their-Quranic-Solutions&lang=Urdu" }
       ],
       partsByLanguage: {
           English: [
             {
-            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            partName: "Problems-Of-Ummah-And-Their-Quranic-Solutions",
             pages: [
               
               { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(3).html" }
@@ -309,7 +309,7 @@ const scholarTopicsConfig = {
           Arabic: [
             
             {
-            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            partName: "Problems-Of-Ummah-And-Their-Quranic-Solutions",
             pages: [
               
               { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(2).html" }
@@ -321,7 +321,7 @@ const scholarTopicsConfig = {
           Urdu: [
             
             {
-            partName: "TheProblemsOfTheUmmah&TheirQuranicSolutions",
+            partName: "Problems-Of-Ummah-And-Their-Quranic-Solutions",
             pages: [
               
               { partPrefix: "Part 1", title: "Part 1", href: "HTM-Files/TheProblemsOfTheUmmah&TheirQuranicSolutions/Set_6%20(1).html" }
