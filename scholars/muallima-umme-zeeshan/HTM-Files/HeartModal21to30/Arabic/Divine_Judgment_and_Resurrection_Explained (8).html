@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="sonnet">
+<title>وحدة القلب — معلمة جامعة أمينة | المعلمة أم ذيشان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. User-specified palette harmonized with Sonnet style tokens */
+  --background: #F6F2EA;                /* pale warm parchment */
+  --surface-container-low: #FBF8F2;     /* lighter parchment leaf for cards */
+  --surface-container: #EDE6D7;         /* deeper parchment for subtle panels */
+  --surface-container-high: #E2D8C3;    /* table header & hover fill */
+
+  /* Ink */
+  --on-surface: #0E2238;                /* deep midnight navy primary ink */
+  --on-surface-variant: #2D3D4E;        /* muted navy slate for secondary text */
+
+  /* Rules & Gold Foil */
+  --outline: #C8A24A;                   /* antique gold foil: rules, frames, ornament, text on navy */
+  --outline-variant: #DFCFA8;           /* pale antique gold hairline */
+
+  /* Primary (Oxblood Burgundy) & Secondary (Midnight Navy) */
+  --primary: #3D1418;                   /* rich oxblood burgundy */
+  --on-primary: #F6F2EA;
+  --primary-container: #F2E6E7;         /* soft oxblood tint */
+  --on-primary-container: #3D1418;
+  --secondary: #0E2238;                 /* deep midnight navy */
+  --on-secondary: #F6F2EA;
+  --secondary-container: #E4E9EF;       /* soft midnight navy tint */
+  --tertiary: #7A5C1E;                  /* dark antique bronze for warm readable labels on parchment */
+  --error: #8F1D22;
+  --on-error: #F6F2EA;
+
+  /* Semantic */
+  --positive: #1E4D3B;
+  --positive-container: #E5EFEA;
+  --warning: #7A5C1E;
+  --warning-container: #F5EEDB;
+  --focus: #3D1418;
+
+  /* Data series */
+  --data-1: #3D1418;
+  --data-2: #0E2238;
+  --data-3: #C8A24A;
+  --data-4: #1E4D3B;
+  --data-context: #B5AA96;
+
+  /* Fonts — Arabic first as required by design_foundation.md */
+  --font-headline: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Noto Sans Arabic', 'Crimson Pro', sans-serif;
+  --font-label: 'Noto Sans Arabic', 'Cormorant Garamond', sans-serif;
+  --font-quran: 'Amiri', serif;
+
+  /* Shape — Sonnet sharp book-bound geometry */
+  --rounded: 0;
+  --rounded-lg: 2px;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --gilt-rule: 1px solid var(--outline);
+  --gilt-rule-strong: 2px solid var(--outline);
+  --gilt-hairline: 1px solid var(--outline-variant);
+  --gilt-frame-inset: 6px;
+  --navy-band-shadow: 0 4px 20px color-mix(in srgb, var(--secondary) 14%, transparent);
+
+  /* Type scale (Dashboard/Study Explorer with literary Quranic presence) */
+  --display-size: clamp(1.9rem, 1.35rem + 1.8vw, 2.85rem);
+  --headline-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  --subhead-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --label-size: 0.78rem;
+  --quran-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Main Title Band — Deep Midnight Navy + Antique Gold Foil */
+.hero-band {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border-bottom: 3px solid var(--outline);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--navy-band-shadow);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  border: var(--gilt-rule);
+  outline: var(--gilt-rule);
+  outline-offset: calc(-1 * var(--gilt-frame-inset));
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--outline);
+  border-bottom: var(--gilt-rule);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-secondary);
+}
+.hero-subtitle {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  color: var(--outline);
+  margin: 0 0 var(--space-md) 0;
+}
+.hero-lede {
+  max-width: 66ch;
+  margin: 0 auto;
+  color: color-mix(in srgb, var(--on-secondary) 88%, var(--secondary));
+  font-size: var(--body-size);
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in srgb, var(--outline) 40%, transparent);
+  font-size: var(--label-size);
+  color: color-mix(in srgb, var(--on-secondary) 85%, var(--outline));
+}
+
+/* Page Grid */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* KPI / Summary Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-card {
+  background-color: var(--surface-container-low);
+  border-top: var(--gilt-rule-strong);
+  border-bottom: var(--gilt-hairline);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  color: var(--secondary);
+  line-height: 1.25;
+}
+.kpi-note {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+
+/* Quick Jump Bar */
+.jump-nav {
+  background-color: var(--surface-container-low);
+  border-block: var(--gilt-rule);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.jump-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--outline);
+  background-color: var(--surface-container);
+}
+
+/* Section Headers */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.section-head {
+  border-top: var(--gilt-rule-strong);
+  border-bottom: var(--gilt-hairline);
+  padding: var(--space-md) 0 var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.section-kicker {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  color: var(--secondary);
+  margin: 0;
+  line-height: 1.35;
+}
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--gilt-rule);
+  background-color: var(--surface-container-low);
+  color: var(--primary);
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+
+/* Dedicated 4-View Scripture & Stories Explorer */
+.explorer-shell {
+  background-color: var(--surface-container-low);
+  border: var(--gilt-rule);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.view-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.view-tab-btn {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--gilt-rule);
+  background-color: var(--background);
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: right;
+  gap: 2px;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.view-tab-btn:hover {
+  background-color: var(--surface-container);
+}
+.view-tab-btn.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.view-tab-sub {
+  font-size: 0.76rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* Filter Toolbar inside Explorer */
+.explorer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--gilt-hairline);
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: min(260px, 100%);
+}
+.control-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+.text-input {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-bottom: 2px solid var(--secondary);
+  color: var(--on-surface);
+  font-size: 0.95rem;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.pill-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background-color: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.pill-btn:hover {
+  background-color: var(--secondary-container);
+}
+.pill-btn.active {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+}
+
+/* Explorer Cards & Quran Display */
+.mushaf-frame {
+  border: var(--gilt-rule);
+  outline: var(--gilt-rule);
+  outline-offset: calc(-1 * var(--gilt-frame-inset));
+  background-color: var(--background);
+  padding: var(--space-xl) var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.mushaf-header {
+  text-align: center;
+  border-bottom: var(--gilt-hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.mushaf-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  color: var(--primary);
+  font-weight: 700;
+  margin: 0;
+}
+.mushaf-meta {
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+}
+.quran-pure {
+  font-family: var(--font-quran);
+  font-size: var(--quran-size);
+  line-height: 2.25;
+  color: var(--secondary);
+  text-align: justify;
+  text-align-last: center;
+  margin: 0;
+}
+.ayah-num {
+  color: var(--tertiary);
+  font-size: 0.85em;
+  padding-inline: 0.25rem;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.analysis-card {
+  background-color: var(--background);
+  border-top: var(--gilt-rule-strong);
+  border-inline-start: 3px solid var(--primary);
+  border-bottom: var(--gilt-hairline);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.analysis-ayah {
+  font-family: var(--font-quran);
+  font-size: 1.35rem;
+  line-height: 1.9;
+  color: var(--secondary);
+  border-bottom: var(--gilt-hairline);
+  padding-bottom: var(--space-xs);
+}
+.meta-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.tag-chip {
+  display: inline-block;
+  padding: 2px var(--space-sm);
+  border: 1px solid var(--outline);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--surface-container-low);
+}
+.tag-chip.navy {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+.urdu-verbatim {
+  background-color: var(--surface-container);
+  border-inline-start: 2px solid var(--outline);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+.grammar-box {
+  font-size: 0.92rem;
+  color: var(--on-surface);
+}
+.grammar-box strong {
+  color: var(--primary);
+}
+
+/* Verse / Quote Block (Sonnet Treatment) */
+.verse-quote {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--secondary);
+  border-inline-start: 2px solid var(--outline);
+  padding-inline-start: var(--space-md);
+  margin: var(--space-sm) 0;
+  background-color: var(--surface-container-low);
+  padding-block: var(--space-sm);
+  padding-inline-end: var(--space-md);
+}
+
+/* Lecture Content Layout */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-panel {
+  background-color: var(--surface-container-low);
+  border-top: var(--gilt-rule-strong);
+  border-bottom: var(--gilt-hairline);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  container-type: inline-size;
+}
+.card-panel.oxblood-accent {
+  border-top-color: var(--primary);
+}
+.card-panel.navy-panel {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border-top: 3px solid var(--outline);
+}
+.card-panel.navy-panel h3,
+.card-panel.navy-panel h4 {
+  color: var(--outline);
+}
+.card-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+.card-subtitle {
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* HEART Model Interactive Strip */
+.heart-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.heart-step-btn {
+  min-height: 64px;
+  padding: var(--space-sm);
+  background-color: var(--surface-container-low);
+  border: var(--gilt-rule);
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.heart-step-btn:hover {
+  background-color: var(--surface-container);
+}
+.heart-step-btn.active {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--outline);
+}
+.heart-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--outline);
+  line-height: 1;
+}
+.heart-step-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.heart-detail-panel {
+  background-color: var(--surface-container-low);
+  border: var(--gilt-rule);
+  border-inline-start: 4px solid var(--primary);
+  padding: var(--space-lg);
+}
+
+/* Styled Lists */
+.ruled-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.ruled-list li {
+  padding: var(--space-xs) 0;
+  border-bottom: 1px dashed var(--outline-variant);
+  position: relative;
+  padding-inline-start: var(--space-md);
+}
+.ruled-list li:last-child {
+  border-bottom: none;
+}
+.ruled-list li::before {
+  content: "◆";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--outline);
+  font-size: 0.72rem;
+  top: 0.5rem;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border-top: var(--gilt-rule-strong);
+  border-bottom: var(--gilt-rule);
+  background-color: var(--surface-container-low);
+}
+table.scholarly-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.93rem;
+}
+.scholarly-table thead {
+  background-color: var(--surface-container-high);
+  border-bottom: var(--gilt-rule);
+}
+.scholarly-table th {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.scholarly-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--gilt-hairline);
+  vertical-align: top;
+}
+.scholarly-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Rules / Zabita Banner */
+.zabita-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.zabita-card {
+  padding: var(--space-md) var(--space-lg);
+  border: var(--gilt-rule);
+  background-color: var(--surface-container-low);
+}
+.zabita-card.good {
+  border-inline-start: 4px solid var(--positive);
+}
+.zabita-card.bad {
+  border-inline-start: 4px solid var(--primary);
+}
+
+/* Interactive 4-Level Quran Relationship Selector */
+.levels-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.level-btn {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: var(--gilt-rule);
+  color: var(--secondary);
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.level-btn.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* 7-Day Interactive Transformation Checklist */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--surface-container-low);
+  border: var(--gilt-hairline);
+  border-inline-start: 3px solid var(--outline);
+  cursor: pointer;
+  min-height: 48px;
+}
+.check-item.done {
+  background-color: var(--positive-container);
+  border-inline-start-color: var(--positive);
+}
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.personal-pledge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--gilt-hairline);
+}
+
+/* Horizontal 5-Question MCQ Quiz */
+.quiz-shell {
+  background-color: var(--surface-container-low);
+  border: var(--gilt-rule-strong);
+  outline: var(--gilt-rule);
+  outline-offset: calc(-1 * var(--gilt-frame-inset));
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.quiz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--gilt-rule);
+}
+.quiz-score-pill {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border: var(--gilt-rule);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.quiz-score-num {
+  color: var(--outline);
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+}
+.quiz-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+.step-dot {
+  min-width: 44px;
+  min-height: 44px;
+  border: var(--gilt-rule);
+  background-color: var(--background);
+  color: var(--secondary);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.step-dot.current {
+  background-color: var(--secondary);
+  color: var(--outline);
+  border-color: var(--outline);
+}
+.step-dot.answered-correct {
+  background-color: var(--positive);
+  color: var(--on-primary);
+  border-color: var(--positive);
+}
+.step-dot.answered-wrong {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.quiz-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+.quiz-question-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: fadeSlide var(--dur-short) var(--ease-out);
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.quiz-q-meta {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+}
+.quiz-q-text {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.quiz-option-wrap {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--outline-variant);
+  background-color: var(--background);
+}
+.quiz-option-wrap.is-correct {
+  border-color: var(--positive);
+  background-color: var(--positive-container);
+}
+.quiz-option-wrap.is-wrong {
+  border-color: var(--primary);
+  background-color: var(--primary-container);
+}
+.quiz-option-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  text-align: right;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.quiz-option-btn:hover {
+  background-color: color-mix(in srgb, var(--surface-container) 60%, transparent);
+}
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-inline-end: var(--space-sm);
+}
+.option-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.option-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.option-feedback {
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px dashed var(--outline-variant);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--on-surface);
+}
+.option-feedback.correct-fb {
+  color: var(--positive);
+}
+.option-feedback.wrong-fb {
+  color: var(--primary);
+}
+.quiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--gilt-hairline);
+}
+.btn-primary {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--primary-container);
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quiz-summary-banner {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border: var(--gilt-rule);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Footer & Closing Duas */
+.closing-band {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+  border-top: 3px solid var(--outline);
+  padding: var(--space-xl) var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.closing-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Container queries */
+@container (min-width: 480px) {
+  .split-inside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+/* Responsive breakpoint */
+@media (max-width: 640px) {
+  .hero-band { padding: var(--space-md); }
+  .hero-inner { padding: var(--space-md); }
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .heart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explorer-shell { padding: var(--space-md); }
+  .quiz-shell { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero-band">
+  <div class="hero-inner">
+    <span class="hero-kicker">برنامج التدبر القلبي للقرآن الكريم · <bdi dir="ltr">Heart Module</bdi></span>
+    <h1 class="hero-title">وحدة القلب — معلمة جامعة أمينة</h1>
+    <p class="hero-subtitle">إعداد وتقديم المعلمة أم ذيشان · مع تضمين المحاضرة <span lang="ur">٢٤</span> بإلقاء المعلمة زبيدة باجي (<span lang="ur">ہارٹ موڈیول — قرآن کریم کو دل سے سمجھنے کا سفر</span>)</p>
+    <p class="hero-lede">مرجع تفاعلي شامل في اللغة العربية لتدبر سورتي <strong>القدر</strong> (المحاضرة ٢٣) و<strong>القارعة</strong> (المحاضرة ٢٤)، يجمع النصوص القرآنية، والتحليل اللغوي والنحوي، والأحاديث النبوية، والقصص التربوية، وخطة التغيير العملية، وتقييماً تفاعلياً متدرجاً.</p>
+    <div class="hero-meta-row">
+      <span>المصادر المعتمدة: تفسير چرخي لحضرة مولانا محمد يعقوب چرخي رحمه الله</span>
+      <span>·</span>
+      <span>دروس وسيرة المفتي نظام الدين شامزئي رحمه الله</span>
+      <span>·</span>
+      <span>ترجمة آسان قرآن لمولانا محمد تقي عثماني (<bdi dir="ltr">Asmani Books</bdi>)</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+
+  <!-- Top KPI / Curriculum Overview Strip -->
+  <section aria-label="ملخص المنهج" class="kpi-strip">
+    <article class="kpi-card">
+      <span class="kpi-label">نطاق المحاضرات</span>
+      <div class="kpi-value">المحاضرتان ٢٣ و ٢٤</div>
+      <span class="kpi-note">سورة القدر (الترتيب ٩٧) وسورة القارعة (الترتيب ١٠١)</span>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">النصوص والمحاور</span>
+      <div class="kpi-value">١٦ آية + ٤ شواهد</div>
+      <span class="kpi-note">مع أحاديث الترمذي والبخاري و٥ قصص ومواقف تاريخية</span>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">المنهجية التطبيقية</span>
+      <div class="kpi-value">نموذج <bdi dir="ltr">H-E-A-R-T</bdi></div>
+      <span class="kpi-note">السياق · البيان · التطبيق · التدبر · التحول (عهد ٧ أيام)</span>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">التقدم الشخصي الحي</span>
+      <div class="kpi-value" id="kpi-progress-val">٠ / ٧ مهام · ٠ / ٥ اختبار</div>
+      <span class="kpi-note" id="kpi-progress-note">ابدأ بتصفح المشاهد التفاعلية ثم اختبر فهمك أدناه</span>
+    </article>
+  </section>
+
+  <!-- Quick Section Navigation -->
+  <nav class="jump-nav" aria-label="التنقل السريع بين أقسام الصفحة">
+    <a class="jump-link" href="#explorer-section">١. المشاهد التفاعلية الأربعة</a>
+    <a class="jump-link" href="#lecture-23">٢. المحاضرة ٢٣: سورة القدر ونموذج <bdi dir="ltr">HEART</bdi></a>
+    <a class="jump-link" href="#lecture-24">٣. المحاضرة ٢٤: سورة القارعة وتفسير چرخي</a>
+    <a class="jump-link" href="#transformation-plan">٤. خطة الـ ٧ أيام والعهد الشخصي</a>
+    <a class="jump-link" href="#mcq-quiz">٥. الاختبار التفاعلي (٥ أسئلة)</a>
+  </nav>
+
+  <!-- SECTION 1: 4 Dedicated Interactive Views -->
+  <section id="explorer-section" class="section-block" aria-labelledby="explorer-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">مستكشف المصادر الشرعية والتربوية</span>
+        <h2 class="section-title" id="explorer-heading">المشاهد التفاعلية المخصصة للآيات والأحاديث والقصص</h2>
+      </div>
+      <span class="section-badge" id="explorer-count-badge">عرض تفصيلي</span>
+    </div>
+
+    <div class="explorer-shell">
+      <!-- 4 Dedicated View Tabs -->
+      <div class="view-tabs" role="tablist" aria-label="اختر مشهد العرض">
+        <button type="button" class="view-tab-btn active" id="tab-pure" role="tab" aria-selected="true" onclick="switchExplorerView('pure')">
+          <span>١. الآيات القرآنية بدون توضيح</span>
+          <span class="view-tab-sub">عرض مصحفي خالص للتلاوة والتدبر المجرد</span>
+        </button>
+        <button type="button" class="view-tab-btn" id="tab-grammar" role="tab" aria-selected="false" onclick="switchExplorerView('grammar')">
+          <span>٢. الآيات مع المعاني والتحليل النحوي</span>
+          <span class="view-tab-sub">المعاني الإجمالية والنكات النحوية واللغوية</span>
+        </button>
+        <button type="button" class="view-tab-btn" id="tab-hadith" role="tab" aria-selected="false" onclick="switchExplorerView('hadith')">
+          <span>٣. الأحاديث والأدعية النبوية ومعانيها</span>
+          <span class="view-tab-sub">الأدعية المأثورة، علامات شرح الصدر، والتخريج</span>
+        </button>
+        <button type="button" class="view-tab-btn" id="tab-stories" role="tab" aria-selected="false" onclick="switchExplorerView('stories')">
+          <span>٤. القصص والمواقف التاريخية والتربوية</span>
+          <span class="view-tab-sub">موسى عليه السلام، المفتي شامزئي، وسلف الأمة</span>
+        </button>
+      </div>
+
+      <!-- Search and Lecture Filter -->
+      <div class="explorer-controls">
+        <div class="control-group">
+          <label class="control-label" for="explorer-search">تصفية بالكلمة المفتاحية (عربي أو أردو)</label>
+          <input type="search" id="explorer-search" class="text-input" placeholder="ابحث مثلاً: القدر، القارعة، شامزئي، الإخلاص..." oninput="filterExplorerContent()">
+        </div>
+        <div class="control-group">
+          <span class="control-label">تصفية حسب المحاضرة</span>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" id="filter-all" onclick="setLectureFilter('all')">جميع المحاضرات</button>
+            <button type="button" class="pill-btn" id="filter-23" onclick="setLectureFilter('23')">محاضرة ٢٣ (القدر)</button>
+            <button type="button" class="pill-btn" id="filter-24" onclick="setLectureFilter('24')">محاضرة ٢٤ (القارعة)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Render Container -->
+      <div id="explorer-content" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Lecture 23 Complete Curriculum -->
+  <section id="lecture-23" class="section-block" aria-labelledby="l23-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">المحاضرة الثالثة والعشرون · سورة القدر (ترتيب المصحف: ٩٧ · الآيات: ٥)</span>
+        <h2 class="section-title" id="l23-heading">سورة القدر ومنهج <bdi dir="ltr">H-E-A-R-T</bdi>: من التلاوة إلى السلامة والتحول</h2>
+      </div>
+      <span class="section-badge">محاضرة ٢٣</span>
+    </div>
+
+    <!-- Opening, Central Question & Brain Function -->
+    <div class="two-col-layout">
+      <article class="card-panel">
+        <h3 class="card-title">الافتتاحية والسؤال المركزي (<span lang="ur">مرکزی سوال</span>)</h3>
+        <p>افتُتحت المحاضرة بالسلام والاستعاذة والبسملة وتلاوة سورة القدر كاملة، ثم التأكيد على أن غاية الجلسة فهم الرسالة المركزية للسورة وصياغة عهد عملي قابل للتنفيذ (<span lang="ur">قابل عمل عہد</span>) يجيب عن سؤال محوري:</p>
+        <blockquote class="verse-quote">«هل القرآن هو المصدر الأصلي للهداية والتوجيه في حياتي؟»<br><small>(<span lang="ur">کیا قرآن میری زندگی میں رہنمائی کا اصل ذریعہ ہے؟</span>)</small></blockquote>
+        <ul class="ruled-list">
+          <li><strong>الموضوع الجامع للسورة:</strong> عظمة ليلة القدر ونزول القرآن الكريم، وتشتمل على <strong>خمس نعم عظيمة</strong>: نزول القرآن، العبادة، الرحمة، البركة، والسلامة.</li>
+          <li><strong>معنى التوجيه والهداية (<span lang="ur">رہنمائی / <bdi dir="ltr">Guidance</bdi></span>):</strong> من نتخذه دليلاً ومرشداً نضعه أمامنا لا خلفنا، فننظر إليه قبل كل خطوة وكل منعطف في حياتنا.</li>
+          <li><strong>لفتة نموذج <bdi dir="ltr">HEART</bdi> والعمل الذكي (<bdi dir="ltr">SMART</bdi>):</strong> أوضحت المعلمة أن نموذج القلب (<span lang="ur">ہارٹ موڈیول</span>) ومصطلح <bdi dir="ltr">SMART</bdi> ليسا مصطلحين شرعيين، بل هما وسيلتان منهجيتان لتنظيم الفهم وتحويله إلى عمل منضبط.</li>
+        </ul>
+      </article>
+
+      <article class="card-panel oxblood-accent">
+        <h3 class="card-title">وظيفة العقل وفلسفة السؤال والتدبر</h3>
+        <p>السؤال التربوي يوقظ الذهن ويدفعه إلى استدعاء مخزون الذاكرة للبحث عن الإجابة. ومثلما أبدع الله أصابع اليد بأطوال مختلفة ومهمة دقيقة لكل مِفصل وبصمات (<span lang="ur">فنگر پرنٹس</span>) فريدة لا تطابق بصمة الأم التي حملت الإنسان في بطنها، خلق الله الدماغ للتفكير والاستنباط:</p>
+        <ul class="ruled-list">
+          <li><strong>المقدمة الأولى:</strong> الدنيا فانية زائلة (<span lang="ur">دنیا فانی ہے</span>).</li>
+          <li><strong>المقدمة الثانية:</strong> الآخرة باقية خالدة (<span lang="ur">آخرت باقی ہے</span>).</li>
+          <li><strong>النتيجة المستنبطة بالتفكر:</strong> اتخاذ الآخرة مقصداً أعلى، وفعل ما يرضي الله واجتناب ما يسخطه، وتحصيل ركني الفلاح الأخروي: <strong>الإيمان والأعمال الصالحة</strong> (<span lang="ur">ایمان اور اعمالِ صالحہ</span>).</li>
+          <li><strong>الشاهد القرآني:</strong> ﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ﴾ — فالتدبر هو الغاية، والأسئلة أداة التدبر.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Interactive HEART Model 5-Step Strip -->
+    <div class="card-panel">
+      <h3 class="card-title">مراحل نموذج <bdi dir="ltr">H-E-A-R-T</bdi> الخمس (اضغط على كل مرحلة لاستعراض تفاصيلها)</h3>
+      <div class="heart-grid" role="tablist" aria-label="مراحل نموذج القلب الخمس">
+        <button type="button" class="heart-step-btn active" id="heart-btn-H" onclick="selectHeartStep('H')">
+          <span class="heart-letter">H</span>
+          <span class="heart-step-name">السياق التاريخي</span>
+        </button>
+        <button type="button" class="heart-step-btn" id="heart-btn-E" onclick="selectHeartStep('E')">
+          <span class="heart-letter">E</span>
+          <span class="heart-step-name">بيان الآيات</span>
+        </button>
+        <button type="button" class="heart-step-btn" id="heart-btn-A" onclick="selectHeartStep('A')">
+          <span class="heart-letter">A</span>
+          <span class="heart-step-name">التطبيق العملي</span>
+        </button>
+        <button type="button" class="heart-step-btn" id="heart-btn-R" onclick="selectHeartStep('R')">
+          <span class="heart-letter">R</span>
+          <span class="heart-step-name">التدبر والفحص</span>
+        </button>
+        <button type="button" class="heart-step-btn" id="heart-btn-T" onclick="selectHeartStep('T')">
+          <span class="heart-letter">T</span>
+          <span class="heart-step-name">التحول المستدام</span>
+        </button>
+      </div>
+      <div id="heart-detail-box" class="heart-detail-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- 4 Degrees of Connection to Quran & Linked Message of 5 Ayahs -->
+    <div class="two-col-layout">
+      <article class="card-panel">
+        <h3 class="card-title">درجات التعلق بالقرآن الكريم الأربع (<span lang="ur">قرآن سے تعلق کے چار درجے</span>)</h3>
+        <p class="card-subtitle">لم ينزل القرآن للتلاوة المجردة فحسب؛ قيّمي نفسك أين تقفين بين هذه المراتب الأربع:</p>
+        <div class="levels-row">
+          <button type="button" class="level-btn active" id="lvl-btn-1" onclick="selectQuranLevel(1)">
+            <strong>١. التلاوة (<span lang="ur">تلاوت</span>)</strong>
+            <span>أداء الألفاظ ونظم القرآن</span>
+          </button>
+          <button type="button" class="level-btn" id="lvl-btn-2" onclick="selectQuranLevel(2)">
+            <strong>٢. الفهم (<span lang="ur">فہم</span>)</strong>
+            <span>إدراك المعاني والترجمة</span>
+          </button>
+          <button type="button" class="level-btn" id="lvl-btn-3" onclick="selectQuranLevel(3)">
+            <strong>٣. التدبر (<span lang="ur">تدبر</span>)</strong>
+            <span>التأمل في الرسالة والدروس</span>
+          </button>
+          <button type="button" class="level-btn" id="lvl-btn-4" onclick="selectQuranLevel(4)">
+            <strong>٤. العمل (<span lang="ur">عمل</span>)</strong>
+            <span>تطبيق الهداية في الحياة</span>
+          </button>
+        </div>
+        <div id="quran-level-detail" class="urdu-verbatim" aria-live="polite"></div>
+      </article>
+
+      <article class="card-panel oxblood-accent">
+        <h3 class="card-title">الرسالة المترابطة للآيات الخمس (<span lang="ur">پانچ آیات کا مربوط پیغام</span>)</h3>
+        <ul class="ruled-list">
+          <li><strong>١. نزول القرآن (الآية ١):</strong> بداية الهداية والنور، ومن أسماء القرآن «الفرقان» الفارق بين الحق والباطل.</li>
+          <li><strong>٢. عظمة ليلة القدر (الآية ٢):</strong> استشعار قيمة نعم الله، واكتمال الإيمان بالقلب والعين واللسان والأذن والعقل لا بمجرد لفظ «آمنا» (كما في ﴿أَمْ حَسِبْتُمْ أَن تَدْخُلُوا الْجَنَّةَ...﴾).</li>
+          <li><strong>٣. خير من ألف شهر (الآية ٣):</strong> قيمة الوقت (قرابة ٨٣ سنة و٤ أشهر)، والإخلاص روح العمل (<span lang="ur">عمل کی روح اخلاص ہے</span>) والشوق الحقيقي لرضا الله (<span lang="ur">طلب و تڑپ</span>)، والمبادرة للمعروف دون تسويف.</li>
+          <li><strong>٤. تنزل الملائكة والروح (الآية ٤):</strong> التذكير بأمر الله وإذنه؛ فجبريل عليه السلام على عظمته (٦٠٠ جناح) مفتقر لإذن الله، والليلة موسم رحمة وبركة للأحياء والأموات والذرية.</li>
+          <li><strong>٥. سلام حتى مطلع الفجر (الآية ٥):</strong> الخير والسكينة والأمل، وترجمة السلام في سلوكنا بترك الغضب والتوتر والخلافات المنزلية العابرة (<span lang="ur">غصہ، جھنجھلاہٹ</span>).</li>
+        </ul>
+        <p class="urdu-verbatim"><strong>الرسالة الجامعة:</strong> «أن نتصل بالقرآن فتُشرق حياتنا بالهداية والسلامة» (<span lang="ur">قرآن سے جڑ کر اپنی زندگی کو ہدایت اور سلامتی سے روشن کریں</span>).</p>
+      </article>
+    </div>
+
+    <!-- Application, Reflection & Heart Audit -->
+    <div class="two-col-layout">
+      <article class="card-panel">
+        <h3 class="card-title">التطبيق العملي في البيت والعبادة (<span lang="ur">عملی اطلاق</span>)</h3>
+        <h4>أولاً: في البيت والأسرة (<span lang="ur">گھر اور خاندان</span>)</h4>
+        <ul class="ruled-list">
+          <li>تحديد وقت يومي ثابت لقراءة عدة آيات من القرآن مع ترجمتها ليتأثر القلب بها (لأن غير الناطق بالعربية يحتاج الترجمة للتدبر).</li>
+          <li>حفظ الصلوات وتقديمها على سائر المشاغل اليومية.</li>
+          <li>التحلي باللين والرفق في البيت، وحفظ حدود الاحترام عند وقوع الاختلاف.</li>
+          <li>ربط الأبناء بالقرآن بالمحبة والقدوة العملية لا بالقسوة.</li>
+          <li>أداء حقوق الأهل والأقارب والجيران.</li>
+        </ul>
+        <h4>ثانياً: برنامج العبادة في ليلة القدر (<span lang="ur">شبِ قدر میں کیا کریں</span>)</h4>
+        <ul class="ruled-list">
+          <li>الالتزام التام بالفرائض وطلب التوفيق للنوافل.</li>
+          <li>تلاوة القرآن مع الترجمة والدعاء، والإكثار من الاستغفار والذكر والصلاة على النبي ﷺ (<span lang="ur">درود شریف</span>).</li>
+          <li>الدعاء للنفس والأهل ولكل الأمة الإسلامية، والتوبة الصادقة والعزم على ترك الذنوب.</li>
+          <li>مراعاة الاعتدال والإخلاص واتباع السنة النبوية في العبادة.</li>
+        </ul>
+      </article>
+
+      <article class="card-panel oxblood-accent">
+        <h3 class="card-title">التدبر وجرد القلب (<span lang="ur">غور و فکر اور دل کا جائزہ</span>)</h3>
+        <h4>أسئلة التدبر (<span lang="ur">رفلیکشن</span>)</h4>
+        <ul class="ruled-list">
+          <li>كيف تبدو علاقتي بالقرآن؟ هل أقرؤه فقط أم أسعى لفهمه؟</li>
+          <li>هل يُحدث القرآن تغييراً ملموساً في قراراتي وأخلاقي؟</li>
+          <li>ما الوقت الثابت والمكان المحدد اللذان أختارهما يومياً للقرآن؟ (فتعيين الزمان والمكان يعين على الاستقامة والمداومة).</li>
+        </ul>
+        <h4>فحص القلب (<span lang="ur">دل کا جائزہ</span>)</h4>
+        <ul class="ruled-list">
+          <li>هل في قلبي حسد أو حقد (<span lang="ur">کینہ</span>) أو استمرار في الجفاء والخصام؟</li>
+          <li>هل أملك شجاعة الاعتراف بالخطأ وطلب المسامحة؟</li>
+          <li>هل لساني مصدر سكينة وطمأنينة للناس من حولي؟</li>
+          <li>هل أُحسن الرجاء في رحمة الله وفضله؟</li>
+        </ul>
+        <p class="urdu-verbatim"><strong>حقيقة روحية:</strong> إصلاح القلب سفر مستمر لا يتوقف حتى الممات؛ تماماً كنظافة البيت والغسل المتجدد حتى الغسل الأخير عند الوفاة.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Lecture 24 Complete Curriculum -->
+  <section id="lecture-24" class="section-block" aria-labelledby="l24-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">المحاضرة الرابعة والعشرون · المعلمة زبيدة باجي · سورة القارعة</span>
+        <h2 class="section-title" id="l24-heading">سورة القارعة: أهوال القيامة، ميزان الجودة، وشرح الصدر</h2>
+      </div>
+      <span class="section-badge">محاضرة ٢٤</span>
+    </div>
+
+    <!-- Statistical Profile Table & Linguistic Metaphors -->
+    <div class="two-col-layout">
+      <div class="table-wrap">
+        <table class="scholarly-table" aria-label="البطاقة الإحصائية لسورة القارعة">
+          <thead>
+            <tr>
+              <th>البيان الإحصائي (<span lang="ur">سورة القارعة</span>)</th>
+              <th>القيمة والتفصيل كما ورد في المحاضرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>التصنيف النزولي</td><td>سورة مكية (<span lang="ur">مکی سورة</span>) — نزلت قبل الهجرة</td></tr>
+            <tr><td>عدد الآيات (<span lang="ur">آیات</span>)</td><td><strong>١١ آية</strong> (<span lang="ur">گیارہ آیات</span>)</td></tr>
+            <tr><td>عدد الكلمات (<span lang="ur">کلمات</span>)</td><td><strong>٣٥ كلمة</strong></td></tr>
+            <tr><td>عدد الحروف (<span lang="ur">حروف</span>)</td><td><strong>١٦٠ حرفاً</strong></td></tr>
+            <tr><td>عدد الركوعات</td><td><strong>١ ركوع</strong> (<span lang="ur">ایک رکوع</span>)</td></tr>
+            <tr><td>الترتيب المصحفي (<span lang="ur">ترتیبِ مصحفی / توقیفی</span>)</td><td>السورة رقم <strong>١٠١</strong></td></tr>
+            <tr><td>ترتيب النزول (<span lang="ur">ترتیبِ نزول</span>)</td><td><strong>٣٩</strong> (نزلت قبلها ٢٨ سورة، وبعدها ٨٥ سورة — كما في نص المحاضرة)</td></tr>
+            <tr><td>الموقع والترجمة المعتمدة</td><td>الجزء ٣٠ (جزء عمّ / <span lang="ur">تیسواں پارہ</span>) · ترجمة «آسان قرآن»</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="card-panel oxblood-accent">
+        <h3 class="card-title">التفسير اللغوي والتشبيهات الكونية (<span lang="ur">تفسیر چرخی</span>)</h3>
+        <ul class="ruled-list">
+          <li><strong>جذر «القارعة» (<span lang="ur">قَرَعَ</span>):</strong> الضرب العنيف والطرق الشديد والمفاجأة المزلزلة للقلوب (<span lang="ur">دلوں کو خوف و زخم کے ذریعے کوٹنے والی</span>)، وهي تخص حادثة القيامة العظيمة، وتعجز الترجمة الحرفية عن بلوغ مداها.</li>
+          <li><strong>أسلوب السؤال والجواب (<span lang="ur">سوال و جواب کا انداز</span>):</strong> تكرار الاستفهام في الآيات ١–٣ يزرع اليقظة النفسية والهيبة قبل الخبر.</li>
+          <li><strong>رؤية «تفسير چرخي» (مولانا يعقوب چرخي رحمه الله):</strong> القارعة تدق أعناق المتكبرين والطغاة والكفار، وتُظهر تلاشي الغنى والقوة البشرية.</li>
+          <li><strong>التشبيه الأول — ﴿كَالْفَرَاشِ الْمَبْثُوثِ﴾:</strong> مثل أسراب الفراش أو الجراد التي تخرج بعد الأمطار الغزيرة فتتخبط بلا وجهة؛ كذلك يقوم الناس من القبور في ذعر وحيرة.</li>
+          <li><strong>التشبيه الثاني — ﴿كَالْعِهْنِ الْمَنفُوشِ﴾:</strong> الجبال ذات الألوان المتنوعة (رخام أبيض، حجر رملي أحمر، بازلت أسود) تطحنها الزلازل المتتابعة (<span lang="ur">پے در پے زلزلے</span>) حتى تطير في السماء كالصوف الملون المندوف بقوس الندّاف (<span lang="ur">دھنکنا</span>).</li>
+          <li><strong>﴿فَأُمُّهُ هَاوِيَةٌ﴾ و﴿نَارٌ حَامِيَةٌ﴾:</strong> إما أن تكون الهاوية مأواه الوحيد كما تكون الأم مأوى الطفل، أو يُلقى على أم رأسه (<span lang="ur">أم الرأس</span>) في قعر جهنم المستعرة (نعوذ بالله منها).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Worldly vs Spiritual Labor Table -->
+    <div class="table-wrap">
+      <table class="scholarly-table" aria-label="مقارنة بين جهد الدنيا وجهد الدين">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>جهد الدنيا (<span lang="ur">دنیا کی محنت</span>)</th>
+            <th>جهد الدين والإيمان (<span lang="ur">دین کی محنت</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>مردود العائد</strong></td>
+            <td>عائد لمرة واحدة فقط (<span lang="ur">ایک بار صلہ</span>)</td>
+            <td>عائد متكرر مستمر يتضاعف (<span lang="ur">بار بار صلہ</span>)</td>
+          </tr>
+          <tr>
+            <td><strong>المثل الزراعي</strong></td>
+            <td>الفلاح يزرع القمح فيحصد محصولاً واحداً، وإن أراد آخر أعاد الكدّ البدني كاملاً.</td>
+            <td>المؤمن يعمل الحسنة فتتنامى ثمارها عبر محطات الوجود المتعددة.</td>
+          </tr>
+          <tr>
+            <td><strong>مراحل الأجر والثمرة</strong></td>
+            <td>محدود بالأجر الدنيوي العاجل والمؤقت.</td>
+            <td>٦ مراحل متتابعة: (١) سكينة عاجلة في الدنيا، (٢) راحة عند الموت، (٣) نور في القبر، (٤) ظل يوم الحشر، (٥) دخول الجنة، (٦) صلاحية الشفاعة (<span lang="ur">شفاعت</span>) لإخراج المعارف والأقارب من النار (مئة، أو عشرة، أو نفساً واحدة).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Golden Rule of Deeds & Repentance + Mizan & 3 Categories -->
+    <div class="two-col-layout">
+      <article class="card-panel">
+        <h3 class="card-title">ضابط الحسنات والسيئات وشروط التوبة النصوح</h3>
+        <div class="zabita-grid">
+          <div class="zabita-card good">
+            <strong>قاعدة الحسنة (<span lang="ur">نیکی</span>):</strong>
+            <p>يزول تعبها ومشقتها البدنية، ويبقى أجرها ورضا الله والقرب الإلهي!</p>
+          </div>
+          <div class="zabita-card bad">
+            <strong>قاعدة السيئة (<span lang="ur">بدی</span>):</strong>
+            <p>تزول لذتها الفانية العابرة، ويبقى إثمها ووبالها وسخط الله!</p>
+          </div>
+        </div>
+        <h4>شروط التوبة النصوح (<span lang="ur">توبۂ نصوح</span>)</h4>
+        <ul class="ruled-list">
+          <li><strong>في حقوق الله (<span lang="ur">حقوق اللہ</span>) — ٣ شروط:</strong> (١) الندم القلبي الصادق، (٢) ترك المعصية فوراً، (٣) العزم الجازم على عدم العودة.</li>
+          <li><strong>في حقوق العباد (<span lang="ur">حقوق العباد</span>) — ٤ شروط:</strong> الشروط الثلاثة السابقة <strong>مضافاً إليها</strong> التحلل من صاحب الحق، وطلب مسامحته أو رد المظالم والتعويض.</li>
+        </ul>
+      </article>
+
+      <article class="card-panel oxblood-accent">
+        <h3 class="card-title">آلية الميزان وتصنيف الناس الثلاثة (<span lang="ur">جودة لا كمية</span>)</h3>
+        <p>الأعمال يوم القيامة <strong>تُوزَن</strong> ولا تُحصى بالعدد المجرد؛ لقوله تعالى في سورة الملك (٦٧: ٢): ﴿لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا﴾:</p>
+        <ul class="ruled-list">
+          <li><strong>ركيزتا «أحسن عمل»:</strong> (١) <strong>الإخلاص</strong> بتصفية النية لرضا الله، و(٢) <strong>متابعة السنة</strong> بموافقة الهدي النبوي. القليل الخالص الموافق للسنة أثقل من جبال الأعمال المشوبة بالرياء.</li>
+          <li><strong>الفئة الأولى — الكفار:</strong> يُفصلون عن المؤمنين فوراً ويُخلدون في جهنم أبد الآباد.</li>
+          <li><strong>الفئة الثانية — المؤمنون:</strong> إن رجحت الحسنات دخلوا الجنة مباشرة في ﴿عِيشَةٍ رَّاضِيَةٍ﴾؛ وإن رجحت السيئات فأمرهم إلى المشيئة الإلهية (عقوبة مؤقتة ثم مغفرة، أو مغفرة بالشفاعة).</li>
+          <li><strong>الفئة الثالثة — أصحاب الأعراف:</strong> تساوت حسناتهم وسيئاتهم تماماً (<bdi dir="ltr">1:1</bdi>)، فيقفون مؤقتاً على الأعراف ثم يدخلون الجنة.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Sharh-e-Sadr & Martyrdom Supplication -->
+    <div class="card-panel navy-panel">
+      <h3 class="card-title">شرح الصدر: الآية والعلامات الثلاث والذكر اليومي</h3>
+      <p>قال تعالى في سورة الزمر (٣٩: ٢٢): ﴿أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ فَهُوَ عَلَىٰ نُورٍ مِّن رَّبِّهِ﴾. ولما سأل الصحابة رسول الله ﷺ كيف نعلم دخول النور في الصدر، ذكر ثلاث علامات:</p>
+      <div class="split-inside">
+        <ul class="ruled-list">
+          <li><strong>١. التجافي عن دار الغرور:</strong> انصراف القلب وعدم تعلقه بالدنيا الفانية.</li>
+          <li><strong>٢. الإنابة إلى دار الخلود:</strong> إقبال القلب الدائم نحو الدار الآخرة.</li>
+          <li><strong>٣. الاستعداد للموت قبل نزوله:</strong> التأهب العملي بالعمل الصالح والتوبة قبل الأجل.</li>
+        </ul>
+        <div>
+          <p><strong>الورد الموصى به بعد كل صلاة مفروضة:</strong> ضع يدك اليمنى على قلبك واقرأ <strong>٧ مرات</strong>:</p>
+          <p style="font-family: var(--font-quran); font-size: 1.3rem; color: var(--outline); margin: 0;">«رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 7-Day Transformation Plan & Personal Commitment -->
+  <section id="transformation-plan" class="section-block" aria-labelledby="plan-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">المرحلة الخامسة (<bdi dir="ltr">T — Transformation</bdi>) · عهد قابل للتمديد إلى ٢٠ يوماً</span>
+        <h2 class="section-title" id="plan-heading">خطة السبعة أيام العملية والعهد الشخصي (<span lang="ur">سات روزہ عہد</span>)</h2>
+      </div>
+      <span class="section-badge" id="plan-progress-badge">٠ من ٧ مكتمل</span>
+    </div>
+
+    <div class="card-panel">
+      <p>أرشدت المعلمة إلى اعتماد هذه البنود السبعة لسبعة أيام متتالية (أو تمديدها إلى ٢٠ يوماً)، وأكدت أن <strong>أهمها هو البند السادس: المحاسبة قبل النوم</strong>، مستشهدة بقول مولانا مسيح الله خان رحمه الله (خليفة حكيم الأمة): «من حاسب نفسه يومياً فلن يُناقش الحساب يوم القيامة بإذن الله».</p>
+
+      <div class="checklist-grid" id="seven-day-checklist"></div>
+
+      <div class="personal-pledge-row">
+        <div class="control-group" style="flex: 1;">
+          <label class="control-label" for="pledge-habit-input">العهد الشخصي: اختر عادة قائمة لتحسينها وتطويرها</label>
+          <input type="text" id="pledge-habit-input" class="text-input" placeholder="مثال: ضبط الغضب في المنزل أو المحافظة على ورد الترجمة بعد الفجر" oninput="savePledgeState()">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="pledge-start-input">متى أبدأ هذا العمل؟</label>
+          <input type="text" id="pledge-start-input" class="text-input" placeholder="مثال: منذ الليلة / بعد صلاة الفجر" oninput="savePledgeState()">
+        </div>
+        <button type="button" class="btn-secondary" id="reset-plan-btn" onclick="resetPlanChecklist(this)">إعادة ضبط الخطة</button>
+      </div>
+
+      <div class="urdu-verbatim">
+        <strong>دعاء تثبيت العزم بعد العقد:</strong> «اے اللہ میرے ارادے کو اخلاص، ثابت قدمی اور قبولیت عطا فرما» — اللهم ارزق عزمي الإخلاص والثبات والقبول.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Horizontal 5-Question MCQ Quiz -->
+  <section id="mcq-quiz" class="section-block" aria-labelledby="quiz-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">التقويم الفوري لمحاضرتي القدر والقارعة</span>
+        <h2 class="section-title" id="quiz-heading">الاختبار التفاعلي الأفقي (٥ أسئلة مع تغذية راجعة لكل خيار)</h2>
+      </div>
+      <span class="section-badge">سؤال تلو الآخر</span>
+    </div>
+
+    <div class="quiz-shell">
+      <div class="quiz-topbar">
+        <div class="quiz-score-pill" aria-live="polite">
+          <span>النتيجة الحية:</span>
+          <span class="quiz-score-num" id="quiz-live-score">٠ / ٥</span>
+          <span id="quiz-answered-count" style="font-size:0.82rem; font-weight:400;">(لم يُجب بعد)</span>
+        </div>
+
+        <div class="quiz-stepper" id="quiz-stepper" role="navigation" aria-label="أزرار التنقل بين الأسئلة الخمسة"></div>
+      </div>
+
+      <div id="quiz-summary-area" aria-live="polite"></div>
+
+      <div class="quiz-viewport">
+        <div id="quiz-stage" class="quiz-question-card" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="navigateQuiz(-1)">السؤال السابق</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="navigateQuiz(1)">السؤال التالي</button>
+        </div>
+        <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">إعادة الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Closing Gathering Supplications -->
+<footer class="closing-band">
+  <div class="closing-inner">
+    <h2 style="font-family:var(--font-headline); color:var(--outline); margin:0;">الدعاء الختامي وكفارة المجلس</h2>
+    <p style="margin:0;">«يا الله ارزقنا تلاوة القرآن وفهمه والعمل به، ولا تحرمنا من بركات ليلة القدر، واجعلنا في عداد العتقاء من النار والمقبولين لزيارة بيتك الحرام والحرمين الشريفين مع أهلنا بأدب وقبول، واغفر ذنوبنا، وطهر قلوبنا، وأنزل البركة والسكينة في بيوتنا، وارزقنا الإخلاص والاستقامة».</p>
+    <p style="font-family:var(--font-quran); font-size:1.25rem; color:var(--outline); margin:0;">«سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ» · «سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ»</p>
+    <p style="font-size:0.85rem; margin:0; opacity:0.85;">وحدة القلب — معلمة جامعة أمينة (المعلمة أم ذيشان) · المحاضرتان ٢٣ و ٢٤ (مع الشكر للطالبة أهلية عبد العليم «مريم» على ملاحظات الترجمة في ختام المحاضرة ٢٤).</p>
+  </div>
+</footer>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA: 4 DEDICATED VIEWS ====================
+
+const pureAyahsData = [
+  {
+    id: `pure-qadr`,
+    lecture: `23`,
+    title: `سورة القدر كاملة (الترتيب المصحفي: ٩٧ · الآيات: ٥)`,
+    meta: `محاضرة ٢٣ · نزلت في بيان عظمة ليلة القدر ونزول القرآن`,
+    verses: [
+      `إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ`,
+      `وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ`,
+      `لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ`,
+      `تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ`,
+      `سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ`
+    ],
+    searchText: `سورة القدر إنا أنزلناه في ليلة القدر وما أدراك خير من ألف شهر تنزل الملائكة والروح سلام هي مطلع الفجر`
+  },
+  {
+    id: `pure-qariah`,
+    title: `سورة القارعة كاملة (الترتيب المصحفي: ١٠١ · الآيات: ١١)`,
+    lecture: `24`,
+    meta: `محاضرة ٢٤ · سورة مكية · ٣٥ كلمة · ١٦٠ حرفاً · الجزء الثلاثون`,
+    verses: [
+      `الْقَارِعَةُ`,
+      `مَا الْقَارِعَةُ`,
+      `وَمَا أَدْرَاكَ مَا الْقَارِعَةُ`,
+      `يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ`,
+      `وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ`,
+      `فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ`,
+      `فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ`,
+      `وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ`,
+      `فَأُمُّهُ هَاوِيَةٌ`,
+      `وَمَا أَدْرَاكَ مَا هِيَهْ`,
+      `نَارٌ حَامِيَةٌ`
+    ],
+    searchText: `سورة القارعة ما القارعة الفراش المبثوث العهن المنفوش ثقلت موازينه عيشة راضية خفت موازينه فأمه هاوية نار حامية`
+  },
+  {
+    id: `pure-citations-23`,
+    lecture: `23`,
+    title: `الشواهد القرآنية المستحضرة في المحاضرة ٢٣`,
+    meta: `محاضرة ٢٣ · آيات التدبر وحقيقة الإيمان`,
+    verses: [
+      `كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ`,
+      `أَمْ حَسِبْتُمْ أَن تَدْخُلُوا الْجَنَّةَ`
+    ],
+    searchText: `كتاب أنزلناه إليك مبارك ليدبروا آياته أم حسبتم أن تدخلوا الجنة`
+  },
+  {
+    id: `pure-citations-24`,
+    lecture: `24`,
+    title: `الشواهد القرآنية المستحضرة في المحاضرة ٢٤`,
+    meta: `محاضرة ٢٤ · آيات جودة العمل وشرح الصدر`,
+    verses: [
+      `لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا`,
+      `أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ فَهُوَ عَلَىٰ نُورٍ مِّن رَّبِّهِ`,
+      `رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي`
+    ],
+    searchText: `ليبلوكم أيكم أحسن عملا أفمن شرح الله صدره للإسلام رب اشرح لي صدري ويسر لي أمري واحلل عقدة من لساني يفقهوا قولي`
+  }
+];
+
+const grammarAyahsData = [
+  {
+    lecture: `23`,
+    ref: `القدر ٩٧: ١`,
+    ayah: `إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ`,
+    verbatimMeaning: `بے شک ہم نے اسے شبِ قدر میں نازل کیا۔`,
+    grammar: `<strong>التحليل النحوي والبلاغي:</strong> طُرح في المحاضرة سؤال نحوي لدارسي النحو: هل هذه الجملة اسمية أم فعلية (<span lang="ur">جملہ اسمیہ یا جملہ فعلیہ</span>)؛ فهي مبدوءة بـ«إنّ» الحرف الناسخ واسمها «نا» الدالة على العظمة ثم خبرها جملة «أنزلناه» الفعلية. والضمير المتصل «ه» في «أنزلناه» يعود إلى القرآن المجيد، ومن أسمائه «الفرقان» الفارق بين الحق والباطل (<span lang="ur">حق اور باطل میں فرق کرنے والا</span>).`,
+    searchText: `إنا أنزلناه في ليلة القدر جملة اسمية فعلية الفرقان ضمير`
+  },
+  {
+    lecture: `23`,
+    ref: `القدر ٩٧: ٢`,
+    ayah: `وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ`,
+    verbatimMeaning: `اور آپ کو کیا معلوم کہ شبِ قدر کیا ہے۔`,
+    grammar: `<strong>الأسلوب البلاغي:</strong> أسلوب استفهام تعظيمي («ما أدراك») يُبرز فخامة الليلة وتجاوزها للمألوف البشري. ومن لطائفها التربوية أن معرفة قدر نعم الله جزء من الإيمان، وأعظمها الإيمان بالغيب الذي يثبت بالقلب والعمل لا بمجرد اللسان.`,
+    searchText: `وما أدراك ما ليلة القدر استفهام تعظيم الإيمان بالغيب`
+  },
+  {
+    lecture: `23`,
+    ref: `القدر ٩٧: ٣`,
+    ayah: `لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ`,
+    verbatimMeaning: `شبِ قدر ہزار مہینوں سے بہتر ہے (تقریباً تراسی سال اور چار ماہ)۔`,
+    grammar: `<strong>الدلالة اللغوية والعددية:</strong> «ألف شهر» تعادل قرابة ٨٣ عاماً و٤ أشهر، غير أن المقصود في كلام العرب بلفظ «ألف» هو الإشارة إلى أكبر عدد متداول في لغتهم آنذاك؛ فالأجر الحقيقي مضاعف بما لا يعلمه إلا الله، ومَنوط بالإخلاص (<span lang="ur">عمل کی روح اخلاص ہے</span>) لا بالكمية المجردة.`,
+    searchText: `ليلة القدر خير من ألف شهر 83 سنة إخلاص`
+  },
+  {
+    lecture: `23`,
+    ref: `القدر ٩٧: ٤`,
+    ayah: `تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ`,
+    verbatimMeaning: `اس رات فرشتے اور روح یعنی جبریل علیہ السلام اپنے رب کے حکم سے ہر کام کے لیے اترتے ہیں۔`,
+    grammar: `<strong>التحليل اللغوي والعقدي:</strong> «تنزّل» فعل مضارع أصله «تتنزّل» يفيد التتابع والكثرة. و«الروح» عطف خاص على عام والمراد به جبريل عليه السلام. وقوله «بإذن ربهم» يقيم التوحيد الخالص؛ فجبريل ذو الستمائة جناح مفتقر إلى أمر الله تماماً كالنملة الصغيرة.`,
+    searchText: `تنزل الملائكة والروح بإذن ربهم جبريل التوحيد`
+  },
+  {
+    lecture: `23`,
+    ref: `القدر ٩٧: ٥`,
+    ayah: `سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ`,
+    verbatimMeaning: `یہ رات طلوعِ فجر تک سراسر سلامتی والی ہے۔`,
+    grammar: `<strong>الدلالة اللغوية:</strong> «سلام» مصدر وقع خبراً مقدماً (أو مبتدأ) للمبالغة في شمول السلامة للّيلة كلها، و«السلام» من أسماء الله الحسنى؛ فجعل الله هذه الليلة سلاماً وخيراً حتى «مطلع الفجر» (اسم زمان/مكان على وزن مَفعِل)، مما يوجب انعكاس السلامة على أخلاقنا وتروّينا في البيت.`,
+    searchText: `سلام هي حتى مطلع الفجر السلام اسم الله`
+  },
+  {
+    lecture: `24`,
+    ref: `القارعة ١٠١: ١–٣`,
+    ayah: `الْقَارِعَةُ ۝ مَا الْقَارِعَةُ ۝ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ`,
+    verbatimMeaning: `کھٹکھٹانے والی (قیامت)! کیا ہے وہ کھٹکھٹانے والی؟ اور تمہیں کیا معلوم کہ وہ کھٹکھٹانے والی کیا ہے؟ (آسان قرآن)`,
+    grammar: `<strong>التحليل الجذري والبلاغي:</strong> اسم فاعل مؤنث من الجذر الثلاثي «قَرَعَ» بمعنى الطرق العنيف والضرب الشديد والمصيبة المباغتة (<span lang="ur">اچانک آنے والی مصیبت / دلوں کو خوف و زخم کے ذریعے کوٹنے والی</span>). واستخدم القرآن أسلوب «السؤال والجواب» (<span lang="ur">سوال و جواب کا انداز</span>) ثلاث مرات لإثارة الانتباه والاستعداد النفسي (<span lang="ur">استعداد</span>) وإظهار هول حدث القيامة، وهو يوم يدق أعناق المتكبرين والطغاة كما في «تفسير چرخي».`,
+    searchText: `القارعة قرع ما القارعة وما أدراك تفسير چرخي`
+  },
+  {
+    lecture: `24`,
+    ref: `القارعة ١٠١: ٤–٥`,
+    ayah: `يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ ۝ وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ`,
+    verbatimMeaning: `جس دن لوگ بکھرے ہوئے پتنگوں کی طرح ہوں گے، اور پہاڑ دھنکے ہوئے رنگین اون کی طرح ہو جائیں گے۔`,
+    grammar: `<strong>التحليل الصرفي والبياني:</strong> «الفراش» جمع فراشة ويُقصد به الهوام المتطايرة أو أسراب الجراد المتصادمة بلا اتجاه بعد المطر الغزير؛ و«المبثوث» اسم مفعول بمعنى المنتشر المبعثر. و«العهن» هو الصوف المصبوغ متعدد الألوان، تشبيهاً بتنوع ألوان صخور الجبال (الأبيض والأحمر والأسود)؛ و«المنفوش» اسم مفعول من النّفش أي الصوف المندوف المتطاير بعد الزلازل المتتابعة.`,
+    searchText: `الفراش المبثوث العهن المنفوش صوف ملون جبال زلازل`
+  },
+  {
+    lecture: `24`,
+    ref: `القارعة ١٠١: ٦–٨`,
+    ayah: `فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ ۝ فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ ۝ وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ`,
+    verbatimMeaning: `پس جس کے اعمال کے پلڑے بھاری ہوں گے وہ پسندیدہ عیش میں ہوگا، اور جس کے پلڑے ہلکے ہوں گے...`,
+    grammar: `<strong>النكتة البلاغية والنحوية:</strong> «موازينه» جمع مِيزان. و«عيشة راضية» أي مَرضيّة ذات رضا؛ نُسب الرضا إلى العيشة مجازاً أو بمعنى راضٍ صاحبُها بها مبالغةً في النعيم. والميزان يزن الجودة (الإخلاص والمتابعة) لا العدد المجرد كما دل قوله تعالى ﴿أَيُّكُمْ أَحْسَنُ عَمَلًا﴾.`,
+    searchText: `ثقلت موازينه عيشة راضية خفت موازينه ميزان`
+  },
+  {
+    lecture: `24`,
+    ref: `القارعة ١٠١: ٩–١١`,
+    ayah: `فَأُمُّهُ هَاوِيَةٌ ۝ وَمَا أَدْرَاكَ مَا هِيَهْ ۝ نَارٌ حَامِيَةٌ`,
+    verbatimMeaning: `تو اس کا ٹھکانہ ہاویہ (گہرا گڑھا) ہوگا۔ اور تمہیں کیا معلوم وہ کیا چیز ہے؟ وہ ایک دہکتی ہوئی آگ ہے۔`,
+    grammar: `<strong>توجيه اللفظ عند المفسرين:</strong> في «فأمه هاوية» وجهان: (١) استعارة «الأم» للملاذ والمأوى؛ فكما يلوذ الطفل بأمه، لا مأوى لهذا الشقي سوى الهاوية؛ (٢) أو المراد «أم الرأس» (<span lang="ur">أم الرأس</span>) أي يُهوى به على أم رأسه منكساً في قعر جهنم. والهاء في «هِيَهْ» هاء السكت، و«نارٌ حاميةٌ» خبر لمبتدأ محذوف (هي نار حامية) أي شديدة الإحراق.`,
+    searchText: `فأمه هاوية ما هيه نار حامية أم الرأس هاء السكت`
+  }
+];
+
+const hadithData = [
+  {
+    lecture: `23`,
+    title: `دعاء ليلة القدر الجامع لأم المؤمنين عائشة رضي الله عنها`,
+    source: `جامع / سنن الترمذي (أحد كتب الصحاح الستة)`,
+    arabicText: `اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي`,
+    verbatimUrdu: `اے اللہ! بیشک تو بہت معاف کرنے والا ہے، معافی کو پسند کرتا ہے، پس مجھے معاف فرما دے۔`,
+    meaningAndNotes: `عندما سمعت السيدة عائشة رضي الله عنها — المعروفة بطلبها للعلم وتفقهها في الدين وزهدها وتقواها وحفظها الفريد وبلاغتها في العربية والشعر — فضل ليلة القدر، سألت النبي ﷺ ماذا تدعو إن وافقتها، فأرشد أحبّ أزواجه في أحبّ الليالي إلى أحبّ عمل عند الله وهو هذا الدعاء الوجيز الميسّر للأمة إلى يوم القيامة. ومما ذُكر في فضل «جامع الترمذي» أن أحاديثه معمول بها في المذاهب، وأن البيت الذي يُقرأ فيه الترمذي كأنما يتحدث فيه النبي ﷺ.`,
+    searchText: `اللهم إنك عفو تحب العفو فاعف عني عائشة الترمذي`
+  },
+  {
+    lecture: `23`,
+    title: `الترغيب في التماس ليلة القدر في العشر الأواخر`,
+    source: `الأحاديث النبوية الواردة في تحري ليلة القدر`,
+    arabicText: `تحري ليلة القدر في العشر الأواخر وخصوصاً في الليالي الوترية (<span lang="ur">آخری عشرے اور خصوصاً طاق راتوں میں تلاش کرنے کی ترغیب</span>)`,
+    verbatimUrdu: `شبِ قدر کی تعیین کسی ایک رات کے ساتھ قطعی طور پر مقرر نہیں کی گئی؛ احادیث میں آخری عشرے کی طاق راتوں میں تلاش کی ترغیب ہے۔`,
+    meaningAndNotes: `لم تُحصر ليلة القدر في ليلة واحدة قطعاً حتى يجتهد المسلمون في العشر الأواخر كلها وخاصة الأوتار، ويزداد ارتباطهم بالقرآن والعبادة.`,
+    searchText: `العشر الأواخر الليالي الوترية طاق راتوں ليلة القدر`
+  },
+  {
+    lecture: `24`,
+    title: `العلامات النبوية الثلاث لشرح الصدر`,
+    source: `الرواية النبوية في تفسير قوله تعالى: ﴿أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ﴾`,
+    arabicText: `١. التجافي عن دار الغرور · ٢. الإنابة إلى دار الخلود · ٣. الاستعداد للموت قبل نزوله`,
+    verbatimUrdu: `١۔ دارِ غرور (فانی دنیا) سے دل کا ہٹنا · ٢۔ دارِ خلود (آخرت) کی طرف جھکاؤ · ٣۔ موت کے آنے سے پہلے اس کی تیاری۔`,
+    meaningAndNotes: `لما سأل الصحابة رسول الله ﷺ: كيف نعلم أن النور الإلهي دخل صدورنا؟ بيّن هذه العلامات الثلاث التي تظهر أثر الإيمان الحقيقي في زهد القلب بالدنيا وإقباله على الآخرة وتأهبه للموت. وأوصت المحاضرة بوضع اليد اليمنى على القلب بعد كل صلاة مفروضة وقراءة دعاء ﴿رَبِّ اشْرَحْ لِي صَدْرِي...﴾ سبع مرات.`,
+    searchText: `التجافي عن دار الغرور الإنابة إلى دار الخلود الاستعداد للموت شرح الصدر`
+  },
+  {
+    lecture: `24`,
+    title: `دعاء الشهادة والوفاة في المدينة المنورة`,
+    source: `صحيح البخاري (الدعاء المأثور الذي أوصى به المفتي نظام الدين شامزئي رحمه الله)`,
+    arabicText: `اللَّهُمَّ ارْزُقْنِي شَهَادَةً فِي سَبِيلِكَ وَمَوْتًا فِي بَلَدِ رَسُولِكَ`,
+    verbatimUrdu: `اے اللہ! مجھے اپنی راہ میں شہادت نصیب فرما اور اپنے رسول ﷺ کے شہر میں موت عطا فرما۔`,
+    meaningAndNotes: `أقسم المفتي نظام الدين شامزئي رحمه الله على مسند الحديث أن دعاء العبد بهذه الكلمات لا ينقص من عمره ثانية واحدة، ولكنه إن قُبل نال العبد أعلى مراتب السعادة بالموت شهيداً في بلد رسول الله ﷺ.`,
+    searchText: `اللهم ارزقني شهادة في سبيلك وموتا في بلد رسولك البخاري شامزئي`
+  },
+  {
+    lecture: `24`,
+    title: `دعاء كفارة المجلس في ختام الجلسة`,
+    source: `السنة النبوية في ختام المجالس`,
+    arabicText: `سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ`,
+    verbatimUrdu: `پاک ہے تو اے اللہ اور تیری ہی تعریف کے ساتھ، میں گواہی دیتا ہوں کہ تیرے سوا کوئی معبود نہیں، میں تجھ سے بخشش مانگتا ہوں اور تیری طرف توبہ کرتا ہوں۔`,
+    meaningAndNotes: `يُختم به مجلس العلم والتدبر كما في ختام المحاضرة ٢٤، مُردفاً بتسبيح سورة الصافات: ﴿سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾.`,
+    searchText: `كفارة المجلس سبحانك اللهم وبحمدك أستغفرك وأتوب إليك`
+  }
+];
+
+const storiesData = [
+  {
+    lecture: `23`,
+    title: `قصة سيدنا موسى عليه السلام والشيخ الفقير على جبل الطور`,
+    context: `شاهد على فضل الله الواسع وتحويل العطاء القليل إلى الآخرة الباقية`,
+    narrative: `بينما كان نبي الله موسى عليه السلام متجهاً إلى جبل الطور لمناجاة الله تعالى، استوقفه شيخ كبير هرم ضعيف في حال شديدة من الفقر والعسر، وطلب منه أن يسأل ربه أن يوسّع عليه في رزقه في آخر عمره. فلما عرض موسى عليه السلام حاجة الشيخ على الله (ودعاء الأنبياء لا يُرد)، خيّر الله موسى: «يا موسى، أنعطيه قليلاً أم كثيراً (<span lang="ur">قلیل دیں یا کثیر؟</span>)». فقال موسى: يا رب، إذا كنتَ ستعطي فأعطِ كثيراً! فلما عاد موسى ليبشر الشيخ وجد شاباً عند الباب وأخبره أن أباه قد تُوفي ودُفن للتو! فتعجب موسى وسأل ربه عند عودته للطور (سؤال استيضاح لا اعتراض)، فأوحى الله إليه: «يا موسى، أنت طلبتَ الكثير، ونحن قد جعلنا الدنيا كلها قليلاً؛ فكيف نعطي الكثير من القليل؟ لذا قبضناه إلينا وأعطيناه درجات الجنة ونعيمها!»`,
+    lesson: `المقصد من ليلة القدر ليس عبادة ليلة فحسب، بل بناء صلة راسخة بالله الذي يفيض بفضله العظيم؛ فنعيم الدنيا كله «قليل»، أما العطاء «الكثير» الحقيقي فهو في الجنة.`,
+    searchText: `موسى جبل الطور الشيخ قليل كثير الجنة`
+  },
+  {
+    lecture: `23`,
+    title: `نصيحة الأكابر في عمل «المستورات» وحقيقة التوحيد`,
+    context: `واقعة دعوية تُرسخ معنى ﴿بِإِذْنِ رَبِّهِم﴾ في سورة القدر`,
+    narrative: `ذكرت المعلمة واقعة ذهابها في مساعدة بعض جماعات المستورات، حيث أخبرتها إحدى الأخوات بما يعلّمه الأكابر دائماً: أن يكون يقين المؤمن جازماً بأن «الميت لا يستطيع أن يفعل شيئاً، وكذلك الحي لا يستطيع أن يفعل شيئاً؛ الفاعل هو الله وحده، كل شيء يحدث بأمر الله ومن الله، وكل ما نطلبه نطلبه من الله وحده».`,
+    lesson: `تعميق التوحيد العملي؛ فالمخلوقات — حتى جبريل عليه السلام بستمائة جناح — لا تتحرك إلا بإذن الله وأمره.`,
+    searchText: `المستورات التوحيد الميت الحي يفعل الله جبريل`
+  },
+  {
+    lecture: `23`,
+    title: `بلاغة أم المؤمنين عائشة رضي الله عنها وحفظها للعلم`,
+    context: `شاهد على قيمة العلم والتفقه عند سؤالها عن دعاء ليلة القدر`,
+    narrative: `أبرزت المحاضرة سعة علم أم المؤمنين عائشة رضي الله عنها؛ فقد جمعت بين طلب العلم والتفقه في الدين والزهد والتقوى والعبور اللغوي الفائق في العربية، حتى كانت تحفظ قصائد الألف بيت من السماع الأول وتقول الشعر، ومع ذلك اختارت ليلة القدر أوجز وأعظم دعاء في طلب العفو الإلهي.`,
+    lesson: `العلم الرصين والذكاء الحاد يقودان صاحبهما إلى الافتقار إلى عفو الله وتقديم جوامع الكلم والدعاء.`,
+    searchText: `عائشة حفظ الشعر التفقه في الدين العفو`
+  },
+  {
+    lecture: `23`,
+    title: `كلمة مولانا مسيح الله خان رحمه الله في المحاسبة اليومية`,
+    context: `في بيان أهمية البند السادس من خطة السبعة أيام (المحاسبة قبل النوم)`,
+    narrative: `نقلت المعلمة عن مولانا مسيح الله خان رحمه الله — خليفة حكيم الأمة مولانا أشرف علي التهانوي رحمه الله — أنه كان يقول: «من حاسب نفسه يومياً فلن يُناقش الحساب يوم القيامة بإذن الله» (<span lang="ur">جو یومیہ محاسبہ کرتا ہے اس کا انشاء اللہ قیامت کے دن مؤاخذہ نہیں ہوگا</span>).`,
+    lesson: `تكوين عادة جرد النفس قبل النوم يومياً هو الحصن الأهم في خطة التحول.`,
+    searchText: `مسيح الله خان المحاسبة اليومية قبل النوم`
+  },
+  {
+    lecture: `24`,
+    title: `سيرة المفتي نظام الدين شامزئي رحمه الله ووصية والدته`,
+    context: `نموذج حي لطلب الشهادة في سبيل الله والثبات على مسند الحديث`,
+    narrative: `استحضرت المعلمة زبيدة باجي سيرة عالم الحديث الشهير المفتي نظام الدين شامزئي رحمه الله؛ فقد كان يوصي طلاب دورة الحديث دوماً بحفظ وترديد دعاء الشهادة والوفاة في بلد النبي ﷺ. وكانت والدته توصيه دوماً: «يا بني، اقبل الشهادة إن قدّرها الله، لكن لا تسمح أن تقع أسيراً أو سجيناً أبداً؛ فالسجن قبر الأحياء!». وأقسم رحمه الله على مسند الحديث أن طلب الشهادة لا ينقص العمر ثانية واحدة، وقد استُشهد رحمه الله وهو في طريقه لإلقاء دروس الحديث.`,
+    lesson: `الصدق مع الله في طلب الخاتمة الحسنة يرفع همة المؤمن ولا ينقص من أجله شيئاً، والعلم الشرعي مقترن بالعمل والتضحية.`,
+    searchText: `المفتي نظام الدين شامزئي الشهادة السجن قبر الأحياء مسند الحديث`
+  }
+];
+
+// ==================== DATA: HEART MODEL & 4 QURAN LEVELS ====================
+
+const heartStepsData = {
+  H: {
+    title: `H — السياق التاريخي والخلفية (<bdi dir="ltr">Historical Context</bdi> · <span lang="ur">پس منظر اور سیاق</span>)`,
+    points: [
+      `ترتيب سورة القدر في المصحف الشريف رقم ٩٧، وعدد آياتها ٥ آيات.`,
+      `ليلة القدر ليلة مباركة في شهر رمضان المبارك اقترن بها نزول القرآن الكريم.`,
+      `لم تُعين في ليلة محددة قطعياً، بل حثت الأحاديث على التماسها في العشر الأواخر خصوصاً الليالي الوترية.`,
+      `السؤال التدبري: لماذا سمت هذه الليلة على سائر الليالي؟ لأنها ارتبطت بنزول القرآن الكريم.`
+    ]
+  },
+  E: {
+    title: `E — شرح الآيات ومعانيها (<bdi dir="ltr">Explanation</bdi> · <span lang="ur">آیات کا مفہوم اور وضاحت</span>)`,
+    points: [
+      `الآية ١: نزول القرآن («الفرقان»)؛ والتعلق به له ٤ درجات: التلاوة، الفهم، التدبر، والعمل.`,
+      `الآية ٢: تعظيم ليلة القدر؛ واستشعار نعم الله من الإيمان بالغيب الذي لا يكتمل بمجرد القول باللسان بل بالقلب والجوارح.`,
+      `الآية ٣: خير من ألف شهر (نحو ٨٣ سنة و٤ أشهر)؛ قيمة الوقت، الإخلاص روح العمل، الشوق لرضا الله، والمبادرة للمعروف.`,
+      `الآية ٤: تنزل الملائكة والروح (جبريل عليه السلام) بإذن ربهم؛ ترسيخ التوحيد وطلب الخير للأحياء والأموات والذرية.`,
+      `الآية ٥: سلام هي حتى مطلع الفجر؛ تجسيد السلام في السلوك وترك الغضب والمشاحنات المنزلية.`
+    ]
+  },
+  A: {
+    title: `A — التطبيق العملي (<bdi dir="ltr">Application</bdi> · <span lang="ur">زندگی میں لانا</span>)`,
+    points: [
+      `تعيين وقت يومي ثابت لتلاوة عدة آيات مع ترجمتها في المنزل.`,
+      `حفظ الصلوات الخمس وتقديمها وسط الانشغالات، واعتماد اللين في الأسرة والاحترام عند الاختلاف.`,
+      `ربط الأبناء بالقرآن بالمحبة والقدوة، وأداء حقوق الأهل والأقارب والجيران.`,
+      `إحياء ليلة القدر بالفرائض والنوافل والتلاوة بالترجمة والاستغفار والذكر والصلاة على النبي ﷺ والدعاء للأمة باعتدال واتباع للسنة.`
+    ]
+  },
+  R: {
+    title: `R — التدبر وفحص القلب (<bdi dir="ltr">Reflection</bdi> · <span lang="ur">غور و فکر اور دل کا جائزہ</span>)`,
+    points: [
+      `مراجعة العلاقة بالقرآن: هل أقرؤه فقط أم أفهمه وأغيّر به قراراتي وأخلاقي؟`,
+      `تخصيص زمان ومكان ثابتين للقرآن لأن ذلك مفتاح الاستقامة.`,
+      `فحص القلب من الحسد والحقد (<span lang="ur">کینہ</span>) والخصام، والقدرة على الاعتذار، وتطييب اللسان، وحسن الرجاء في رحمة الله.`,
+      `إدراك أن إصلاح القلب رحلة مستمرة لا تنقطع حتى الممات.`
+    ]
+  },
+  T: {
+    title: `T — التحول والعهد الدائم (<bdi dir="ltr">Transformation</bdi> · <span lang="ur">مستقل تبدیلی کا عہد</span>)`,
+    points: [
+      `الالتزام بخطة السبعة أيام العملية (قابلة للتمديد إلى ٢٠ يوماً).`,
+      `ترسيخ عادة المحاسبة اليومية قبل النوم عملاً بوصية مولانا مسيح الله خان رحمه الله.`,
+      `اختيار عادة واحدة لتحسينها وتحديد موعد البدء، ثم الدعاء بالإخلاص والثبات والقبول.`
+    ]
+  }
+};
+
+const quranLevelsData = {
+  1: `<strong>١. التلاوة (<span lang="ur">تلاوت</span>):</strong> نطق ألفاظ القرآن الكريم وأداء نظمه وتجويده بصورة صحيحة. وهي الخطوة التأسيسية الأولى، ولكن الاكتفاء بها وحدها لا يحقق تمام المقصد من نزول القرآن.`,
+  2: `<strong>٢. الفهم (<span lang="ur">فہم</span>):</strong> إدراك معاني الآيات ومرادها؛ ولغير الناطقين بالعربية، تلازم قراءة الترجمة تلاوةَ الآيات ضرورةٌ ليتأثر القلب بمعاني كلام الله.`,
+  3: `<strong>٣. التدبر (<span lang="ur">تدبر</span>):</strong> التوقف والتأمل العميق في الرسالة والعبرة التي توجهها الآية إليّ شخصياً، استجابة لقوله تعالى ﴿لِيَدَّبَّرُوا آيَاتِهِ﴾.`,
+  4: `<strong>٤. العمل (<span lang="ur">عمل</span>):</strong> تنزيل هداية السورة والآية في واقع الحياة والأسرة والأخلاق؛ وهذا هو الثمرة المرجوة ومناط النجاة.`
+};
+
+// ==================== DATA: 7-DAY TRANSFORMATION CHECKLIST ====================
+
+const sevenDayItems = [
+  { id: `d1`, text: `قراءة عدة آيات من القرآن يومياً مع الترجمة` },
+  { id: `d2`, text: `السعي للمحافظة على الصلوات الخمس في أوقاتها` },
+  { id: `d3`, text: `الاستغفار اليومي بانتظام` },
+  { id: `d4`, text: `المبادرة إلى اللين أو الصلح في علاقة تشوبها جفوة أو صعوبة` },
+  { id: `d5`, text: `مساعدة محتاج واحد (والمساعدة تشمل المال وغيره من وجوه البر)` },
+  { id: `d6`, text: `المحاسبة اليومية قبل النوم (وهي الأهم — لقول مولانا مسيح الله خان رحمه الله)` },
+  { id: `d7`, text: `ترديد دعاء العزم: اللهم ارزق عزمي الإخلاص والثبات والقبول` }
+];
+
+// ==================== DATA: 5-QUESTION HORIZONTAL MCQ QUIZ ====================
+
+const quizQuestions = [
+  {
+    id: `q1`,
+    lectureRef: `المحاضرة ٢٣ · سورة القدر (الآية ٣)`,
+    question: `في قوله تعالى ﴿لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ﴾، لماذا استعمل القرآن لفظ «ألف شهر» كما بيّنت المحاضرة؟`,
+    options: [
+      {
+        letter: `أ`,
+        text: `لأن الأجر محدود تماماً بـ ٨٣ سنة و٤ أشهر ولا يزيد عنها أبداً`,
+        isCorrect: false,
+        feedback: `غير دقيق: ذكرت المعلمة أن ألف شهر تعادل تقريباً ٨٣ عاماً و٤ أشهر حسابياً، لكنها أكدت أن الفضل الإلهي لا يقف عند هذا الحد؛ فالعرب كانوا يعدّون «الألف» أكبر رقم في حسابهم، ومقدار الخيرية الفعلي لا يعلمه إلا الله.`
+      },
+      {
+        letter: `ب`,
+        text: `لأن «الألف» كان أكبر عدد متداول في لسان العرب آنذاك، والفضل الحقيقي أعظم مما يُحصى ومَنوط بالإخلاص`,
+        isCorrect: true,
+        feedback: `إجابة صحيحة! بيّنت المحاضرة أن لفظ «ألف» ذُكر لأنه كان أكبر عدد مألوف في عدّ العرب، بينما حقيقة التفوق والبركة في تلك الليلة لا يعلمها إلا الله، وأن قيمة كل لحظة تتحقق حين يكون العمل خالصاً لوجه الله.`
+      },
+      {
+        letter: `ج`,
+        text: `لأن المطلوب قيام هذه الليلة الواحدة فقط والاكتفاء بها عن سائر العام`,
+        isCorrect: false,
+        feedback: `غير دقيق: نبّهت المحاضرة صراحةً أن المقصد ليس عبادة ليلة واحدة فحسب، بل بناء صلة متصلة ودائمة بالله عز وجل عبر العبادة والإخلاص.`
+      },
+      {
+        letter: `د`,
+        text: `لأن الكثرة العددية في النوافل تغني عن صحة النية والإخلاص`,
+        isCorrect: false,
+        feedback: `غير صحيح: أكدت المحاضرتان ٢٣ و ٢٤ أن «الإخلاص روح العمل» (<span lang="ur">عمل کی روح اخلاص ہے</span>)، وأنه لا يصح عمل ولا يثمر دون إخلاص وإيمان كامل.`
+      }
+    ]
+  },
+  {
+    id: `q2`,
+    lectureRef: `المحاضرة ٢٣ · سورة القدر (الآية ٤)`,
+    question: `ما المراد بـ«الروح» في قوله تعالى ﴿تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم﴾، وما الدلالة العقدية لقوله «بإذن ربهم»؟`,
+    options: [
+      {
+        letter: `أ`,
+        text: `أرواح الأموات التي تزور البيوت، وتدل على قدرتها المستقلة`,
+        isCorrect: false,
+        feedback: `غير صحيح: «الروح» هنا هو جبريل عليه السلام، وليس أرواح الأموات؛ كما أن المخلوقات لا تملك قدرة مستقلة عن الله عز وجل.`
+      },
+      {
+        letter: `ب`,
+        text: `جبريل عليه السلام (ذو الستمائة جناح)، و«بإذن ربهم» تثبت أنه مع عظمته مفتقر لأمر الله كالنملة`,
+        isCorrect: true,
+        feedback: `إجابة صحيحة! أوضحت المعلمة أن الروح هو جبريل عليه السلام، وأنه لو نشر جناحين من أجنحته الستمائة لسد ما بين المشرق والمغرب، ومع ذلك لا يفعل شيئاً إلا بإذن الله وأمره، وهو ما يرسخ عقيدة التوحيد.`
+      },
+      {
+        letter: `ج`,
+        text: `السكينة القلبية فقط دون نزول الملائكة حقيقةً`,
+        isCorrect: false,
+        feedback: `غير صحيح: الآية تثبت نزول الملائكة وجبريل عليه السلام حقيقةً في ليلة القدر بأمر ربهم في كل أمر.`
+      },
+      {
+        letter: `د`,
+        text: `النفس البشرية التي تصعد إلى السماء في ليلة القدر`,
+        isCorrect: false,
+        feedback: `غير صحيح: الفعل «تنزّل» يدل على الهبوط والنزول من السماء إلى الأرض، والمراد بالروح هو سيدنا جبريل عليه السلام.`
+      }
+    ]
+  },
+  {
+    id: `q3`,
+    lectureRef: `المحاضرة ٢٤ · سورة القارعة (تفسير چرخي)`,
+    question: `ما التفسيران اللغويان اللذان ذكرتهما المحاضرة لقوله تعالى ﴿فَأُمُّهُ هَاوِيَةٌ﴾ في سورة القارعة؟`,
+    options: [
+      {
+        letter: `أ`,
+        text: `أن الهاوية تكون مأواه الوحيد كما تكون الأم مأوى الطفل، أو أنه يُلقى على «أم رأسه» في قعر جهنم`,
+        isCorrect: true,
+        feedback: `إجابة صحيحة! بيّنت المحاضرة ٢٤ نقلاً عن التفسير أن لفظ «أمه» يحمل معنيين: استعارة الأم للملجأ والملاذ الوحيد (فتكون الهاوية مأواه)، أو أن يُطرح منكساً على أم رأسه (<span lang="ur">أم الرأس</span>) في النار الحامية.`
+      },
+      {
+        letter: `ب`,
+        text: `أن والدته تُحاسب معه في الموقف نفسه يوم القيامة`,
+        isCorrect: false,
+        feedback: `غير صحيح: ليس المقصود في الآية الأم النسبية، وإنما هو تعبير بلاغي عربي يدل على المأوى والمستقر أو على أعلى الرأس (<span lang="ur">أم الرأس</span>).`
+      },
+      {
+        letter: `ج`,
+        text: `أن خفة الميزان تعني دخول أصحاب الأعراف الجنة مباشرة دون وقوف`,
+        isCorrect: false,
+        feedback: `غير صحيح: ﴿فَأُمُّهُ هَاوِيَةٌ﴾ هي جزاء من خفت موازينه أي رجحت سيئاته، بينما أصحاب الأعراف هم من تساوت حسناتهم وسيئاتهم (<bdi dir="ltr">1:1</bdi>).`
+      },
+      {
+        letter: `د`,
+        text: `أن «الهاوية» اسم من أسماء الجبل الذي يتحول إلى صوف منفوش`,
+        isCorrect: false,
+        feedback: `غير صحيح: الجبال تشبّه بـ﴿الْعِهْنِ الْمَنفُوشِ﴾، أما «الهاوية» فقد فسّرها القرآن في الآية التالية مباشرة بأنها ﴿نَارٌ حَامِيَةٌ﴾.`
+      }
+    ]
+  },
+  {
+    id: `q4`,
+    lectureRef: `المحاضرة ٢٤ · الميزان ومعيار الجودة`,
+    question: `وفق ما جاء في المحاضرة ٢٤ عند الاستدلال بآية سورة الملك ﴿لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا﴾، ما الركيزتان اللتان تجعلان العمل ثقيلاً في الميزان؟`,
+    options: [
+      {
+        letter: `أ`,
+        text: `كثرة عدد الركعات والصدقات بغض النظر عن النية أو الطريقة`,
+        isCorrect: false,
+        feedback: `غير صحيح: أكدت المحاضرة أن الأعمال يوم القيامة «تُوزَن ولا تُعَدّ»، فالعبرة بالجودة (<span lang="ur">Quality</span>) لا بالكمية (<span lang="ur">Quantity</span>).`
+      },
+      {
+        letter: `ب`,
+        text: `الإخلاص في النية لله وحده، ومتابعة السنة النبوية في الأداء`,
+        isCorrect: true,
+        feedback: `إجابة صحيحة! «أحسن عمل» يقوم على ركيزتين: الإخلاص وتنقية النية لرضا الله، ومتابعة السنة النبوية؛ فالعمل القليل بالإخلاص والمتابعة أثقل في الميزان من جبال أعمال خالطها الرياء.`
+      },
+      {
+        letter: `ج`,
+        text: `الاعتماد على جهد الدنيا الذي يعطي عائداً لمرة واحدة`,
+        isCorrect: false,
+        feedback: `غير صحيح: جهد الدنيا (<span lang="ur">دنیا کی محنت</span>) يعطي ثمرة واحدة مؤقتة، أما جهد الدين والإيمان فيتضاعف أجره عبر ست مراحل في الدنيا والبرزخ والآخرة.`
+      },
+      {
+        letter: `د`,
+        text: `المساواة التامة بين الحسنات والسيئات في جميع الأحوال`,
+        isCorrect: false,
+        feedback: `غير صحيح: تساوي الحسنات والسيئات (<bdi dir="ltr">1:1</bdi>) هو حال الفئة الثالثة (أصحاب الأعراف)، وليس معيار «أحسن عمل» الذي يُثقل الميزان.`
+      }
+    ]
+  },
+  {
+    id: `q5`,
+    lectureRef: `المحاضرتان ٢٣ و ٢٤ · التطبيق وشرح الصدر والتوبة`,
+    question: `أي من العبارات الآتية جمعت صحيحاً بين علامات شرح الصدر الثلاث وبند المحاسبة في خطة الـ ٧ أيام؟`,
+    options: [
+      {
+        letter: `أ`,
+        text: `التوبة في حقوق العباد تكتفي بالندم القلبي دون الاعتذار لصاحب الحق`,
+        isCorrect: false,
+        feedback: `غير صحيح: حقوق العباد تقتضي شروط حقوق الله الثلاثة (الندم، الترك، العزم) مضافاً إليها شرط رابع أساسي هو التحلل من صاحب الحق أو رد المظالم.`
+      },
+      {
+        letter: `ب`,
+        text: `علامات شرح الصدر هي: التجافي عن دار الغرور، الإنابة إلى دار الخلود، والاستعداد للموت قبل نزوله؛ وأهم بنود خطة الـ ٧ أيام هو المحاسبة قبل النوم`,
+        isCorrect: true,
+        feedback: `إجابة صحيحة! هذه هي العلامات النبوية الثلاث لشرح الصدر من المحاضرة ٢٤، كما أن المحاسبة اليومية قبل النوم هي أهم بنود خطة السبعة أيام في المحاضرة ٢٣ (وقد نُقل عن مولانا مسيح الله خان رحمه الله أنها سبب للنجاة من مناقشة الحساب).`
+      },
+      {
+        letter: `ج`,
+        text: `قراءة دعاء «رب اشرح لي صدري» تكون مرة واحدة في العام فقط في ليلة القدر`,
+        isCorrect: false,
+        feedback: `غير صحيح: أوصت المحاضرة ٢٤ بوضع اليد اليمنى على القلب وقراءة ﴿رَبِّ اشْرَحْ لِي صَدْرِي...﴾ ٧ مرات بعد كل صلاة مفروضة يومياً.`
+      },
+      {
+        letter: `د`,
+        text: `إصلاح القلب ينتهي تماماً بعد إتمام برنامج السبعة أيام ولا يحتاج متابعة`,
+        isCorrect: false,
+        feedback: `غير صحيح: ذكرت المعلمة في المحاضرة ٢٣ أن «إصلاح القلب سفر مستمر» لا يتوقف حتى الموت، تماماً كنظافة البيت والغسل المتجدد.`
+      }
+    ]
+  }
+];
+
+// ==================== STATE ====================
+
+let appState = {
+  explorerView: `pure`,
+  lectureFilter: `all`,
+  searchQuery: ``,
+  heartStep: `H`,
+  quranLevel: 1,
+  checklist: {},
+  pledgeHabit: ``,
+  pledgeStart: ``,
+  quizCurrentIndex: 0,
+  quizAttempts: {},     // { q1: { firstOptionIndex, isCorrect, inspectedOptions: [idx...] } }
+  quizScore: 0
+};
+
+// ==================== STATE PERSISTENCE ====================
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Graceful fallback if host shim unavailable
+  }
+}
+
+async function loadState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+        if (!appState.checklist || typeof appState.checklist !== `object`) appState.checklist = {};
+        if (!appState.quizAttempts || typeof appState.quizAttempts !== `object`) appState.quizAttempts = {};
+      }
+    }
+  } catch (e) {
+    // Use defaults
+  }
+}
+
+// ==================== EXPLORER RENDERING (4 VIEWS) ====================
+
+function switchExplorerView(viewName) {
+  appState.explorerView = viewName;
+  const views = [`pure`, `grammar`, `hadith`, `stories`];
+  views.forEach(function(v) {
+    const btn = document.getElementById(`tab-` + v);
+    if (btn) {
+      const isActive = (v === viewName);
+      btn.classList.toggle(`active`, isActive);
+      btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+    }
+  });
+  renderExplorerContent();
+  saveState();
+}
+
+function setLectureFilter(lec) {
+  appState.lectureFilter = lec;
+  [`all`, `23`, `24`].forEach(function(key) {
+    const btn = document.getElementById(`filter-` + key);
+    if (btn) btn.classList.toggle(`active`, key === lec);
+  });
+  renderExplorerContent();
+  saveState();
+}
+
+function filterExplorerContent() {
+  const input = document.getElementById(`explorer-search`);
+  appState.searchQuery = input ? input.value.trim().toLowerCase() : ``;
+  renderExplorerContent();
+}
+
+function matchesFilters(item) {
+  if (appState.lectureFilter !== `all` && item.lecture !== appState.lectureFilter) return false;
+  if (!appState.searchQuery) return true;
+  const hay = (
+    (item.title || ``) + ` ` +
+    (item.ayah || ``) + ` ` +
+    (item.arabicText || ``) + ` ` +
+    (item.grammar || ``) + ` ` +
+    (item.meaningAndNotes || ``) + ` ` +
+    (item.narrative || ``) + ` ` +
+    (item.verbatimMeaning || ``) + ` ` +
+    (item.verbatimUrdu || ``) + ` ` +
+    (item.searchText || ``)
+  ).toLowerCase();
+  return hay.indexOf(appState.searchQuery) !== -1;
+}
+
+function renderExplorerContent() {
+  const container = document.getElementById(`explorer-content`);
+  const badge = document.getElementById(`explorer-count-badge`);
+  if (!container) return;
+
+  const view = appState.explorerView;
+  let html = ``;
+  let count = 0;
+
+  if (view === `pure`) {
+    const items = pureAyahsData.filter(matchesFilters);
+    count = items.length;
+    if (count === 0) {
+      html = renderEmptyState();
+    } else {
+      items.forEach(function(block) {
+        const versesHtml = block.verses.map(function(v, idx) {
+          return v + ` <span class="ayah-num">﴿` + toArabicDigits(idx + 1) + `﴾</span>`;
+        }).join(` `);
+        html += `<article class="mushaf-frame">
+          <div class="mushaf-header">
+            <h3 class="mushaf-title">` + block.title + `</h3>
+            <span class="mushaf-meta">` + block.meta + `</span>
+          </div>
+          <p class="quran-pure">` + versesHtml + `</p>
+        </article>`;
+      });
+    }
+  } else if (view === `grammar`) {
+    const items = grammarAyahsData.filter(matchesFilters);
+    count = items.length;
+    if (count === 0) {
+      html = renderEmptyState();
+    } else {
+      html = `<div class="analysis-grid">`;
+      items.forEach(function(item) {
+        html += `<article class="analysis-card">
+          <div class="meta-tag-row">
+            <span class="tag-chip navy">محاضرة ` + toArabicDigits(item.lecture) + `</span>
+            <span class="tag-chip">` + item.ref + `</span>
+          </div>
+          <div class="analysis-ayah">` + item.ayah + `</div>
+          <div class="urdu-verbatim"><strong>الترجمة والمعنى المأثور:</strong> <span lang="ur">` + item.verbatimMeaning + `</span></div>
+          <div class="grammar-box">` + item.grammar + `</div>
+        </article>`;
+      });
+      html += `</div>`;
+    }
+  } else if (view === `hadith`) {
+    const items = hadithData.filter(matchesFilters);
+    count = items.length;
+    if (count === 0) {
+      html = renderEmptyState();
+    } else {
+      html = `<div class="analysis-grid">`;
+      items.forEach(function(item) {
+        html += `<article class="analysis-card">
+          <div class="meta-tag-row">
+            <span class="tag-chip navy">محاضرة ` + toArabicDigits(item.lecture) + `</span>
+            <span class="tag-chip">` + item.source + `</span>
+          </div>
+          <h3 class="card-title">` + item.title + `</h3>
+          <div class="analysis-ayah">` + item.arabicText + `</div>
+          <div class="urdu-verbatim"><strong>اللفظ والمعنى المأثور:</strong> <span lang="ur">` + item.verbatimUrdu + `</span></div>
+          <div class="grammar-box">` + item.meaningAndNotes + `</div>
+        </article>`;
+      });
+      html += `</div>`;
+    }
+  } else if (view === `stories`) {
+    const items = storiesData.filter(matchesFilters);
+    count = items.length;
+    if (count === 0) {
+      html = renderEmptyState();
+    } else {
+      html = `<div class="analysis-grid">`;
+      items.forEach(function(item) {
+        html += `<article class="analysis-card">
+          <div class="meta-tag-row">
+            <span class="tag-chip navy">محاضرة ` + toArabicDigits(item.lecture) + `</span>
+            <span class="tag-chip">` + item.context + `</span>
+          </div>
+          <h3 class="card-title">` + item.title + `</h3>
+          <div class="grammar-box">` + item.narrative + `</div>
+          <div class="urdu-verbatim"><strong>العبرة التربوية المستخلصة:</strong> ` + item.lesson + `</div>
+        </article>`;
+      });
+      html += `</div>`;
+    }
+  }
+
+  container.innerHTML = html;
+  if (badge) {
+    badge.textContent = toArabicDigits(count) + ` عناصر معروضة`;
+  }
+}
+
+function renderEmptyState() {
+  return `<div class="card-panel" style="text-align:center;">
+    <h3 class="card-title">لا توجد نتائج مطابقة لبحثك</h3>
+    <p>جرّب مسح عبارة البحث أو اختيار «جميع المحاضرات» لاستعراض كامل النصوص المأثورة.</p>
+    <div><button type="button" class="btn-secondary" onclick="clearExplorerFilters()">إظهار جميع العناصر</button></div>
+  </div>`;
+}
+
+function clearExplorerFilters() {
+  const input = document.getElementById(`explorer-search`);
+  if (input) input.value = ``;
+  appState.searchQuery = ``;
+  setLectureFilter(`all`);
+}
+
+// ==================== HEART MODEL & QURAN LEVELS ====================
+
+function selectHeartStep(letter) {
+  appState.heartStep = letter;
+  [`H`, `E`, `A`, `R`, `T`].forEach(function(k) {
+    const btn = document.getElementById(`heart-btn-` + k);
+    if (btn) btn.classList.toggle(`active`, k === letter);
+  });
+  const box = document.getElementById(`heart-detail-box`);
+  const data = heartStepsData[letter];
+  if (box && data) {
+    const listHtml = data.points.map(function(pt) { return `<li>` + pt + `</li>`; }).join(``);
+    box.innerHTML = `<h4 class="card-title" style="margin-bottom:var(--space-sm);">` + data.title + `</h4><ul class="ruled-list">` + listHtml + `</ul>`;
+  }
+  saveState();
+}
+
+function selectQuranLevel(lvl) {
+  appState.quranLevel = lvl;
+  [1, 2, 3, 4].forEach(function(n) {
+    const btn = document.getElementById(`lvl-btn-` + n);
+    if (btn) btn.classList.toggle(`active`, n === lvl);
+  });
+  const detail = document.getElementById(`quran-level-detail`);
+  if (detail && quranLevelsData[lvl]) {
+    detail.innerHTML = quranLevelsData[lvl];
+  }
+  saveState();
+}
+
+// ==================== 7-DAY CHECKLIST ====================
+
+function renderChecklist() {
+  const container = document.getElementById(`seven-day-checklist`);
+  if (!container) return;
+  let html = ``;
+  sevenDayItems.forEach(function(item, idx) {
+    const checked = Boolean(appState.checklist[item.id]);
+    html += `<label class="check-item` + (checked ? ` done` : ``) + `" for="chk-` + item.id + `">
+      <input type="checkbox" id="chk-` + item.id + `"` + (checked ? ` checked` : ``) + ` onchange="toggleChecklistItem('` + item.id + `', this.checked)">
+      <span><strong>` + toArabicDigits(idx + 1) + `.</strong> ` + item.text + `</span>
+    </label>`;
+  });
+  container.innerHTML = html;
+
+  const habitInput = document.getElementById(`pledge-habit-input`);
+  if (habitInput && habitInput.value !== appState.pledgeHabit) {
+    habitInput.value = appState.pledgeHabit || ``;
+  }
+  const startInput = document.getElementById(`pledge-start-input`);
+  if (startInput && startInput.value !== appState.pledgeStart) {
+    startInput.value = appState.pledgeStart || ``;
+  }
+  updateProgressIndicators();
+}
+
+function toggleChecklistItem(id, checked) {
+  appState.checklist[id] = checked;
+  renderChecklist();
+  saveState();
+}
+
+function savePledgeState() {
+  const habitInput = document.getElementById(`pledge-habit-input`);
+  const startInput = document.getElementById(`pledge-start-input`);
+  appState.pledgeHabit = habitInput ? habitInput.value : ``;
+  appState.pledgeStart = startInput ? startInput.value : ``;
+  saveState();
+}
+
+function resetPlanChecklist(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `اضغط مجدداً لتأكيد المسح`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = `إعادة ضبط الخطة`;
+  }
+  appState.checklist = {};
+  appState.pledgeHabit = ``;
+  appState.pledgeStart = ``;
+  renderChecklist();
+  saveState();
+}
+
+// ==================== HORIZONTAL 5-QUESTION MCQ QUIZ ====================
+
+function selectQuizOption(qId, optIdx) {
+  const q = quizQuestions.find(function(item) { return item.id === qId; });
+  if (!q) return;
+
+  if (!appState.quizAttempts[qId]) {
+    const chosen = q.options[optIdx];
+    appState.quizAttempts[qId] = {
+      firstOptionIndex: optIdx,
+      isCorrect: Boolean(chosen && chosen.isCorrect),
+      inspectedOptions: [optIdx]
+    };
+  } else {
+    const inspected = appState.quizAttempts[qId].inspectedOptions || [];
+    if (inspected.indexOf(optIdx) === -1) {
+      inspected.push(optIdx);
+    }
+    appState.quizAttempts[qId].inspectedOptions = inspected;
+  }
+
+  recomputeQuizScore();
+  renderQuiz();
+  saveState();
+}
+
+function recomputeQuizScore() {
+  let score = 0;
+  quizQuestions.forEach(function(q) {
+    const att = appState.quizAttempts[q.id];
+    if (att && att.isCorrect) score += 1;
+  });
+  appState.quizScore = score;
+}
+
+function navigateQuiz(delta) {
+  const next = appState.quizCurrentIndex + delta;
+  if (next >= 0 && next < quizQuestions.length) {
+    appState.quizCurrentIndex = next;
+    renderQuiz();
+    saveState();
+  }
+}
+
+function jumpToQuizQuestion(index) {
+  if (index >= 0 && index < quizQuestions.length) {
+    appState.quizCurrentIndex = index;
+    renderQuiz();
+    saveState();
+  }
+}
+
+function resetQuiz(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `اضغط مجدداً لإعادة الاختبار`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = `إعادة الاختبار`;
+  }
+  appState.quizAttempts = {};
+  appState.quizScore = 0;
+  appState.quizCurrentIndex = 0;
+  renderQuiz();
+  saveState();
+}
+
+function renderQuiz() {
+  recomputeQuizScore();
+  const scoreEl = document.getElementById(`quiz-live-score`);
+  const countEl = document.getElementById(`quiz-answered-count`);
+  const stepperEl = document.getElementById(`quiz-stepper`);
+  const stageEl = document.getElementById(`quiz-stage`);
+  const summaryEl = document.getElementById(`quiz-summary-area`);
+  const prevBtn = document.getElementById(`quiz-prev-btn`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+
+  const answeredTotal = Object.keys(appState.quizAttempts).length;
+  if (scoreEl) {
+    scoreEl.textContent = toArabicDigits(appState.quizScore) + ` / ` + toArabicDigits(quizQuestions.length);
+  }
+  if (countEl) {
+    countEl.textContent = answeredTotal === 0
+      ? `(لم يُجب بعد)`
+      : `(تمت الإجابة عن ` + toArabicDigits(answeredTotal) + ` من ` + toArabicDigits(quizQuestions.length) + `)`;
+  }
+
+  if (stepperEl) {
+    stepperEl.innerHTML = quizQuestions.map(function(q, idx) {
+      const att = appState.quizAttempts[q.id];
+      let cls = `step-dot`;
+      if (idx === appState.quizCurrentIndex) cls += ` current`;
+      else if (att && att.isCorrect) cls += ` answered-correct`;
+      else if (att && !att.isCorrect) cls += ` answered-wrong`;
+      return `<button type="button" class="` + cls + `" aria-label="الانتقال إلى السؤال ` + toArabicDigits(idx + 1) + `" onclick="jumpToQuizQuestion(` + idx + `)">` + toArabicDigits(idx + 1) + `</button>`;
+    }).join(``);
+  }
+
+  if (summaryEl) {
+    if (answeredTotal === quizQuestions.length) {
+      summaryEl.innerHTML = `<div class="quiz-summary-banner">
+        <div>
+          <strong>اكتملت الأسئلة الخمسة!</strong>
+          <span> نتيجتك النهائية من المحاولة الأولى: ` + toArabicDigits(appState.quizScore) + ` من ` + toArabicDigits(quizQuestions.length) + `. يمكنك الضغط على أي خيار في الأسئلة لمراجعة شرحه الخاص.</span>
+        </div>
+      </div>`;
+    } else {
+      summaryEl.innerHTML = ``;
+    }
+  }
+
+  const q = quizQuestions[appState.quizCurrentIndex];
+  if (stageEl && q) {
+    const att = appState.quizAttempts[q.id];
+    const inspected = att ? (att.inspectedOptions || []) : [];
+
+    const optionsHtml = q.options.map(function(opt, idx) {
+      const isInspected = inspected.indexOf(idx) !== -1;
+      const isFirstPick = att && att.firstOptionIndex === idx;
+      let wrapClass = `quiz-option-wrap`;
+      let statusHtml = ``;
+      let feedbackHtml = ``;
+
+      if (isInspected) {
+        wrapClass += opt.isCorrect ? ` is-correct` : ` is-wrong`;
+        statusHtml = `<span class="option-status" style="color:` + (opt.isCorrect ? `var(--positive)` : `var(--primary)`) + `;">` +
+          (opt.isCorrect ? `صحيح` : `خيار غير صحيح`) +
+          (isFirstPick ? ` (اختيارك الأول)` : ``) +
+          `</span>`;
+        feedbackHtml = `<div class="option-feedback ` + (opt.isCorrect ? `correct-fb` : `wrong-fb`) + `">` + opt.feedback + `</div>`;
+      }
+
+      return `<div class="` + wrapClass + `">
+        <button type="button" class="quiz-option-btn" onclick="selectQuizOption('` + q.id + `', ` + idx + `)">
+          <span class="option-main">
+            <span class="option-letter">` + opt.letter + `</span>
+            <span>` + opt.text + `</span>
+          </span>
+          ` + statusHtml + `
+        </button>
+        ` + feedbackHtml + `
+      </div>`;
+    }).join(``);
+
+    stageEl.innerHTML = `
+      <div class="quiz-q-meta">سؤال ` + toArabicDigits(appState.quizCurrentIndex + 1) + ` من ` + toArabicDigits(quizQuestions.length) + ` · ` + q.lectureRef + `</div>
+      <h3 class="quiz-q-text">` + q.question + `</h3>
+      <p style="margin:0; font-size:0.86rem; color:var(--on-surface-variant);">اختر إجابتك؛ وتستطيع بعد ذلك النقر على أي خيار آخر لقراءة التوضيح العلمي المخصص له.</p>
+      <div class="quiz-options-list">` + optionsHtml + `</div>
+    `;
+  }
+
+  if (prevBtn) prevBtn.disabled = (appState.quizCurrentIndex === 0);
+  if (nextBtn) nextBtn.disabled = (appState.quizCurrentIndex === quizQuestions.length - 1);
+
+  updateProgressIndicators();
+}
+
+// ==================== SHARED PROGRESS & HELPERS ====================
+
+function updateProgressIndicators() {
+  const doneCount = sevenDayItems.filter(function(it) { return Boolean(appState.checklist[it.id]); }).length;
+  const planBadge = document.getElementById(`plan-progress-badge`);
+  if (planBadge) {
+    planBadge.textContent = toArabicDigits(doneCount) + ` من ` + toArabicDigits(sevenDayItems.length) + ` مكتمل`;
+  }
+  const kpiVal = document.getElementById(`kpi-progress-val`);
+  const kpiNote = document.getElementById(`kpi-progress-note`);
+  if (kpiVal) {
+    kpiVal.textContent = toArabicDigits(doneCount) + ` / ` + toArabicDigits(sevenDayItems.length) + ` مهام · ` + toArabicDigits(appState.quizScore) + ` / ` + toArabicDigits(quizQuestions.length) + ` اختبار`;
+  }
+  if (kpiNote) {
+    const answered = Object.keys(appState.quizAttempts).length;
+    kpiNote.textContent = answered > 0
+      ? `تمت الإجابة عن ` + toArabicDigits(answered) + ` من ٥ أسئلة في الاختبار`
+      : `ابدأ بتصفح المشاهد التفاعلية ثم اختبر فهمك أدناه`;
+  }
+}
+
+function toArabicDigits(num) {
+  const map = [`٠`, `١`, `٢`, `٣`, `٤`, `٥`, `٦`, `٧`, `٨`, `٩`];
+  return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+}
+
+// ==================== INITIALIZATION ====================
+
+async function initApp() {
+  await loadState();
+  switchExplorerView(appState.explorerView || `pure`);
+  setLectureFilter(appState.lectureFilter || `all`);
+  selectHeartStep(appState.heartStep || `H`);
+  selectQuranLevel(appState.quranLevel || 1);
+  renderChecklist();
+  renderQuiz();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

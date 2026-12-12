@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>وحدة القلب (Heart Module) — المحاضرة الثانية والعشرون | معلمة أم زيشان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette requested by user */
+      --bg-parchment: #F6F2EA;
+      --navy: #0E2238;
+      --oxblood: #3D1418;
+      --gold-foil: #C8A24A;
+      --gold-accent: #B88E2D;
+      --gold-ink: #765610;
+      --card-slate: #DCE5EE;
+      --card-gold-ivory: #EFE5CE;
+      --callout-ivory: #FAF8F5;
+
+      /* Semantic surface and ink mappings */
+      --background: var(--bg-parchment);
+      --surface-container-low: var(--callout-ivory);
+      --surface-container: var(--card-gold-ivory);
+      --surface-container-alt: var(--card-slate);
+      --on-surface: var(--navy);
+      --on-surface-variant: #3E3436;
+      --on-dark: #FAF8F5;
+      --on-dark-muted: #EFE5CE;
+
+      /* Hairline rules & accents */
+      --outline: var(--gold-foil);
+      --outline-subtle: #D5C6A3;
+      --outline-slate: #B4C5D6;
+      --primary: var(--navy);
+      --secondary: var(--oxblood);
+      --tertiary: var(--gold-accent);
+      --positive: #1F5B42;
+      --positive-bg: #E5F0EA;
+      --warning: #8C5A14;
+      --warning-bg: #F5ECD8;
+      --error: #8C1D24;
+      --error-bg: #F5E5E7;
+      --focus: var(--gold-accent);
+
+      /* Fonts */
+      --font-headline: 'Amiri', serif;
+      --font-body: 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-scripture: 'Amiri', serif;
+      --font-label: 'Noto Naskh Arabic', serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.8rem, 0.76rem + 0.14vw, 0.9rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Modular diagonal corners & pill radii */
+      --radius-modular: 1.25rem 0 1.25rem 0;
+      --radius-modular-alt: 0 1.25rem 0 1.25rem;
+      --radius-callout: 0.75rem 0 0.75rem 0;
+      --radius-pill: 9999px;
+
+      /* Hairline borders */
+      --hairline-gold: 1px solid var(--outline);
+      --hairline-subtle: 1px solid var(--outline-subtle);
+      --hairline-slate: 1px solid var(--outline-slate);
+      --hairline-navy: 1px solid var(--navy);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Hero Masthead — Deep Midnight Navy + Oxblood + Antique Gold Hairline */
+    .hero-banner {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border-bottom: 2px solid var(--gold-foil);
+      padding: var(--space-xl) var(--space-lg);
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+      padding-bottom: var(--space-md);
+    }
+
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-foil);
+      background-color: var(--oxblood);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .meta-tag {
+      font-size: var(--label-size);
+      color: var(--on-dark-muted);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .hero-title-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-dark);
+    }
+
+    .hero-title .gold-highlight {
+      color: var(--gold-foil);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-dark-muted);
+      margin: 0;
+      max-width: 72ch;
+      line-height: 1.65;
+    }
+
+    .hero-invocation {
+      background-color: var(--oxblood);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .scripture-text {
+      font-family: var(--font-scripture);
+      font-size: clamp(1.22rem, 1.1rem + 0.45vw, 1.48rem);
+      line-height: 2.05;
+      font-weight: 400;
+    }
+
+    .hero-invocation .scripture-text {
+      color: var(--on-dark);
+    }
+
+    .hero-invocation-note {
+      font-size: var(--label-size);
+      color: var(--gold-foil);
+      margin: 0;
+    }
+
+    /* Study Progress & Navigation Bar */
+    .tracker-card {
+      background-color: var(--callout-ivory);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .tracker-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .tracker-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .tracker-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background-color: var(--card-gold-ivory);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--oxblood);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--card-slate);
+      border: 1px solid var(--outline-slate);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--oxblood);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .slider-control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"].study-slider {
+      width: 100%;
+      accent-color: var(--oxblood);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .nav-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-subtle);
+      background-color: var(--bg-parchment);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--card-gold-ivory);
+      border-color: var(--gold-foil);
+    }
+
+    .nav-pill.done {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border-color: var(--navy);
+    }
+
+    /* Section Containers */
+    .lecture-section {
+      background-color: var(--callout-ivory);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-modular);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .lecture-section.variant-slate {
+      background-color: var(--card-slate);
+      border-color: var(--outline-slate);
+      border-radius: var(--radius-modular-alt);
+    }
+
+    .lecture-section.variant-gold {
+      background-color: var(--card-gold-ivory);
+      border-color: var(--gold-foil);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--oxblood);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 70ch;
+    }
+
+    .mark-read-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--navy);
+      background-color: transparent;
+      color: var(--navy);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .mark-read-btn:hover {
+      background-color: var(--card-slate);
+    }
+
+    .mark-read-btn.completed {
+      background-color: var(--navy);
+      color: var(--on-dark);
+    }
+
+    /* Geometric Hairline Divider */
+    .geo-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin: var(--space-xs) 0;
+      color: var(--gold-foil);
+    }
+
+    .geo-divider-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--outline-gold, var(--gold-foil));
+    }
+
+    /* Modular Inner Cards & Nested Callouts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .modular-card {
+      background-color: var(--card-gold-ivory);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .modular-card.slate {
+      background-color: var(--card-slate);
+      border: var(--hairline-slate);
+      border-radius: var(--radius-modular-alt);
+    }
+
+    .modular-card.ivory {
+      background-color: var(--callout-ivory);
+      border: var(--hairline-subtle);
+    }
+
+    .modular-card.navy-surface {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border: 1px solid var(--gold-foil);
+    }
+
+    .modular-card.oxblood-surface {
+      background-color: var(--oxblood);
+      color: var(--on-dark);
+      border: 1px solid var(--gold-foil);
+    }
+
+    .nested-callout {
+      background-color: var(--callout-ivory);
+      border: var(--hairline-subtle);
+      border-right: 3px solid var(--oxblood);
+      border-radius: var(--radius-callout);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .nested-callout.navy-accent {
+      border-right-color: var(--navy);
+    }
+
+    .nested-callout.gold-accent {
+      border-right-color: var(--gold-accent);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .navy-surface .card-title,
+    .oxblood-surface .card-title {
+      color: var(--gold-foil);
+    }
+
+    .source-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-ink);
+      display: inline-block;
+    }
+
+    .navy-surface .source-tag,
+    .oxblood-surface .source-tag {
+      color: var(--gold-foil);
+    }
+
+    /* Capsule Pill Tabs */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-subtle);
+      background-color: var(--callout-ivory);
+      color: var(--navy);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-tab:hover {
+      background-color: var(--card-gold-ivory);
+      border-color: var(--gold-foil);
+    }
+
+    .pill-tab.active {
+      background-color: var(--oxblood);
+      color: var(--on-dark);
+      border-color: var(--oxblood);
+    }
+
+    .pill-tab.navy-active.active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+      gap: var(--space-md);
+    }
+
+    .tab-panel.active {
+      display: grid;
+    }
+
+    /* Flipcards (Accessible Click + Keyboard) */
+    .flipcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flipcard-btn {
+      width: 100%;
+      text-align: right;
+      background-color: var(--card-gold-ivory);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      min-height: 150px;
+      color: var(--navy);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flipcard-btn:hover {
+      background-color: var(--callout-ivory);
+    }
+
+    .flipcard-btn.flipped {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border-color: var(--gold-foil);
+    }
+
+    .flipcard-face-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--oxblood);
+    }
+
+    .flipcard-btn.flipped .flipcard-face-label {
+      color: var(--gold-foil);
+    }
+
+    .flipcard-front-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .flipcard-back {
+      display: none;
+      font-size: var(--body-size);
+      line-height: 1.75;
+    }
+
+    .flipcard-btn.flipped .flipcard-front {
+      display: none;
+    }
+
+    .flipcard-btn.flipped .flipcard-back {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--radius-callout);
+      background-color: var(--callout-ivory);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: transparent;
+      border: none;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--navy);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--card-gold-ivory);
+    }
+
+    .accordion-indicator {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      color: var(--oxblood);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-subtle);
+      padding-top: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .accordion-item.open .accordion-panel {
+      display: grid;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      background-color: var(--callout-ivory);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 560px;
+    }
+
+    thead th {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--gold-foil);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--card-gold-ivory);
+    }
+
+    /* Lists */
+    ul.structured-list, ol.structured-list {
+      margin: 0;
+      padding-inline-start: 1.5rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    ul.structured-list li, ol.structured-list li {
+      line-height: 1.75;
+    }
+
+    /* Pure Quranic Ayah Block & Grammatical Word Tokens */
+    .ayah-box {
+      background-color: var(--callout-ivory);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ayah-pure-text {
+      font-family: var(--font-scripture);
+      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+      line-height: 2.15;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .ayah-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--oxblood);
+    }
+
+    .word-tokens-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+
+    .word-token-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-callout);
+      border: 1px solid var(--gold-foil);
+      background-color: var(--callout-ivory);
+      color: var(--navy);
+      font-family: var(--font-scripture);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-token-btn:hover {
+      background-color: var(--card-gold-ivory);
+    }
+
+    .word-token-btn.selected {
+      background-color: var(--oxblood);
+      color: var(--on-dark);
+      border-color: var(--oxblood);
+    }
+
+    /* Historical Biography Filter & Cards */
+    .bio-card {
+      background-color: var(--callout-ivory);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .bio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-subtle);
+      padding-bottom: var(--space-sm);
+    }
+
+    .bio-era-pill {
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--card-slate);
+      color: var(--navy);
+      border: 1px solid var(--outline-slate);
+      border-radius: var(--radius-pill);
+      padding: 2px 12px;
+    }
+
+    /* Horizontal 5-Question MCQ Quiz */
+    .quiz-container {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--gold-foil);
+      padding-bottom: var(--space-md);
+    }
+
+    .quiz-score-badge {
+      background-color: var(--oxblood);
+      color: var(--gold-foil);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      padding: var(--space-xs) var(--space-lg);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .quiz-step-dots {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .quiz-step-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-foil);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-dark-muted);
+      background-color: transparent;
+    }
+
+    .quiz-step-dot.current {
+      background-color: var(--gold-foil);
+      color: var(--navy);
+    }
+
+    .quiz-step-dot.answered-correct {
+      background-color: var(--positive);
+      color: var(--on-dark);
+      border-color: var(--on-dark);
+    }
+
+    .quiz-step-dot.answered-partial {
+      background-color: var(--oxblood);
+      color: var(--on-dark);
+      border-color: var(--gold-foil);
+    }
+
+    .quiz-question-card {
+      background-color: var(--callout-ivory);
+      color: var(--navy);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-modular);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-option-wrapper {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: right;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-callout);
+      border: 1px solid var(--outline-subtle);
+      background-color: var(--bg-parchment);
+      color: var(--navy);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--card-gold-ivory);
+      border-color: var(--gold-foil);
+    }
+
+    .quiz-option-btn.selected-correct {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+      color: var(--navy);
+    }
+
+    .quiz-option-btn.selected-partial {
+      background-color: var(--error-bg);
+      border: 1px solid var(--oxblood);
+      color: var(--oxblood);
+    }
+
+    .quiz-option-btn.reveal-correct {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+    }
+
+    .option-letter {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--oxblood);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--radius-pill);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--callout-ivory);
+    }
+
+    .option-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-callout);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      border-right: 3px solid var(--gold-foil);
+      background-color: var(--card-gold-ivory);
+      color: var(--navy);
+    }
+
+    .option-feedback.correct-fb {
+      background-color: var(--positive-bg);
+      border-right-color: var(--positive);
+    }
+
+    .option-feedback.partial-fb {
+      background-color: var(--warning-bg);
+      border-right-color: var(--oxblood);
+    }
+
+    .quiz-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-nav-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-foil);
+      background-color: var(--gold-foil);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-nav-btn:hover:not(:disabled) {
+      background-color: var(--card-gold-ivory);
+    }
+
+    .quiz-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-nav-btn.secondary {
+      background-color: transparent;
+      color: var(--on-dark);
+    }
+
+    /* Footer */
+    .closing-footer {
+      background-color: var(--oxblood);
+      color: var(--on-dark);
+      border-top: 2px solid var(--gold-foil);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .closing-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @container (min-width: 680px) {
+      .split-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+
+    @container (max-width: 679px) {
+      .split-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .lecture-section, .tracker-card, .quiz-container {
+        padding: var(--space-md);
+      }
+      .hero-banner {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO MASTHEAD -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-top-row">
+        <span class="hero-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/>
+          </svg>
+          <span>سلسلة وحدة القلب — ہارٹ موڈیول (قرآن کریم کو دل سے سمجھنے کا سفر)</span>
+        </span>
+        <div class="hero-meta-badges">
+          <span class="meta-tag">المحاضرة الثانية والعشرون (Lecture 22)</span>
+          <span class="meta-tag">تقديم: معلمة أم زيشان (مديرة جامعة أمينة) / معلمة زبيدة باجي</span>
+        </div>
+      </div>
+
+      <div class="hero-title-group">
+        <h1 class="hero-title">
+          وحدة القلب: <span class="gold-highlight">سورة القدر وأسرار التدبّر وحقائق الوحي</span>
+        </h1>
+        <p class="hero-subtitle">
+          بوابة دراسية تحليلية شاملة لمحاضرة «وحدة القلب» الثانية والعشرين، تجمع بين التفسير اللغوي لسورة القدر، وبناء التقوى انطلاقاً من التوبة، وأسرار الوحي ووظائف النبوة الأربع عن حكيم الإسلام القاري محمد طيب القاسمي رحمه الله، وتراجم القارئات والحافظات عن أبي عبد القادر محمد طاهر رحيمي مدني رحمه الله.
+        </p>
+      </div>
+
+      <div class="hero-invocation">
+        <p class="scripture-text" style="margin:0;">
+          إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ۝ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ۝ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ
+        </p>
+        <p class="hero-invocation-note">
+          صَدَقَ اللَّهُ الْعَلِيُّ الْعَظِيمُ وَصَدَقَ رَسُولُهُ النَّبِيُّ الْكَرِيمُ، وَنَحْنُ عَلَىٰ ذَٰلِكَ مِنَ الشَّاهِدِينَ وَالشَّاكِرِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ — الْحَمْدُ لِلَّهِ ثُمَّ الْحَمْدُ لِلَّهِ ثُمَّ الْحَمْدُ لِلَّهِ.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- STUDY TRACKER & NAVIGATION -->
+    <section class="tracker-card" aria-label="متابعة التقدم في المحاضرة وفهرس الأقسام">
+      <div class="tracker-header">
+        <h2 class="tracker-title">خريطة المحاضرة ومتابعة الإنجاز الدراسي</h2>
+        <div class="tracker-stats">
+          <span class="stat-pill" id="sections-completed-pill">الأقسام المراجعة: 0 من 9</span>
+          <span class="stat-pill" id="quiz-live-pill">نتيجة الاختبار: 0 / 5</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="overall-progress-fill"></div>
+      </div>
+
+      <div class="slider-control-group">
+        <label class="slider-label" for="study-depth-slider">
+          <span>مؤشر عمق المراجعة الذاتية (اسحب لتحديث مستوى تركيزك وإتمامك للأقسام):</span>
+          <span id="study-depth-label">0% — بداية الرحلة القلبية</span>
+        </label>
+        <input type="range" id="study-depth-slider" class="study-slider" min="0" max="100" step="10" value="0" oninput="onStudySliderChange(this.value)">
+      </div>
+
+      <nav class="nav-pills-wrap" aria-label="التنقل السريع بين أقسام المحاضرة">
+        <a class="nav-pill" data-nav="intro" href="#sec-intro">المقدمة والمرجعيات</a>
+        <a class="nav-pill" data-nav="part1" href="#sec-part1">1. التلاوة والشكر والتدبر</a>
+        <a class="nav-pill" data-nav="part2" href="#sec-part2">2. سورة القدر والتقوى</a>
+        <a class="nav-pill" data-nav="part3" href="#sec-part3">3. أسرار الوحي وحفظه</a>
+        <a class="nav-pill" data-nav="part4" href="#sec-part4">4. وظائف النبوة الأربع</a>
+        <a class="nav-pill" data-nav="part5" href="#sec-part5">5. سير القارئات والحافظات</a>
+        <a class="nav-pill" data-nav="ayah-pure" href="#sec-ayah-pure">الآيات المجردة</a>
+        <a class="nav-pill" data-nav="ayah-grammar" href="#sec-ayah-grammar">التحليل النحوي والصرفي</a>
+        <a class="nav-pill" data-nav="hadith" href="#sec-hadith">الأحاديث والآثار</a>
+        <a class="nav-pill" href="#sec-stories">القصص والأمثال</a>
+        <a class="nav-pill" href="#sec-quiz">الاختبار التقييمي (5 أسئلة)</a>
+      </nav>
+    </section>
+
+    <!-- INTRODUCTION & FRAMEWORKS -->
+    <section id="sec-intro" class="lecture-section">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">الإطار التأسيسي والمصادر العلمية للمحاضرة 22</span>
+          <h2 class="section-heading">المقدمة العامة: منهج «وحدة القلب» ومصادرها الكلاسيكية</h2>
+          <p class="section-lead">تجمع هذه المحاضرة بين التفسير التحليلي لسورة القدر، وعلم أصول التدبر، والتزكية السلوكية، بالاستناد إلى مصدرين علميين أساسيين وكتاب تاريخي مكمل.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="intro" onclick="toggleSectionDone('intro', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: Authorities Switcher -->
+      <div class="pill-tabs" role="tablist" aria-label="المصادر العلمية للمحاضرة">
+        <button type="button" class="pill-tab active" onclick="switchTabGroup('intro-auth', 'auth-qasmi', this)">1. حكيم الإسلام القاري محمد طيب القاسمي</button>
+        <button type="button" class="pill-tab" onclick="switchTabGroup('intro-auth', 'auth-madani', this)">2. أبو عبد القادر محمد طاهر رحيمي مدني</button>
+        <button type="button" class="pill-tab" onclick="switchTabGroup('intro-auth', 'auth-hind', this)">3. تذكرة قارئانِ هند ومنهج السلسلة</button>
+      </div>
+
+      <div id="auth-qasmi" class="tab-panel active" data-group="intro-auth">
+        <div class="modular-card">
+          <span class="source-tag">المرجع الكلاسيكي الأول</span>
+          <h3 class="card-title">حكيم الإسلام حضرت مولانا قاري محمد طيب القاسمي رحمه الله</h3>
+          <p>استُمدّت من موسوعته العلمية ذات العشر مجلدات: <strong>«خطبات حكيم الإسلام»</strong>، المباحث الدقيقة المتعلقة بـ:</p>
+          <ul class="structured-list">
+            <li>حقيقة حفظ القرآن الكريم لفظاً ومعنىً، وكيف يتكفل الله بحفظ السنة النبوية بوصفها بيان القرآن.</li>
+            <li>وظائف النبوة الأربع (تلاوة الآيات، تعليم الكتاب، تعليم الحكمة بنوعيها النظرية والعملية، وتزكية النفوس).</li>
+            <li>ضرورة تصفية القلب وتزكيته بالمجاهدات والرياضات كي ينتقل الإدراك من مستوى الألفاظ إلى المعاني فالحقائق فالمعارف والكيفيات.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="auth-madani" class="tab-panel" data-group="intro-auth">
+        <div class="modular-card slate">
+          <span class="source-tag">المرجع التاريخي الثاني</span>
+          <h3 class="card-title">أبو عبد القادر محمد طاهر رحيمي مدني رحمه الله</h3>
+          <p>عالم مدفون في <strong>جنة البقيع بالمدينة المنورة</strong> إن شاء الله، ومؤلف الموسوعة الضخمة <strong>«فضائل حفاظ القرآن»</strong> التي تضم تراجم <strong>52 قارئةً وحافظةً</strong> عبر التاريخ الإسلامي.</p>
+          <ul class="structured-list">
+            <li>تبرز هذه التراجم كيف يتحول الإنسان تحولاً مجسّماً عملياً إذا تشبع بالقرآن الكريم وأتمّ أربع مراحل التلاوة والتعليم والحكمة والتزكية.</li>
+            <li>افتتحت المعلمة هذه المختارات بسيرة <strong>آسية بنت أحمد بن عبد الدائم</strong> وختمتها بسيرة <strong>السيدة آسية زوجة فرعون رضي الله عنها</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="auth-hind" class="tab-panel" data-group="intro-auth">
+        <div class="modular-card ivory">
+          <span class="source-tag">المنهج التربوي وسياق المحاضرة 22</span>
+          <h3 class="card-title">«تذكرة قارئانِ هند» ومنهج وحدة القلب (Heart Module)</h3>
+          <ul class="structured-list">
+            <li><strong>«تذكرة قارئانِ هند»</strong>: ذُكر فيه موقف العلامة محمد إقبال في نصيحته لأسرة وجيهة بتسميع القرآن للحامل ليقع الأثر القرآني على الجنين.</li>
+            <li><strong>منهجية التدرج الهادئ</strong>: منذ بداية «وحدة القلب» لم تتعجل المعلمة، بل سارت <em>آيةً آية وسورةً سورة</em> وفق ما يفتح الله به من توفيق، حتى بلغت الآن <strong>سورة القدر</strong>.</li>
+            <li><strong>سر الإلهام قبل المحاضرة</strong>: في صباح يوم المحاضرة كانت المعلمة قلقة لعدم اكتمال عرضها التقديمي (`Presentation`) ولتأخر تصديقه ومراجعته (`تصدیق`)، فألقى الله في قلبها أثناء تأملها في التدبر لفتة الضمير «هُ» في أول سورة القدر.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="geo-divider" aria-hidden="true">
+        <span class="geo-divider-line"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="5" y="5" width="14" height="14"/>
+          <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+        </svg>
+        <span class="geo-divider-line"></span>
+      </div>
+
+      <!-- Interactive 2: Concept Flipcards -->
+      <div>
+        <h3 class="card-title" style="margin-bottom: var(--space-sm);">بطاقات التثبيت المفاهيمية (انقر على أي بطاقة لقلبها واستكشاف تفصيلها):</h3>
+        <div class="flipcard-grid">
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard(this)">
+            <div class="flipcard-front">
+              <span class="flipcard-face-label">الوجه الأمامي — انقر للكشف</span>
+              <h4 class="flipcard-front-title">ما هو هدف «وحدة القلب» (ہارٹ موڈیول)؟</h4>
+            </div>
+            <div class="flipcard-back">
+              <span class="flipcard-face-label">التوضيح المصدري</span>
+              <p style="margin:0;">رحلة لفهم القرآن الكريم بالقلب («قرآن کریم کو دل سے سمجھنے کا سفر»)، تقوم على التروي آيةً فآية دون استعجال، مع نسبة الفضل في استمرارها إلى إخلاص الطالبات وطلبهن الصادق.</p>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard(this)">
+            <div class="flipcard-front">
+              <span class="flipcard-face-label">الوجه الأمامي — انقر للكشف</span>
+              <h4 class="flipcard-front-title">المدارس العلمية المجمّعة في المحاضرة</h4>
+            </div>
+            <div class="flipcard-back">
+              <span class="flipcard-face-label">التوضيح المصدري</span>
+              <p style="margin:0;">تدمج المحاضرة بين الفقه السني الكلاسيكي، والدقة اللغوية والنحوية، والتربية الروحية والعرفانية السنية الموروثة عن مشايخ الحديث في الهند والمدينة المنورة.</p>
+            </div>
+          </button>
+
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard(this)">
+            <div class="flipcard-front">
+              <span class="flipcard-face-label">الوجه الأمامي — انقر للكشف</span>
+              <h4 class="flipcard-front-title">كيف جاء موضوع المحاضرة في صبيحتها؟</h4>
+            </div>
+            <div class="flipcard-back">
+              <span class="flipcard-face-label">التوضيح المصدري</span>
+              <p style="margin:0;">كانت المعلمة في قلق من صباح اليوم لأن عرضها لم يكتمل وما أُعدّ منه لم يُصدَّق بعدُ، فألهمها الله في لحظة التفكير بالتدبر سرّ الضمير «هُ» في ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾ ومنه تفرعت مباحث خطبات حكيم الإسلام وتراجم القارئات.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART I: RECITATION, GRATITUDE, AND TADABBUR -->
+    <section id="sec-part1" class="lecture-section variant-slate">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم الأول (Part I)</span>
+          <h2 class="section-heading">التلاوة والشكر والأمر الإلهي بالتدبّر وقاعدة «التعلق قبل الإصلاح»</h2>
+          <p class="section-lead">تأسيس العلاقة القلبية مع القرآن الكريم بوصفها شرطاً سابقاً لأي إصلاح عملي في سلوك الإنسان وحياته.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="part1" onclick="toggleSectionDone('part1', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: Subtopic Tabs -->
+      <div class="pill-tabs" role="tablist" aria-label="فروع القسم الأول">
+        <button type="button" class="pill-tab navy-active active" onclick="switchTabGroup('part1-tabs', 'p1-shukr', this)">1. التلاوة الافتتاحية والشكر</button>
+        <button type="button" class="pill-tab navy-active" onclick="switchTabGroup('part1-tabs', 'p1-tadabbur', this)">2. التأصيل القرآني للتدبّر (ص: 29)</button>
+        <button type="button" class="pill-tab navy-active" onclick="switchTabGroup('part1-tabs', 'p1-taalluq', this)">3. قاعدة: التعلق قبل الإصلاح</button>
+      </div>
+
+      <div id="p1-shukr" class="tab-panel active" data-group="part1-tabs">
+        <div class="modular-card ivory">
+          <h3 class="card-title">1. التلاوة الافتتاحية والتعبير عن الشكر العميق</h3>
+          <ul class="structured-list">
+            <li><strong>التلاوة:</strong> افتُتحت الجلسة بتلاوة آيات سورة القدر (1–5): ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ... سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ﴾ ثم التصديق والشكر بالصيغة المأثورة.</li>
+            <li><strong>الشكر بلا حدود:</strong> مهما بالغ العبد في شكر الله وامتنانه يظل مقصراً أمام نعمة التوفيق الإلهي التي يسّرها للاتصال بكلام الله وفهمه بالقلب.</li>
+            <li><strong>التواضع أمام حق التدبر:</strong> أشارت المعلمة أننا وإن كنا مقصرين عن بلوغ كمال حق التدبر في كلام الله، فإننا مأمورون أن نخصص قدراً من وقتنا للتفكر في القرآن وطلب الهداية العملية منه، حتى نعمل بأمر الله ولو في درجة من الدرجات.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="p1-tadabbur" class="tab-panel" data-group="part1-tabs">
+        <div class="modular-card ivory">
+          <h3 class="card-title">2. التأصيل القرآني للتدبّر — سورة ص (38: 29)</h3>
+          <div class="nested-callout">
+            <p class="scripture-text" style="margin:0;">كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ</p>
+            <p style="margin:0;">«كتابٌ عظيم الشأن مباركٌ أنزلناه إليك يا حبيب الله ﷺ ليتفكروا ويتدبروا في آياته، وليتذكر ويتعظ به أولو الألباب».</p>
+          </div>
+          <ul class="structured-list">
+            <li><strong>تعريف «أولي الألباب»:</strong> هم أهل العقول الذين يُخضعون عقولهم للشريعة، ويوافقونها بالقرآن والحديث، لا من يعرضون عن الوحي بأهوائهم.</li>
+            <li><strong>الأسلوب النحوي والبلاغي (أمرٌ بصورة خبر — Amr bisoorat-i-Khabar):</strong> قوله تعالى ﴿لِّيَدَّبَّرُوا﴾ ليس مجرد خبر يُتلى للمعلومة المجردة، بل هو <strong>أمر إلهي إلزامي بصيغة الخبر</strong> يوجب علينا التأمل في القرآن والنظر فيما يقوله ربنا، وبأي أسلوب يخاطبنا، وبماذا يأمرنا، وكيف نعمل به.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="p1-taalluq" class="tab-panel" data-group="part1-tabs">
+        <div class="modular-card ivory">
+          <h3 class="card-title">3. القاعدة الكبرى: «التعلق قبل الإصلاح» (Connection Before Correction)</h3>
+          <ul class="structured-list">
+            <li><strong>القاعدة («کنکشن بیفور ڈکشن»):</strong> لا يمكن أن يقع إصلاح في الأخلاق والأفعال دون بناء التعلق والصلة أولاً؛ وهذا يشمل العلاقة مع الناس، ومع القرآن الكريم، ومع النبي الكريم ﷺ، ومع الله سبحانه وتعالى.</li>
+            <li><strong>القلب مركز النزول وحاكم الجسد:</strong> القلب هو موضع نزول القرآن الكريم، والقلب هو <strong>«ملك البدن» («دل بدن کا بادشاہ ہے»)</strong>، وحكمه نافذ على سائر الجوارح.</li>
+            <li><strong>التحول الحتمي للحياة:</strong> متى ما صلح القلب بالقرآن، فإن الحياة التي تنبعث من هذا القلب لا بد — حتماً ولزوماً — أن تتغير نحو التحول العملي الذي يريده الله عبر القرآن في حياتنا.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Heart-Body Governance Stepper -->
+      <div class="modular-card ivory">
+        <h3 class="card-title">مسار التحول القلبي التفاعلي (خطوات الانتقال من التعلق إلى تغيير الحياة)</h3>
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab active" onclick="setGovernanceStep(0, this)">الخطوة 1: بناء التعلق</button>
+          <button type="button" class="pill-tab" onclick="setGovernanceStep(1, this)">الخطوة 2: نزول القرآن على القلب</button>
+          <button type="button" class="pill-tab" onclick="setGovernanceStep(2, this)">الخطوة 3: سلطنة القلب على البدن</button>
+          <button type="button" class="pill-tab" onclick="setGovernanceStep(3, this)">الخطوة 4: التحول الحتمي</button>
+        </div>
+        <div id="gov-step-display" class="nested-callout navy-accent">
+          <strong id="gov-step-title">الخطوة 1: بناء التعلق الصادق (Connection Before Correction)</strong>
+          <p id="gov-step-desc" style="margin:0;">لا إصلاح قبل الاتصال؛ يبدأ المسلم ببناء صلة حية مع القرآن، ثم مع الرسول ﷺ، ومع الله سبحانه وتعالى، مستمعاً لما يقوله الله وبأي أسلوب يوجه الخطاب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART II: LINGUISTIC ANALYSIS OF SURAH AL-QADR & TAQWA -->
+    <section id="sec-part2" class="lecture-section">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم الثاني (Part II)</span>
+          <h2 class="section-heading">التحليل اللغوي لسورة القدر ومفهوم التقوى والتوبة</h2>
+          <p class="section-lead">كيف أودع الله سرّ السورة كلها في ضميرٍ واحد غير مذكورٍ مرجعُه لفظاً، وما الغاية التربوية الجامعة التي يطبع بها القرآنُ قلبَ الإنسان؟</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="part2" onclick="toggleSectionDone('part2', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: Pronoun "Hu" Analyzer -->
+      <div class="modular-card navy-surface">
+        <span class="source-tag">المختبر اللغوي — إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ</span>
+        <h3 class="card-title">أسرار الضمير المتصل «هُ» في سورة القدر</h3>
+        <p style="margin:0;">انقر على أجزاء الآية أدناه لاستكشاف الوجه الظاهري مقابل السر الإعجازي والتدبري:</p>
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab active" onclick="showPronounAspect('hu', this)">الضمير «هُ» (أَنزَلْنَاهُ)</button>
+          <button type="button" class="pill-tab" onclick="showPronounAspect('omission', this)">غياب لفظ «القرآن»</button>
+          <button type="button" class="pill-tab" onclick="showPronounAspect('qadr', this)">مصدر شرف ليلة القدر</button>
+        </div>
+        <div id="pronoun-detail-box" class="nested-callout" style="color: var(--navy);">
+          <strong>أكثر كلمة تمسّ القلب وتدفع إلى التدبر: الضمير «هُ»</strong>
+          <p style="margin:0;">لفت الله نظر المعلمة قبل الدرس إلى أن أكثر كلمة تلامس القلب وتنبه الغافل للتدبر في مطلع سورة القدر هي الضمير الغائب المتصل «هُ» في قوله ﴿إِنَّا أَنزَلْنَاهُ﴾ («إنا أنزلناه»).</p>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Taqwa & Taubah Ladder Accordion + Kalamullah Flipcards -->
+      <div class="split-two">
+        <div class="modular-card ivory">
+          <h3 class="card-title">سُلّم التقوى: من التوبة إلى الثبات</h3>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>1. ثمرة القرآن في كلمة واحدة: «متقي / تقوى»</span>
+                <span class="accordion-indicator">اضغط للتفصيل</span>
+              </button>
+              <div class="accordion-panel">
+                <p style="margin:0;">لو سُئل: ماذا نصير في كلمة واحدة إذا تشكّلنا على منهج القرآن الكريم؟ الجواب هو: <strong>متّقين (تقوى)</strong>؛ فالقرآن يصنع منا أهل تقوى ويسير بنا على طريقها.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>2. مجاهدة النفس وعداوة الشيطان المستمرة</span>
+                <span class="accordion-indicator">اضغط للتفصيل</span>
+              </button>
+              <div class="accordion-panel">
+                <p style="margin:0;">طريق التقوى ليس يسيراً لأن النفس ملازمة لنا، والشيطان نازلٌ إلى عداوتنا ولن يكفّ عن عداوته إلى آخر لحظة في العمر. فلا يتصور أن ينقلب المرء في ليلة واحدة موافقاً للقرآن تماماً، بل هو جهد يومي مستمر («دن بہ دن») للتشكل بصبغة القرآن.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>3. الاستغفار والتوبة: الدرجة الأولى من التقوى</span>
+                <span class="accordion-indicator">اضغط للتفصيل</span>
+              </button>
+              <div class="accordion-panel">
+                <p style="margin:0;">عند وقوع القصور أو الخطأ — ونحن بشر نخطئ — نتدارك بالاستغفار، وقد عرّف الله نفسه بـ<strong>الرحمن الرحيم</strong> فلا يأس ولا قنوط. بل إن <strong>أول درجة وأول سُلّمة من سلالم التقوى هي التوبة («تقویٰ کی پہلی سیڑھی ہی توبہ ہے»)</strong>؛ فكل الوعود التي وعد الله بها المتقين في الدنيا والآخرة ثابتةٌ نفسها للتائبين، فمتى تاب العبد من ذنوبه خطا مباشرة إلى صفوف التقوى.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modular-card">
+          <span class="source-tag">عظمة القرآن وعظمة المتكلم به</span>
+          <h3 class="card-title">حقيقة الكلام الإلهي: مقارنة بين القرآن وسائر الكتب</h3>
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard(this)">
+            <div class="flipcard-front">
+              <span class="flipcard-face-label">انقر للمقارنة</span>
+              <h4 class="flipcard-front-title">لماذا دخول عظمة القرآن للقلب هو دخول عظمة الله؟</h4>
+            </div>
+            <div class="flipcard-back">
+              <span class="flipcard-face-label">الجواب من المحاضرة</span>
+              <p style="margin:0;">لأن سائر الكتب السماوية يُقال لها كلام الله <strong>مجازاً («کلام مجازاً»)</strong>، أما القرآن الكريم فهو <strong>كلام الله حقيقةً («حقیقتاً اللہ کا کلام ہے»)</strong>، وقد تكلم الله به وأكرمنا بهذه النعمة ببركة حبيبنا محمد المصطفى ﷺ. فعظمة القرآن هي من عظمة الله.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART III: SECRETS OF REVELATION BY QARI TAYYIB QASMI -->
+    <section id="sec-part3" class="lecture-section variant-gold">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم الثالث (Part III)</span>
+          <h2 class="section-heading">أسرار الوحي وحقائقه — في ضوء خطبات حكيم الإسلام القاري محمد طيب القاسمي رحمه الله</h2>
+          <p class="section-lead">من السند العلمي للشيخ مولانا يوسف صاحب رحمه الله إلى الحفظ الإلهي المزدوج للألفاظ والمعاني والحديث الشريف.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="part3" onclick="toggleSectionDone('part3', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: 4-Year Curriculum & Academic Lineage Timeline -->
+      <div class="modular-card ivory">
+        <h3 class="card-title">1. السند العلمي والوفاء للشيوخ: أربع سنوات في رحاب الشيخ مولانا يوسف صاحب (دامت بركاتهم العالية / رحمه الله)</h3>
+        <p style="margin:0;">أستاذ المعلمة وشيخ الحديث في مدرستها — وهو <strong>نجل حكيم الإسلام مولانا قاري محمد طيب القاسمي رحمه الله</strong> (ولم تكن تعلم بهذه القرابة وقت تلقّيها عنه ولا حين أوصاها بخطبات والده). اختر كل سنة دراسية لاستعراض المنهج وطريقة التدريس:</p>
+
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab active" onclick="showCurriculumYear(1, this)">السنة الأولى: علم الصرف</button>
+          <button type="button" class="pill-tab" onclick="showCurriculumYear(2, this)">السنة الثانية: التفسير والإجراء</button>
+          <button type="button" class="pill-tab" onclick="showCurriculumYear(3, this)">السنة الثالثة: مشكاة المصابيح</button>
+          <button type="button" class="pill-tab" onclick="showCurriculumYear(4, this)">السنة الرابعة: صحيح البخاري</button>
+          <button type="button" class="pill-tab" onclick="showCurriculumYear(5, this)">الوصية الذهبية بعد الفراغ</button>
+        </div>
+
+        <div id="curriculum-detail" class="nested-callout">
+          <strong>السنة الأولى — علم الصرف</strong>
+          <p style="margin:0;">درّسها الشيخ علم الصرف في السنة الأولى، وتؤكد المعلمة أنها لم ترَ قط أحداً يدرّس علم الصرف بمثل طريقته وإتقانه، مع ثبات وتيرته وأسلوبه من اليوم الأول إلى اليوم الأخير بحيث كانت الطالبات يكتبن كل كلمة من تقريره.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Khayriyyat & Dual Preservation Tabs + Interactive Comparison Table -->
+      <div class="card-grid">
+        <div class="modular-card ivory">
+          <h3 class="card-title">2. مراتب الخيرية في «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</h3>
+          <ul class="structured-list">
+            <li><strong>أول جائزة للاتصال بالقرآن:</strong> نيل وسام <strong>«الخيرية»</strong> سواء كان العبد <strong>متعلماً (طالباً)</strong> أو <strong>معلماً</strong>.</li>
+            <li><strong>سعة الرحمة في رواية «أو علمه»:</strong> حتى لا ينقطع عن الخيرية من لم تسنح له فرصة التدريس، تشمل الخيرية المتعلم أو المعلم أو المُرغِّب الداعي القلوبَ إلى القرآن (<strong>الترغيب</strong>).</li>
+            <li><strong>الميزان الكوني والتاريخي للخيرية:</strong>
+              <ul>
+                <li>سكان الأرض قرابة <strong>7.5 مليار إنسان («ساڑھے سات ارب»)</strong>، منهم قرابة <strong>1.25 إلى 1.5 مليار مسلم («سوا ارب / 1.5+ billion»)</strong>.</li>
+                <li>أمة محمد ﷺ هي <strong>خير أمة</strong>: ﴿كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ﴾.</li>
+                <li>أفضل الأزمنة هو زمن الصحابة: <strong>«خَيْرُ الْقُرُونِ قَرْنِي ثُمَّ الَّذِينَ يَلُونَهُمْ»</strong> (والقرن مئة عام؛ وقد توفي آخر صحابي سنة <strong>110 هـ</strong>).</li>
+                <li>وأفضل أفراد هذه الأمة إلى يوم القيامة هم أهل القرآن تعلّماً وتعليماً وترغيباً.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="modular-card slate">
+          <h3 class="card-title">3. أمانة النبوة في الألفاظ والمعاني</h3>
+          <ul class="structured-list">
+            <li><strong>القرآن مجموع أمرين:</strong> <strong>الألفاظ</strong> و<strong>المعاني</strong>؛ وكلاهما <strong>مُنزَل من الله («مُنزَل من الله»)</strong>.</li>
+            <li><strong>الأمانة في الألفاظ:</strong> كان رسول الله ﷺ يقرأ على الصحابة الحاضرين ما ينزل من الألفاظ كما هي حرفياً دون زيادة كلمة أو نقصانها، وهي وظيفة ﴿يَتْلُو عَلَيْهِمْ آيَاتِكَ﴾.</li>
+            <li><strong>الأمانة في المعاني:</strong> كما تُنزل الألفاظ، كانت المعاني والمرادات الإلهية تُلقى في قلبه ﷺ فيرويها ولا يذكر معنىً من تلقاء نفسه، وبرهان ذلك: ﴿وَمَا يَنطِقُ عَنِ الْهَوَىٰ ۝ إِنْ هُوَ إِلَّا وَحْيٌ يُوحَىٰ﴾.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Filterable Table for Divine Guarantee -->
+      <div class="modular-card ivory">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <h3 class="card-title">4. جدول الضمان الإلهي المطلق (سورة الحجر 15:9 وسورة القيامة 75:16–19)</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab active" onclick="filterGuaranteeRows('all', this)">عرض الكل</button>
+            <button type="button" class="pill-tab" onclick="filterGuaranteeRows('alfaz', this)">حفظ الألفاظ والقراءة</button>
+            <button type="button" class="pill-tab" onclick="filterGuaranteeRows('bayan', this)">حفظ المعاني والحديث</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>النص القرآني / الدليل</th>
+                <th>الدلالة اللغوية والأصولية</th>
+                <th>النتيجة العقدية والعلمية</th>
+              </tr>
+            </thead>
+            <tbody id="guarantee-table-body">
+              <tr data-cat="alfaz">
+                <td>﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾</td>
+                <td>ضمان إلهي مباشر بصيغة التأكيد للذكر المنزّل.</td>
+                <td>بقاء الألفاظ والمعاني محفوظة إلى يوم القيامة مهما حاول المحرِّفون، والحق هو الغالب.</td>
+              </tr>
+              <tr data-cat="alfaz">
+                <td>﴿لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ﴾</td>
+                <td>سبب النزول: كان النبي ﷺ يسرع بتحريك لسانه عند الوحي خوف النسيان فتقع عليه مشقة.</td>
+                <td>الطمأنينة الإلهية؛ ألا يتعجل بتحريك اللسان خوف التفلّت.</td>
+              </tr>
+              <tr data-cat="alfaz">
+                <td>حرف الجر <strong>«عَلَى»</strong> في ﴿إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ﴾</td>
+                <td>تأتي «عَلَى» للإلزام والذمة والالتزام؛ كقولهم: <strong>«عَلَيَّ أَلْفُ دِرْهَمٍ»</strong> أي لزم عليّ أداؤها.</td>
+                <td><strong>دوام الجمع</strong> في القلب الصدري و<strong>دوام القراءة</strong> على اللسان بلا خطأ في الحفظ ولا زلل في الأداء.</td>
+              </tr>
+              <tr data-cat="bayan">
+                <td>التمييز بين <strong>اللفظ</strong> و<strong>المعنى</strong></td>
+                <td>الألفاظ تُقرأ وتُتلى، أما المعاني فلا تُقرأ بل <strong>تُفهم</strong>؛ لذا اقتضت الحكمة آيةً مستقلة للمعاني.</td>
+                <td>آية ﴿جَمْعَهُ وَقُرْآنَهُ﴾ تكفلت باللفظ تلاوةً وجمعاً، ولم تذكر البيان حتى تلتها الآية التالية.</td>
+              </tr>
+              <tr data-cat="bayan">
+                <td>﴿ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ﴾</td>
+                <td>«البيان» هو فتح المعاني وتفصيلها وتوضيح مقاصد القرآن الكريم.</td>
+                <td>هذا البيان هو <strong>الحديث الشريف والسنة النبوية</strong>؛ فلو تُرك القرآن بلا بيان لتشعبت المعنى الواحد إلى آلاف التأويلات، لذا فالحديث محفوظ مع القرآن إلى قيام الساعة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART IV: THE FOUR DUTIES OF PROPHETHOOD -->
+    <section id="sec-part4" class="lecture-section variant-slate">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم الرابع (Part IV)</span>
+          <h2 class="section-heading">وظائف النبوة الأربع (وظائفِ نبوت) وأمثال التدريب العملي والتزكية</h2>
+          <p class="section-lead">كيف تكتمل التربية القرآنية بالانتقال من مجرد سماع الألفاظ إلى المعاني، ثم الأسوة العملية، ثم تصفية القلب ليدرك الحقائق والمعارف.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="part4" onclick="toggleSectionDone('part4', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: 4 Prophetic Duties Selector -->
+      <div class="modular-card ivory">
+        <h3 class="card-title">مصفوفة وظائف النبوة الأربع (انقر على كل وظيفة لاستعراض تفصيلها التطبيقي):</h3>
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab navy-active active" onclick="showDutyDetail(1, this)">1. تلاوة الآيات</button>
+          <button type="button" class="pill-tab navy-active" onclick="showDutyDetail(2, this)">2. تعليم الكتاب</button>
+          <button type="button" class="pill-tab navy-active" onclick="showDutyDetail(3, this)">3. تعليم الحكمة (النظرية والعملية)</button>
+          <button type="button" class="pill-tab navy-active" onclick="showDutyDetail(4, this)">4. تزكية النفس وتصفية القلب</button>
+        </div>
+        <div id="duty-detail-panel" class="nested-callout navy-accent">
+          <strong>1. تلاوة الآيات (تلاوتِ آیات)</strong>
+          <p style="margin:0;">وهو تبليغ آيات الله وتلاوتها قراءةً على الناس كلمةً بكلمة كما أُنزلت، وإيصال القرآن الكريم كاملاً إلى الأمة دون أي نقص أو زيادة.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Practical Analogies + Spiritual Perception Slider -->
+      <div class="split-two">
+        <div class="modular-card">
+          <h3 class="card-title">الأمثال الثلاثة على ضرورة الحكمة العملية (من حكيم الإسلام رحمه الله)</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab active" onclick="showAnalogy('roti', this)">مثل خبز الرغيف</button>
+            <button type="button" class="pill-tab" onclick="showAnalogy('tailor', this)">مثل فن الخياطة</button>
+            <button type="button" class="pill-tab" onclick="showAnalogy('deen', this)">الدين كالصناعة</button>
+          </div>
+          <div id="analogy-panel" class="nested-callout">
+            <strong>مثل خبز الرغيف («روٹی پکانا»)</strong>
+            <p style="margin:0;">ظاهرُ خبزِ الرغيف أمرٌ معتاد يراه الرجال يومياً في البيوت، ولكن مجرد النظر إلى الرغيف يُخبز لا يعلّم أحداً الخَبز ما لم يتدرب بيده: كيف يُعجن الدقيق («آٹا گوندھنا»)، وكيف تُكوَّر العجينة («پیڑا»)، وكيف يُرقّ الرغيف، وكيف يُطرح على الصاج («توا»).</p>
+          </div>
+        </div>
+
+        <div class="modular-card ivory">
+          <h3 class="card-title">مختبر مراتب الإدراك القلبي (من العامي إلى العارف بالله)</h3>
+          <p style="margin:0;">حرّك المؤشر لرؤية كيف يتدرج إدراك الإنسان للقرآن الكريم عبر المجاهدة وتزكية القلب:</p>
+          <div class="slider-control-group">
+            <label class="slider-label" for="perception-slider">
+              <span>مستوى الصفاء القلبي والإدراك:</span>
+              <span id="perception-level-name">المستوى 1: الألفاظ الظاهرة</span>
+            </label>
+            <input type="range" id="perception-slider" class="study-slider" min="1" max="5" step="1" value="1" oninput="updatePerceptionLab(this.value)">
+          </div>
+          <div id="perception-lab-output" class="nested-callout gold-accent">
+            <strong>المستوى 1 — الألفاظ (الظاهر المسموع)</strong>
+            <p style="margin:0;">يسمع المسلم العادي ألفاظ القرآن فيؤمن عقلاً واعتقاداً بأنها كلام الله لا يرتاب في ذلك، ولكن أثر الكلام الإلهي لا يتعدى ظاهر التصديق عند غياب التزكية والمجاهدة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART V: HISTORICAL ACCOUNTS OF FEMALE SCHOLARS -->
+    <section id="sec-part5" class="lecture-section">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم الخامس (Part V)</span>
+          <h2 class="section-heading">سير وتراجم القارئات والحافظات عبر التاريخ — النماذج المجسّمة لأثر القرآن</h2>
+          <p class="section-lead">كيف يتجسّد أثر التلاوة والتعليم والحكمة والتزكية في حياة النساء المؤمنات عبر العصور؟ (منتخبات من كتاب «فضائل حفاظ القرآن» لأبي عبد القادر محمد طاهر رحيمي مدني رحمه الله ومن «تذكرة قارئانِ هند»).</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="part5" onclick="toggleSectionDone('part5', this)">تحديد كمُراجع</button>
+      </div>
+
+      <!-- Interactive 1: Category Filter Pills -->
+      <div class="pill-tabs" role="tablist" aria-label="تصنيف التراجم التاريخية">
+        <button type="button" class="pill-tab active" onclick="filterBiographies('all', this)">عرض الثمانية جميعاً</button>
+        <button type="button" class="pill-tab" onclick="filterBiographies('sahabiyat', this)">الصحابيات والتابعيات</button>
+        <button type="button" class="pill-tab" onclick="filterBiographies('scholars', this)">المحدّثات والمقرئات</button>
+        <button type="button" class="pill-tab" onclick="filterBiographies('royalty', this)">القصور والاحتجاج</button>
+        <button type="button" class="pill-tab" onclick="filterBiographies('aasiyah', this)">سيدة الإيمان آسية</button>
+      </div>
+
+      <div id="bio-grid" class="card-grid">
+        <!-- 1. Aasiyah bint Ahmad -->
+        <article class="bio-card" data-bio-cat="scholars">
+          <div class="bio-header">
+            <h3 class="card-title">1. آسية بنت أحمد بن عبد الدائم</h3>
+            <span class="bio-era-pill">توفيت 5 رجب 687 هـ</span>
+          </div>
+          <ul class="structured-list">
+            <li>محدّثة فاضلة ومقرئة جليلة صاحبة إسناد ودراية في القراءات (وقد افتتح المؤلف بها ذكر الـ52 قارية).</li>
+            <li>كان بيتها على الدوام عامراً بـ<strong>تلاوة القرآن الكريم ودروس الحديث النبوي الشريف</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- 2. Hafsah bint Sirin -->
+        <article class="bio-card" data-bio-cat="sahabiyat scholars">
+          <div class="bio-header">
+            <h3 class="card-title">2. حفصة بنت سيرين رحمها الله (أم الهذيل)</h3>
+            <span class="bio-era-pill">تابعية — حفظت في سن 12</span>
+          </div>
+          <ul class="structured-list">
+            <li>أخت الإمام محمد بن سيرين رحمه الله، أنصارية وتابعية وسيدة من سيدات النساء؛ اشتهرت بالعبادة والفقه والقراءة.</li>
+            <li><strong>شهادة إياس بن معاوية:</strong> «ما وجدت أحداً أفضله على حفصة بنت سيرين»، فلما قيل له: ولا الحسن البصري وابن سيرين؟ أجاب: «أما في رأيي فما لهما فضل عليها».</li>
+            <li><strong>المرجعية العلمية لأخيها:</strong> كان محمد بن سيرين إذا أشكل عليه حرف في القرآن قال: «اذهبوا فاسألوا حفصة كيف تقرأ هذا اللفظ ثم اعملوا به».</li>
+            <li><strong>30 عاماً في مصلى بيتها:</strong> روى مهدي بن ميمون أنها لزمت مسجدها في بيتها ثلاثين سنة تحقيقاً لقوله ﴿وَقَرْنَ فِي بُيُوتِكُنَّ﴾ لا تخرج منه إلا لقيلولة أو قضاء حاجة. وكان ابنها <strong>هذيل</strong> يوقد الفحم في الموقد («انگیٹھی») شتاءً لتدفئة غرفتها فتسكن وتنشغل بالصلاة والعبادة.</li>
+          </ul>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>تفصيل سلوتها عند وفاة ابنها ولطيفة الجارية السندية</span>
+              <span class="accordion-indicator">اكشف</span>
+            </button>
+            <div class="accordion-panel">
+              <p style="margin:0;">عند وفاة ابنها هذيل تجلّدت بالصبر، لكنها كانت تعتريها وحشة وغلبة همّ بالليل حتى قرأت سورة النحل (16: 95–97): ﴿وَلَا تَشْتَرُوا بِعَهْدِ اللَّهِ ثَمَنًا قَلِيلًا... مَا عِندَكُمْ يَنفَدُ ۖ وَمَا عِندَ اللَّهِ بَاقٍ ۗ وَلَنَجْزِيَنَّ الَّذِينَ صَبَرُوا أَجْرَهُم بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ﴾ فأعادت الآيات مراراً حتى كشف الله همّها.</p>
+              <p style="margin:0;">كما اشترت جاريةً سندية لا تعرف العربية، فلما سُئلت عن مولاتها قالت: «إنها صالحة جداً لكنها أذنبت ذنباً عظيماً فهي تبكي طوال الليل وتصلي» — ولم تدرك أن بكاءها كان عشقاً لله واستغراقاً في معاني القرآن.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Maymunah bint Abi Ja'far -->
+        <article class="bio-card" data-bio-cat="sahabiyat scholars">
+          <div class="bio-header">
+            <h3 class="card-title">3. ميمونة بنت أبي جعفر يزيد القاري رحمها الله</h3>
+            <span class="bio-era-pill">القراءات العشر — التابعيات</span>
+          </div>
+          <ul class="structured-list">
+            <li>تابعية جليلة، وابنة القارئ الثامن من أئمة <strong>القراءات العشر («قراءات عشرة»)</strong>.</li>
+            <li>نقلت القراءة وروتها عن والدها أبي جعفر يزيد القاري، ثم نقلها وروها عنها ابنها <strong>أحمد</strong>، في سلسلة نورانية متصلة من التلقي والإقراء.</li>
+          </ul>
+        </article>
+
+        <!-- 4. Umm al-Darda -->
+        <article class="bio-card" data-bio-cat="sahabiyat">
+          <div class="bio-header">
+            <h3 class="card-title">4. أم الدرداء (بُجَيمة بنت حُيَيّ رضي الله عنها)</h3>
+            <span class="bio-era-pill">الزوجة الثالثة لأبي الدرداء</span>
+          </div>
+          <ul class="structured-list">
+            <li>تزوجها الصحابي الجليل أبو الدرداء رضي الله عنه وهي صغيرة السن، وتعلمت القرآن الكريم على يديه.</li>
+            <li><strong>خطبة الآخرة ورفض معاوية:</strong> عند احتضاره قالت له: «في الدنيا أرسلتَ خطبتي إلى والديّ فزوجاك مني، والآن في الآخرة أخطبك أنا لنفسي فاذكرني هناك». فأوصاها ألا تتزوج بعده لحديث: <strong>«الْمَرْأَةُ لِآخِرِ أَزْوَاجِهَا»</strong>. ولما خطبها الخليفة معاوية رضي الله عنه اعتذرت وأخبرته بالعهد، فنصحها بالمداومة على <strong>الصيام</strong> لصغر سنها.</li>
+            <li><strong>شهادة يونس بن ميسرة:</strong> كانت تجتمع إليها عابدات النساء ليلاً فيُطلن القيام في الصلاة حتى تتورم أقدامهن.</li>
+          </ul>
+          <div class="nested-callout">
+            <strong>من درر أقوالها:</strong>
+            <p style="margin:0;">«عبدت الله بكل أنواع العبادة، فلم أجد سكون القلب وقضاء المقصود في أي عبادة مثلما وجدته في مجالس الذكر». وقالت: «إن الدنيا لقلوب العباد أسحر من هاروت وماروت، ومن آثر الدنيا أذلّته الدنيا».</p>
+          </div>
+        </article>
+
+        <!-- 5. Allama Iqbal's Advice -->
+        <article class="bio-card" data-bio-cat="royalty">
+          <div class="bio-header">
+            <h3 class="card-title">5. نصيحة العلامة محمد إقبال رحمه الله للأسرة الوجيهة</h3>
+            <span class="bio-era-pill">من «تذكرة قارئانِ هند»</span>
+          </div>
+          <ul class="structured-list">
+            <li>لما حملت زوجة أحد الوجهاء والزعماء الكبار في العصر الحديث، نصحه العلامة محمد إقبال أن يستقدم قارئاً حسن الصوت يتلو عليها القرآن الكريم يومياً.</li>
+            <li>والغاية أن يتشرب الجنين منذ وجوده في الرحم الأثر القرآني والنور الرباني عبر السماع اليومي المتصل.</li>
+          </ul>
+        </article>
+
+        <!-- 6. Queen Zubaidah -->
+        <article class="bio-card" data-bio-cat="royalty">
+          <div class="bio-header">
+            <h3 class="card-title">6. المئة جارية الحافظات في قصر الملكة زُبيدة</h3>
+            <span class="bio-era-pill">زوجة الخليفة هارون الرشيد</span>
+          </div>
+          <ul class="structured-list">
+            <li>كان لدى الملكة زبيدة (زوجة الخليفة العباسي هارون الرشيد) <strong>100 جارية حافظة للقرآن الكريم كله</strong> (إضافة إلى جوارٍ يحفظن أجزاءً وأخريات أميات).</li>
+            <li>كانت كل جارية من المئة تتلو يومياً <strong>3 أجزاء بانتظام</strong>، فيُقرأ في القصر الملكي يومياً <strong>300 جزء (أي 10 ختمات كاملة كل يوم)</strong>، وكانت أصوات تلاوتهن تتردد في القصر كـ<strong>دويّ النحل</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- 7. Old Woman & Hajjaj -->
+        <article class="bio-card" data-bio-cat="royalty">
+          <div class="bio-header">
+            <h3 class="card-title">7. المرأة المسنّة الحافظة والحجاج بن يوسف</h3>
+            <span class="bio-era-pill">برهان كمال الحفظ</span>
+          </div>
+          <button type="button" class="flipcard-btn" onclick="toggleFlipcard(this)">
+            <div class="flipcard-front">
+              <span class="flipcard-face-label">انقر لكشف الحوار الكامل</span>
+              <h4 class="flipcard-front-title">ما الدعاء القرآني الدقيق الذي واجهت به العجوز الحجاج بن يوسف؟</h4>
+            </div>
+            <div class="flipcard-back">
+              <span class="flipcard-face-label">النص التاريخي الكامل</span>
+              <p style="margin:0;">ردّ الحجاج حاجة امرأة مسنّة، فقالت: «يا حجاج، أهلكك الله كما أن لفظ <strong>«كَلَّا»</strong> غير موجود في الأجزاء الخمسة عشر الأولى من القرآن المجيد!» فأطرق الحجاج برأسه قليلاً ثم رفعه وقال: «صدقتِ أيتها العجوز، ولو وجدتُ اليوم لفظ كَلَّا في الأجزاء الخمسة عشر الأولى لضربتُ عنقكِ!» — مما أثبت كمال حفظهما للقرآن معاً.</p>
+            </div>
+          </button>
+        </article>
+
+        <!-- 8. Hazrat Aasiyah -->
+        <article class="bio-card" data-bio-cat="aasiyah">
+          <div class="bio-header">
+            <h3 class="card-title">8. السيدة آسية رضي الله عنها (زوجة فرعون — مثل الإيمان)</h3>
+            <span class="bio-era-pill">ختام التراجم (التحريم: 11)</span>
+          </div>
+          <ul class="structured-list">
+            <li>ضربها الله مثلاً أعلى لإيمان المؤمنين؛ ولما علم فرعون بإيمانها رماها بالجنون، فأعلنت التوحيد فمزّق ثيابها وضربها بشدة وأرسلها لأمها، فقالت أمها: «زوجتكِ رب العالمين (فرعون) وأنتِ جميلة!»، فتحدّتهما آسية: «إن كنتما صادقين فهاتا لي تاجاً في مقدّمه الشمس وفي مؤخره القمر وحوله النجوم، ولن تقدرا!».</li>
+            <li>سمّر فرعون يديها ورجليها بأوتاد الحديد حيةً، ودعا جزّاراً ليسلخ جلدها كما تُسلخ الشاة بعد ذبحها. فأشفقت الملائكة، فقال الله: «إنها مشتاقة إلى لقائنا»، وأمر جبريل عليه السلام أن يسمع همس شفتيها: ﴿رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِن فِرْعَوْنَ وَعَمَلِهِ وَنَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ﴾.</li>
+          </ul>
+          <div class="nested-callout gold-accent">
+            <strong>سرّ الترتيب الروحاني واللؤلؤة البيضاء:</strong>
+            <p style="margin:0;">طلبت القرب بـ<strong>﴿عِندَكَ﴾</strong> قبل طلب <strong>﴿بَيْتًا﴾</strong> وقبل ذكر <strong>﴿فِي الْجَنَّةِ﴾</strong>. وبينما القصّاب يسلخ جلدها، كشف الله لها الحجاب فرأت بيتاً مبنياً من <strong>لؤلؤة بيضاء</strong> في الجنة، ففاضت روحها ولسانها يردد: «الله، الله».</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION A: QURANI AYAH WITHOUT CLARIFICATION -->
+    <section id="sec-ayah-pure" class="lecture-section variant-slate">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم المصدري المستقل (أ)</span>
+          <h2 class="section-heading">الآيات القرآنية المجردة — دون شرح أو تفسير</h2>
+          <p class="section-lead">عرضٌ نقيّ لجميع الآيات القرآنية الواردة في المحاضرة بنصّها القرآني المجرد وموضعها دون أي تعليق أو شرح إضافي، مع تصفية حسب السورة ووضع القراءة المركّزة.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="ayah-pure" onclick="toggleSectionDone('ayah-pure', this)">تحديد كمُراجع</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div class="pill-tabs" id="pure-surah-filters">
+          <button type="button" class="pill-tab navy-active active" onclick="filterPureAyahs('all', this)">جميع الآيات (11)</button>
+          <button type="button" class="pill-tab navy-active" onclick="filterPureAyahs('qadr', this)">القدر</button>
+          <button type="button" class="pill-tab navy-active" onclick="filterPureAyahs('sad', this)">ص</button>
+          <button type="button" class="pill-tab navy-active" onclick="filterPureAyahs('qiyamah', this)">القيامة والحجر</button>
+          <button type="button" class="pill-tab navy-active" onclick="filterPureAyahs('nahl', this)">النحل والأحزاب</button>
+          <button type="button" class="pill-tab navy-active" onclick="filterPureAyahs('tahrim', this)">التحريم وأخرى</button>
+        </div>
+        <button type="button" class="pill-tab" id="toggle-focus-ayah-btn" onclick="togglePureFocusMode()">وضع التلاوة المركّزة (آية تلو آية)</button>
+      </div>
+
+      <div id="pure-ayahs-grid" class="card-grid"></div>
+
+      <div id="pure-ayah-focus-view" class="ayah-box hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="ayah-ref" id="focus-ayah-ref">سورة القدر (97: 1–5)</span>
+          <span class="stat-pill" id="focus-ayah-counter">1 / 11</span>
+        </div>
+        <p class="ayah-pure-text" id="focus-ayah-text"></p>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="pill-tab" onclick="stepPureAyah(-1)">الآية السابقة</button>
+          <button type="button" class="pill-tab active" onclick="stepPureAyah(1)">الآية التالية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION B: QURANI AYAH WITH MEANING & GRAMMATICAL BREAKDOWN -->
+    <section id="sec-ayah-grammar" class="lecture-section">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم المصدري المستقل (ب)</span>
+          <h2 class="section-heading">الآيات القرآنية مع المعاني والتحليل النحوي والصرفي والبلاغي</h2>
+          <p class="section-lead">استكشاف تفاعلي للمفردات والتراكيب النحوية واللطائف البلاغية التي ورد تحليلها في المحاضرة كلمةً بكلمة.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="ayah-grammar" onclick="toggleSectionDone('ayah-grammar', this)">تحديد كمُراجع</button>
+      </div>
+
+      <div class="pill-tabs" id="grammar-ayah-tabs">
+        <button type="button" class="pill-tab active" onclick="selectGrammarAyah(0, this)">سورة القدر (97: 1)</button>
+        <button type="button" class="pill-tab" onclick="selectGrammarAyah(1, this)">سورة ص (38: 29)</button>
+        <button type="button" class="pill-tab" onclick="selectGrammarAyah(2, this)">سورة القيامة (75: 16–19)</button>
+        <button type="button" class="pill-tab" onclick="selectGrammarAyah(3, this)">آية وظائف النبوة (2: 129)</button>
+        <button type="button" class="pill-tab" onclick="selectGrammarAyah(4, this)">سورة النحل (16: 95–96)</button>
+        <button type="button" class="pill-tab" onclick="selectGrammarAyah(5, this)">سورة التحريم (66: 11)</button>
+      </div>
+
+      <div class="modular-card ivory">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="ayah-ref" id="gram-ref">سورة القدر (97: 1)</span>
+          <span class="source-tag">انقر على أي كلمة ملونة لفحص نحوها وصرفها وبلاغتها</span>
+        </div>
+        <p class="ayah-pure-text" id="gram-full-ayah" style="margin:0;"></p>
+        <div class="nested-callout">
+          <strong>المعنى والبيان المصدري:</strong>
+          <p id="gram-meaning" style="margin:0;"></p>
+        </div>
+
+        <div class="word-tokens-row" id="gram-word-tokens"></div>
+
+        <div class="nested-callout navy-accent" id="gram-word-inspector">
+          <strong id="gram-token-title">اختر كلمة أعلاه لعرض التحليل النحوي والصرفي</strong>
+          <p id="gram-token-detail" style="margin:0;"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اللفظ / التركيب</th>
+                <th>التحليل النحوي والصرفي</th>
+                <th>النكتة البلاغية والتدبرية في المحاضرة</th>
+              </tr>
+            </thead>
+            <tbody id="gram-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION C: HADITH WITH MEANING -->
+    <section id="sec-hadith" class="lecture-section variant-gold">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم المصدري المستقل (ج)</span>
+          <h2 class="section-heading">الأحاديث النبوية والآثار والأذكار الواردة مع معانيها</h2>
+          <p class="section-lead">نصوص الأحاديث الشريفة والآثار المروية عن السلف والصيغ الذكرية المذكورة في الدرس مع معانيها وتطبيقاتها.</p>
+        </div>
+        <button type="button" class="mark-read-btn" data-sec="hadith" onclick="toggleSectionDone('hadith', this)">تحديد كمُراجع</button>
+      </div>
+
+      <div class="pill-tabs">
+        <button type="button" class="pill-tab active" onclick="filterHadiths('all', this)">الكل</button>
+        <button type="button" class="pill-tab" onclick="filterHadiths('marfu', this)">أحاديث نبوية</button>
+        <button type="button" class="pill-tab" onclick="filterHadiths('athar', this)">آثار السلف والقارئات</button>
+        <button type="button" class="pill-tab" onclick="filterHadiths('adhkar', this)">أذكار افتتاح وختام</button>
+      </div>
+
+      <div id="hadith-list" class="accordion-list"></div>
+    </section>
+
+    <!-- DEDICATED SECTION D: STORIES & HISTORICAL ANECDOTES -->
+    <section id="sec-stories" class="lecture-section variant-slate">
+      <div class="section-header-bar">
+        <div class="section-title-block">
+          <span class="section-badge">القسم المصدري المستقل (د)</span>
+          <h2 class="section-heading">القصص والوقائع التاريخية والأمثال التربوية</h2>
+          <p class="section-lead">مختبر القصص والوقائع الإيمانية والأمثال الحسية التي ارتكزت عليها المحاضرة لتقريب الحقائق القلبية والعملية.</p>
+        </div>
+        <span class="stat-pill" id="stories-read-pill">القصص المقرؤة: 0 / 12</span>
+      </div>
+
+      <div class="pill-tabs">
+        <button type="button" class="pill-tab navy-active active" onclick="filterStories('all', this)">جميع الوقائع والأمثال (12)</button>
+        <button type="button" class="pill-tab navy-active" onclick="filterStories('personal', this)">سند المعلمة وسياق الدرس</button>
+        <button type="button" class="pill-tab navy-active" onclick="filterStories('parable', this)">الأمثال التطبيقية (3)</button>
+        <button type="button" class="pill-tab navy-active" onclick="filterStories('history', this)">الوقائع التاريخية (7)</button>
+      </div>
+
+      <div id="stories-grid" class="card-grid"></div>
+    </section>
+
+    <!-- 5-QUESTION HORIZONTAL STEP-BY-STEP MCQ QUIZ -->
+    <section id="sec-quiz" class="quiz-container" aria-label="الاختبار التقييمي النهائي">
+      <div class="quiz-top-bar">
+        <div>
+          <span class="source-tag" style="color:var(--gold-foil);">التقييم التحليلي الشامل — يُكشف سؤالاً تلو سؤال</span>
+          <h2 class="section-heading" style="color:var(--on-dark); margin-top:var(--space-xs);">الاختبار النهائي في المحاضرة الثانية والعشرين (5 أسئلة)</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md);">
+          <div class="quiz-step-dots" id="quiz-step-dots" aria-label="مؤشر الأسئلة الخمسة"></div>
+          <span class="quiz-score-badge" id="quiz-score-indicator">النتيجة المباشرة: 0 / 5</span>
+        </div>
+      </div>
+
+      <div class="quiz-question-card" id="quiz-question-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="ayah-ref" id="quiz-q-number">السؤال 1 من 5</span>
+          <span class="source-tag" id="quiz-q-topic">محور السؤال</span>
+        </div>
+        <h3 class="card-title" id="quiz-q-text" style="font-size:var(--subhead-size);"></h3>
+
+        <div class="quiz-options-list" id="quiz-options-list"></div>
+
+        <div id="quiz-summary-banner" class="nested-callout hidden"></div>
+      </div>
+
+      <div class="quiz-controls-row">
+        <button type="button" class="quiz-nav-btn secondary" id="quiz-restart-btn" onclick="restartQuiz()">إعادة الاختبار من البداية</button>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="quiz-nav-btn secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">السؤال السابق</button>
+          <button type="button" class="quiz-nav-btn" id="quiz-next-btn" onclick="stepQuiz(1)">السؤال التالي</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CLOSING SUPPLICATION FOOTER -->
+  <footer class="closing-footer">
+    <div class="closing-inner">
+      <p style="margin:0; color:var(--gold-foil); font-weight:700;">خاتمة المجلس والدعاء وكفارة المجلس</p>
+      <p class="scripture-text" style="margin:0;">
+        سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
+      </p>
+      <p class="scripture-text" style="margin:0;">
+        وَآخِرُ دَعْوَانَا أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+      </p>
+      <p style="margin:0; font-size:var(--label-size); color:var(--on-dark-muted);">
+        نسأل الله أن يرزقنا الفهم الصحيح للقرآن الكريم، والتعلق الصادق المخلص به، وسنواصل باقي دروس «وحدة القلب» (ہارٹ موڈیول) في المحاضرة القادمة بإذن الله. السلام عليكم ورحمة الله وبركاته.
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const state = {
+      completedSections: new Set(),
+      readStories: new Set(),
+      studySlider: 0,
+      pureFilter: `all`,
+      pureFocusMode: false,
+      pureFocusIdx: 0,
+      currentGrammarIdx: 0,
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    const govSteps = [
+      {
+        title: `الخطوة 1: بناء التعلق الصادق (التعلق قبل الإصلاح — کنکشن بیفور ڈکشن)`,
+        desc: `لا يمكن أن يتحقق إصلاح السلوك والأخلاق دون صلةٍ حقيقية مسبقة: التعلق بالناس، والتعلق بالقرآن الكريم، والتعلق بالنبي الكريم ﷺ، والتعلق بالله سبحانه وتعالى.`
+      },
+      {
+        title: `الخطوة 2: نزول القرآن الكريم على القلب`,
+        desc: `القلب هو موضع نزول القرآن الكريم («قرآنِ کریم کے اترنے کی جگہ دل ہے»)، ومهمة التدبر أن تستمع القلوب إلى خطاب الله لتدرك ما يقوله وبأي أسلوب يخاطبها.`
+      },
+      {
+        title: `الخطوة 3: سلطنة القلب على سائر الجوارح`,
+        desc: `القلب هو ملك البدن («دل بدن کا بادشاہ ہے»)، وحكومته وسلطانه ساريان على الجسد كله. فإذا صلح الملك صلح سائر الرعية من الجوارح والأعمال.`
+      },
+      {
+        title: `الخطوة 4: التغيّر الحتمي في الحياة العملية`,
+        desc: `عندما يصلح القلب بتعلقه بالقرآن، فإن الحياة التي تنبثق من ذلك القلب لا بد حتماً ولزوماً («لازماً زندگی میں تبدیلی آئے گی») أن تتبدل نحو التحول الإيماني الذي يريده الله.`
+      }
+    ];
+
+    const pronounAspects = {
+      hu: {
+        title: `أكثر كلمة تمسّ القلب وتدفع إلى التدبر: الضمير «هُ»`,
+        desc: `لفت الله نظر المعلمة قبل الدرس إلى أن أكثر كلمة تلامس القلب وتنبه الغافل للتدبر في مطلع سورة القدر هي الضمير الغائب المتصل «هُ» في قوله ﴿إِنَّا أَنزَلْنَاهُ﴾ («إنا أنزلناه»).`
+      },
+      omission: {
+        title: `المرجع غير المذكور في اللفظ: لم يرد اسم «القرآن» صراحةً`,
+        desc: `رغم أن لفظ «القرآن» لم يُذكر صراحةً في سورة القدر بأكملها، فإن الضمير «هُ» يعود على القرآن الكريم بيقينٍ قاطع وبداهةٍ قلبية، مما يدل على حضوره العظيم في الأذهان والقلوب.`
+      },
+      qadr: {
+        title: `سرّ عظمة ليلة القدر: بركةُ نزول القرآن وحده`,
+        desc: `كلُّ شرف ليلة القدر وكونها خيراً من ألف شهر وتنزل الملائكة والروح فيها وسلامها حتى مطلع الفجر، إنما نشأ بسبب ذلك المرجع الذي يشير إليه الضمير «هُ»؛ أي القرآن الكريم.`
+      }
+    };
+
+    const curriculumYears = {
+      1: {
+        title: `السنة الأولى — علم الصرف`,
+        desc: `درّس الشيخ مولانا يوسف صاحب رحمه الله علم الصرف في السنة الأولى؛ وتؤكد المعلمة أنها في حدود تجربتها لم ترَ أحداً يدرّس علم الصرف بمثل طريقته، مع ثباتٍ عجيب في وتيرة الإلقاء من أول يوم إلى آخر يوم حتى كانت الطالبات يدوّنّ كل كلمة.`
+      },
+      2: {
+        title: `السنة الثانية — التفسير والإجراء التطبيقي`,
+        desc: `درّسها التفسير في السنة الثانية وأجرى معها التدريب التطبيقي (الإجراء — «اجراء») لترسيخ القواعد النحوية والصرفية في نصوص القرآن الكريم.`
+      },
+      3: {
+        title: `السنة الثالثة — مشكاة المصابيح (مقدمة دورة الحديث والبخاري)`,
+        desc: `درّسها «مشكاة المصابيح»، وهي التمهيد والممهِّد لدورة الحديث وصحيح البخاري؛ ومن غريب إتقانه أنه مهّد جميع المباحث التمهيدية لصحيح البخاري أثناء تدريسه لمشكاة المصابيح.`
+      },
+      4: {
+        title: `السنة الرابعة — صحيح البخاري`,
+        desc: `درّسها صحيح البخاري في السنة الرابعة (دورة الحديث)، فغرس من اليوم الأول محبة البخاري وتقواه وتعلقه بالله وبالنبي ﷺ، وأوصى بأن تُقرأ دروس البخاري وتُحفظ وتُذاكر دوماً بالمحبة.`
+      },
+      5: {
+        title: `الوصية الذهبية في قاعة الدرس بعد التخرج`,
+        desc: `بعد التخرج وبداية عمل المعلمة في التعليم بإذن الله وإرشاد الأكابر، زارت شيخها في قاعة الدرس («درس گاہ»). ولأنه كان قليل الكلام لا ينطق بفضول القول، جاءت وصيته مركزةً عظيمة الأثر: «اجعلي في مطالعتكِ الدائمة: خطبات حكيم الإسلام (10 مجلدات)».`
+      }
+    };
+
+    const propheticDuties = {
+      1: {
+        title: `1. تلاوة الآيات (يَتْلُو عَلَيْهِمْ آيَاتِكَ)`,
+        desc: `قراءة آيات الله على الناس وتلاوتها وتبليغها للأمة كاملةً كلمةً بكلمة كما أُنزلت، دون أي نقصان أو زيادة؛ وقد أدّى النبي ﷺ هذه الوظيفة بأمانة تامة.`
+      },
+      2: {
+        title: `2. تعليم الكتاب (وَيُعَلِّمُهُمُ الْكِتَابَ)`,
+        desc: `تعليم معاني الكتاب وشرح المرادات الربانية التي أرادها الله من تلك الألفاظ؛ لأن المعاني أيضاً مُنزلة وملقاة على قلبه ﷺ فيبيّنها كما تلقاها.`
+      },
+      3: {
+        title: `3. تعليم الحكمة (وَالْحِكْمَةَ) — نظرية وعملية`,
+        desc: `تنقسم الحكمة إلى قسمين: (أ) الحكمة النظرية وقواعد البلاغة، وهي داخلة في تعليم الكتاب؛ و(ب) الحكمة العملية، وهي المقصودة هنا بالاصطلاح المستقل، أي الأسوة الحسنة وسيرته المقدسة ﷺ. فمثلًا علّمهم الصلاة بالفعل: «صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي»، والصحابة حين علّموا التابعين الوضوء لم يكتفوا بالوصف اللفظي بل قالوا: «تعالوا نريكم كيف كان رسول الله ﷺ يتوضأ»، ومثله تطبيق ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾. فلولا التطبيق العملي لتأوّل كل امرئ الألفاظ بحسب مزاجه.`
+      },
+      4: {
+        title: `4. تزكية النفس وتصفية القلب (وَيُزَكِّيهِمْ)`,
+        desc: `حتى بعد سماع اللفظ وفهم المعنى ومشاهدة القدوة العملية، لا بد للقلب من أهلية واستعداد وقابلية لقبول الحقائق والاستقامة عليها؛ وإلا فإن اعوجاج الذهن وكدورة القلب («ٹیڑھ اور کجی») يقلبان المعاني إلى عكس المراد. لذا زكّى النبي ﷺ قلوب الصحابة بكثرة ذكر الله، وأداء الصلاة، والجهاد، والمجاهدات والرياضات؛ فصقل قلوبهم ونقّاها، وحوّل وجهتهم من الدنيا إلى العرش — كانوا فرشيين («فرشی») فصاروا عرشيين («عرشی»).`
+      }
+    };
+
+    const analogiesData = {
+      roti: {
+        title: `مثل خبز الرغيف («روٹی پکانا»)`,
+        desc: `ظاهر خبز الرغيف أمرٌ معتاد يشاهده الرجال يومياً في البيوت، ولكن مجرد النظر إلى الرغيف يُخبز لا يعلّم الإنسان الخَبز ما لم يتمرّن عملياً بيده: كيف يُعجن الدقيق («آٹا گوندھنا»)، وكيف يُكوّر («پیڑا»)، وكيف يُرقّ على شكل رغيف، وكيف يُطرح على الصاج («توا»).`
+      },
+      tailor: {
+        title: `مثل فن الخياطة («خیاطی»)`,
+        desc: `لو قرأ المرء ألف كتاب في فن الخياطة وحياكة الثياب، فلن يتعلم إمرار الخيط وتشغيل الإبرة ما لم ينظر إلى الخياط وهو يعمل ويمارس الخياطة عملياً بيده.`
+      },
+      deen: {
+        title: `الدين كالصناعة الحية التي تحتاج قدوة وتزكية`,
+        desc: `كذلك حال سائر الصنائع في الدنيا وحال «صناعة الدين»: فمجرد إنزال الألفاظ وشرح المعاني لا يُرسّخ هيئة العمل في الأذهان ما لم يقترن بنموذج عملي حي (الأسوة النبوية) وبصفاء ذهن يزيل النفور والانحراف، فتقبل النفس النموذج النبوي بشوق وانشراح صدر وتجعله قرة عين لها.`
+      }
+    };
+
+    const perceptionLevels = {
+      1: {
+        label: `المستوى 1: الألفاظ الظاهرة`,
+        title: `المستوى 1 — الألفاظ (عند عامة المؤمنين)`,
+        desc: `يسمع المسلم العادي ألفاظ القرآن فيؤمن عملياً واعتقادياً بأنها كلام الله دون ارتياب، لكن إدراكه قد يقف عند ظاهر الألفاظ ولا تظهر عليه الآثار الباطنية المتعدية.`
+      },
+      2: {
+        label: `المستوى 2: المعاني المستورة`,
+        title: `المستوى 2 — المعاني الكامنة خلف الألفاظ`,
+        desc: `وراء الألفاظ معانٍ مقصودة ومرمية من الله، تُكشف بتعلم الكتاب وبيان السنة النبوية وفهم المرادات الربانية.`
+      },
+      3: {
+        label: `المستوى 3: الحقائق`,
+        title: `المستوى 3 — الحقائق العميقة تحت المعاني`,
+        desc: `تحت المعاني حقائق روحية وتشريعية لا ينكشف وجهها الصحيح إلا لقلبٍ نقيّ خالٍ من الكدورة والاعوجاج الذهني.`
+      },
+      4: {
+        label: `المستوى 4: المعارف`,
+        title: `المستوى 4 — المعارف الربانية`,
+        desc: `تحت الحقائق معارف إلهية يفيضها الله على القلوب التي تدرّبت على التزكية والمجاهدة، وهي الغاية الكبرى من إنزال الكتاب.`
+      },
+      5: {
+        label: `المستوى 5: الكيفيات الواردة على القلب`,
+        title: `المستوى 5 — الكيفيات القلبية (حالة العارف بالله)`,
+        desc: `في قلب المعارف كيفيات ترد على القلوب وتغمرها كحال العارف بالله ذي القلب الصافي المزكى المشرق بنور المجاهدات والرياضات؛ فيشاهد من آثار كلام الله ما لا يطيقه غيره، وذلك تمام المقصود من ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾.`
+      }
+    };
+
+    const pureAyahs = [
+      { cat: `qadr`, ref: `سورة القدر (97: 1–5)`, text: `إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ۝ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ۝ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ` },
+      { cat: `sad`, ref: `سورة ص (38: 29)`, text: `كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ` },
+      { cat: `tahrim`, ref: `سورة آل عمران (3: 110)`, text: `كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ` },
+      { cat: `tahrim`, ref: `سورة البقرة / الجمعة (2: 129 / 62: 2)`, text: `يَتْلُو عَلَيْهِمْ آيَاتِكَ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ وَيُزَكِّيهِمْ` },
+      { cat: `tahrim`, ref: `سورة النجم (53: 3–4)`, text: `وَمَا يَنطِقُ عَنِ الْهَوَىٰ ۝ إِنْ هُوَ إِلَّا وَحْيٌ يُوحَىٰ` },
+      { cat: `qiyamah`, ref: `سورة الحجر (15: 9)`, text: `إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ` },
+      { cat: `qiyamah`, ref: `سورة القيامة (75: 16–19)`, text: `لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ ۝ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ ۝ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ ۝ ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ` },
+      { cat: `tahrim`, ref: `سورة العلق (96: 1)`, text: `اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ` },
+      { cat: `nahl`, ref: `سورة الأحزاب (33: 33)`, text: `وَقَرْنَ فِي بُيُوتِكُنَّ` },
+      { cat: `nahl`, ref: `سورة النحل (16: 95–97)`, text: `وَلَا تَشْتَرُوا بِعَهْدِ اللَّهِ ثَمَنًا قَلِيلًا ۚ إِنَّمَا عِندَ اللَّهِ هُوَ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ ۝ مَا عِندَكُمْ يَنفَدُ ۖ وَمَا عِندَ اللَّهِ بَاقٍ ۗ وَلَنَجْزِيَنَّ الَّذِينَ صَبَرُوا أَجْرَهُم بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ` },
+      { cat: `tahrim`, ref: `سورة التحريم (66: 11)`, text: `رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِن فِرْعَوْنَ وَعَمَلِهِ وَنَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ` }
+    ];
+
+    const grammarAyahs = [
+      {
+        ref: `سورة القدر (97: 1)`,
+        ayah: `إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ`,
+        meaning: `إننا أنزلنا ذلك الكتاب العظيم (القرآن الكريم) في الليلة المباركة الشريفة، وهي ليلة القدر.`,
+        tokens: [
+          { word: `إِنَّا`, info: `حرف مشبه بالفعل (إنّ) مدغماً بضمير المتكلم المعظّم (نا)؛ يفيد التوكيد والعظمة الإلهية.` },
+          { word: `أَنزَلْنَا`, info: `فعل ماضٍ مبني على السكون لاتصاله بـ«نا» الفاعلين، و«نا» ضمير متصل في محل رفع فاعل، وإفادته الإنزال جملةً.` },
+          { word: `هُ`, info: `ضمير متصل في محل نصب مفعول به، يعود على «القرآن الكريم» دون أن يسبق ذكر اسمه صراحةً في السورة؛ وهو أشد كلمة إيقاظاً للقلب والتدبر لأن عظمة السورة والليلة كلها ناشئة عنه.` },
+          { word: `فِي لَيْلَةِ الْقَدْرِ`, info: `جار ومجرور ومضاف إليه لبيان الظرف الزماني المعظّم الذي استمد قدره وشرفه من نزول مرجع الضمير «هُ».` }
+        ],
+        rows: [
+          { phrase: `إِنَّا أَنزَلْنَاهُ`, gram: `جملة مؤكدة بـ«إنّ»، مفعولها الضمير الغائب المتصل «هُ».`, rhet: `إضمار المرجع (القرآن) قبل الذكر لتفخيمه واستحضار عظمته في قلب المؤمن كحاضرٍ معلوم.` },
+          { phrase: `لَيْلَةِ الْقَدْرِ`, gram: `إضافة «ليلة» إلى «القدر» (الشرف والعظمة والتقدير).`, rhet: `أهمية ليلة القدر برمتها راجعة إلى القرآن الكريم المشار إليه بالضمير «هُ».` }
+        ]
+      },
+      {
+        ref: `سورة ص (38: 29)`,
+        ayah: `كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ`,
+        meaning: `هذا كتابٌ عظيم الشأن كثير البركات أنزلناه إليك يا محمد ﷺ لأجل أن يتفكروا ويتدبروا في آياته، ولأجل أن يتذكر ويتعظ أهل العقول السليمة الموافقة للوحي.`,
+        tokens: [
+          { word: `كِتَابٌ`, info: `خبر لمبتدأ محذوف (هذا كتابٌ)، نكرة للتفخيم والتعظيم.` },
+          { word: `مُبَارَكٌ`, info: `اسم مفعول بصيغة النعت للكتاب، أي كثير الخير والبركة والنماء.` },
+          { word: `لِّيَدَّبَّرُوا`, info: `اللام لام التعليل، و«يدّبروا» فعل مضارع منصوب بأن مضمرة، وأصله «يتدبروا» فأدغمت التاء في الدال لقرب المخرج.` },
+          { word: `وَلِيَتَذَكَّرَ`, info: `معطوف على التعليل الأول، يفيد الانتفاع والاتعاظ بعد التدبر.` },
+          { word: `أُولُو الْأَلْبَابِ`, info: `ملحق بجمع المذكر السالم مرفوع بالواو (فاعل يتذكر)، مضاف إلى «الألباب» (العقول الخالصة). والمراد في المحاضرة: الذين يطابقون عقولهم بالشريعة والقرآن والحديث.` }
+        ],
+        rows: [
+          { phrase: `لِّيَدَّبَّرُوا آيَاتِهِ`, gram: `لام التعليل + مضارع مجزوم/منصوب بإضمار «أن» مع واو الجماعة.`, rhet: `في الأسلوب البلاغي والأصولي: «أمر بصورة خبر» (Amr bisoorat-i-Khabar)؛ أي إلزام وتكليف بالتدبر رغم مجيئه في صورة إخبار عن حكمة الإنزال.` },
+          { phrase: `أُولُو الْأَلْبَابِ`, gram: `إضافة تدل على ملازمة العقل الصافي.`, rhet: `العقل المعتبر عند الله هو العقل المقتدي بالقرآن والسنة، لا العقل المعرض عنهما.` }
+        ]
+      },
+      {
+        ref: `سورة القيامة (75: 16–19)`,
+        ayah: `لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ ۝ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ ۝ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ ۝ ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ`,
+        meaning: `لا تحرك لسانك بالوحي مسرعاً خوف النسيان؛ إن التزام جمعه في صدرك وإجراء قراءته على لسانك مسؤوليتنا وضماننا، فإذا أتممنا قراءته فاتبع تلاوته، ثم إن علينا كشف معانيه وبيانها.`,
+        tokens: [
+          { word: `لَا تُحَرِّكْ`, info: `لا الناهية + فعل مضارع مجزوم؛ نهي إشفاقٍ ورحمة لدفع المشقة عن النبي ﷺ حين كان يعجل بالحفظ.` },
+          { word: `عَلَيْنَا`, info: `«عَلَى» حرف جر مع الضمير؛ يفيد الإلزام والتكفل والمسؤولية الذاتية (كما في قولهم: «عَلَيَّ أَلْفُ دِرْهَمٍ»).` },
+          { word: `جَمْعَهُ`, info: `مصدر مضاف؛ يعني جمعه وحفظه في قلب النبي ﷺ بلا غلط.` },
+          { word: `وَقُرْآنَهُ`, info: `مصدر بمعنى القراءة؛ أي إجراؤه على لسانه المبارك قراءةً دائمة بلا زلل.` },
+          { word: `ثُمَّ`, info: `حرف عطف يفيد التراخي والترتيب؛ أي بعد تمام حفظ اللفظ يأتي ضمان البيان.` },
+          { word: `بَيَانَهُ`, info: `كشف المعاني وتفصيل المرادات الربانية؛ وهذا البيان في المحاضرة هو الحديث النبوي والسنة الشريفة.` }
+        ],
+        rows: [
+          { phrase: `إِنَّ عَلَيْنَا`, gram: `جار ومجرور خبر إنّ المقدّم، وحرف «عَلَى» يدل على الإلزام.`, rhet: `تعهدٌ إلهي ملزم؛ يدفع كل شك في دوام جمع القرآن ودوام تلاوته بلا تحريف.` },
+          { phrase: `ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ`, gram: `تكرر حرف «عَلَى» مع «البيان» بعد «الجمع والقرآن».`, rhet: `لما كانت الألفاظ تُقرأ والمعاني تُفهم ولا تُقرأ، تكفل الله بضمان البيان (الحديث) إلى يوم القيامة لصون المعاني من التحريف.` }
+        ]
+      },
+      {
+        ref: `سورة البقرة / الجمعة (2: 129 / 62: 2)`,
+        ayah: `يَتْلُو عَلَيْهِمْ آيَاتِكَ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ وَيُزَكِّيهِمْ`,
+        meaning: `يقرأ عليهم آياتك كما أُنزلت، ويعلمهم معاني الكتاب ومراداته، ويعلمهم الحكمة العملية والأسوة الحسنة، ويطهر قلوبهم ويزكي نفوسهم لتهيئتها للقبول.`,
+        tokens: [
+          { word: `يَتْلُو`, info: `فعل مضارع مرفوع بضمة مقدرة؛ الوظيفة النبوية الأولى: التلاوة اللفظية للألفاظ المنزلة.` },
+          { word: `يُعَلِّمُهُمُ الْكِتَابَ`, info: `فعل مضارع متعدٍّ لمفعولين؛ الوظيفة الثانية: تعليم المعاني والمرادات الإلهية.` },
+          { word: `وَالْحِكْمَةَ`, info: `معطوف على الكتاب؛ الوظيفة الثالثة: تشمل الحكمة النظرية (المندمجة في التعليم) والحكمة العملية (الأسوة الحسنة والسيرة).` },
+          { word: `وَيُزَكِّيهِمْ`, info: `فعل مضارع من التزكية؛ الوظيفة الرابعة: تصفية القلوب وتنقية الأذهان من الكدورة والاعوجاج.` }
+        ],
+        rows: [
+          { phrase: `تعاقب الأفعال الأربعة`, gram: `أربعة أفعال مضارعة تدل على الاستمرار والمنهجية التربوية المتكاملة.`, rhet: `لا تغني مرحلة عن التي تليها؛ فالتلاوة والتعليم لا يثمران التغيير الكامل دون قدوة عملية وتزكية قلبية.` }
+        ]
+      },
+      {
+        ref: `سورة النحل (16: 95–97)`,
+        ayah: `وَلَا تَشْتَرُوا بِعَهْدِ اللَّهِ ثَمَنًا قَلِيلًا ۚ إِنَّمَا عِندَ اللَّهِ هُوَ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ ۝ مَا عِندَكُمْ يَنفَدُ ۖ وَمَا عِندَ اللَّهِ بَاقٍ`,
+        meaning: `لا تستبدلوا بعهد الله عوضاً دنيوياً قليلاً؛ فما عند الله خير لكم. كل ما بأيديكم من متاع وأهل ينتهي ويفنى، أما ما عند الله فدائم باقٍ لا يزول، ويجزي الصابرين بأحسن أعمالهم.`,
+        tokens: [
+          { word: `مَا عِندَكُمْ`, info: `«ما» اسم موصول مبتدأ بمعنى الذي، في سياق الدنيا الفانية.` },
+          { word: `يَنفَدُ`, info: `فعل مضارع خبر المبتدأ؛ بمعنى ينتهي وينقطع ويزول.` },
+          { word: `وَمَا عِندَ اللَّهِ بَاقٍ`, info: `مبتدأ وخبر (اسم فاعل من بقي، محذوف الياء للتنوين في الرفع)، أي دائم قائم لا يفنى.` }
+        ],
+        rows: [
+          { phrase: `يَنفَدُ × بَاقٍ`, gram: `طباق ومقابلة بين جملتين اسميتين وفعلية.`, rhet: `بلسم القلوب المكلومة؛ إذ به تسلّت حفصة بنت سيرين رحمها الله عند وفاة ابنها هذيل فزال همها.` }
+        ]
+      },
+      {
+        ref: `سورة التحريم (66: 11)`,
+        ayah: `رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِن فِرْعَوْنَ وَعَمَلِهِ وَنَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ`,
+        meaning: `يا رب ابنِ لي في جوارك وقربك بيتاً في الجنة، ونجّني من فرعون وبطشه وأعماله، ونجّني من القوم الظالمين.`,
+        tokens: [
+          { word: `رَبِّ`, info: `منادى مضاف لياء المتكلم المحذوفة للتخفيف والضراعة؛ دعاء المضطرة في لحظة سلخ الجلد.` },
+          { word: `عِندَكَ`, info: `ظرف مكان يدل على القرب الإلهي والجوار، قُدّم وجوباً في الطلب الروحي على لفظ «بيتاً» وعلى «في الجنة».` },
+          { word: `بَيْتًا فِي الْجَنَّةِ`, info: `مفعول به نكرة + جار ومجرور؛ وقد كشف الله لها الحجاب في تلك اللحظة فرأت بيتاً من لؤلؤة بيضاء.` }
+        ],
+        rows: [
+          { phrase: `تقديم «عِندَكَ» على «فِي الْجَنَّةِ»`, gram: `تقديم متعلق الظرف الدال على القرب على المفعول والمكان.`, rhet: `«الجار قبل الدار»: تعلّق قلب السيدة آسية بجوار الله وقربه قبل رغبتها في الجنة ذاتها.` }
+        ]
+      }
+    ];
+
+    const hadithItems = [
+      {
+        cat: `marfu`,
+        title: `حديث الخيرية في تعلم القرآن وتعليمه`,
+        arabic: `خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ (وفي رواية: أَوْ عَلَّمَهُ)`,
+        meaning: `أفضلكم وأخيركم عند الله من يتعلم القرآن الكريم ويعلّمه لغيره؛ وفي رواية «أو علمه» سعةٌ لمن لم تتيسر له فرصة التعليم كي ينال الخيرية بالتعلم نفسه أو بالترغيب في القرآن. وهو أول وسام يُمنح للمرتبط بالقرآن متعلماً كان أم معلماً.`
+      },
+      {
+        cat: `marfu`,
+        title: `حديث خير القرون`,
+        arabic: `خَيْرُ الْقُرُونِ قَرْنِي ثُمَّ الَّذِينَ يَلُونَهُمْ`,
+        meaning: `أفضل الأزمنة وأكثرها خيراً هو زمان النبي ﷺ وصحابته الكرام (والقرن هو مئة سنة، وقد توفي آخر الصحابة عام 110 هـ)، ثم التابعون من بعدهم. وقد أوردته المحاضرة في سياق بيان مراتب الخيرية بعد خيرية الأمة المحمدية وخيرية أهل القرآن.`
+      },
+      {
+        cat: `marfu`,
+        title: `حديث بيان الصلاة العملي (الحكمة العملية)`,
+        arabic: `صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي`,
+        meaning: `أدّوا الصلاة على الهيئة العملية التي شاهدتموني أصلي عليها. وقد استُشهد به على أن «الحكمة» في وظائف النبوة لا تكتفي بالبيان القولي بل تحتاج أسوةً عمليةً مشاهَدة، كما كان الصحابة يعلّمون التابعين الوضوء بالفعل قائلين: تعالوا نريكم كيف كان رسول الله ﷺ يتوضأ.`
+      },
+      {
+        cat: `marfu`,
+        title: `حديث: المرأة لآخر أزواجها`,
+        arabic: `الْمَرْأَةُ لِآخِرِ أَزْوَاجِهَا`,
+        meaning: `تكون المرأة في الآخرة مع آخر أزواجها في الدنيا. استدل به الصحابي أبو الدرداء رضي الله عنه حين طلبت منه زوجته الشابة أم الدرداء (بجيمة بنت حيي) أن يخطبها للجنة عند احتضاره، فأوصاها ألا تتزوج بعده، وبناءً عليه رفضت خطبة معاوية رضي الله عنه ولزمت الصيام.`
+      },
+      {
+        cat: `athar`,
+        title: `آثار أم الدرداء رضي الله عنها في الذكر والدنيا`,
+        arabic: `عبدت الله بكل أنواع العبادة، فلم أجد راحة القلب وإجابة المقصود إلا في مجالس الذكر — والدنيا لقلوب العباد أسحر من هاروت وماروت`,
+        meaning: `تبيّن أم الدرداء رضي الله عنها أن السكينة القلبية وقضاء الحاجات يتحققان في الذكر ومجالسه أكثر من أي عبادة أخرى، وتحذّر من فتنة الدنيا لأنها تسحر قلوب العابدين أشد من سحر هاروت وماروت، ومن آثرها أذلته وأهانته.`
+      },
+      {
+        cat: `athar`,
+        title: `شهادة القاضي إياس بن معاوية في حفصة بنت سيرين`,
+        arabic: `ما وجدت أحداً أفضله على حفصة بنت سيرين — ولا الحسن البصري ولا ابن سيرين في رأيي`,
+        meaning: `شهادة على علو مقام حفصة بنت سيرين رحمها الله في الفقه والعبادة والقراءة، حتى لم يقدّم عليها إياس بن معاوية كبار التابعين كالحسن البصري وأخيها محمد بن سيرين.`
+      },
+      {
+        cat: `adhkar`,
+        title: `صيغة التصديق والشكر الافتتاحية ودعاء كفارة المجلس الختامي`,
+        arabic: `صَدَقَ اللَّهُ الْعَلِيُّ الْعَظِيمُ وَصَدَقَ رَسُولُهُ النَّبِيُّ الْكَرِيمُ وَنَحْنُ عَلَىٰ ذَٰلِكَ مِنَ الشَّاهِدِينَ وَالشَّاكِرِينَ — سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ`,
+        meaning: `استُفتحت المحاضرة بتصديق كلام الله ورسوله وحمده ثلاثاً (الحمد لله ثم الحمد لله ثم الحمد لله)، وخُتمت بآية الدعوى ودعاء كفارة المجلس، والتسبيح بـ«سبحان ربك رب العزة عما يصفون وسلام على المرسلين والحمد لله رب العالمين».`
+      }
+    ];
+
+    const storiesItems = [
+      { id: `st1`, cat: `personal`, title: `سياق الإلهام قبل المحاضرة 22`, body: `كانت المعلمة في قلق من صبيحة اليوم لأن عرضها التقديمي («Presentation») لم يكتمل وما أُعد منه بقي دون تصديق، ولم تدرِ هل سيصلها مصححاً قبل الدرس أم لا. وبينما كانت تتأمل في معنى التدبر، ألقى الله في قلبها سر الضمير «هُ» في أول سورة القدر.` },
+      { id: `st2`, cat: `personal`, title: `أربع سنوات عند الشيخ مولانا يوسف صاحب والوصية بالخطبات`, body: `درّستها المعلمة أربع سنوات متتالية عند شيخ الحديث مولانا يوسف صاحب (نجل القاري محمد طيب القاسمي رحمه الله): الصرف، التفسير والإجراء، مشكاة المصابيح، وصحيح البخاري. وبعد التخرج زارته في قاعة الدرس فأوصاها بوصية مقتضبة ثمينة: «اجعلي خطبات حكيم الإسلام (10 مجلدات) في مطالعتكِ».` },
+      { id: `st3`, cat: `parable`, title: `مثل خبز الرغيف («روٹی پکانا»)`, body: `مجرد النظر يومياً إلى خبز الرغيف في البيت لا يعلّم الرجلَ الخبز ما لم يمارس بنفسه عجن الدقيق («آٹا گوندھنا»)، وتكوير العجينة («پیڑا»)، ورقّ الرغيف، ووضعه على الصاج («توا»).` },
+      { id: `st4`, cat: `parable`, title: `مثل فن الخياطة («خیاطی»)`, body: `قراءة ألف كتاب في الخياطة وحياكة الملابس لا تُعلّم مسك الإبرة وتشغيلها حتى ترى الخياط عملياً وتتدرب بيدك.` },
+      { id: `st5`, cat: `parable`, title: `مثل صناعة الدين وتحوّل الصحابة من فرشيين إلى عرشيين`, body: `صناعة الدين تحتاج مع الألفاظ والمعاني قدوةً عملية وتزكية قلبية بالمجاهدات والرياضات؛ وبذلك صقل النبي ﷺ قلوب الصحابة وحوّلهم من التعلق بالأرض («فرشی») إلى التعلق بالعرش («عرشی»).` },
+      { id: `st6`, cat: `history`, title: `آسية بنت أحمد بن عبد الدائم (ت 687 هـ)`, body: `محدثة ومقرئة توفيت في 5 رجب سنة 687 هـ، ظل بيتها على الدوام عامراً بتلاوة القرآن الكريم ودروس الحديث.` },
+      { id: `st7`, cat: `history`, title: `حفصة بنت سيرين، ومصلاها لـ 30 عاماً، وابنها هذيل، والجارية السندية`, body: `حفظت القرآن في سن 12، ولزمت مصلاها في بيتها 30 عاماً، وكان ابنها هذيل يدفئ لها الفحم في الموقد شتاءً، وعند وفاته تسلّت بتكرار آيات سورة النحل، بينما ظنّت جاريتها السندية أن بكاءها بالليل من ذنب عظيم.` },
+      { id: `st8`, cat: `history`, title: `ميمونة بنت أبي جعفر يزيد القاري (القراءات العشر)`, body: `تابعية ابنة القارئ الثامن من أئمة القراءات العشر؛ تلقت القراءات عن أبيها وروى عنها ابنها أحمد.` },
+      { id: `st9`, cat: `history`, title: `أم الدرداء وعهد الجنة مع أبي الدرداء وخطبة معاوية`, body: `خطبت زوجها أبا الدرداء للجنة عند وفاته، فرفضت خطبة معاوية رضي الله عنه ولزمت الصيام؛ وكانت النساء العابدات يقمن الليل معها حتى تتورم أقدامهن.` },
+      { id: `st10`, cat: `history`, title: `نصيحة العلامة محمد إقبال لأحد الوجهاء`, body: `نصح وجيهاً كانت زوجته حاملاً أن يُرتَّب لها قارئٌ حسن الصوت يتلو عليها القرآن يومياً ليقع الأثر القرآني على الجنين في بطن أمه (من «تذكرة قارئانِ هند»).` },
+      { id: `st11`, cat: `history`, title: `الجواري المئة الحافظات في قصر الملكة زبيدة`, body: `في قصر زوجة هارون الرشيد كانت 100 جارية حافظة للقرآن، تقرأ كل واحدة 3 أجزاء يومياً، بمجموع 300 جزء يومياً (10 ختمات كاملة كل يوم) بصوت يشبه دويّ النحل.` },
+      { id: `st12`, cat: `history`, title: `العجوز الحافظة مع الحجاج، وخاتمة السيدة آسية زوجة فرعون`, body: `دعت العجوز على الحجاج بخلوّ الأجزاء الخمسة عشر الأولى من لفظ «كَلَّا» فأقرّ لها الحجاج بصدقها. وخُتمت التراجم بالسيدة آسية التي سُمرَت بأوتاد الحديد وسُلخ جلدها، فدعت ﴿رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ﴾ مقدّمةً القرب الإلهي، فرأت بيتها من لؤلؤة بيضاء وفاضت روحها على ذكر «الله الله».` }
+    ];
+
+    const quizQuestions = [
+      {
+        topic: `التحليل اللغوي لسورة القدر`,
+        question: `ما السرّ التدبري والبلاغي في الضمير المتصل «هُ» في مطلع سورة القدر: ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾ كما ورد في المحاضرة؟`,
+        options: [
+          {
+            text: `يعود الضمير «هُ» على القرآن الكريم رغم عدم التصريح باسمه لفظاً في السورة كلها، ومنه استمدت ليلة القدر كل شرفها وفضلها.`,
+            isCorrect: true,
+            feedback: `إجابة صحيحة تماماً: أكدت المعلمة أن أكثر كلمة تلامس القلب في السورة هي الضمير «هُ»، وأن لفظ «القرآن» لم يُذكر صراحةً في السورة، غير أن كل عظمة ليلة القدر إنما كانت بسبب القرآن المشار إليه بهذا الضمير.`
+          },
+          {
+            text: `يعود الضمير «هُ» على القرآن الكريم، غير أن القرآن ذُكر صراحةً في الآية الثالثة من سورة القدر بلفظ «الكتاب» لتأكيد فضله على ألف شهر.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: نعم يعود الضمير «هُ» على القرآن الكريم، ولكن الجزء الثاني غير دقيق؛ فاسم «القرآن» أو «الكتاب» لم يُذكر صراحةً في سورة القدر كلها، وإنما ورد لفظ «كِتَابٌ» في سورة ص (38: 29).`
+          },
+          {
+            text: `يعود الضمير «هُ» على جبريل عليه السلام والملائكة الذين يتنزلون في ليلة القدر، بينما كان نزول القرآن سبباً ثانوياً لبركة الليلة.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: ذكر جبريل («الروح») والملائكة ورد فعلاً في الآية الرابعة من سورة القدر، لكنه غير دقيق في مرجع الضمير؛ فالضمير «هُ» يعود على القرآن الكريم نفسه، وهو السبب الأصيل لعظمة الليلة كلها.`
+          }
+        ]
+      },
+      {
+        topic: `الحفظ الإلهي للألفاظ والمعاني والحديث`,
+        question: `ما الدلالة النحوية لحرف الجر «عَلَى» في ﴿إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ﴾، وما الذي يترتب على قوله تعالى بعدها: ﴿ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ﴾؟`,
+        options: [
+          {
+            text: `تفيد «عَلَى» مجرد الإخبار بوعد تشريفي دون إلزام، وتقتصر الآيتان على حفظ الألفاظ والكتابة دون شمول المعاني أو الحديث النبوي.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: نعم تتناول الآية الأولى جمع القرآن وقراءته، لكن تفسير «عَلَى» بعدم الإلزام وقصر الضمان على الألفاظ يخالف ما بيّنه القاسمي رحمه الله؛ إذ تشمل الآيات الإلزام وحفظ البيان كذلك.`
+          },
+          {
+            text: `تفيد «عَلَى» الإلزام وتحمل المسؤولية الذاتية كقول العرب «عَلَيَّ أَلْفُ دِرْهَمٍ»، وقد شمل الضمان حفظ الألفاظ جمعاً وقراءةً، وحفظ المعاني والحديث بقوله ﴿ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ﴾.`,
+            isCorrect: true,
+            feedback: `إجابة صحيحة تماماً: هذا هو التقرير الدقيق لحكيم الإسلام القاري محمد طيب القاسمي رحمه الله؛ ف«عَلَى» تفيد الإلزام والذمة، وبذلك ضمن الله حفظ القرآن جمعاً وتلاوةً، وحفظ بيانه وهو الحديث الشريف إلى يوم القيامة.`
+          },
+          {
+            text: `تفيد «عَلَى» الإلزام وتحمل المسؤولية لحفظ ألفاظ القرآن وتيسير تلاوته على اللسان، بينما أوكل الله حفظ «البيان» إلى اجتهادات الناس دون ضمان إلهي.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: النصف الأول من العبارة دقيق في معنى الإلزام وحفظ الألفاظ، لكن النصف الثاني غير صحيح؛ لأن آية ﴿ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ﴾ كفلت حفظ البيان (الحديث) إلهياً حتى لا ينحرف الناس إلى آلاف المعاني الباطلة.`
+          }
+        ]
+      },
+      {
+        topic: `وظائف النبوة الأربع وأمثال التطبيق`,
+        question: `كيف فصّلت المحاضرة وظائف النبوة الأربع، وما المغزى من مثَلَي «خبز الرغيف» و«فن الخياطة»؟`,
+        options: [
+          {
+            text: `الوظائف الأربع هي التلاوة وتعليم الكتاب والحكمة النظرية فقط، وجاء مثلَا الخبز والخياطة لبيان أن قراءة الكتب كافية لتعلّم الصنعة الدينية.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: ذُكرت التلاوة وتعليم الكتاب والحكمة بالفعل، لكن قصر الحكمة على النظرية فقط والقول بكفاية الكتب يعاكس تماماً مقصود المثلين في المحاضرة.`
+          },
+          {
+            text: `تقوم الحكمة العملية على الأسوة الحسنة، غير أن تزكية النفس تحصل تلقائياً بمجرد سماع الألفاظ وفهم المعاني دون حاجة إلى مجاهدة أو رياضات.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: ربطُ الحكمة العملية بالأسوة الحسنة صحيح، إلا أن زعم حصول التزكية تلقائياً دون مجاهدة ورياضة باطل؛ فقد صرّحت المحاضرة أن التزكية تحتاج مجاهدة خاصة وذكراً ورياضات لنقل القلوب من الفرشية إلى العرشية.`
+          },
+          {
+            text: `الوظائف الأربع هي تلاوة الآيات وتعليم الكتاب وتعليم الحكمة (النظرية والعملية بالأسوة الحسنة) وتزكية القلوب؛ وبمثلي الخبز والخياطة يتبيّن أن الدين صنعة تحتاج قدوةً عملية وتصفيةً للقلب لتحويل الصحابة من فرشيين إلى عرشيين.`,
+            isCorrect: true,
+            feedback: `إجابة صحيحة تماماً: جمعت هذا الخيار بدقة الوظائف الأربع وتقسيم الحكمة إلى نظرية وعملية، والغرض من مثلي الخبز والخياطة (ضرورة الممارسة والقدوة) ودور التزكية في الانتقال من الفرشية إلى العرشية.`
+          }
+        ]
+      },
+      {
+        topic: `تراجم القارئات والحافظات`,
+        question: `أيُّ عبارة تلخص بدقة ما ورد في ترجمة التابعية الجليلة حفصة بنت سيرين رحمها الله (أم الهذيل)؟`,
+        options: [
+          {
+            text: `حفظت القرآن في سن الثانية عشرة، ولزمت مصلاها في بيتها ثلاثين سنة، وفضّلها إياس بن معاوية على الحسن البصري وابن سيرين، وتسلّت عند وفاة ابنها هذيل بترديد آيات سورة النحل ﴿مَا عِندَكُمْ يَنفَدُ ۖ وَمَا عِندَ اللَّهِ بَاقٍ﴾.`,
+            isCorrect: true,
+            feedback: `إجابة صحيحة تماماً: كل تفصيل في هذا الخيار مطابق حرفياً لما أورده المصدر في ترجمة حفصة بنت سيرين رحمها الله، بما في ذلك حفظها في سن 12، و30 سنة في مصلاها، وشهادة إياس بن معاوية، وآيات سورة النحل.`
+          },
+          {
+            text: `حفظت القرآن في سن الثانية عشرة، غير أنها كانت تروي القراءات العشر عن أبيها أبي جعفر يزيد القاري وتنقلها لابنها أحمد، بينما ظنت جاريتها السندية بكاءها ندماً على ذنب عظيم.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: حفظها في سن 12 وقصة جاريتها السندية يعودان لحفصة بنت سيرين، ولكن رواية القراءات العشر عن أبي جعفر يزيد القاري ونقلها لابنها أحمد هما من ترجمة «ميمونة بنت أبي جعفر يزيد القاري».`
+          },
+          {
+            text: `لزمت مصلاها ثلاثين سنةً وكان أخوها محمد بن سيرين يرسل الطلاب إليها عند الإشكال، لكنها توفيت في 5 رجب سنة 687 هـ وكانت تقود قصر هارون الرشيد.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: ملازمة المصلى 30 سنة وإحالة محمد بن سيرين إليها من مناقب حفصة بنت سيرين، أما تاريخ الوفاة (5 رجب 687 هـ) فهو لآسية بنت أحمد بن عبد الدائم، وزوجة هارون الرشيد هي الملكة زبيدة.`
+          }
+        ]
+      },
+      {
+        topic: `الاحتجاج القرآني مع الحجاج ودعاء السيدة آسية`,
+        question: `ما الحقيقة الدقيقة في واقعة المرأة المسنّة مع الحجاج بن يوسف وفي الترتيب الروحاني لدعاء السيدة آسية رضي الله عنها؟`,
+        options: [
+          {
+            text: `أشارت المرأة المسنّة إلى خلوّ النصف الأول من القرآن من لفظ «كَلَّا»، بينما طلبت السيدة آسية في دعائها الجنة أولاً ثم البيت ثم القرب بقولها ﴿عِندَكَ﴾.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: قصة المرأة المسنّة ولفظ «كَلَّا» صحيحة، لكن ترتيب دعاء السيدة آسية معكوس في هذا الخيار؛ فقد قدّمت القرب بـ﴿عِندَكَ﴾ على البيت وعلى الجنة («الجار قبل الدار»).`
+          },
+          {
+            text: `احتجت المرأة المسنّة بخلوّ الأجزاء الخمسة عشر الأولى من لفظ «كَلَّا» فأقرّ لها الحجاج بعد إطراقه، وفي دعاء السيدة آسية قدّمت القرب الإلهي بـ﴿عِندَكَ﴾ على البيت والجنة، فرأت بيتها من لؤلؤة بيضاء عند خروج روحها.`,
+            isCorrect: true,
+            feedback: `إجابة صحيحة تماماً: هذا يجمع بضبطٍ تام واقعة الحجاج والمرأة المسنة حول لفظ «كَلَّا»، وسرّ تقديم ﴿عِندَكَ﴾ في دعاء السيدة آسية، ورؤيتها لبيتها المصنوع من لؤلؤة بيضاء عند النزع.`
+          },
+          {
+            text: `قدّمت السيدة آسية القرب الإلهي بـ﴿عِندَكَ﴾ على طلب البيت في الجنة ورأت قصراً من لؤلؤة بيضاء، أما نصيحة عدم وجود لفظ «كَلَّا» في الأجزاء الخمسة عشر الأولى فقد أشار بها العلامة محمد إقبال على أحد الوجهاء.`,
+            isCorrect: false,
+            feedback: `صحيح جزئياً: ما يخص السيدة آسية صحيح تماماً، لكن إسناد واقعة «كَلَّا» إلى العلامة محمد إقبال غير دقيق؛ إذ كانت نصيحة إقبال في «تذكرة قارئانِ هند» متعلقة بتسميع القرآن للحامل ليؤثر على الجنين، بينما واقعة «كَلَّا» جرت بين العجوز الحافظة والحجاج بن يوسف.`
+          }
+        ]
+      }
+    ];
+
+    function toggleSectionDone(secId, btn) {
+      if (state.completedSections.has(secId)) {
+        state.completedSections.delete(secId);
+        if (btn) {
+          btn.classList.remove(`completed`);
+          btn.textContent = `تحديد كمُراجع`;
+        }
+      } else {
+        state.completedSections.add(secId);
+        if (btn) {
+          btn.classList.add(`completed`);
+          btn.textContent = `تمت المراجعة`;
+        }
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function onStudySliderChange(val) {
+      state.studySlider = Number(val);
+      updateSliderLabel(state.studySlider);
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateSliderLabel(val) {
+      const lbl = document.getElementById(`study-depth-label`);
+      if (!lbl) return;
+      if (val === 0) lbl.textContent = `0% — بداية الرحلة القلبية`;
+      else if (val <= 40) lbl.textContent = `${val}% — استيعاب التلاوة والتدبر`;
+      else if (val <= 70) lbl.textContent = `${val}% — التعمق في أسرار الوحي ووظائف النبوة`;
+      else if (val < 100) lbl.textContent = `${val}% — استحضار تراجم القارئات والتحليل النحوي`;
+      else lbl.textContent = `100% — إتمام مراجعة المحاضرة الثانية والعشرين بالكامل`;
+    }
+
+    function updateProgressUI() {
+      const totalSections = 9;
+      const doneCount = state.completedSections.size;
+      const pill = document.getElementById(`sections-completed-pill`);
+      if (pill) pill.textContent = `الأقسام المراجعة: ${doneCount} من ${totalSections}`;
+
+      const sectionPct = Math.round((doneCount / totalSections) * 100);
+      const effectivePct = Math.max(sectionPct, state.studySlider);
+      const fill = document.getElementById(`overall-progress-fill`);
+      if (fill) fill.style.width = `${effectivePct}%`;
+
+      document.querySelectorAll(`.nav-pill[data-nav]`).forEach(el => {
+        const id = el.getAttribute(`data-nav`);
+        if (state.completedSections.has(id)) el.classList.add(`done`);
+        else el.classList.remove(`done`);
+      });
+
+      document.querySelectorAll(`.mark-read-btn[data-sec]`).forEach(btn => {
+        const id = btn.getAttribute(`data-sec`);
+        if (state.completedSections.has(id)) {
+          btn.classList.add(`completed`);
+          btn.textContent = `تمت المراجعة`;
+        } else {
+          btn.classList.remove(`completed`);
+          btn.textContent = `تحديد كمُراجع`;
+        }
+      });
+    }
+
+    function switchTabGroup(groupName, targetId, clickedBtn) {
+      document.querySelectorAll(`.tab-panel[data-group="${groupName}"]`).forEach(panel => {
+        panel.classList.remove(`active`);
+      });
+      const target = document.getElementById(targetId);
+      if (target) target.classList.add(`active`);
+
+      if (clickedBtn && clickedBtn.parentElement) {
+        clickedBtn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        clickedBtn.classList.add(`active`);
+      }
+    }
+
+    function toggleFlipcard(btn) {
+      if (!btn) return;
+      btn.classList.toggle(`flipped`);
+    }
+
+    function toggleAccordion(trigger) {
+      if (!trigger || !trigger.parentElement) return;
+      trigger.parentElement.classList.toggle(`open`);
+    }
+
+    function setGovernanceStep(idx, btn) {
+      const step = govSteps[idx];
+      if (!step) return;
+      const titleEl = document.getElementById(`gov-step-title`);
+      const descEl = document.getElementById(`gov-step-desc`);
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function showPronounAspect(key, btn) {
+      const info = pronounAspects[key];
+      const box = document.getElementById(`pronoun-detail-box`);
+      if (!info || !box) return;
+      box.innerHTML = `<strong>${info.title}</strong><p style="margin:0;">${info.desc}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function showCurriculumYear(yr, btn) {
+      const info = curriculumYears[yr];
+      const box = document.getElementById(`curriculum-detail`);
+      if (!info || !box) return;
+      box.innerHTML = `<strong>${info.title}</strong><p style="margin:0;">${info.desc}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function filterGuaranteeRows(cat, btn) {
+      const tbody = document.getElementById(`guarantee-table-body`);
+      if (!tbody) return;
+      tbody.querySelectorAll(`tr`).forEach(tr => {
+        if (cat === `all` || tr.getAttribute(`data-cat`) === cat) {
+          tr.classList.remove(`hidden`);
+        } else {
+          tr.classList.add(`hidden`);
+        }
+      });
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function showDutyDetail(num, btn) {
+      const info = propheticDuties[num];
+      const panel = document.getElementById(`duty-detail-panel`);
+      if (!info || !panel) return;
+      panel.innerHTML = `<strong>${info.title}</strong><p style="margin:0;">${info.desc}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function showAnalogy(key, btn) {
+      const info = analogiesData[key];
+      const panel = document.getElementById(`analogy-panel`);
+      if (!info || !panel) return;
+      panel.innerHTML = `<strong>${info.title}</strong><p style="margin:0;">${info.desc}</p>`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function updatePerceptionLab(val) {
+      const info = perceptionLevels[Number(val)];
+      const lbl = document.getElementById(`perception-level-name`);
+      const out = document.getElementById(`perception-lab-output`);
+      if (!info || !lbl || !out) return;
+      lbl.textContent = info.label;
+      out.innerHTML = `<strong>${info.title}</strong><p style="margin:0;">${info.desc}</p>`;
+    }
+
+    function filterBiographies(cat, btn) {
+      const grid = document.getElementById(`bio-grid`);
+      if (!grid) return;
+      grid.querySelectorAll(`.bio-card`).forEach(card => {
+        const cats = card.getAttribute(`data-bio-cat`) || ``;
+        if (cat === `all` || cats.includes(cat)) card.classList.remove(`hidden`);
+        else card.classList.add(`hidden`);
+      });
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function renderPureAyahs() {
+      const grid = document.getElementById(`pure-ayahs-grid`);
+      const focusView = document.getElementById(`pure-ayah-focus-view`);
+      if (!grid || !focusView) return;
+
+      const filtered = state.pureFilter === `all`
+        ? pureAyahs
+        : pureAyahs.filter(a => a.cat === state.pureFilter);
+
+      if (state.pureFocusMode) {
+        grid.classList.add(`hidden`);
+        focusView.classList.remove(`hidden`);
+        if (state.pureFocusIdx >= filtered.length) state.pureFocusIdx = 0;
+        if (state.pureFocusIdx < 0) state.pureFocusIdx = Math.max(0, filtered.length - 1);
+        const item = filtered[state.pureFocusIdx];
+        const refEl = document.getElementById(`focus-ayah-ref`);
+        const txtEl = document.getElementById(`focus-ayah-text`);
+        const cntEl = document.getElementById(`focus-ayah-counter`);
+        if (item && refEl && txtEl && cntEl) {
+          refEl.textContent = item.ref;
+          txtEl.textContent = item.text;
+          cntEl.textContent = `${state.pureFocusIdx + 1} / ${filtered.length}`;
+        }
+      } else {
+        focusView.classList.add(`hidden`);
+        grid.classList.remove(`hidden`);
+        grid.innerHTML = filtered.map(item => `
+          <div class="ayah-box">
+            <span class="ayah-ref">${item.ref}</span>
+            <p class="ayah-pure-text">${item.text}</p>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function filterPureAyahs(cat, btn) {
+      state.pureFilter = cat;
+      state.pureFocusIdx = 0;
+      renderPureAyahs();
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function togglePureFocusMode() {
+      state.pureFocusMode = !state.pureFocusMode;
+      const btn = document.getElementById(`toggle-focus-ayah-btn`);
+      if (btn) {
+        btn.classList.toggle(`active`, state.pureFocusMode);
+        btn.textContent = state.pureFocusMode ? `العودة لعرض الشبكة الكاملة` : `وضع التلاوة المركّزة (آية تلو آية)`;
+      }
+      renderPureAyahs();
+    }
+
+    function stepPureAyah(delta) {
+      const filtered = state.pureFilter === `all`
+        ? pureAyahs
+        : pureAyahs.filter(a => a.cat === state.pureFilter);
+      if (filtered.length === 0) return;
+      state.pureFocusIdx = (state.pureFocusIdx + delta + filtered.length) % filtered.length;
+      renderPureAyahs();
+    }
+
+    function selectGrammarAyah(idx, btn) {
+      state.currentGrammarIdx = idx;
+      const item = grammarAyahs[idx];
+      if (!item) return;
+
+      const refEl = document.getElementById(`gram-ref`);
+      const ayahEl = document.getElementById(`gram-full-ayah`);
+      const meanEl = document.getElementById(`gram-meaning`);
+      const tokensEl = document.getElementById(`gram-word-tokens`);
+      const tbodyEl = document.getElementById(`gram-table-body`);
+
+      if (refEl) refEl.textContent = item.ref;
+      if (ayahEl) ayahEl.textContent = item.ayah;
+      if (meanEl) meanEl.textContent = item.meaning;
+
+      if (tokensEl) {
+        tokensEl.innerHTML = item.tokens.map((t, tIdx) => `
+          <button type="button" class="word-token-btn ${tIdx === 0 ? `selected` : ``}" onclick="inspectGrammarToken(${idx}, ${tIdx}, this)">${t.word}</button>
+        `).join(``);
+      }
+
+      if (item.tokens.length > 0) inspectGrammarToken(idx, 0, null);
+
+      if (tbodyEl) {
+        tbodyEl.innerHTML = item.rows.map(r => `
+          <tr>
+            <td><strong>${r.phrase}</strong></td>
+            <td>${r.gram}</td>
+            <td>${r.rhet}</td>
+          </tr>
+        `).join(``);
+      }
+
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function inspectGrammarToken(ayahIdx, tokenIdx, btn) {
+      const item = grammarAyahs[ayahIdx];
+      if (!item || !item.tokens[tokenIdx]) return;
+      const tok = item.tokens[tokenIdx];
+      const titleEl = document.getElementById(`gram-token-title`);
+      const detailEl = document.getElementById(`gram-token-detail`);
+      if (titleEl) titleEl.textContent = `تحليل الكلمة: «${tok.word}»`;
+      if (detailEl) detailEl.textContent = tok.info;
+
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.word-token-btn`).forEach(b => b.classList.remove(`selected`));
+        btn.classList.add(`selected`);
+      }
+    }
+
+    function renderHadiths(filterCat) {
+      const listEl = document.getElementById(`hadith-list`);
+      if (!listEl) return;
+      const filtered = filterCat === `all` ? hadithItems : hadithItems.filter(h => h.cat === filterCat);
+      listEl.innerHTML = filtered.map((h, i) => `
+        <div class="accordion-item ${i === 0 ? `open` : ``}">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>${h.title}</span>
+            <span class="accordion-indicator">النص والمعنى</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="nested-callout">
+              <p class="scripture-text" style="margin:0;">${h.arabic}</p>
+            </div>
+            <p style="margin:0;"><strong>المعنى والدلالة في المحاضرة:</strong> ${h.meaning}</p>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function filterHadiths(cat, btn) {
+      renderHadiths(cat);
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function renderStories(cat) {
+      const grid = document.getElementById(`stories-grid`);
+      if (!grid) return;
+      const filtered = cat === `all` ? storiesItems : storiesItems.filter(s => s.cat === cat);
+      grid.innerHTML = filtered.map(s => {
+        const isRead = state.readStories.has(s.id);
+        return `
+          <div class="modular-card ivory">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="source-tag">${s.cat === `parable` ? `مثل تربوي` : s.cat === `personal` ? `سند وسياق` : `واقعة تاريخية`}</span>
+              <button type="button" class="mark-read-btn ${isRead ? `completed` : ``}" onclick="toggleStoryRead('${s.id}', this)">
+                ${isRead ? `تمت القراءة` : `تحديد كمقروء`}
+              </button>
+            </div>
+            <h3 class="card-title">${s.title}</h3>
+            <p style="margin:0;">${s.body}</p>
+          </div>
+        `;
+      }).join(``);
+      updateStoriesPill();
+    }
+
+    function filterStories(cat, btn) {
+      renderStories(cat);
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-tab`).forEach(b => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    function toggleStoryRead(storyId, btn) {
+      if (state.readStories.has(storyId)) {
+        state.readStories.delete(storyId);
+        if (btn) {
+          btn.classList.remove(`completed`);
+          btn.textContent = `تحديد كمقروء`;
+        }
+      } else {
+        state.readStories.add(storyId);
+        if (btn) {
+          btn.classList.add(`completed`);
+          btn.textContent = `تمت القراءة`;
+        }
+      }
+      updateStoriesPill();
+      persistState();
+    }
+
+    function updateStoriesPill() {
+      const pill = document.getElementById(`stories-read-pill`);
+      if (pill) pill.textContent = `القصص المقرؤة: ${state.readStories.size} / ${storiesItems.length}`;
+    }
+
+    function computeQuizScore() {
+      let score = 0;
+      quizQuestions.forEach((q, idx) => {
+        const chosen = state.quizAnswers[idx];
+        if (chosen !== undefined && q.options[chosen] && q.options[chosen].isCorrect) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const q = quizQuestions[state.quizIndex];
+      if (!q) return;
+
+      const qNumEl = document.getElementById(`quiz-q-number`);
+      const qTopicEl = document.getElementById(`quiz-q-topic`);
+      const qTextEl = document.getElementById(`quiz-q-text`);
+      const optionsEl = document.getElementById(`quiz-options-list`);
+      const dotsEl = document.getElementById(`quiz-step-dots`);
+      const scoreBadge = document.getElementById(`quiz-score-indicator`);
+      const liveHeaderPill = document.getElementById(`quiz-live-pill`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const summaryBanner = document.getElementById(`quiz-summary-banner`);
+
+      const currentScore = computeQuizScore();
+      if (scoreBadge) scoreBadge.textContent = `النتيجة المباشرة: ${currentScore} / 5`;
+      if (liveHeaderPill) liveHeaderPill.textContent = `نتيجة الاختبار: ${currentScore} / 5`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = quizQuestions.map((_, idx) => {
+          const ans = state.quizAnswers[idx];
+          let cls = `quiz-step-dot`;
+          if (idx === state.quizIndex) cls += ` current`;
+          else if (ans !== undefined) {
+            cls += quizQuestions[idx].options[ans].isCorrect ? ` answered-correct` : ` answered-partial`;
+          }
+          return `<span class="${cls}">${idx + 1}</span>`;
+        }).join(``);
+      }
+
+      if (qNumEl) qNumEl.textContent = `السؤال ${state.quizIndex + 1} من ${quizQuestions.length}`;
+      if (qTopicEl) qTopicEl.textContent = q.topic;
+      if (qTextEl) qTextEl.textContent = q.question;
+
+      const selectedIdx = state.quizAnswers[state.quizIndex];
+      const hasAnswered = selectedIdx !== undefined;
+      const letters = [`أ`, `ب`, `ج`];
+
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map((opt, oIdx) => {
+          let btnCls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (oIdx === selectedIdx) {
+              btnCls += opt.isCorrect ? ` selected-correct` : ` selected-partial`;
+            } else if (opt.isCorrect) {
+              btnCls += ` reveal-correct`;
+            }
+          }
+          const fbBlock = hasAnswered
+            ? `<div class="option-feedback ${opt.isCorrect ? `correct-fb` : `partial-fb`}">
+                <strong>${opt.isCorrect ? `تقييم الخيار (${letters[oIdx]}) — صحيح بالكامل:` : `تقييم الخيار (${letters[oIdx]}) — صحيح جزئياً:`}</strong>
+                <span> ${opt.feedback}</span>
+              </div>`
+            : ``;
+          return `
+            <div class="quiz-option-wrapper">
+              <button type="button" class="${btnCls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${oIdx})">
+                <span class="option-letter">${letters[oIdx]}</span>
+                <span>${opt.text}</span>
+              </button>
+              ${fbBlock}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (summaryBanner) {
+        if (hasAnswered && state.quizIndex === quizQuestions.length - 1) {
+          summaryBanner.classList.remove(`hidden`);
+          summaryBanner.innerHTML = `<strong>اكتملت الأسئلة الخمسة!</strong> نتيجتك النهائية هي <strong>${currentScore} من 5</strong>. يمكنك مراجعة التفسير التفصيلي لكل خيار في الأسئلة السابقة أو إعادة الاختبار لتثبيت الحفظ والفهم.`;
+        } else {
+          summaryBanner.classList.add(`hidden`);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = state.quizIndex === 0;
+      if (nextBtn) {
+        nextBtn.disabled = state.quizIndex >= quizQuestions.length - 1;
+        nextBtn.textContent = state.quizIndex >= quizQuestions.length - 1 ? `نهاية الاختبار` : `السؤال التالي`;
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      if (state.quizAnswers[state.quizIndex] !== undefined) return;
+      state.quizAnswers[state.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = state.quizIndex + delta;
+      if (next < 0 || next >= quizQuestions.length) return;
+      state.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function restartQuiz() {
+      state.quizIndex = 0;
+      state.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (Array.isArray(saved.completedSections)) {
+        state.completedSections = new Set(saved.completedSections);
+      }
+      if (Array.isArray(saved.readStories)) {
+        state.readStories = new Set(saved.readStories);
+      }
+      if (typeof saved.studySlider === `number`) {
+        state.studySlider = saved.studySlider;
+        const sl = document.getElementById(`study-depth-slider`);
+        if (sl) sl.value = String(state.studySlider);
+        updateSliderLabel(state.studySlider);
+      }
+      if (typeof saved.quizIndex === `number` && saved.quizIndex >= 0 && saved.quizIndex < quizQuestions.length) {
+        state.quizIndex = saved.quizIndex;
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        state.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          completedSections: Array.from(state.completedSections),
+          readStories: Array.from(state.readStories),
+          studySlider: state.studySlider,
+          quizIndex: state.quizIndex,
+          quizAnswers: state.quizAnswers
+        });
+      } catch (e) {
+        /* Safe fallback if host state store rejects */
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applySavedState(saved);
+        } catch (e) {
+          /* Start fresh */
+        }
+      }
+
+      renderPureAyahs();
+      selectGrammarAyah(0, null);
+      renderHadiths(`all`);
+      renderStories(`all`);
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.notebookAppApi) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
