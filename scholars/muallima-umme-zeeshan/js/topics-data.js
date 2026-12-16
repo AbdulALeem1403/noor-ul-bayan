@@ -179,7 +179,7 @@ const scholarTopicsConfig = {
       }
     },
     {
-      topic: "HeartModel--Surah wise-H-E-A-R-T---TafseerFramework",
+      topic: "HeartModel--H-E-A-R-T---TafseerFramework",
       topicHref: { label: "Chat messages Overview Till Dec 01", href: "HTM-Files/Divine_Judgment_and_Resurrection_Explained.html" },
       languages: [
         { label: "English", href: "archive.html?topic=HeartModel--H-E-A-R-T---TafseerFramework&lang=English" },
@@ -190,7 +190,7 @@ const scholarTopicsConfig = {
       partsByLanguage:{
         Arabic: [
           {
-            partName: "HeartModel--H-E-A-R-T---TafseerFramework",
+            partName: "HeartModel H-E-A-R-T---TafseerFramework",
             pages: [
               { partPrefix: "Part 1", title: "Surah Al-Fatihah", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Arabic/Divine_Judgment_and_Resurrection_Explained.html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Arabic/Divine_Judgment_and_Resurrection_Explained%20(4).html" },
