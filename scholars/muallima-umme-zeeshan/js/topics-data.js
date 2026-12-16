@@ -190,7 +190,7 @@ const scholarTopicsConfig = {
       partsByLanguage:{
         Arabic: [
           {
-            partName: "HeartModel H-E-A-R-T---TafseerFramework",
+            partName: "HeartModel Surah wise H-E-A-R-T-TafseerFramework",
             pages: [
               { partPrefix: "Part 1", title: "Surah Al-Fatihah", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Arabic/Divine_Judgment_and_Resurrection_Explained.html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Arabic/Divine_Judgment_and_Resurrection_Explained%20(4).html" },
@@ -206,7 +206,7 @@ const scholarTopicsConfig = {
         
         English: [
           {
-            partName: "HeartModel--H-E-A-R-T---TafseerFramework",
+            partName: "HeartModel Surah wise H-E-A-R-T-TafseerFramework",
             pages: [
               { partPrefix: "Part 1", title: "Surah Al-Fatihah", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/English/Divine_Judgment_and_Resurrection_Explained%20(1).html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/English/Divine_Judgment_and_Resurrection_Explained%20(5).html" },
@@ -222,7 +222,7 @@ const scholarTopicsConfig = {
         
         Urdu: [
           {
-            partName: "HeartModel--H-E-A-R-T---TafseerFramework",
+            partName: "HeartModel Surah wise H-E-A-R-T-TafseerFramework",
             pages: [
               { partPrefix: "Part 1", title: "Surah Al-Fatihah", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Urdu/Divine_Judgment_and_Resurrection_Explained%20(3).html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Urdu/Divine_Judgment_and_Resurrection_Explained%20(6).html" },
@@ -237,7 +237,7 @@ const scholarTopicsConfig = {
         ],
         Malayalam: [
           {
-            partName: "HeartModel--H-E-A-R-T---TafseerFramework",
+            partName: "HeartModel Surah wise H-E-A-R-T-TafseerFramework",
             pages: [
               { partPrefix: "Part 1", title: "Surah Al-Fatihah", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Malayalam/Divine_Judgment_and_Resurrection_Explained%20(2).html" },
               { partPrefix: "Part 1", title: "Surah Al-Qasas", href: "HTM-Files/H-E-A-R-TTafseer%20Framework/Malayalam/Divine_Judgment_and_Resurrection_Explained%20(7).html" },
