@@ -180,7 +180,7 @@ const scholarTopicsConfig = {
     },
     {
       topic: "HeartModel--H-E-A-R-T---TafseerFramework",
-      topicHref: { label: "Chat messages Overview Till Dec 01", href: "HTM-Files/Divine_Judgment_and_Resurrection_Explained.html" },
+      
       languages: [
         { label: "English", href: "archive.html?topic=HeartModel--H-E-A-R-T---TafseerFramework&lang=English" },
         { label: "Arabic", href: "archive.html?topic=HeartModel--H-E-A-R-T---TafseerFramework&lang=Arabic" },
