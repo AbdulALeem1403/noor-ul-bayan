@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>تفسیرِ سورہ ق — H-E-A-R-T تفسیری فریم ورک</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette requested by user */
+      --background: #F4F7F5;               /* pale ivory background */
+      --surface-container-low: #FAFDFB;    /* pearl-white nested callouts */
+      --surface-sage: #DCEAE4;             /* sage green inner cards */
+      --surface-sand: #EFE6CE;             /* sandy gold inner cards */
+      --surface-container: #E7EFEA;        /* soft sage wash */
+      --surface-container-high: #D1E1D9;   /* hover/active sage */
+
+      /* Ink */
+      --on-surface: #0F231D;               /* deep emerald-charcoal ink */
+      --on-surface-variant: #324A42;       /* muted emerald-slate */
+
+      /* Borders */
+      --outline: #0F3329;                  /* deep emerald hairline */
+      --outline-variant: #B9CCC3;          /* subtle geometric hairline */
+      --outline-gold: #C8A24A;             /* antique gold border */
+
+      /* Accents */
+      --primary: #0F3329;                  /* deep emerald green */
+      --on-primary: #FAFDFB;               /* pearl-white on emerald */
+      --primary-container: #DCEAE4;        /* sage green container */
+      --on-primary-container: #0F3329;
+      --secondary: #C8A24A;                /* antique gold fill/border */
+      --accent-gold: #B88E2D;              /* interactive gold accent */
+      --gold-ink: #6B4F12;                 /* WCAG AA bronze-gold ink on light */
+      --tertiary: #1D4E78;                 /* teal-blue accent */
+      --on-tertiary: #FAFDFB;
+      --tertiary-container: #E2ECF4;       /* pale teal-blue wash */
+      --on-tertiary-container: #133756;
+
+      /* Semantic */
+      --positive: #135B3F;
+      --positive-bg: #DCEAE4;
+      --warning: #75500D;
+      --warning-bg: #EFE6CE;
+      --error: #8D2323;
+      --error-bg: #F8E5E5;
+      --on-error: #FAFDFB;
+      --focus: #B88E2D;
+
+      /* Fonts */
+      --font-headline: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      --font-body: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-latin: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.3vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.875rem;
+      --arabic-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Flat geometry & asymmetric diagonal-rounded / 90-degree corners */
+      --radius-leaf: 1.5rem 0 1.5rem 0;
+      --radius-leaf-mirror: 0 1.5rem 0 1.5rem;
+      --radius-nested: 1rem 0 1rem 0;
+      --radius-pill: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-primary: 1px solid var(--outline);
+      --hairline-gold: 1px solid var(--outline-gold);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 2;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .latin {
+      font-family: var(--font-latin);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      line-height: 1.4;
+    }
+    .arabic-script {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-size);
+      line-height: 2.05;
+      direction: rtl;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.15em;
+      line-height: 1.9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      border: var(--hairline-gold);
+      background-color: var(--surface-sand);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .section-kicker.is-teal {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--primary);
+      line-height: 1.65;
+      font-weight: 700;
+    }
+    h1 { font-size: var(--display-size); }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 70ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Hero Masthead (flat vector, zero drop shadow) */
+    .masthead {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-leaf);
+      padding: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .masthead h1 {
+      color: var(--on-primary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .masthead-sub {
+      color: var(--surface-sand);
+      font-size: var(--subhead-size);
+      line-height: 1.85;
+      margin-bottom: var(--space-md);
+    }
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--secondary);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .masthead-ornament {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-leaf-mirror);
+      padding: var(--space-lg);
+      color: var(--primary);
+      text-align: center;
+    }
+    .masthead-ayah {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+      line-height: 2;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Quick H-E-A-R-T Navigation Strip */
+    .heart-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-gold);
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-pill);
+      border: var(--hairline-primary);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-sage);
+    }
+    .pill-btn.is-active,
+    .pill-btn.is-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-btn.is-gold {
+      background-color: var(--secondary);
+      color: var(--primary);
+      border-color: var(--accent-gold);
+    }
+    .pill-btn.is-gold:hover {
+      background-color: var(--surface-sand);
+    }
+    .pill-btn.is-teal {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+    .pill-btn.is-nav-light {
+      background-color: var(--surface-sand);
+      color: var(--primary);
+      border-color: var(--outline-gold);
+    }
+    .pill-btn.is-nav-light:hover {
+      background-color: var(--secondary);
+    }
+    .pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Asymmetric Section Containers & Inner Cards */
+    .section-block {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-leaf);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-block.is-mirror {
+      border-radius: var(--radius-leaf-mirror);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-gold);
+    }
+
+    /* Inner Cards (Sage & Sandy Gold) and Nested Callouts (Pearl White) */
+    .inner-card {
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-radius: var(--radius-leaf);
+      background-color: var(--surface-sage);
+      color: var(--on-surface);
+    }
+    .inner-card.is-sand {
+      background-color: var(--surface-sand);
+      border-color: var(--outline-gold);
+      border-radius: var(--radius-leaf-mirror);
+    }
+    .inner-card.is-teal {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      border-radius: var(--radius-leaf-mirror);
+    }
+    .nested-callout {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .nested-callout.is-gold-border {
+      border-color: var(--outline-gold);
+    }
+
+    /* Adaptive Grid Patterns */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background-color: var(--surface-sage);
+      border: var(--hairline);
+      border-radius: var(--radius-leaf);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: right;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .metric-tile:nth-child(even) {
+      background-color: var(--surface-sand);
+      border-color: var(--outline-gold);
+      border-radius: var(--radius-leaf-mirror);
+    }
+    .metric-tile.is-selected {
+      border-color: var(--primary);
+      background-color: var(--surface-container-high);
+    }
+    .metric-val {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.4;
+      font-family: var(--font-latin);
+    }
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.85;
+    }
+    th {
+      background-color: var(--surface-sage);
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: var(--hairline-primary);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.is-sand-row td {
+      background-color: var(--surface-sand);
+    }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    /* Interactive Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background-color: var(--surface-sage);
+      color: var(--primary);
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: right;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.75;
+    }
+    .accordion-item:nth-child(even) .accordion-trigger {
+      background-color: var(--surface-sand);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      border-bottom: var(--hairline);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+    }
+    .accordion-body.is-open {
+      display: block;
+    }
+
+    /* Interactive Flipcards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      border: var(--hairline-gold);
+      border-radius: var(--radius-leaf);
+      background-color: var(--surface-sand);
+      padding: var(--space-lg);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 210px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flip-card.is-flipped {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+      border-radius: var(--radius-leaf-mirror);
+    }
+    .flip-card .flip-back {
+      display: none;
+    }
+    .flip-card.is-flipped .flip-front {
+      display: none;
+    }
+    .flip-card.is-flipped .flip-back {
+      display: block;
+    }
+
+    /* Progress Bars & Range Sliders */
+    .progress-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      padding: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-gold {
+      background-color: var(--accent-gold);
+    }
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .slider-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    /* Checklist Rows */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row.is-checked {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: var(--space-xs);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Word-by-word Grammar Pills */
+    .word-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.8;
+    }
+    .word-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Quiz Layout (Horizontal Single-Question Stepper) */
+    .quiz-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .quiz-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-dot.is-current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-dot.is-correct {
+      background-color: var(--surface-sage);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .step-dot.is-wrong {
+      background-color: var(--surface-sand);
+      border-color: var(--accent-gold);
+      color: var(--gold-ink);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: right;
+      border: var(--hairline);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.85;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-picked-right {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.is-picked-partial {
+      background-color: var(--warning-bg);
+      border-color: var(--accent-gold);
+      color: var(--warning);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-nested);
+      border: var(--hairline);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-right {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-partial {
+      background-color: var(--warning-bg);
+      border-color: var(--accent-gold);
+      color: var(--warning);
+    }
+
+    /* Inline SVG Icon sizing */
+    .icon-inline {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--hairline-gold);
+      border-radius: var(--radius-leaf-mirror);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+    .site-footer p {
+      max-width: none;
+      margin: 0 auto;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .masthead-grid,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-block,
+      .masthead {
+        padding: var(--space-lg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Masthead -->
+    <header class="masthead">
+      <div class="masthead-grid">
+        <div>
+          <span class="masthead-badge">
+            <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l2.6 5.4L20 9.6l-4 3.9.9 5.5-4.9-2.6L7.1 19l.9-5.5-4-3.9 5.4-1.2L12 3z"/>
+            </svg>
+            <span class="latin">H-E-A-R-T</span> تفسیری فریم ورک
+          </span>
+          <h1>تفسیرِ سورہ ق <span class="arabic-inline" style="color: var(--secondary);">(سورة ق)</span></h1>
+          <p class="masthead-sub">
+            تاریخی پسِ منظر، آیاتِ مبارکہ کا لسانی و فکری تجزیہ، حقیقتِ ایمان، عملی اطلاق، قلبی جائزہ اور سات روزہ اصلاحی عہد کا جامع و تعاملی علمی مطالعہ
+          </p>
+        </div>
+        <div class="masthead-ornament">
+          <span class="arabic-script masthead-ayah">قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ</span>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin: 0;">
+            ترتیبِ مصحف: <bdi dir="ltr" class="latin">50</bdi> | آیات: <bdi dir="ltr" class="latin">45</bdi> | حروفِ «ق» کی تکرار: <bdi dir="ltr" class="latin">45</bdi> مرتبہ
+          </p>
+        </div>
+      </div>
+
+      <nav class="heart-nav" aria-label="سیکشن نیویگیشن">
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-snapshot')">اجمالی خاکہ</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-h')">H — تاریخی پسِ منظر</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-e')">E — مفہوم و وضاحت</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-explorer')">آیات، صرف و نحو، احادیث اور واقعات</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-a')">A — عملی اطلاق</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-r')">R — قلبی جائزہ</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-t')">T — مستقل تبدیلی کا عہد</button>
+        <button type="button" class="pill-btn is-nav-light" onclick="jumpToSection('sec-quiz')">تفہیمی امتحان</button>
+      </nav>
+    </header>
+
+    <!-- Section 1: Surah Snapshot Table -->
+    <section id="sec-snapshot" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">باب اول — اجمالی تعارف</span>
+          <h2>سورت کا اجمالی خاکہ: سورہ ق <span class="arabic-inline">(سورة ق)</span></h2>
+        </div>
+        <div class="tab-bar" role="group" aria-label="خاکہ فلٹر">
+          <button type="button" class="pill-btn is-active" id="snap-btn-all" onclick="filterSnapshot('all')">مکمل جدول</button>
+          <button type="button" class="pill-btn" id="snap-btn-metrics" onclick="filterSnapshot('metrics')">عددی و ترتیبی خصائص</button>
+          <button type="button" class="pill-btn" id="snap-btn-thematic" onclick="filterSnapshot('thematic')">موضوعاتی و قلبی کردار</button>
+        </div>
+      </div>
+
+      <!-- Interactive KPI Metric Cards -->
+      <div class="metric-grid" role="group" aria-label="سورہ ق کے عددی حقائق">
+        <button type="button" class="metric-tile is-selected" id="kpi-ayat" onclick="selectKpi('ayat')">
+          <div class="metric-val">45</div>
+          <div class="metric-label">آیاتِ مبارکہ (اور حرفِ ق کی تعداد)</div>
+        </button>
+        <button type="button" class="metric-tile" id="kpi-ruku" onclick="selectKpi('ruku')">
+          <div class="metric-val">3</div>
+          <div class="metric-label">رکوع (موضوعاتی حصے)</div>
+        </button>
+        <button type="button" class="metric-tile" id="kpi-words" onclick="selectKpi('words')">
+          <div class="metric-val">395</div>
+          <div class="metric-label">کلمات (الفاظِ قرآنی)</div>
+        </button>
+        <button type="button" class="metric-tile" id="kpi-letters" onclick="selectKpi('letters')">
+          <div class="metric-val">1,490</div>
+          <div class="metric-label">حروف (ہر حرف پر 10 نیکیاں)</div>
+        </button>
+        <button type="button" class="metric-tile" id="kpi-order" onclick="selectKpi('order')">
+          <div class="metric-val">50 / 34</div>
+          <div class="metric-label">ترتیبِ توقیفی / ترتیبِ نزولی</div>
+        </button>
+      </div>
+
+      <div id="kpi-detail-box" class="nested-callout is-gold-border">
+        <strong>عددی معجزہ و تفصیل:</strong> سورہ ق میں کل <strong>45 آیات</strong> ہیں، اور پوری سورت میں حرفِ «ق» بھی ٹھیک <strong>45 مرتبہ</strong> وارد ہوا ہے۔ یہ سورت 26ویں پارے میں واقع ہے اور 19 سورتوں کے «قلبی» فریم ورک میں حرفِ «ق» کی مرکزی سورت ہے۔
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">خصوصیت / پہلو</th>
+              <th>ماخذ درس کی تفصیلات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="snap-row" data-cat="thematic">
+              <td><strong>عنوانِ سورت</strong></td>
+              <td><strong>سورہ ق</strong> (<span class="arabic-inline">سورة ق</span> — سورت کے آغاز میں آنے والے حرفِ مقطّع «ق» کے نام پر موسوم)۔</td>
+            </tr>
+            <tr class="snap-row is-sand-row" data-cat="metrics">
+              <td><strong>حیثیت اور زمانۂ نزول</strong></td>
+              <td><strong>مکی سورت</strong> (ہجرتِ مدینہ سے قبل مکہ مکرمہ میں نازل ہوئی)۔</td>
+            </tr>
+            <tr class="snap-row" data-cat="metrics">
+              <td><strong>عددی اعداد و شمار</strong></td>
+              <td><strong>45 آیات</strong>، <strong>3 رکوع</strong>، <strong>395 کلمات</strong>، <strong>1,490 حروف</strong>۔</td>
+            </tr>
+            <tr class="snap-row is-sand-row" data-cat="metrics">
+              <td><strong>مصحفی و نزولی ترتیب</strong></td>
+              <td>ترتیبِ توقیفی (مصحف) میں <strong>50ویں</strong> سورت؛ ترتیبِ نزولی میں <strong>34ویں</strong> سورت۔ <strong>پارہ 26</strong> میں واقع ہے۔</td>
+            </tr>
+            <tr class="snap-row" data-cat="thematic">
+              <td><strong>قلبی فریم ورک میں کردار</strong></td>
+              <td>19 سورتوں پر مشتمل <strong>«قلبی» (<span class="arabic-inline">قَلْبِي</span>) فریم ورک</strong> میں حرفِ <strong>قاف (ق)</strong> کی مرکزی (Anchor) سورت (جس کے تحت «ق» سے متعلق 8 سورتیں آتی ہیں)۔</td>
+            </tr>
+            <tr class="snap-row is-sand-row" data-cat="thematic">
+              <td><strong>مرکزی موضوع اور محور</strong></td>
+              <td>جسمانی بعث بعد الموت، قُرب و علمِ الٰہی (<span class="arabic-inline">حَبْلِ الْوَرِيدِ</span>)، زبان و کلام کا حساب، روزِ قیامت کی عدالتی کارروائی، اور جہنم کے مطالبے («ہل من مزید») بمقابلہ جنت کے انعامات («مزید / دیدارِ الٰہی») کا تقابل۔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: H — Tareekhi Pas-e-Manzar -->
+    <section id="sec-h" class="section-block is-mirror">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker"><span class="latin">H</span> — تاریخی پسِ منظر</span>
+          <h2>تاریخی پسِ منظر، نزول، فضائل اور قرآنی فریم ورک</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 7 Manazil Fami Bi-Shawq Explorer -->
+      <div class="inner-card">
+        <h3>1. سات منزلیں (<span class="arabic-inline">فَمِي بِشَوْقٍ</span>) اور تلاوت کا اجر</h3>
+        <p>قرآنِ مجید کو ہفتہ وار تکمیل کے لیے <strong>7 منزلوں</strong> میں تقسیم کیا گیا ہے۔ ہر منزل کی ابتدائی سورت کو یاد رکھنے کے لیے جامع ضابطہ <strong class="arabic-inline">«فَمِي بِشَوْقٍ»</strong> مقرر ہے۔ کسی بھی حرف پر کلک کر کے اس منزل کی تفصیل ملاحظہ کریں:</p>
+
+        <div class="tab-bar" role="group" aria-label="فمی بشوق کی سات منزلیں">
+          <button type="button" class="pill-btn" id="manzil-btn-1" onclick="selectManzil(1)">1. ف (الفاتحہ)</button>
+          <button type="button" class="pill-btn" id="manzil-btn-2" onclick="selectManzil(2)">2. م (المائدہ)</button>
+          <button type="button" class="pill-btn" id="manzil-btn-3" onclick="selectManzil(3)">3. ی (یونس)</button>
+          <button type="button" class="pill-btn" id="manzil-btn-4" onclick="selectManzil(4)">4. ب (بنی اسرائیل)</button>
+          <button type="button" class="pill-btn" id="manzil-btn-5" onclick="selectManzil(5)">5. ش (الشعراء)</button>
+          <button type="button" class="pill-btn" id="manzil-btn-6" onclick="selectManzil(6)">6. و (الصافات)</button>
+          <button type="button" class="pill-btn is-active" id="manzil-btn-7" onclick="selectManzil(7)">7. ق (سورہ ق — مفصل)</button>
+        </div>
+
+        <div id="manzil-detail" class="nested-callout is-gold-border">
+          <strong>منزل نمبر 7 — حرفِ قاف (ق):</strong> ساتویں منزل <strong>سورہ ق</strong> سے شروع ہو کر <strong>سورۃ الناس</strong> تک پھیلی ہوئی ہے۔ اس حصے کو <strong>«مفصل»</strong> بھی کہا جاتا ہے، جس میں <strong>65 مختصر سورتیں</strong> شامل ہیں۔
+        </div>
+
+        <!-- Recitation Reward Interactive Slider -->
+        <div class="nested-callout">
+          <div class="slider-control">
+            <label for="neki-slider" class="slider-label">
+              تلاوت کے اجر کا تخمینہ (ایک حرف = 10 نیکیاں | سورہ ق کے کل حروف: <bdi dir="ltr" class="latin">1,490</bdi>)
+            </label>
+            <input type="range" id="neki-slider" min="1" max="1490" value="1490" oninput="updateNekiCalc(this.value)">
+          </div>
+          <div class="progress-header" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <span>تلاوت کردہ حروف: <strong id="neki-letters" class="latin">1,490</strong></span>
+            <span>حاصل شدہ نیکیاں: <strong id="neki-total" class="latin" style="color: var(--tertiary);">14,900</strong></span>
+          </div>
+          <p style="margin-top: var(--space-xs); font-size: var(--label-size); color: var(--on-surface-variant);">
+            قرآن کا ہر ایک حرف تلاوت کرنے پر <strong>10 نیکیاں</strong> ملتی ہیں، اور مجموعی روحانی اجر <strong>احد پہاڑ</strong> سے بھی عظیم تر ہے۔
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Prophetic Practices Tabs & 19-Surah Qalbi Framework -->
+      <div class="two-col">
+        <div class="inner-card is-sand">
+          <h3>2. نبوی معمولات اور اجتماعاتِ عام میں تلاوت</h3>
+          <div class="tab-bar" style="margin-top: var(--space-sm);" role="tablist">
+            <button type="button" class="pill-btn is-active" id="prophetic-tab-1" onclick="switchPropheticTab(1)">اجتماعاتِ نبوی</button>
+            <button type="button" class="pill-btn" id="prophetic-tab-2" onclick="switchPropheticTab(2)">حکمتِ ابنِ کثیرؒ</button>
+            <button type="button" class="pill-btn" id="prophetic-tab-3" onclick="switchPropheticTab(3)">روایتِ امِ ہشامؓ</button>
+          </div>
+          <div id="prophetic-panel-1" class="nested-callout tab-panel is-active">
+            <p>نبی اکرم ﷺ بڑے عوامی اجتماعات میں کثرت سے سورہ ق کی تلاوت فرمایا کرتے تھے:</p>
+            <ul>
+              <li><strong>جمعہ کی نمازوں</strong> میں (بالخصوص جمعہ کی نمازِ فجر میں)۔</li>
+              <li><strong>عیدین کی نمازوں</strong> (عید الفطر و عید الاضحیٰ) میں۔</li>
+              <li><strong>جمعہ کے خطبات</strong> میں براہِ راست منبرِ نبوی سے۔</li>
+            </ul>
+          </div>
+          <div id="prophetic-panel-2" class="nested-callout tab-panel">
+            <p><strong>امام ابنِ کثیرؒ کا بیان کردہ سبب:</strong> نبی اکرم ﷺ نے بڑے اجتماعات کے لیے سورہ ق کا انتخاب اس لیے فرمایا کیونکہ یہ سورت انسانی تخلیق، سکراتِ موت، حشر و نشر، الٰہی محاسبہ، جنت اور جہنم جیسے بنیادی عقائد کا جامع احاطہ کرتی ہے۔</p>
+          </div>
+          <div id="prophetic-panel-3" class="nested-callout tab-panel">
+            <p><strong>حضرت امِ ہشام بنتِ حارثہؓ کی روایت:</strong></p>
+            <p style="font-style: italic; color: var(--primary);">«میں نے سورہ ق براہِ راست نبی اکرم ﷺ کے مبارک لبوں سے سن کر حفظ کی کیونکہ آپ ﷺ جمعہ کے خطبات میں منبر پر اسے مسلسل تلاوت فرمایا کرتے تھے!»</p>
+          </div>
+        </div>
+
+        <div class="inner-card is-teal">
+          <h3>3. 19 سورتوں کا «قلبی» (<span class="arabic-inline">قَلْبِي</span>) فریم ورک</h3>
+          <p>یہ فریم ورک عربی لفظ <strong class="arabic-inline">«قَلْبِي»</strong> (میرا دل) کے چار حروف پر استوار ہے: <strong>قاف (ق)</strong>، <strong>لام (ل)</strong>، <strong>با (ب)</strong> اور <strong>یا (ي)</strong>۔</p>
+          <div class="nested-callout">
+            <div class="tab-bar" role="group" aria-label="قلبی فریم ورک اجزاء">
+              <button type="button" class="pill-btn is-active" id="qalbi-btn-1" onclick="showQalbiPart(1)">18 سورتیں (ق، ل، ب، ی)</button>
+              <button type="button" class="pill-btn" id="qalbi-btn-2" onclick="showQalbiPart(2)">+ سورۃ الفاتحہ = 19</button>
+              <button type="button" class="pill-btn" id="qalbi-btn-3" onclick="showQalbiPart(3)">19 بسم اللہ و زبانیہ</button>
+            </div>
+            <p id="qalbi-part-text" style="margin-top: var(--space-md);">
+              پورے قرآنِ مجید میں <strong>18 سورتیں</strong> ان چار حروف سے شروع ہوتی ہیں، جن میں سے <strong>8 سورتیں</strong> حرفِ <strong>قاف (ق)</strong> کے تحت آتی ہیں اور سورہ ق ان کا لنگر (Anchor) ہے۔
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: E — Ayaat ka Mafhoom wa Wazahat -->
+    <section id="sec-e" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker"><span class="latin">E</span> — آیات کا مفہوم و وضاحت</span>
+          <h2>لسانی و موضوعاتی تفسیر، حقیقتِ ایمان اور قرآن سے تعلق کے درجات</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 10 Scholarly Interpretations of Qaf -->
+      <div class="inner-card is-sand">
+        <div class="section-head" style="border-bottom-color: var(--outline-variant);">
+          <div>
+            <h3>1. آیتِ اولیٰ <span class="arabic-inline">«قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ»</span> — «ق» کی دس علمی تفاسیر</h3>
+            <p style="margin: 0;">کسی بھی موقف کا انتخاب کر کے اس کی مکمل علمی توضیح ملاحظہ کریں:</p>
+          </div>
+          <span class="section-kicker is-teal">عددی معجزہ: 45 قاف = 45 آیات</span>
+        </div>
+
+        <div class="tab-bar" style="margin-top: var(--space-md);" role="group" aria-label="ق کی دس تفاسیر">
+          <button type="button" class="pill-btn is-active" id="qaf-pos-1" onclick="selectQafPos(1)">1. متشابہات (سیوطیؒ)</button>
+          <button type="button" class="pill-btn" id="qaf-pos-2" onclick="selectQafPos(2)">2. القادر</button>
+          <button type="button" class="pill-btn" id="qaf-pos-3" onclick="selectQafPos(3)">3. اسمائے حسنیٰ (45 ق)</button>
+          <button type="button" class="pill-btn" id="qaf-pos-4" onclick="selectQafPos(4)">4. قِفْ (ٹھہر جاؤ)</button>
+          <button type="button" class="pill-btn" id="qaf-pos-5" onclick="selectQafPos(5)">5. صراطِ مستقیم و قیامت</button>
+          <button type="button" class="pill-btn" id="qaf-pos-6" onclick="selectQafPos(6)">6. قرآن کا اسمِ گرامی</button>
+          <button type="button" class="pill-btn" id="qaf-pos-7" onclick="selectQafPos(7)">7. قیام بالقسط (سمرقندیؒ)</button>
+          <button type="button" class="pill-btn" id="qaf-pos-8" onclick="selectQafPos(8)">8. قدرت و قربِ الٰہی</button>
+          <button type="button" class="pill-btn" id="qaf-pos-9" onclick="selectQafPos(9)">9. جبلِ قاف / قلبِ محمد ﷺ</button>
+          <button type="button" class="pill-btn" id="qaf-pos-10" onclick="selectQafPos(10)">10. عبادتِ لسان (رازیؒ)</button>
+        </div>
+
+        <div id="qaf-pos-detail" class="nested-callout is-gold-border">
+          <strong>پہلا موقف (راجح / علامہ سیوطیؒ):</strong> یہ حروفِ متشابہات اور اسرارِ الٰہیہ میں سے ہے — <span class="arabic-inline">اللَّهُ أَعْلَمُ بِمُرَادِهِ بِهِ</span> (اللہ ہی اپنی مراد کو سب سے بہتر جانتا ہے)۔
+        </div>
+        <div class="nested-callout">
+          <strong>واوِ قسمیہ، المجید اور جوابِ قسم محذوف:</strong> اللہ تعالیٰ قرآنِ مجید (<span class="arabic-inline">الْمَجِيدِ</span>) کی قسم اٹھاتے ہیں۔ یہاں <em>جوابِ قسم محذوف</em> رکھا گیا ہے تاکہ منکرین کے ہٹ دھرمانہ انکار کی شدت کو نمایاں کیا جا سکے۔
+        </div>
+      </div>
+
+      <!-- Interactive 2: Ayats 1-45 Thematic Accordions -->
+      <div>
+        <h3 style="margin-bottom: var(--space-md);">2. آیات 2 تا 45 کا موضوعاتی و لسانی تسلسل</h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>آیات 2–5: بعث بعد الموت کا انکار اور «أَمْرٍ مَّرِيجٍ»</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body is-open">
+              <ul>
+                <li><strong>مشرکینِ مکہ کا تعجب:</strong> وہ ایک بشرِ منذر (ڈرانے والے رسول) پر حیران ہوئے اور جسمانی بعث کا انکار کرتے ہوئے کہا: <em>«کیا جب ہم مر کر مٹی ہو جائیں گے تو دوبارہ اٹھائے جائیں گے؟ یہ واپسی عقل سے بعید ہے!»</em> (<span class="latin">A-idha mitna wa kunna turaba... Dhalika raj'un ba'eed</span>)۔</li>
+                <li><strong>علمِ الٰہی (<span class="latin">Kitabun Hafeez</span> — آیت 4):</strong> اللہ خوب جانتا ہے کہ زمین انسانی بوسیدہ جسموں میں سے کتنا کھاتی و گھٹاتی ہے، اور اس کے پاس ایک محفوظ کتاب (لوحِ محفوظ) ہے۔</li>
+                <li><strong>پراگندہ دعوے (<span class="latin">Amrin Mareej</span> — آیت 5):</strong> لفظ «مرج» سے مشتق ہے، جس کے معنی ایک گھنے الجھے ہوئے جنگل یا چراگاہ کے ہیں جہاں پودے بے ترتیب باہم الجھے ہوں۔ واضح حق کو جھٹلانے نے منکرین کو مکمل ذہنی انتشار اور متضاد دعووں میں مبتلا کر دیا۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>آیات 6–11: کائناتی دلائل اور ریڑھ کی ہڈی کا ذرہ («عَجْبُ الذَّنَبِ»)</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>بے عیب آسمان (<span class="latin">Ma laha min furooj</span> — آیت 6):</strong> آسمان کامل طور پر بنایا گیا، ستاروں سے آراستہ ہے، اور ہر شگاف و دراڑ سے پاک ہے — جو انسانی فانی عمارتوں کے برعکس ہے۔</li>
+                <li><strong>زمینی میخیں (<span class="latin">Rawasiya</span> — آیت 7):</strong> پہاڑوں کی میخیں زمین کو متوازن و مستحکم رکھتی ہیں۔</li>
+                <li><strong>بارش اور دوبارہ تخلیق کا نظام:</strong> بابرکت بارش کے ذریعے مردہ زمین کو زندہ کرنا قیامت کی علامت ہے۔ انسانی جسم کی دوبارہ تشکیل کا مرکز ریڑھ کی ہڈی کا ناقابلِ فنا ذرہ (<strong>عجب الذنب</strong>) ہے، جو ایک بیج کی طرح کام کرتا ہے جس سے جسم دوبارہ مرتب کیا جاتا ہے۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>آیات 12–15: آٹھ ہلاک شدہ اقوام اور تخلیقِ اول کی دلیل</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body">
+              <p>آیات 12–14 میں جھٹلانے والی آٹھ اقوام کا عبرت انگیز ذکر ہے: (1) قومِ نوحؑ، (2) اصحابُ الرَّس (انطاکیہ یا حضرموت، یمن)، (3) ثمود (قومِ صالحؑ)، (4) عاد (قومِ ہودؑ)، (5) فرعون، (6) اخوانِ لوطؑ، (7) اصحابُ الأیکہ (قومِ شعیبؑ)، (8) قومِ تُبَّع (یمن کے حمیری بادشاہ)۔</p>
+              <p><strong>دوبارہ تخلیق کی عقلی دلیل (آیت 15):</strong> <em>«کیا ہم پہلی تخلیق سے تھک گئے تھے؟»</em> — عدم (نیست) سے وجود میں لانا دوبارہ تخلیق کرنے سے کہیں زیادہ دشوار ہے۔</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>آیات 16–18: شہ رگ سے زیادہ قربت اور کراماً کاتبین</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body">
+              <p><strong>آیت 16:</strong> <span class="arabic-inline">«وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ»</span> — «أقرب» اسمِ تفضیل کا صیغہ ہے جس کے معنی «بہت زیادہ قریب» ہیں۔</p>
+              <p><strong>آیات 17–18 (محافظ فرشتے اور زبان کی فصل):</strong> دائیں اور بائیں دو فرشتے (<span class="latin">Raqeeb 'Ateed</span>) بیٹھے ہیں۔ آیت 18: <span class="arabic-inline">«مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ»</span> — انسان جو بھی لفظ بولتا ہے، اس کے پاس ایک مستعد نگران لکھنے کے لیے موجود رہتا ہے۔</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>آیات 19–35: موت، عدالتِ قیامت، جہنم اور جنت کے انعامات</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>سکراتِ موت (آیت 19):</strong> موت ایک اٹل حقیقت ہے۔ مسنون دعا: <span class="arabic-inline">«اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ»</span> (اے اللہ! سکراتِ موت اور موت کی سختیوں پر میری مدد فرما)۔</li>
+                <li><strong>نفخِ صور اور فرشتوں کی حاضری:</strong> ہانک کر لانے والا فرشتہ (سائق) اور گواہی دینے والا فرشتہ (شہید) روح کو عدالت میں پیش کرتے ہیں؛ دنیاوی پردے ہٹا دیے جاتے ہیں (<span class="latin">Fakashafna 'anka ghita'aka...</span>)۔</li>
+                <li><strong>جہنم کا سوال (آیت 30):</strong> اللہ تعالیٰ جہنم سے پوچھیں گے کہ کیا تو بھر گئی؟ وہ جواب دے گی: <em>«کیا ابھی کچھ اور بھی ہیں؟»</em> (<span class="latin">Hal min mazeed</span>)۔</li>
+                <li><strong>متقین کی چار صفات (آیات 31–33):</strong> (1) <strong>اواب</strong> (صدقِ دل سے کثرت سے اللہ کی طرف لوٹنے والا)، (2) <strong>حفیظ</strong> (حدودِ الٰہی، فرائض اور اپنے کردار کی حفاظت کرنے والا)، (3) <strong>خشی الرحمن بالغیب</strong> (بن دیکھے رحمان سے ڈرنے والا)، (4) <strong>جاء بقلبِ منیب</strong> (اللہ کی طرف جھکا ہوا، متوجہ دل لے کر آنے والا)۔</li>
+                <li><strong>«مزید» کا انعام (آیت 35):</strong> سلامتی کے ساتھ داخلہ (<span class="latin">Udhkhulooha bi-salam</span>)، ہمیشگی کا دن (<span class="latin">Yawm ul-khulood</span>)، اور سب سے بڑا انعام یعنی <strong>دیدارِ الٰہی</strong>۔</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>آیات 36–45: نصیحت کی شرائط، چھ روزہ تخلیق اور صبر و تسبیح</span>
+              <span>+</span>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>نصیحت قبول کرنے کی تین شرائط (آیت 37):</strong> زندہ دل (<span class="latin">Liman kana lahu qalb</span>)، متوجہ کان (<span class="latin">Alqa as-sam'a</span>)، اور حاضر دماغ و دل (<span class="latin">Huwa shaheed</span>)۔</li>
+                <li><strong>بغیر تھکان تخلیق (آیت 38):</strong> آسمان و زمین کی چھ دنوں میں تخلیق کسی تھکاوٹ (<span class="latin">Lughoob</span>) کے بغیر ہوئی۔</li>
+                <li><strong>صبر اور تسبیح (آیات 39–40):</strong> صبر کی تلقین اور طلوعِ آفتاب سے قبل (فجر)، غروبِ آفتاب سے قبل (عصر)، رات کے اوقات اور سجدوں کے بعد (<span class="latin">Adbar as-sujood</span>) تسبیح کا حکم۔</li>
+                <li><strong>منصبِ نبوت کی حد (آیت 45):</strong> نبی ﷺ لوگوں پر زبردستی مسلط کرنے والے (<span class="latin">Bi-jabbar</span>) نہیں ہیں؛ آپ کی ذمہ داری قرآن کے ذریعے اس شخص کو نصیحت کرنا ہے جو وعیدِ الٰہی سے ڈرتا ہو۔</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3: 5 Stages of Inner Thoughts (Waswasa) Slider -->
+      <div class="inner-card">
+        <h3>3. باطنی خیالات (وسوسہ) کے پانچ درجات — کب مواخذہ ہوتا ہے؟</h3>
+        <p>سلائیڈر کو حرکت دے کر دیکھیں کہ دل میں پیدا ہونے والا خیال کس مرحلے تک معاف رہتا ہے اور کس مرحلے پر قابلِ مواخذہ بن جاتا ہے:</p>
+        <div class="nested-callout is-gold-border">
+          <div class="slider-control">
+            <label for="waswasa-slider" class="slider-label">مرحلہ منتخب کریں (1 تا 5):</label>
+            <input type="range" id="waswasa-slider" min="1" max="5" value="1" oninput="updateWaswasa(this.value)">
+          </div>
+          <div class="tab-bar" style="margin-top: var(--space-sm);">
+            <button type="button" class="pill-btn is-active" id="was-btn-1" onclick="setWaswasa(1)">1. خادس</button>
+            <button type="button" class="pill-btn" id="was-btn-2" onclick="setWaswasa(2)">2. خاطر</button>
+            <button type="button" class="pill-btn" id="was-btn-3" onclick="setWaswasa(3)">3. حدیثِ نفس</button>
+            <button type="button" class="pill-btn" id="was-btn-4" onclick="setWaswasa(4)">4. ہَمّ</button>
+            <button type="button" class="pill-btn" id="was-btn-5" onclick="setWaswasa(5)">5. عَزْم</button>
+          </div>
+          <div id="waswasa-display" class="nested-callout" style="background-color: var(--surface-sage); border-color: var(--primary);">
+            <strong>1. خادس (<span class="latin">Khādis</span>):</strong> غیر ارادی اور اچانک گزر جانے والا خیال جو فوراً ذہن میں آ کر رخصت ہو جائے۔ اس پر کوئی مواخذہ نہیں۔
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4: Qalb-e-Saleem vs Qalb-e-Muneeb & 4 Levels of Quran -->
+      <div class="two-col">
+        <div class="inner-card is-sand">
+          <h3>4. حقیقتِ ایمان: <span class="arabic-inline">قَلْبٍ سَلِيمٍ</span> بمقابلہ <span class="arabic-inline">قَلْبٍ مُنِيبٍ</span></h3>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>قلبی کیفیت</th>
+                  <th>مفہوم اور خصوصیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="arabic-inline">قَلْبٍ سَلِيمٍ</strong><br>(قلبِ سلیم)</td>
+                  <td>ایسا پاکیزہ و تندرست دل جو عقائدِ فاسدہ اور اخلاقِ رذیلہ (برے اخلاق) سے مکمل پاک و صاف ہو۔</td>
+                </tr>
+                <tr class="is-sand-row">
+                  <td><strong class="arabic-inline">قَلْبٍ مُنِيبٍ</strong><br>(قلبِ منیب)</td>
+                  <td>ایسا دل جو محبت، توبہ اور اخلاص کے ساتھ بار بار اللہ تعالیٰ کی طرف رجوع کرے اور متوجہ رہے۔</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nested-callout is-gold-border">
+            <strong>بنیادی اصول:</strong> کوئی انسان اپنے دل کو عقائد و اخلاق کی گندگی سے پاک کر کے <strong>قلبِ سلیم</strong> بنائے بغیر <strong>قلبِ منیب</strong> کے مقام تک نہیں پہنچ سکتا۔
+          </div>
+        </div>
+
+        <div class="inner-card is-teal">
+          <h3>5. قرآنِ مجید سے تعلق کے چار درجات</h3>
+          <p>ہر درجے پر کلک کر کے اس کا تقاضا ملاحظہ کریں:</p>
+          <div class="tab-bar" role="group" aria-label="قرآن سے تعلق کے چار درجات">
+            <button type="button" class="pill-btn is-active" id="qrel-btn-1" onclick="selectQuranRel(1)">1. تلاوت</button>
+            <button type="button" class="pill-btn" id="qrel-btn-2" onclick="selectQuranRel(2)">2. فہم</button>
+            <button type="button" class="pill-btn" id="qrel-btn-3" onclick="selectQuranRel(3)">3. تدبر</button>
+            <button type="button" class="pill-btn" id="qrel-btn-4" onclick="selectQuranRel(4)">4. عمل</button>
+          </div>
+          <div id="qrel-detail" class="nested-callout">
+            <strong>1. تلاوت (<span class="latin">Tilawat</span>):</strong> نظمِ قرآن کے عربی الفاظ کو صحتِ مخارج اور درست تلفظ کے ساتھ ادا کرنا۔
+          </div>
+          <div class="progress-box" style="margin-top: var(--space-md);">
+            <div class="progress-header">
+              <span>تعلقِ قرآن کا ارتقائی سفر</span>
+              <span id="qrel-step-label" class="latin">1 / 4</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill is-gold" id="qrel-bar" style="width: 25%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Dedicated 4-View Explorer (Ayah Without Clarification, Ayah + Grammar, Hadith, Stories) -->
+    <section id="sec-explorer" class="section-block is-mirror">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker is-teal">تخصصی مطالعہ گاہ — چار تفصیلی ابواب</span>
+          <h2>قرآنی آیات، صرفی و نحوی تجزیہ، احادیث اور تاریخی واقعات</h2>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="چار خصوصی ابواب">
+          <button type="button" class="pill-btn is-active" id="exp-tab-1" onclick="switchExplorerTab(1)">قرآنی آیات (بلا تشریح)</button>
+          <button type="button" class="pill-btn" id="exp-tab-2" onclick="switchExplorerTab(2)">آیات مع ترجمہ و صرف و نحو</button>
+          <button type="button" class="pill-btn" id="exp-tab-3" onclick="switchExplorerTab(3)">احادیث و معمولات مع مفہوم</button>
+          <button type="button" class="pill-btn" id="exp-tab-4" onclick="switchExplorerTab(4)">تاریخی واقعات و حکایات</button>
+        </div>
+      </div>
+
+      <!-- View 1: Qurani Ayah Without Clarification -->
+      <div id="exp-panel-1" class="tab-panel is-active">
+        <div class="inner-card">
+          <h3>تلاوتِ مجردہ: ماخذ میں مذکور اصل عربی آیات و ادعیہ (بلا تشریح)</h3>
+          <p>خالص عربی متن پر توجہ اور تدبر کے لیے سورہ ق کی آیات اور مسنون ادعیہ بغیر کسی حاشیہ یا تشریح کے پیش ہیں:</p>
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="nested-callout is-gold-border">
+              <div class="section-kicker">سورہ ق — آیت 1</div>
+              <p class="arabic-script" style="margin-top: var(--space-sm);">قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ</p>
+            </div>
+            <div class="nested-callout is-gold-border">
+              <div class="section-kicker">سورہ ق — آیت 16</div>
+              <p class="arabic-script" style="margin-top: var(--space-sm);">وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ</p>
+            </div>
+            <div class="nested-callout is-gold-border">
+              <div class="section-kicker">سورہ ق — آیت 18</div>
+              <p class="arabic-script" style="margin-top: var(--space-sm);">مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</p>
+            </div>
+          </div>
+          <div class="nested-callout" style="margin-top: var(--space-md);">
+            <div class="section-kicker is-teal">ماخذ میں مذکور مسنون عربی دعائیں</div>
+            <p class="arabic-script" style="margin-top: var(--space-sm);">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</p>
+            <p class="arabic-script" style="margin-top: var(--space-md);">اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً ، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Qurani Ayah with Meaning & Grammatical Breakdown -->
+      <div id="exp-panel-2" class="tab-panel">
+        <div class="inner-card is-sand">
+          <h3>لفظ بہ لفظ صرفی، نحوی اور بلاغی تجزیہ</h3>
+          <p>ذیل میں سے کسی بھی آیت کا انتخاب کر کے اس کے ہر کلمے پر کلک کریں تاکہ نحو، صرف اور بلاغت کی تفصیل سامنے آ سکے:</p>
+
+          <div class="tab-bar" style="margin-top: var(--space-sm);" role="group" aria-label="آیت کا انتخاب">
+            <button type="button" class="pill-btn is-active" id="gram-ayah-1" onclick="selectGrammarAyah(1)">آیت 1: قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ</button>
+            <button type="button" class="pill-btn" id="gram-ayah-2" onclick="selectGrammarAyah(2)">آیت 16: وَنَحْنُ أَقْرَبُ إِلَيْهِ...</button>
+            <button type="button" class="pill-btn" id="gram-ayah-3" onclick="selectGrammarAyah(3)">آیت 18: مَّا يَلْفِظُ مِن قَوْلٍ...</button>
+          </div>
+
+          <div class="nested-callout is-gold-border">
+            <p id="gram-full-arabic" class="arabic-script"></p>
+            <p id="gram-meaning" style="font-weight: 700; color: var(--tertiary);"></p>
+            <div id="gram-words" class="word-strip"></div>
+            <div id="gram-word-detail" class="nested-callout" style="background-color: var(--surface-sage); border-color: var(--primary);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 3: Hadith & Prophetic Narrations with Meaning -->
+      <div id="exp-panel-3" class="tab-panel">
+        <div class="inner-card is-teal">
+          <h3>احادیثِ مبارکہ، معمولاتِ نبوی اور اقوالِ سلف مع مفہوم</h3>
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">حدیث / روایتِ صحابیہ</span>
+              <h4 style="margin-top: var(--space-sm);">1. حضرت امِ ہشام بنتِ حارثہؓ کی روایت</h4>
+              <p>«میں نے سورہ ق براہِ راست نبی اکرم ﷺ کے مبارک لبوں سے سن کر یاد کی کیونکہ آپ ﷺ جمعہ کے خطبات میں منبر پر اسے مسلسل تلاوت فرماتے تھے!»</p>
+              <p style="font-size: var(--label-size); color: var(--on-surface-variant);">مفہوم: عوامی خطبوں میں سورہ ق کی کثرتِ تلاوت صحابہ و صحابیات کے لیے اس کے حفظ و استحضار کا ذریعہ تھی۔</p>
+            </div>
+
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">معمولِ نبوی ﷺ</span>
+              <h4 style="margin-top: var(--space-sm);">2. جمعہ، فجرِ جمعہ اور عیدین میں تلاوت</h4>
+              <p>نبی اکرم ﷺ جمعہ کی نمازوں (خصوصاً جمعہ کی فجر) اور عیدین کی نمازوں میں سورہ ق تلاوت فرماتے تھے۔</p>
+              <p style="font-size: var(--label-size); color: var(--on-surface-variant);">حکمت (امام ابنِ کثیرؒ): کیونکہ اس میں تخلیق، سکراتِ موت، حشر و نشر، حساب اور جنت و جہنم کا جامع ذکر ہے۔</p>
+            </div>
+
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">فضیلتِ تلاوت</span>
+              <h4 style="margin-top: var(--space-sm);">3. ہر حرف پر دس نیکیاں</h4>
+              <p>قرآن کا ہر ایک حرف تلاوت کرنے پر <strong>10 نیکیاں</strong> حاصل ہوتی ہیں، اور ان کا مجموعی روحانی ثواب احد پہاڑ سے بھی عظیم تر ہے۔</p>
+            </div>
+
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">مسنون دعا</span>
+              <h4 style="margin-top: var(--space-sm);">4. سکراتِ موت سے عافیت کی دعا</h4>
+              <p class="arabic-script" style="font-size: 1.3rem;">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</p>
+              <p>ترجمہ: «اے اللہ! موت کی سکرات اور موت کی سختیوں میں میری مدد فرما۔»</p>
+            </div>
+
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">مسنون تسبیحات</span>
+              <h4 style="margin-top: var(--space-sm);">5. ادبارِ سجود (ہر فرض نماز کے بعد)</h4>
+              <p>آیت 40 (<span class="latin">Adbar as-sujood</span>) کی روشنی میں ہر فرض نماز کے بعد 33 مرتبہ سبحان اللہ، 33 مرتبہ الحمد للہ، 33 مرتبہ اللہ اکبر اور 1 مرتبہ چوتھا کلمہ پڑھنے کا معمول۔</p>
+            </div>
+
+            <div class="nested-callout is-gold-border">
+              <span class="section-kicker">مسنون دعا</span>
+              <h4 style="margin-top: var(--space-sm);">6. جنت کی طلب اور جہنم سے پناہ</h4>
+              <p class="arabic-script" style="font-size: 1.3rem;">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ</p>
+              <p>ترجمہ: «اے اللہ! میں تجھ سے جنت کا سوال کرتا ہوں اور جہنم کی آگ سے تیری پناہ مانگتا ہوں۔» (روزانہ تین بار پڑھنے کا عہد)۔</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 4: Stories & Historical Anecdotes -->
+      <div id="exp-panel-4" class="tab-panel">
+        <div class="inner-card">
+          <h3>تاریخی واقعات، ہلاک شدہ اقوام اور علمی حکایات</h3>
+          <p>ماخذ میں مذکور تاریخی اقوام اور علمی و ایمانی حکایات کو درج ذیل زمروں سے فلٹر کریں:</p>
+          <div class="tab-bar" style="margin-top: var(--space-sm);" role="group" aria-label="تاریخی واقعات فلٹر">
+            <button type="button" class="pill-btn is-active" id="story-filter-all" onclick="filterStories('all')">تمام واقعات</button>
+            <button type="button" class="pill-btn" id="story-filter-nations" onclick="filterStories('nations')">آٹھ ہلاک شدہ اقوام</button>
+            <button type="button" class="pill-btn" id="story-filter-history" onclick="filterStories('history')">سیرت و مکّی مکالمات</button>
+          </div>
+
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="nested-callout is-gold-border story-card" data-story-cat="nations">
+              <strong>1. قومِ نوحؑ و 2. اصحابُ الرَّس</strong>
+              <p>قومِ نوحؑ نے نبوت کو جھٹلایا؛ اور «اصحابُ الرَّس» (کنویں والے) جن کا مسکن انطاکیہ یا یمن کا علاقہ حضرموت بتایا گیا ہے، انبیاء کے انکار پر ہلاک ہوئے۔</p>
+            </div>
+            <div class="nested-callout is-gold-border story-card" data-story-cat="nations">
+              <strong>3. ثمود و 4. عاد</strong>
+              <p>ثمود (حضرت صالحؑ کی قوم) اور عاد (حضرت ہودؑ کی قوم) اپنی مادی قوت کے غرور اور حق کے انکار کے سبب تباہی کا شکار ہوئیں۔</p>
+            </div>
+            <div class="nested-callout is-gold-border story-card" data-story-cat="nations">
+              <strong>5. فرعون و 6. اخوانِ لوطؑ</strong>
+              <p>فرعون کی سرکشی اور حضرت لوطؑ کے بھائیوں (قومِ لوط) کی نافرمانی و انکارِ آخرت تاریخ میں عبرت کی مثال بنے۔</p>
+            </div>
+            <div class="nested-callout is-gold-border story-card" data-story-cat="nations">
+              <strong>7. اصحابُ الأیکہ و 8. قومِ تُبَّع</strong>
+              <p>اصحابُ الأیکہ (جھنڈ/بن والے یعنی حضرت شعیبؑ کی قوم) اور قومِ تُبَّع (یمن کے حمیری بادشاہ کی قوم) سب نے رسولوں کو جھٹلایا تو وعیدِ الٰہی پوری ہو کر رہی۔</p>
+            </div>
+            <div class="nested-callout story-card" data-story-cat="history">
+              <strong>منکرینِ مکہ کا بعث پر اعتراض</strong>
+              <p>مکہ کے مشرکین نے بشر رسول پر تعجب کیا اور بوسیدہ ہڈیوں و مٹی بن جانے کے بعد دوبارہ جی اٹھنے کو «رجعِ بعید» قرار دیا؛ جواب میں آسمان، پہاڑ، بارش اور «عجب الذنب» کا نظام پیش کیا گیا۔</p>
+            </div>
+            <div class="nested-callout story-card" data-story-cat="history">
+              <strong>حضرت امِ ہشامؓ کا یادگار واقعہ</strong>
+              <p>ان کی روایت اس بات کا تاریخی ثبوت ہے کہ مدینہ منورہ میں خطبۂ جمعہ محض رسمی وعظ نہیں بلکہ قرآن فہمی کی باقاعدہ درسگاہ تھا جہاں سے خواتین بھی سورہ ق مکمل حفظ کر لیتی تھیں۔</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: A — Amli Itlaaq -->
+    <section id="sec-a" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker"><span class="latin">A</span> — عملی اطلاق</span>
+          <h2>عملی اطلاق، زبان کی حفاظت اور گھریلو آداب</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: Pehle Tolo, Phir Bolo Speech Weigher -->
+      <div class="inner-card is-sand">
+        <h3>1. زبان کی حفاظت اور سنہری اصول: «پہلے تولو، پھر بولو»</h3>
+        <p>آیت 18 (<span class="arabic-inline">مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</span>) کے تحت گھر اور معاشرے میں بولنے سے پہلے توقف کریں اور خود سے پوچھیں: <em>«کیا یہ بات دائیں ہاتھ والا فرشتہ لکھے گا یا بائیں ہاتھ والا؟»</em></p>
+
+        <div class="tab-bar" style="margin-top: var(--space-sm);" role="group" aria-label="کلام کی جانچ کے منظرنامے">
+          <button type="button" class="pill-btn is-active" id="speech-btn-1" onclick="evalSpeech(1)">غیبت و چغل خوری (نمیمہ)</button>
+          <button type="button" class="pill-btn" id="speech-btn-2" onclick="evalSpeech(2)">گھر میں طعنہ زنی</button>
+          <button type="button" class="pill-btn" id="speech-btn-3" onclick="evalSpeech(3)">روزانہ 20 منٹ خاندانی درسِ قرآن</button>
+        </div>
+
+        <div id="speech-result" class="nested-callout is-gold-border">
+          <strong>بائیں ہاتھ کے فرشتے کا اندراج (تنبیہ):</strong> غیبت اور چغل خوری (نمیمہ) گھریلو امن کو تباہ کر دیتی ہے۔ بولنے سے پہلے «پہلے تولو، پھر بولو» پر عمل کرتے ہوئے زبان کو روک لینا ایمانی تقاضا ہے۔
+        </div>
+      </div>
+
+      <!-- Interactive 2: Adbar as-Sujood Tasbeeh Counter & Wuqoof-e-Qalbi -->
+      <div class="two-col">
+        <div class="inner-card">
+          <h3>2. بعد از نماز تسبیحات (<span class="latin">Adbar as-Sujood</span>)</h3>
+          <p>ہر فرض نماز کے بعد 33 بار سبحان اللہ، 33 بار الحمد للہ، 33 بار اللہ اکبر اور 1 بار چوتھا کلمہ پڑھنے کی مشق کریں:</p>
+
+          <div class="nested-callout">
+            <div class="tab-bar" role="group" aria-label="تسبیح کاؤنٹر">
+              <button type="button" class="pill-btn is-primary" onclick="incrementTasbeeh('subhan')">سبحان اللہ (<span id="cnt-subhan" class="latin">0</span>/33)</button>
+              <button type="button" class="pill-btn is-teal" onclick="incrementTasbeeh('hamd')">الحمد للہ (<span id="cnt-hamd" class="latin">0</span>/33)</button>
+              <button type="button" class="pill-btn is-gold" onclick="incrementTasbeeh('akbar')">اللہ اکبر (<span id="cnt-akbar" class="latin">0</span>/33)</button>
+              <button type="button" class="pill-btn" onclick="incrementTasbeeh('kalima')">چوتھا کلمہ (<span id="cnt-kalima" class="latin">0</span>/1)</button>
+              <button type="button" class="pill-btn" onclick="resetTasbeeh()">صفر کریں</button>
+            </div>
+            <div class="progress-box" style="margin-top: var(--space-md);">
+              <div class="progress-header">
+                <span>مجموعی تسبیحاتِ ادبارِ سجود</span>
+                <span id="tasbeeh-total-label" class="latin">0 / 100</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="tasbeeh-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inner-card is-teal">
+          <h3>3. وقوفِ قلبی (<span class="latin">Wuqoof-e-Qalbi</span>) اور مسنون ورد</h3>
+          <div class="accordion-list" style="margin-top: var(--space-md);">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>«دل با یار، دست با کار» کا عملی طریقہ</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-body is-open">
+                <p>روزمرہ کے کام کاج ہاتھوں سے انجام دیتے ہوئے دل کو اللہ کے ساتھ وابستہ رکھنا، اور دل میں دہراتے رہنا: <em>«اللّٰہ معی، اللّٰہ ناظری، اللّٰہ شاہدی»</em> (اللہ میرے ساتھ ہے، اللہ مجھے دیکھ رہا ہے، اللہ میرا گواہ ہے)۔</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>گھریلو ماحول اور روزانہ 20 منٹ ترجمۂ قرآن</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-body">
+                <p>گھر میں روزانہ <strong>20 منٹ</strong> کا ایک مستقل وقت مقرر کریں جس میں اہلِ خانہ مل کر اپنی مادری زبان میں قرآنِ مجید کی آیات کا ترجمہ پڑھیں اور غیبت، طعنہ زنی و نمیمہ کا مکمل خاتمہ کریں۔</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>سکراتِ موت کی مسنون دعا کا روزانہ التزام</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-body">
+                <p class="arabic-script" style="font-size: 1.3rem;">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</p>
+                <p>روزانہ فجر اور مغرب کے بعد اس دعا کا اہتمام کرنا۔</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: R — Ghor-o-Fikr wa Qalbi Ja'izah -->
+    <section id="sec-r" class="section-block is-mirror">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker"><span class="latin">R</span> — غور و فکر اور قلبی جائزہ</span>
+          <h2>غور و فکر اور قلبی جائزہ (<span class="latin">Qalbi Ja'izah</span>)</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: Flipcards for Self-Audit Question & Core Maxim -->
+      <div class="flip-grid">
+        <button type="button" class="flip-card" onclick="toggleFlip(this)">
+          <div class="flip-front">
+            <span class="section-kicker">زندگی بھر کا بنیادی احتسابی سوال</span>
+            <h3 style="margin-top: var(--space-md);">«حبل الورید» اور نامۂ اعمال کی فصل</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">کارڈ پلٹنے کے لیے کلک کریں</p>
+          </div>
+          <div class="flip-back">
+            <span class="section-kicker is-teal">جوابی تفکر</span>
+            <p style="margin-top: var(--space-md); font-weight: 700;">
+              «جب اللہ تعالیٰ میری اپنی شہ رگ (<span class="latin">Habl al-Wareed</span>) سے بھی زیادہ میرے قریب ہے، تو میں اپنے دل میں کون سے پوشیدہ خیالات پال رہا ہوں؟ اور میری زبان میرے نامۂ اعمال کے لیے کون سی فصل کاٹ رہی ہے؟»
+            </p>
+          </div>
+        </button>
+
+        <button type="button" class="flip-card" onclick="toggleFlip(this)">
+          <div class="flip-front">
+            <span class="section-kicker">اصلاحِ قلب کا بنیادی ضابطہ</span>
+            <h3 style="margin-top: var(--space-md);">کیا اصلاحِ قلب کوئی وقتی مرحلہ ہے؟</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">کارڈ پلٹنے کے لیے کلک کریں</p>
+          </div>
+          <div class="flip-back">
+            <span class="section-kicker is-teal">حتمی اصول</span>
+            <p style="margin-top: var(--space-md); font-weight: 700;">
+              <strong>اصلاحِ قلب (<span class="latin">Islaah-e-Qalb</span>) زندگی بھر جاری رہنے والا مسلسل سفر ہے</strong>، جو موت تک روزانہ بلا ناغہ محنت اور مجاہدے کا تقاضا کرتا ہے۔
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive 2: Heart-State Self-Audit Checklist -->
+      <div class="inner-card">
+        <div class="progress-header">
+          <div>
+            <h3>قلبی جائزہ چیک لسٹ (<span class="latin">Qalbi Ja'izah</span>)</h3>
+          </div>
+          <span id="audit-progress-text" class="latin">0 / 5 (0%)</span>
+        </div>
+        <div class="progress-track" style="margin-bottom: var(--space-md);">
+          <div class="progress-fill" id="audit-progress-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="check-list" id="audit-checklist">
+          <label class="check-row">
+            <input type="checkbox" id="audit-0" onchange="toggleAuditCheck(0)">
+            <span><strong>شہ رگ سے قربت کا استحضار:</strong> کیا مجھے شعوری طور پر احساس رہتا ہے کہ اللہ میری شہ رگ (<span class="latin">Habl al-Wareed</span>) سے بھی زیادہ قریب ہے؟</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="audit-1" onchange="toggleAuditCheck(1)">
+            <span><strong>زبان کی فصل:</strong> کیا میں گھر اور باہر بولنے سے پہلے اپنے الفاظ تولتا ہوں («پہلے تولو، پھر بولو»)؟</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="audit-2" onchange="toggleAuditCheck(2)">
+            <span><strong>خیالات کا احتساب:</strong> کیا میں منفی خیالات کو پختہ عزم (<span class="latin">'Azm</span>) بننے دیتا ہوں یا انہیں خادس/خاطر ہی کے درجے میں روک لیتا ہوں؟</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="audit-3" onchange="toggleAuditCheck(3)">
+            <span><strong>قلبِ سلیم بمقابلہ قلبِ منیب:</strong> کیا میرا دل فاسد عقائد اور بری خصلتوں سے پاک (قلبِ سلیم) ہے تاکہ وہ مسلسل اللہ کی طرف رجوع (قلبِ منیب) کر سکے؟</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="audit-4" onchange="toggleAuditCheck(4)">
+            <span><strong>عبادات میں حضوری:</strong> کیا میں نماز میں زندہ دل (<span class="latin">Liman kana lahu qalb</span>) اور حاضر دماغ (<span class="latin">Huwa shaheed</span>) کے ساتھ شریک ہوتا ہوں؟</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: T — Mustaqil Tabdeeli ka 'Ahad -->
+    <section id="sec-t" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker"><span class="latin">T</span> — مستقل تبدیلی کا عہد</span>
+          <h2>مستقل تبدیلی کا عہد اور سات روزہ عملی منصوبہ</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 7-Day Action Plan Table & Progress Tracker -->
+      <div class="inner-card is-sand">
+        <div class="progress-header">
+          <div>
+            <h3>1. سات روزہ عملی منصوبہ (<span class="latin">7-Day Action Plan</span>)</h3>
+          </div>
+          <span id="plan-progress-text" class="latin">0 / 7 مکمل</span>
+        </div>
+        <div class="progress-track" style="margin-bottom: var(--space-md);">
+          <div class="progress-fill is-gold" id="plan-progress-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 70px;">تکمیل</th>
+                <th style="width: 110px;">دن</th>
+                <th style="width: 220px;">توجہ کا محور</th>
+                <th>مخصوص عملی عہد</th>
+              </tr>
+            </thead>
+            <tbody id="plan-tbody">
+              <tr id="plan-row-0">
+                <td><input type="checkbox" id="plan-chk-0" aria-label="پہلا دن مکمل" onchange="togglePlanDay(0)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>پہلا دن</strong></td>
+                <td><strong>زبان کی حفاظت («پہلے تولو»)</strong></td>
+                <td>گھر میں زبان پر سخت ضبط کی مشق۔ ہر جملے سے پہلے رک کر پوچھیں: <em>«کیا یہ بات دائیں ہاتھ والا فرشتہ لکھے گا؟»</em></td>
+              </tr>
+              <tr id="plan-row-1" class="is-sand-row">
+                <td><input type="checkbox" id="plan-chk-1" aria-label="دوسرا دن مکمل" onchange="togglePlanDay(1)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>دوسرا دن</strong></td>
+                <td><strong>بعد از نماز ادبارِ سجود</strong></td>
+                <td>ہر فرض نماز کے بعد 33 بار سبحان اللہ، 33 بار الحمد للہ، 33 بار اللہ اکبر اور 1 بار چوتھا کلمہ پڑھنا۔</td>
+              </tr>
+              <tr id="plan-row-2">
+                <td><input type="checkbox" id="plan-chk-2" aria-label="تیسرا دن مکمل" onchange="togglePlanDay(2)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>تیسرا دن</strong></td>
+                <td><strong>سکراتِ موت کی تیاری</strong></td>
+                <td>فجر اور مغرب کے بعد 3 مرتبہ سکراتِ موت کی مسنون دعا (<span class="arabic-inline">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</span>) پڑھنا۔</td>
+              </tr>
+              <tr id="plan-row-3" class="is-sand-row">
+                <td><input type="checkbox" id="plan-chk-3" aria-label="چوتھا دن مکمل" onchange="togglePlanDay(3)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>چوتھا دن</strong></td>
+                <td><strong>باطنی خیالات کا احتساب</strong></td>
+                <td>باطنی خیالات (وسوسہ) کی نگرانی کرنا، اور منفی خیالات کو پختہ عزم (<span class="latin">'Azm</span>) بننے سے پہلے ہی روک دینا۔</td>
+              </tr>
+              <tr id="plan-row-4">
+                <td><input type="checkbox" id="plan-chk-4" aria-label="پانچواں دن مکمل" onchange="togglePlanDay(4)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>پانچواں دن</strong></td>
+                <td><strong>جنت کی طلب اور عافیت کی دعا</strong></td>
+                <td>روزانہ 3 بار <span class="arabic-inline">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ</span> پڑھنا۔</td>
+              </tr>
+              <tr id="plan-row-5" class="is-sand-row">
+                <td><input type="checkbox" id="plan-chk-5" aria-label="چھٹا دن مکمل" onchange="togglePlanDay(5)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>چھٹا دن</strong></td>
+                <td><strong>مسلسل استحضار (وقوفِ قلبی)</strong></td>
+                <td>روزمرہ کے کاموں کے دوران خاموشی سے دہراتے رہنا: <em>«اللّٰہ معی، اللّٰہ ناظری، اللّٰہ شاہدی»</em>۔</td>
+              </tr>
+              <tr id="plan-row-6">
+                <td><input type="checkbox" id="plan-chk-6" aria-label="ساتواں دن مکمل" onchange="togglePlanDay(6)" style="width:22px;height:22px;accent-color:var(--primary);cursor:pointer;"></td>
+                <td><strong>ساتواں دن</strong></td>
+                <td><strong>تطہیرِ قلب اور محاسبہ</strong></td>
+                <td>رات کو پرسکون محاسبہ کرنا، اللہ تعالیٰ سے قلبِ منیب کی دعا مانگنا اور توبۃ النصوح کی طرف پلٹنا۔</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Daily Nightly Muhasabah & Concluding Dua -->
+      <div class="two-col">
+        <div class="inner-card">
+          <h3>2. روزانہ رات سونے سے پہلے کا محاسبہ (<span class="latin">Muhasabah</span>)</h3>
+          <div class="check-list" style="margin-top: var(--space-md);">
+            <label class="check-row">
+              <input type="checkbox" id="muh-0" onchange="toggleMuhasabah(0)">
+              <span>1. کیا آج میری زبان سے کوئی غیبت، جھوٹی قسم یا سخت کلمہ نکلا جو بائیں ہاتھ کے فرشتے نے لکھ لیا ہو؟</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="muh-1" onchange="toggleMuhasabah(1)">
+              <span>2. کیا آج آزمائشوں اور تنہائی کے لمحات میں مجھے یاد رہا کہ اللہ میری شہ رگ سے بھی زیادہ قریب ہے؟</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="muh-2" onchange="toggleMuhasabah(2)">
+              <span>3. کیا سونے سے پہلے میں نے تمام اہلِ ایمان کی طرف سے کینہ و کدورت نکال کر سچی توبہ (اواب) کے ساتھ اللہ کی طرف رجوع کر لیا ہے؟</span>
+            </label>
+          </div>
+          <p id="muh-status" style="margin-top: var(--space-md); font-weight: 700; color: var(--tertiary);">
+            آج کے شبینہ محاسبے کی تکمیل: <span class="latin">0 / 3</span>
+          </p>
+        </div>
+
+        <div class="inner-card is-teal">
+          <h3>3. اختتامی روحانی عہد اور مسنون دعا</h3>
+          <div class="nested-callout is-gold-border">
+            <p class="arabic-script" style="font-size: 1.35rem;">
+              اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً ، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ
+            </p>
+            <p style="margin-top: var(--space-sm);">
+              <strong>ترجمہ:</strong> «اے اللہ! قرآن کے ذریعے ہم پر رحم فرما، اور اسے ہمارے لیے پیشوا، نور، ہدایت اور رحمت بنا دے! اے اللہ! اس میں سے جو ہم بھول گئے وہ ہمیں یاد دلا دے، جو ہم نہیں جانتے وہ ہمیں سکھا دے، رات کی گھڑیوں اور دن کے کناروں میں ہمیں اس کی تلاوت نصیب فرما، اور اسے ہمارے حق میں فیصلہ کن دلیل بنا دے، اے رب العالمین!»
+            </p>
+          </div>
+          <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="pill-btn is-primary" id="affirm-btn" onclick="affirmResolve()">میں اپنے اصلاحی عہد کی تجدید کرتا ہوں</button>
+            <span id="affirm-status" style="font-weight: 700; color: var(--primary);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: 5-Question Horizontal MCQ Quiz -->
+    <section id="sec-quiz" class="section-block is-mirror">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker is-teal">اختتامی جائزہ — تفہیمی امتحان</span>
+          <h2>پانچ سوالات پر مشتمل علمی و تفہیمی کوئز</h2>
+        </div>
+        <div class="quiz-steps">
+          <div class="quiz-step-pills" id="quiz-step-pills">
+            <span class="step-dot is-current" id="qdot-0">1</span>
+            <span class="step-dot" id="qdot-1">2</span>
+            <span class="step-dot" id="qdot-2">3</span>
+            <span class="step-dot" id="qdot-3">4</span>
+            <span class="step-dot" id="qdot-4">5</span>
+          </div>
+          <span class="section-kicker" id="quiz-score-badge">اسکور: <bdi dir="ltr" class="latin">0 / 5</bdi></span>
+        </div>
+      </div>
+
+      <div class="inner-card is-sand" id="quiz-card">
+        <div id="quiz-question-wrap">
+          <div class="section-kicker" id="quiz-q-num">سوال 1 از 5</div>
+          <h3 id="quiz-q-text" style="margin-top: var(--space-sm);"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div style="margin-top: var(--space-lg); display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+            <button type="button" class="pill-btn" id="quiz-reset-btn" onclick="resetQuiz(this)">کوئز دوبارہ شروع کریں</button>
+            <button type="button" class="pill-btn is-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>اگلا سوال</button>
+          </div>
+        </div>
+
+        <div id="quiz-summary" style="display: none;">
+          <h3>کوئز کی تکمیل</h3>
+          <p id="quiz-summary-text" style="margin-top: var(--space-sm); font-weight: 700;"></p>
+          <button type="button" class="pill-btn is-primary" style="margin-top: var(--space-md);" onclick="restartQuizImmediate()">نئے سرے سے کوئز حل کریں</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>ماخذ: درسِ تفسیر سورہ ق — <span class="latin">H-E-A-R-T</span> تفسیری فریم ورک | جملہ قرآنی آیات و مسنون ادعیہ اصل عربی متن کے ساتھ</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const appState = {
+      audits: [false, false, false, false, false],
+      planDays: [false, false, false, false, false, false, false],
+      muhasabah: [false, false, false],
+      tasbeeh: { subhan: 0, hamd: 0, akbar: 0, kalima: 0 },
+      affirmed: false,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    const kpiData = {
+      ayat: `<strong>عددی معجزہ و تفصیل:</strong> سورہ ق میں کل <strong>45 آیات</strong> ہیں، اور پوری سورت میں حرفِ «ق» بھی ٹھیک <strong>45 مرتبہ</strong> وارد ہوا ہے۔ یہ سورت 26ویں پارے میں واقع ہے اور 19 سورتوں کے «قلبی» فریم ورک میں حرفِ «ق» کی مرکزی سورت ہے۔`,
+      ruku: `<strong>ساختی تقسیم (3 رکوع):</strong> سورہ ق تین رکوعوں پر مشتمل ہے جو بالترتیب انکارِ بعث و کائناتی دلائل، قُربِ الٰہی و عدالتِ قیامت و جنت و جہنم، اور نصیحت کی شرائط و صبر و تسبیح کا بیان کرتے ہیں۔`,
+      words: `<strong>395 کلماتِ قرآنی:</strong> اختصار اور فصاحت و بلاغت کا یہ شاہکار صرف 395 کلمات میں عقائدِ توحید، بعث، حساب اور تزکیہ قلب کا مکمل نظام سمیٹے ہوئے ہے، اسی لیے یہ «مفصل» کی ابتدائی سورت ہے۔`,
+      letters: `<strong>1,490 حروفِ نورانی:</strong> قرآن کے ہر حرف کی تلاوت پر 10 نیکیاں ملتی ہیں؛ اس اعتبار سے مکمل سورہ ق کی ایک تلاوت پر 14,900 نیکیوں کا اجر حاصل ہوتا ہے جو مجموعی طور پر احد پہاڑ سے بھی عظیم تر ہے۔`,
+      order: `<strong>50ویں مصحفی / 34ویں نزولی ترتیب:</strong> مکہ مکرمہ میں ہجرت سے قبل نازل ہونے والی یہ سورت نزولی اعتبار سے 34ویں اور ترتیبِ توقیفی (مصحف) میں 50ویں ہے، اور پارہ 26 میں واقع ہے۔`
+    };
+
+    const manzilData = {
+      1: `<strong>منزل نمبر 1 — حرفِ فا (ف):</strong> پہلی منزل <strong>سورۃ الفاتحہ</strong> سے شروع ہوتی ہے جو قرآنِ مجید کا آغاز و خلاصہ ہے۔`,
+      2: `<strong>منزل نمبر 2 — حرفِ میم (م):</strong> دوسری منزل <strong>سورۃ المائدہ</strong> سے شروع ہوتی ہے۔`,
+      3: `<strong>منزل نمبر 3 — حرفِ یا (ی):</strong> تیسری منزل <strong>سورۃ یونس</strong> سے شروع ہوتی ہے۔`,
+      4: `<strong>منزل نمبر 4 — حرفِ با (ب):</strong> چوتھی منزل <strong>سورۃ بنی اسرائیل (الاسراء)</strong> سے شروع ہوتی ہے۔`,
+      5: `<strong>منزل نمبر 5 — حرفِ شین (ش):</strong> پانچویں منزل <strong>سورۃ الشعراء</strong> سے شروع ہوتی ہے۔`,
+      6: `<strong>منزل نمبر 6 — حرفِ واو (و):</strong> چھٹی منزل <strong>سورۃ الصافات</strong> سے شروع ہوتی ہے۔`,
+      7: `<strong>منزل نمبر 7 — حرفِ قاف (ق):</strong> ساتویں منزل <strong>سورہ ق</strong> سے شروع ہو کر <strong>سورۃ الناس</strong> تک پھیلی ہوئی ہے۔ اس حصے کو <strong>«مفصل»</strong> بھی کہا جاتا ہے، جس میں <strong>65 مختصر سورتیں</strong> شامل ہیں۔`
+    };
+
+    const qalbiData = {
+      1: `پورے قرآنِ مجید میں <strong>18 سورتیں</strong> ان چار حروف (<span class="arabic-inline">ق، ل، ب، ي</span>) سے شروع ہوتی ہیں، جن میں سے <strong>8 سورتیں</strong> حرفِ <strong>قاف (ق)</strong> کے تحت آتی ہیں اور سورہ ق ان کا لنگر (Anchor) ہے۔`,
+      2: `ان 18 حروفِ مقطعات والی سورتوں میں <strong>سورۃ الفاتحہ</strong> کے اضافے سے <strong>قلبی ماڈیول کی 19 سورتیں</strong> مکمل ہو جاتی ہیں۔`,
+      3: `<strong>بسم اللہ</strong> کے 19 حروف کی مناسبت سے ان 19 سورتوں کو دل میں اتارنا جہنم کے <strong>19 نگران و عذاب دینے والے فرشتوں (زبانیہ)</strong> سے روحانی ڈھال بن جاتا ہے۔`
+    };
+
+    const qafPosData = {
+      1: `<strong>1. متشابہات (راجح موقف — علامہ سیوطیؒ):</strong> یہ حروفِ مقطعات اسرارِ الٰہیہ میں سے ہیں — <span class="arabic-inline">اللَّهُ أَعْلَمُ بِمُرَادِهِ بِهِ</span> (اللہ تعالیٰ ہی اپنی مراد کو سب سے بہتر جانتا ہے)۔`,
+      2: `<strong>2. القادر:</strong> یہ اللہ تعالیٰ کی صفتِ گرامی <strong>«القادر»</strong> کا مخفف ہے — یعنی وہ قادرِ مطلق جو عدل قائم فرماتا ہے۔`,
+      3: `<strong>3. قاف والے اسمائے الٰہیہ اور عددی معجزہ:</strong> یہ ان تمام اسمائے حسنیٰ کی طرف اشارہ ہے جن میں «ق» آتا ہے (قدوس، خالق، قہار، قدیر، قابض، حق، قوی، مقتدر، منتقم، مقسط، رقیب، رزاق)۔ <strong>عددی معجزہ:</strong> پوری سورہ ق میں حرفِ «ق» ٹھیک <strong>45 مرتبہ</strong> آیا ہے، جو سورت کی کل <strong>45 آیات</strong> کے عین برابر ہے۔`,
+      4: `<strong>4. عربی امر «قِفْ» (ٹھہر جاؤ / ثابت قدم رہو):</strong> یعنی صراطِ مستقیم پر ڈٹ جانے اور جم جانے کا حکم۔`,
+      5: `<strong>5. صراطِ مستقیم اور قیامت:</strong> یہ حرف بیک وقت <strong>صراطِ مستقیم</strong> اور <strong>قیامت</strong> (یومِ بعث) دونوں کی علامت ہے۔`,
+      6: `<strong>6. قرآنِ مجید کا لقب:</strong> بعض اہلِ علم کے نزدیک «ق» خود قرآنِ مجید کے اسمائے الٰہیہ میں سے ایک نام ہے۔`,
+      7: `<strong>7. قیام بالقسط (امام ابو لیث سمرقندیؒ):</strong> اس سے مراد اللہ کا <strong>«قیام بالقسط»</strong> یعنی کامل عدل قائم کرنا ہے، اس اصول پر کہ <span class="arabic-inline">«كَمَا تَدِينُ تُدَانُ»</span> (جیسا کرو گے ویسا بھرو گے)۔`,
+      8: `<strong>8. قدرتِ الٰہی اور قربِ الٰہی:</strong> یہ <em>قدرتِ الٰہی</em> اور <em>قربِ الٰہی</em> کی طرف اشارہ ہے، جس کا اظہار آیت 16 (<span class="arabic-inline">أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ</span>) میں ہوا ہے۔`,
+      9: `<strong>9. جبلِ قاف یا قلبِ محمد ﷺ (شیخ ابنِ عربیؒ):</strong> اس سے مراد جبلِ قاف یا نبی اکرم ﷺ کا قلبِ اطہر (قلبِ محمد ﷺ) ہے۔`,
+      10: `<strong>10. عبادتِ لسان (امام فخرالدین رازیؒ — تفسیر کبیر):</strong> حروفِ مقطعات کی مکمل عقلی تفہیم کے بغیر ان کی تلاوت کرنا اور ان پر ایمان رکھنا بذاتِ خود ایک لازمی لسانی عبادت (<span class="latin">Ibadah Lisan</span>) ہے۔`
+    };
+
+    const waswasaData = {
+      1: { text: `<strong>1. خادس (<span class="latin">Khādis</span>):</strong> غیر ارادی اور اچانک گزر جانے والا خیال جو فوراً ذہن میں آ کر رخصت ہو جائے۔ اس پر کوئی مواخذہ نہیں۔`, bg: `var(--surface-sage)`, border: `var(--primary)` },
+      2: { text: `<strong>2. خاطر (<span class="latin">Khātir</span>):</strong> وہ گزرتا ہوا خیال جو ذہن میں تھوڑی دیر ٹھہر کر ختم ہو جائے۔ ابھی تک غیر قابلِ مواخذہ ہے۔`, bg: `var(--surface-sage)`, border: `var(--primary)` },
+      3: { text: `<strong>3. حدیثِ نفس (<span class="latin">Hadith al-Nafs</span>):</strong> نفس کے اندر ٹک کر رہ جانے والا منفی خیال؛ جب تک زبان سے ادا نہ ہو یا اس پر عمل نہ کیا جائے، اس پر <strong>گرفت نہیں</strong>۔`, bg: `var(--surface-container-low)`, border: `var(--tertiary)` },
+      4: { text: `<strong>4. ہَمّ (<span class="latin">Hammam</span>):</strong> کسی خیال میں ہلکی سی ذہنی لذت، رغبت یا میلان پیدا ہونا — یعنی ارادے کی ابتدائی و کمزور سطح۔`, bg: `var(--surface-sand)`, border: `var(--accent-gold)` },
+      5: { text: `<strong>5. عَزْم (<span class="latin">'Azm</span>):</strong> کسی کام کو کرنے کا دل میں پختہ اور حتمی فیصلہ/ارادہ کر لینا — <strong>یہ درجہ قابلِ مواخذہ ہے</strong>!`, bg: `var(--error-bg)`, border: `var(--error)` }
+    };
+
+    const qrelData = {
+      1: { text: `<strong>1. تلاوت (<span class="latin">Tilawat</span>):</strong> نظمِ قرآن کے عربی الفاظ کو صحتِ مخارج اور درست تلفظ کے ساتھ ادا کرنا۔`, pct: `25%`, label: `1 / 4` },
+      2: { text: `<strong>2. فہم (<span class="latin">Fahm</span>):</strong> قرآنی آیات کے الٰہی معانی و مطالب کو درست طور پر سمجھنا۔`, pct: `50%`, label: `2 / 4` },
+      3: { text: `<strong>3. تدبر (<span class="latin">Tadabbur</span>):</strong> آیات کے پیغام، اسرار اور حکمتوں میں گہرائی سے غور و فکر کرنا۔`, pct: `75%`, label: `3 / 4` },
+      4: { text: `<strong>4. عمل (<span class="latin">'Amal</span>):</strong> قرآنی ہدایت کو اپنے عملی فیصلوں، معاملات اور کردار میں نافذ کرنا۔`, pct: `100%`, label: `4 / 4` }
+    };
+
+    const grammarAyahs = {
+      1: {
+        arabic: `قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ`,
+        meaning: `ترجمہ: «قٓ! قسم ہے اس عظمت و بزرگی والے قرآن کی۔»`,
+        words: [
+          { w: `قٓ`, info: `<strong>صرف و نحو:</strong> حروفِ مقطعات میں سے ایک حرفِ مبنی؛ اس کے دس علمی معانی بیان ہوئے ہیں (متشابہات، القادر، قیام بالقسط، قِفْ، عبادتِ لسان وغیرہ) اور سورت میں اس کی تکرار ٹھیک 45 مرتبہ ہے۔` },
+          { w: `وَ`, info: `<strong>نحو و بلاغت:</strong> <em>واوِ قسمیہ</em> — حرفِ جر جو ما بعد اسم کو مجرور کرتا ہے اور کلام میں عظمتِ مضمون کو مؤکد بناتا ہے۔` },
+          { w: `الْقُرْآنِ`, info: `<strong>صرف و نحو:</strong> مقسم بہ اسمِ مجرور بواوِ قسم؛ قراءت و جمع کے معنی میں مصدرِ موصوف۔` },
+          { w: `الْمَجِيدِ`, info: `<strong>صرف و بلاغت:</strong> صفتِ مشبہ کا صیغہ جو عظمت، وسعت اور بزرگی پر دلالت کرتا ہے؛ «القرآن» کی صفت مجرور ہے۔ یہاں <em>جوابِ قسم محذوف</em> ہے تاکہ منکرین کے انکار کی شدت نمایاں ہو۔` }
+        ]
+      },
+      2: {
+        arabic: `وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ`,
+        meaning: `ترجمہ: «اور ہم اس (انسان) کی شہ رگ سے بھی زیادہ اس کے قریب ہیں۔»`,
+        words: [
+          { w: `وَ`, info: `<strong>نحو:</strong> واوِ حالیہ یا عاطفہ جو انسان کے باطنی وساوس کے علم کے ساتھ قربِ الٰہی کا ربط جوڑتی ہے۔` },
+          { w: `نَحْنُ`, info: `<strong>نحو و بلاغت:</strong> ضمیرِ منفصل مرفوع محلاً (مبتدا)؛ صیغۂ جمع عظمتِ الٰہی کے اظہار کے لیے ہے۔` },
+          { w: `أَقْرَبُ`, info: `<strong>صرف و نحو:</strong> <em>اسمِ تفضیل</em> (مادہ ق-ر-ب)، بمعنی «بہت زیادہ قریب»، خبر مرفوع؛ علم و احاطۂ قدرت کی انتہائی قربت کو بیان کرتا ہے۔` },
+          { w: `إِلَيْهِ`, info: `<strong>نحو:</strong> جار مجرور («إلى» + ضمیرِ غائب جو انسان کی طرف لوٹتی ہے) متعلق بـ «أقرب»۔` },
+          { w: `مِن حَبْلِ`, info: `<strong>نحو:</strong> حرفِ جر «مِن» تفضیل کے لیے اور «حبل» مضاف مجرور۔` },
+          { w: `الْوَرِيدِ`, info: `<strong>صرف و معنی:</strong> مضاف الیہ مجرور؛ گردن کی وہ بڑی رگ (شہ رگ) جو حیاتِ انسانی کی علامت ہے۔` }
+        ]
+      },
+      3: {
+        arabic: `مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ`,
+        meaning: `ترجمہ: «وہ کوئی بھی بات منہ سے نہیں نکالتا مگر اس کے پاس ایک مستعد نگران (لکھنے کو) تیار ہوتا ہے۔»`,
+        words: [
+          { w: `مَّا`, info: `<strong>نحو:</strong> نافیہ (نفی کا حرف) جو حصر کے اسلوب کی ابتدا کرتا ہے۔` },
+          { w: `يَلْفِظُ`, info: `<strong>صرف و نحو:</strong> فعلِ مضارع معروف (مادہ ل-ف-ظ)، فاعل ضمیرِ مستتر «ہو» (انسان)؛ ہر بولے جانے والے لفظ کے تلفظ کی دلالت۔` },
+          { w: `مِن قَوْلٍ`, info: `<strong>نحو و بلاغت:</strong> «مِن» زائدہ برائے استغراقِ نفی، «قول» مفعول بہ محلاً منصوب — یعنی ایک معمولی سا کلمہ بھی ریکارڈ سے باہر نہیں۔` },
+          { w: `إِلَّا`, info: `<strong>بلاغت:</strong> اداتِ حصر (إلا) جو «ما» کے ساتھ مل کر ہر کلام کے لازمی اندراج کو حتمی بناتی ہے۔` },
+          { w: `لَدَيْهِ`, info: `<strong>نحو:</strong> ظرفِ مکان («لدى» + ضمیر «ه») خبرِ مقدم محلاً مرفوع۔` },
+          { w: `رَقِيبٌ`, info: `<strong>صرف و نحو:</strong> صفتِ مشبہ (بروزن فعیل)، مبتدا مؤخر مرفوع؛ بمعنی نگران و محافظ فرشتہ۔` },
+          { w: `عَتِيدٌ`, info: `<strong>صرف و نحو:</strong> صفتِ مشبہ، «رقیب» کی صفت — بمعنی ہر وقت حاضر و مستعد (کراماً کاتبین کی کیفیت)۔` }
+        ]
+      }
+    };
+
+    const speechScenarios = {
+      1: {
+        text: `<strong>بائیں ہاتھ کے فرشتے کا اندراج (تنبیہ):</strong> غیبت اور چغل خوری (نمیمہ) گھریلو امن کو تباہ کر دیتی ہے۔ بولنے سے پہلے «پہلے تولو، پھر بولو» پر عمل کرتے ہوئے زبان کو روک لینا ایمانی تقاضا ہے۔`,
+        bg: `var(--error-bg)`, border: `var(--error)`
+      },
+      2: {
+        text: `<strong>بائیں ہاتھ کے فرشتے کا اندراج (تنبیہ):</strong> گھر میں طعنہ زنی اور سخت کلامی آیت 18 کے تحت ریکارڈ ہو رہی ہے۔ توقف کر کے نرم اور محفوظ کلمہ اختیار کریں۔`,
+        bg: `var(--warning-bg)`, border: `var(--accent-gold)`
+      },
+      3: {
+        text: `<strong>دائیں ہاتھ کے فرشتے کا اندراج (قابلِ تحسین عمل):</strong> گھر میں روزانہ 20 منٹ مادری زبان میں ترجمۂ قرآن کے ساتھ تلاوت و مذاکرہ گھریلو برکت اور قلبی اصلاح کا بہترین ذریعہ ہے۔`,
+        bg: `var(--positive-bg)`, border: `var(--positive)`
+      }
+    };
+
+    const quizQuestions = [
+      {
+        q: `1. سورہ ق کے عددی معجزے اور مصحفی حیثیت کے حوالے سے کون سا بیان مکمل طور پر درست ہے؟`,
+        opts: [
+          `اس میں کل 45 آیات ہیں اور پوری سورت میں حرفِ «ق» بھی ٹھیک 45 مرتبہ وارد ہوا ہے۔`,
+          `اس میں کل 45 آیات ہیں، اور یہ ترتیبِ توقیفی میں 34ویں جبکہ ترتیبِ نزولی میں 50ویں سورت ہے۔`,
+          `اس میں 19 آیات ہیں جو بسم اللہ کے حروف اور زبانیہ فرشتوں کی تعداد کے مطابق ہیں۔`
+        ],
+        correct: 0,
+        fb: [
+          `درست جواب! سورہ ق میں 45 آیات ہیں اور حرفِ «ق» کی تکرار بھی ٹھیک 45 مرتبہ ہے، جبکہ ترتیبِ مصحف 50ویں اور ترتیبِ نزولی 34ویں ہے۔`,
+          `جزوی طور پر درست مگر ترتیب الٹ دی گئی ہے: 45 آیات درست ہیں، لیکن ترتیبِ توقیفی (مصحف) میں یہ 50ویں اور ترتیبِ نزولی میں 34ویں سورت ہے۔`,
+          `جزوی ارتباط کا غلط اطلاق ہے: 19 کا عدد دراصل «قلبی» فریم ورک کی 19 سورتوں، بسم اللہ کے 19 حروف اور 19 زبانیہ فرشتوں سے متعلق ہے، نہ کہ سورہ ق کی آیات سے۔`
+        ]
+      },
+      {
+        q: `2. باطنی خیالات (وسوسہ) کے پانچ درجات میں سے کون سا درجہ شرعاً «قابلِ مواخذہ» قرار دیا گیا ہے؟`,
+        opts: [
+          `حدیثِ نفس — جب کوئی منفی خیال نفس کے اندر کچھ دیر ٹھہر جائے۔`,
+          `عَزْم — جب دل میں کسی کام کو انجام دینے کا پختہ اور حتمی ارادہ کر لیا جائے۔`,
+          `خاطر — جب کوئی خیال اچانک ذہن میں آ کر فوراً گزر جائے۔`
+        ],
+        correct: 1,
+        fb: [
+          `جزوی طور پر متعلق ہے مگر غیر درست: «حدیثِ نفس» نفس میں ٹکنے والا منفی خیال ہے، لیکن ماخذ کے مطابق یہ زبان یا عمل میں ڈھلے بغیر قابلِ مواخذہ نہیں ہے۔`,
+          `بالکل درست! «عزم» یعنی دل کا پختہ و حتمی فیصلہ قابلِ مواخذہ درجہ ہے، جبکہ خادس، خاطر اور حدیثِ نفس تک گرفت نہیں ہوتی۔`,
+          `غیر درست: اچانک آ کر رخصت ہونے والا غیر ارادی خیال «خادس» اور مختصر وقفے والا «خاطر» کہلاتا ہے، اور یہ دونوں قابلِ مواخذہ نہیں ہیں۔`
+        ]
+      },
+      {
+        q: `3. «قلبِ سلیم» اور «قلبِ منیب» کے باہمی تعلق کے بارے میں بنیادی اصول کیا بیان ہوا ہے؟`,
+        opts: [
+          `جو شخص پہلے اپنے دل کو فاسد عقائد و برے اخلاق سے پاک کر کے قلبِ سلیم نہ بنائے، وہ قلبِ منیب کے درجے تک نہیں پہنچ سکتا۔`,
+          `قلبِ منیب کا درجہ پہلے حاصل ہوتا ہے اور اس کے بعد قلبِ سلیم خودبخود عطا ہو جاتا ہے۔`,
+          `قلبِ سلیم سے مراد صرف کثرتِ تلاوت ہے جبکہ قلبِ منیب سے مراد صرف ظاہری عبادت ہے۔`
+        ],
+        correct: 0,
+        fb: [
+          `درست جواب! تطہیرِ قلب (قلبِ سلیم) کے بغیر بار بار اللہ کی طرف رجوع کرنے والا دل (قلبِ منیب) حاصل نہیں ہو سکتا۔`,
+          `ترتیب برعکس ہے: قلبِ منیب ایک بلند تر کیفیت ہے جس تک رسائی کے لیے پہلے قلبِ سلیم (عقائد و اخلاق کی پاکیزگی) لازم ہے۔`,
+          `جزوی مفہوم ہے مگر درست تعریف نہیں: قلبِ سلیم عقائدِ فاسدہ و اخلاقِ رذیلہ سے پاک دل ہے، اور قلبِ منیب محبت و توبہ کے ساتھ بار بار اللہ کی طرف لوٹنے والا دل ہے۔`
+        ]
+      },
+      {
+        q: `4. «فَمِي بِشَوْقٍ» کے ضابطے اور نبی اکرم ﷺ کے معمولِ تلاوت کے متعلق کون سا بیان درست ہے؟`,
+        opts: [
+          `سورہ ق ساتویں منزل (حرفِ ق) کا آغاز ہے جسے «مفصل» کہا جاتا ہے، اور نبی ﷺ اسے جمعہ و عیدین اور منبر پر خطبوں میں تلاوت فرماتے تھے۔`,
+          `سورہ ق چھٹی منزل (حرفِ واو) سے شروع ہوتی ہے اور حضرت امِ ہشامؓ نے اسے عید کے خطبے سے یاد کیا تھا۔`,
+          `«فَمِي بِشَوْقٍ» کا تعلق قرآن کی 65 سورتوں کے بجائے صرف 18 حروفِ مقطعات والی سورتوں سے ہے۔`
+        ],
+        correct: 0,
+        fb: [
+          `بالکل درست! «فَمِي بِشَوْقٍ» کا ساتواں حرف «ق» سورہ ق سے سورۃ الناس تک 65 سورتوں پر مشتمل «مفصل» کا آغاز ہے، اور حضرت امِ ہشامؓ نے اسے منبر پر جمعہ کے خطبات سے یاد کیا۔`,
+          `جزوی طور پر درست مگر دو حقائق خلط ہیں: چھٹی منزل «واو» (الصافات) ہے جبکہ سورہ ق ساتویں منزل ہے، اور امِ ہشامؓ نے اسے جمعہ کے خطبات میں منبر سے حفظ کیا تھا۔`,
+          `غلط ربط: «فَمِي بِشَوْقٍ» ہفتہ وار تکمیلِ قرآن کی 7 منزلوں کا ضابطہ ہے، جبکہ 18 سورتیں + الفاتحہ = 19 سورتیں «قلبی» فریم ورک کا حصہ ہیں۔`
+        ]
+      },
+      {
+        q: `5. آیت 37 کے مطابق قرآن سے نصیحت حاصل کرنے کی تین بنیادی شرائط کیا ہیں؟`,
+        opts: [
+          `زندہ دل (لِمَن كَانَ لَهُ قَلْبٌ)، متوجہ کان (أَلْقَى السَّمْعَ)، اور حاضر دماغ و دل (وَهُوَ شَهِيدٌ)۔`,
+          `محض زبان سے تلاوت، عربی قواعد کا مکمل علم، اور ہفتہ وار ایک منزل کی تکمیل۔`,
+          `تاریخی اقوام کا علم، جبلِ قاف کی معرفت، اور صرف رات کے وقت تلاوت کا التزام۔`
+        ],
+        correct: 0,
+        fb: [
+          `درست جواب! آیت 37 کے مطابق نصیحت کے لیے دل کا زندہ ہونا، توجہ سے کان لگانا اور ذہن و قلب کا حاضر ہونا تین لازمی شرائط ہیں۔`,
+          `جزوی طور پر تلاوت اہم ہے مگر آیت 37 میں بیان کردہ تین قرآنی شرائط: زندہ دل، متوجہ کان اور حاضر ذہن ہیں۔`,
+          `یہ نکات سورت کے دیگر مباحث سے متعلق ہیں، آیت 37 کی تین شرائط زندہ دل، متوجہ سماعت اور حضوریِ قلب و دماغ ہیں۔`
+        ]
+      }
+    ];
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function filterSnapshot(cat) {
+      const btns = ['all', 'metrics', 'thematic'];
+      btns.forEach(function (b) {
+        const btn = document.getElementById('snap-btn-' + b);
+        if (btn) btn.classList.toggle('is-active', b === cat);
+      });
+      const rows = document.querySelectorAll('.snap-row');
+      rows.forEach(function (row) {
+        if (cat === 'all' || row.dataset.cat === cat) {
+          row.style.display = 'table-row';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function selectKpi(key) {
+      const keys = ['ayat', 'ruku', 'words', 'letters', 'order'];
+      keys.forEach(function (k) {
+        const el = document.getElementById('kpi-' + k);
+        if (el) el.classList.toggle('is-selected', k === key);
+      });
+      const box = document.getElementById('kpi-detail-box');
+      if (box && kpiData[key]) box.innerHTML = kpiData[key];
+    }
+
+    function selectManzil(num) {
+      for (let i = 1; i <= 7; i++) {
+        const b = document.getElementById('manzil-btn-' + i);
+        if (b) b.classList.toggle('is-active', i === num);
+      }
+      const box = document.getElementById('manzil-detail');
+      if (box && manzilData[num]) box.innerHTML = manzilData[num];
+    }
+
+    function updateNekiCalc(val) {
+      const n = parseInt(val, 10) || 1;
+      const lettersEl = document.getElementById('neki-letters');
+      const totalEl = document.getElementById('neki-total');
+      if (lettersEl) lettersEl.textContent = n.toLocaleString('en-US');
+      if (totalEl) totalEl.textContent = (n * 10).toLocaleString('en-US');
+    }
+
+    function switchPropheticTab(idx) {
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById('prophetic-tab-' + i);
+        const panel = document.getElementById('prophetic-panel-' + i);
+        if (tab) tab.classList.toggle('is-active', i === idx);
+        if (panel) panel.classList.toggle('is-active', i === idx);
+      }
+    }
+
+    function showQalbiPart(part) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById('qalbi-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === part);
+      }
+      const el = document.getElementById('qalbi-part-text');
+      if (el && qalbiData[part]) el.innerHTML = qalbiData[part];
+    }
+
+    function selectQafPos(pos) {
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.getElementById('qaf-pos-' + i);
+        if (btn) btn.classList.toggle('is-active', i === pos);
+      }
+      const box = document.getElementById('qaf-pos-detail');
+      if (box && qafPosData[pos]) box.innerHTML = qafPosData[pos];
+    }
+
+    function toggleAccordion(trigger) {
+      if (!trigger) return;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const body = trigger.nextElementSibling;
+      if (body) body.classList.toggle('is-open', !expanded);
+      const sign = trigger.querySelector('span:last-child');
+      if (sign) sign.textContent = expanded ? '+' : '−';
+    }
+
+    function updateWaswasa(val) {
+      const stage = parseInt(val, 10) || 1;
+      setWaswasa(stage);
+    }
+
+    function setWaswasa(stage) {
+      const slider = document.getElementById('waswasa-slider');
+      if (slider) slider.value = stage;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById('was-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === stage);
+      }
+      const disp = document.getElementById('waswasa-display');
+      const item = waswasaData[stage];
+      if (disp && item) {
+        disp.innerHTML = item.text;
+        disp.style.backgroundColor = item.bg;
+        disp.style.borderColor = item.border;
+      }
+    }
+
+    function selectQuranRel(step) {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('qrel-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === step);
+      }
+      const info = qrelData[step];
+      const detail = document.getElementById('qrel-detail');
+      const bar = document.getElementById('qrel-bar');
+      const lbl = document.getElementById('qrel-step-label');
+      if (info) {
+        if (detail) detail.innerHTML = info.text;
+        if (bar) bar.style.width = info.pct;
+        if (lbl) lbl.textContent = info.label;
+      }
+    }
+
+    function switchExplorerTab(idx) {
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById('exp-tab-' + i);
+        const panel = document.getElementById('exp-panel-' + i);
+        if (tab) tab.classList.toggle('is-active', i === idx);
+        if (panel) panel.classList.toggle('is-active', i === idx);
+      }
+    }
+
+    function selectGrammarAyah(idx) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById('gram-ayah-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const data = grammarAyahs[idx];
+      if (!data) return;
+      const arabicEl = document.getElementById('gram-full-arabic');
+      const meanEl = document.getElementById('gram-meaning');
+      const wordsEl = document.getElementById('gram-words');
+      const detailEl = document.getElementById('gram-word-detail');
+      if (arabicEl) arabicEl.textContent = data.arabic;
+      if (meanEl) meanEl.textContent = data.meaning;
+      if (wordsEl) {
+        wordsEl.innerHTML = '';
+        data.words.forEach(function (item, wIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'word-chip' + (wIdx === 0 ? ' is-active' : '');
+          btn.textContent = item.w;
+          btn.onclick = function () {
+            const siblings = wordsEl.querySelectorAll('.word-chip');
+            siblings.forEach(function (s) { s.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            if (detailEl) detailEl.innerHTML = item.info;
+          };
+          wordsEl.appendChild(btn);
+        });
+      }
+      if (detailEl && data.words[0]) detailEl.innerHTML = data.words[0].info;
+    }
+
+    function filterStories(cat) {
+      ['all', 'nations', 'history'].forEach(function (c) {
+        const b = document.getElementById('story-filter-' + c);
+        if (b) b.classList.toggle('is-active', c === cat);
+      });
+      const cards = document.querySelectorAll('.story-card');
+      cards.forEach(function (card) {
+        if (cat === 'all' || card.dataset.storyCat === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function evalSpeech(idx) {
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById('speech-btn-' + i);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const res = document.getElementById('speech-result');
+      const item = speechScenarios[idx];
+      if (res && item) {
+        res.innerHTML = item.text;
+        res.style.backgroundColor = item.bg;
+        res.style.borderColor = item.border;
+      }
+    }
+
+    function incrementTasbeeh(type) {
+      const limits = { subhan: 33, hamd: 33, akbar: 33, kalima: 1 };
+      if (appState.tasbeeh[type] < limits[type]) {
+        appState.tasbeeh[type] += 1;
+        renderTasbeeh();
+        persistState();
+      }
+    }
+
+    function resetTasbeeh() {
+      appState.tasbeeh = { subhan: 0, hamd: 0, akbar: 0, kalima: 0 };
+      renderTasbeeh();
+      persistState();
+    }
+
+    function renderTasbeeh() {
+      const t = appState.tasbeeh;
+      const total = t.subhan + t.hamd + t.akbar + t.kalima;
+      const sEl = document.getElementById('cnt-subhan');
+      const hEl = document.getElementById('cnt-hamd');
+      const aEl = document.getElementById('cnt-akbar');
+      const kEl = document.getElementById('cnt-kalima');
+      const lbl = document.getElementById('tasbeeh-total-label');
+      const bar = document.getElementById('tasbeeh-bar');
+      if (sEl) sEl.textContent = t.subhan;
+      if (hEl) hEl.textContent = t.hamd;
+      if (aEl) aEl.textContent = t.akbar;
+      if (kEl) kEl.textContent = t.kalima;
+      if (lbl) lbl.textContent = total + ' / 100';
+      if (bar) bar.style.width = total + '%';
+    }
+
+    function toggleFlip(card) {
+      if (card) card.classList.toggle('is-flipped');
+    }
+
+    function toggleAuditCheck(idx) {
+      const chk = document.getElementById('audit-' + idx);
+      appState.audits[idx] = !!(chk && chk.checked);
+      renderAudits();
+      persistState();
+    }
+
+    function renderAudits() {
+      let count = 0;
+      appState.audits.forEach(function (val, i) {
+        const chk = document.getElementById('audit-' + i);
+        if (chk) {
+          chk.checked = !!val;
+          const row = chk.closest('.check-row');
+          if (row) row.classList.toggle('is-checked', !!val);
+        }
+        if (val) count += 1;
+      });
+      const pct = Math.round((count / 5) * 100);
+      const txt = document.getElementById('audit-progress-text');
+      const bar = document.getElementById('audit-progress-bar');
+      if (txt) txt.textContent = count + ' / 5 (' + pct + '%)';
+      if (bar) bar.style.width = pct + '%';
+    }
+
+    function togglePlanDay(idx) {
+      const chk = document.getElementById('plan-chk-' + idx);
+      appState.planDays[idx] = !!(chk && chk.checked);
+      renderPlanDays();
+      persistState();
+    }
+
+    function renderPlanDays() {
+      let count = 0;
+      appState.planDays.forEach(function (val, i) {
+        const chk = document.getElementById('plan-chk-' + i);
+        if (chk) chk.checked = !!val;
+        const row = document.getElementById('plan-row-' + i);
+        if (row) {
+          row.style.opacity = val ? '0.88' : '1';
+        }
+        if (val) count += 1;
+      });
+      const pct = Math.round((count / 7) * 100);
+      const txt = document.getElementById('plan-progress-text');
+      const bar = document.getElementById('plan-progress-bar');
+      if (txt) txt.textContent = count + ' / 7 مکمل';
+      if (bar) bar.style.width = pct + '%';
+    }
+
+    function toggleMuhasabah(idx) {
+      const chk = document.getElementById('muh-' + idx);
+      appState.muhasabah[idx] = !!(chk && chk.checked);
+      renderMuhasabah();
+      persistState();
+    }
+
+    function renderMuhasabah() {
+      let count = 0;
+      appState.muhasabah.forEach(function (val, i) {
+        const chk = document.getElementById('muh-' + i);
+        if (chk) {
+          chk.checked = !!val;
+          const row = chk.closest('.check-row');
+          if (row) row.classList.toggle('is-checked', !!val);
+        }
+        if (val) count += 1;
+      });
+      const st = document.getElementById('muh-status');
+      if (st) st.innerHTML = 'آج کے شبینہ محاسبے کی تکمیل: <span class="latin">' + count + ' / 3</span>';
+    }
+
+    function affirmResolve() {
+      appState.affirmed = true;
+      renderAffirm();
+      persistState();
+    }
+
+    function renderAffirm() {
+      const st = document.getElementById('affirm-status');
+      const btn = document.getElementById('affirm-btn');
+      if (appState.affirmed) {
+        if (st) st.textContent = 'الحمد للہ! آپ کا اصلاحی عہد محفوظ کر لیا گیا ہے۔';
+        if (btn) btn.textContent = 'عہدِ تجدید ثبت ہو چکا';
+      } else {
+        if (st) st.textContent = '';
+        if (btn) btn.textContent = 'میں اپنے اصلاحی عہد کی تجدید کرتا ہوں';
+      }
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const wrap = document.getElementById('quiz-question-wrap');
+      const sum = document.getElementById('quiz-summary');
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) badge.innerHTML = 'اسکور: <bdi dir="ltr" class="latin">' + appState.quizScore + ' / 5</bdi>';
+
+      for (let i = 0; i < 5; i++) {
+        const dot = document.getElementById('qdot-' + i);
+        if (dot) {
+          dot.classList.remove('is-current', 'is-correct', 'is-wrong');
+          if (i === idx && idx < 5) {
+            dot.classList.add('is-current');
+          } else if (appState.quizAnswers[i] !== null) {
+            const isRight = appState.quizAnswers[i] === quizQuestions[i].correct;
+            dot.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          }
+        }
+      }
+
+      if (idx >= quizQuestions.length) {
+        if (wrap) wrap.style.display = 'none';
+        if (sum) {
+          sum.style.display = 'block';
+          const sumTxt = document.getElementById('quiz-summary-text');
+          if (sumTxt) sumTxt.textContent = 'آپ نے 5 میں سے ' + appState.quizScore + ' سوالات کے بالکل درست جوابات دیے۔';
+        }
+        return;
+      }
+
+      if (wrap) wrap.style.display = 'block';
+      if (sum) sum.style.display = 'none';
+
+      const qObj = quizQuestions[idx];
+      const numEl = document.getElementById('quiz-q-num');
+      const txtEl = document.getElementById('quiz-q-text');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (numEl) numEl.textContent = 'سوال ' + (idx + 1) + ' از 5';
+      if (txtEl) txtEl.textContent = qObj.q;
+
+      const answered = appState.quizAnswers[idx];
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        qObj.opts.forEach(function (optText, oIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          if (answered !== null) {
+            btn.disabled = true;
+            if (oIdx === answered) {
+              btn.classList.add(oIdx === qObj.correct ? 'is-picked-right' : 'is-picked-partial');
+            }
+          }
+          btn.onclick = function () { answerQuestion(oIdx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (answered !== null) {
+          fbEl.className = 'quiz-feedback is-visible ' + (answered === qObj.correct ? 'is-right' : 'is-partial');
+          fbEl.textContent = qObj.fb[answered];
+        } else {
+          fbEl.className = 'quiz-feedback';
+          fbEl.textContent = '';
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = answered === null;
+        nextBtn.textContent = idx === quizQuestions.length - 1 ? 'نتائج دیکھیں' : 'اگلا سوال';
+      }
+    }
+
+    function answerQuestion(optIdx) {
+      const idx = appState.quizIndex;
+      if (appState.quizAnswers[idx] !== null) return;
+      appState.quizAnswers[idx] = optIdx;
+      if (optIdx === quizQuestions[idx].correct) {
+        appState.quizScore += 1;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < quizQuestions.length) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'تصدیق کے لیے دوبارہ کلک کریں';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'کوئز دوبارہ شروع کریں';
+      }
+      restartQuizImmediate();
+    }
+
+    function restartQuizImmediate() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderQuiz();
+      persistState();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore outside host environment */
+      }
+    }
+
+    async function initApp() {
+      selectGrammarAyah(1);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.audits) && saved.audits.length === 5) appState.audits = saved.audits;
+            if (Array.isArray(saved.planDays) && saved.planDays.length === 7) appState.planDays = saved.planDays;
+            if (Array.isArray(saved.muhasabah) && saved.muhasabah.length === 3) appState.muhasabah = saved.muhasabah;
+            if (saved.tasbeeh && typeof saved.tasbeeh === 'object') appState.tasbeeh = saved.tasbeeh;
+            if (typeof saved.affirmed === 'boolean') appState.affirmed = saved.affirmed;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (typeof saved.quizScore === 'number') appState.quizScore = saved.quizScore;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* fallback to default initial state */
+      }
+
+      renderTasbeeh();
+      renderAudits();
+      renderPlanDays();
+      renderMuhasabah();
+      renderAffirm();
+      renderQuiz();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* ignore outside host environment */
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

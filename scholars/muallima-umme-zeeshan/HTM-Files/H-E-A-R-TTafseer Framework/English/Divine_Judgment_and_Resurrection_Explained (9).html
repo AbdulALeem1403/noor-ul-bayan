@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>H-E-A-R-T Tafseer Framework — Surah Qaf (سورة ق)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Warm parchment-ivory, forest emerald, midnight navy, antique gold foil */
+      --background: #F5F1E6;
+      --surface-sage: #DCE5DF;
+      --surface-gold: #EFE5CE;
+      --surface-callout: #FAF8F2;
+      --surface-tint: #EAE3D2;
+
+      /* Ink */
+      --on-surface: #112236;
+      --on-surface-variant: #37474F;
+      --on-emerald: #FAF8F2;
+      --on-navy: #F5F1E6;
+
+      /* Primary & Secondary Accents */
+      --primary: #143B2A;
+      --primary-hover: #0E2B1E;
+      --secondary: #112236;
+      --secondary-hover: #0B1726;
+      --gold-foil: #C59B3B;
+      --gold-accent: #B3882B;
+      --gold-ink: #7A5A12;
+
+      /* Hairline borders */
+      --border-hairline: #C7BEA9;
+      --border-sage: #AFC0B6;
+      --border-gold: #C59B3B;
+
+      /* Semantic */
+      --positive: #143B2A;
+      --warning: #8A6216;
+      --error: #8B2626;
+      --focus: #143B2A;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-arabic: 'Amiri', Georgia, serif;
+
+      /* Type scale */
+      --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Geometry: Asymmetric two-diagonal-rounded / two-90-degree-corner cards + capsule pills */
+      --leaf-shape: 1.5rem 0 1.5rem 0;
+      --leaf-shape-mirror: 0 1.5rem 0 1.5rem;
+      --pill-radius: 9999px;
+      --hairline-border: 1px solid var(--border-hairline);
+      --gold-border: 1px solid var(--gold-foil);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--secondary);
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 70ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.9;
+      font-weight: 400;
+    }
+
+    .arabic-display {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      text-align: right;
+      font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
+      line-height: 2;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin: var(--space-sm) 0;
+    }
+
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.15em;
+      color: var(--primary);
+      padding-inline: var(--space-xs);
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Buttons & Capsule Pills */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--pill-radius);
+      border: 1px solid var(--primary);
+      background-color: var(--surface-callout);
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover:not(:disabled) {
+      background-color: var(--surface-sage);
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-emerald);
+      border-color: var(--primary);
+    }
+
+    .pill-btn.navy-pill {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .pill-btn.navy-pill:hover:not(:disabled) {
+      background-color: var(--surface-tint);
+    }
+
+    .pill-btn.navy-pill.active {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+      border-color: var(--secondary);
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Asymmetric Leaf Cards */
+    .leaf-card {
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-lg);
+      background-color: var(--surface-callout);
+    }
+
+    .leaf-card-mirror {
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape-mirror);
+      padding: var(--space-lg);
+      background-color: var(--surface-callout);
+    }
+
+    .leaf-sage {
+      background-color: var(--surface-sage);
+      border-color: var(--border-sage);
+    }
+
+    .leaf-gold {
+      background-color: var(--surface-gold);
+      border-color: var(--border-gold);
+    }
+
+    .nested-callout {
+      background-color: var(--surface-callout);
+      border: var(--hairline-border);
+      border-left: 3px solid var(--gold-foil);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Hero Masthead */
+    .hero-band {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-band h1 {
+      color: var(--on-navy);
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-band .label-mono {
+      color: var(--gold-foil);
+    }
+
+    .hero-lede {
+      color: var(--surface-gold);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .hero-note {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--gold-accent);
+      font-size: 0.875rem;
+      color: var(--surface-sage);
+    }
+
+    .hero-stat-panel {
+      background-color: var(--primary);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-shape-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-cell {
+      background-color: var(--secondary);
+      border: 1px solid var(--gold-accent);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-navy);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stat-cell:hover,
+    .stat-cell.active {
+      background-color: var(--surface-callout);
+      color: var(--secondary);
+      border-color: var(--gold-foil);
+    }
+
+    .stat-cell:hover .stat-label,
+    .stat-cell.active .stat-label {
+      color: var(--primary);
+    }
+
+    .stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-foil);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .stat-detail-box {
+      background-color: var(--surface-callout);
+      color: var(--secondary);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Section Jump Nav */
+    .framework-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-callout);
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape-mirror);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--pill-radius);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--background);
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-chip:hover {
+      background-color: var(--primary);
+      color: var(--on-emerald);
+      border-color: var(--primary);
+    }
+
+    /* Section Containers */
+    .tafseer-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--gold-foil);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--pill-radius);
+      background-color: var(--primary);
+      color: var(--on-emerald);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-badge.navy-badge {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      background-color: var(--surface-callout);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--gold-foil);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-highlight {
+      background-color: var(--surface-gold);
+    }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Flip / Toggle Cards */
+    .flip-card {
+      background-color: var(--surface-callout);
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flip-card:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-sage);
+    }
+
+    .flip-card.flipped {
+      background-color: var(--surface-gold);
+      border-color: var(--gold-foil);
+    }
+
+    .flip-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .flip-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--pill-radius);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--background);
+      color: var(--secondary);
+    }
+
+    /* Accordions */
+    .accordion-item {
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      background-color: var(--surface-callout);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-sage);
+    }
+
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--background);
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Interactive Stepper / Stages */
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-node {
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-md);
+      background-color: var(--surface-callout);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-node:hover {
+      background-color: var(--surface-sage);
+    }
+
+    .stage-node.active {
+      background-color: var(--primary);
+      color: var(--on-emerald);
+      border-color: var(--primary);
+    }
+
+    .stage-node.active .label-mono,
+    .stage-node.active .arabic-inline {
+      color: var(--surface-gold);
+    }
+
+    .stage-node.accountable {
+      border-color: var(--error);
+    }
+
+    /* Checklists */
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      background-color: var(--surface-callout);
+      cursor: pointer;
+    }
+
+    .checklist-row.checked {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+
+    .checklist-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-bar-outer {
+      height: 10px;
+      width: 100%;
+      background-color: var(--surface-tint);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--pill-radius);
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Tasbeeh Interactive Counter */
+    .tasbeeh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tasbeeh-card {
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape-mirror);
+      background-color: var(--surface-callout);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .tasbeeh-card.completed {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+
+    /* Scriptural Views */
+    .scripture-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .grammatical-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .grammar-token {
+      border: 1px solid var(--border-sage);
+      background-color: var(--surface-sage);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-sm) var(--space-md);
+      flex: 1 1 220px;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background-color: var(--surface-callout);
+      border: 1px solid var(--gold-foil);
+      border-radius: var(--leaf-shape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-step-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--pill-radius);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-step-pill.current {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+      border-color: var(--secondary);
+    }
+
+    .quiz-step-pill.done-right {
+      background-color: var(--primary);
+      color: var(--on-emerald);
+      border-color: var(--primary);
+    }
+
+    .quiz-step-pill.done-wrong {
+      background-color: var(--surface-gold);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-opt-btn {
+      min-height: 88px;
+      padding: var(--space-md);
+      border: var(--hairline-border);
+      border-radius: var(--leaf-shape);
+      background-color: var(--background);
+      color: var(--secondary);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+
+    .quiz-opt-btn.opt-distractor {
+      background-color: var(--surface-gold);
+      border-color: var(--error);
+      border-width: 2px;
+    }
+
+    .quiz-feedback-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--leaf-shape-mirror);
+      border: var(--hairline-border);
+      background-color: var(--surface-gold);
+    }
+
+    .quiz-feedback-box.is-correct {
+      background-color: var(--surface-sage);
+      border-color: var(--primary);
+    }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Footer */
+    .source-footer {
+      background-color: var(--secondary);
+      color: var(--on-navy);
+      border-radius: var(--leaf-shape-mirror);
+      padding: var(--space-lg);
+      border: 1px solid var(--gold-foil);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-band,
+      .two-col,
+      .three-col,
+      .stage-track,
+      .quiz-options-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-band,
+      .leaf-card,
+      .leaf-card-mirror,
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+      .quiz-stepper {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO MASTHEAD -->
+    <header class="hero-band">
+      <div>
+        <span class="label-mono">H-E-A-R-T Tafseer Framework · Notebook Study Edition</span>
+        <h1>Surah Qaf <span class="arabic-text" style="color: var(--gold-foil); font-size: 0.9em;">(سورة ق)</span></h1>
+        <p class="hero-lede">
+          A structured analytical and spiritual exploration of the 50th Surah in compilation order—examining Physical Resurrection (<em>Ba'ath ba'd al-Mawt</em>), Divine Omniscience (<em>Habl al-Wareed</em>), Speech Accountability, Judgment Day court proceedings, and the contrast between Hell’s demand (<em>Hal min mazeed</em>) and Paradise rewards (<em>Mazeed / Deedar-e-Ilahi</em>).
+        </p>
+        <p class="hero-note">
+          Source Grounding Note: All historical context, verse exegesis, Arabic/Urdu terminology, prophetic narrations, and action protocols below are grounded strictly in the provided <em>H-E-A-R-T — Tafseer Framework for Surah Qaf</em> notebook source.
+        </p>
+      </div>
+
+      <div class="hero-stat-panel">
+        <span class="label-mono" style="color: var(--gold-foil);">Interactive Surah Telemetry (Click to Inspect)</span>
+        <div class="hero-stat-grid">
+          <button type="button" class="stat-cell active" id="stat-ayaat" onclick="selectHeroMetric('ayaat')">
+            <span class="stat-num">45</span>
+            <span class="stat-label">Ayaat &amp; Qaf Count</span>
+          </button>
+          <button type="button" class="stat-cell" id="stat-huruf" onclick="selectHeroMetric('huruf')">
+            <span class="stat-num">1,490</span>
+            <span class="stat-label">Huruf (14,900 Neki)</span>
+          </button>
+          <button type="button" class="stat-cell" id="stat-kalimat" onclick="selectHeroMetric('kalimat')">
+            <span class="stat-num">395</span>
+            <span class="stat-label">Kalimat · 3 Rukus</span>
+          </button>
+          <button type="button" class="stat-cell" id="stat-qalbi" onclick="selectHeroMetric('qalbi')">
+            <span class="stat-num">19</span>
+            <span class="stat-label">Qalbi Shield Surahs</span>
+          </button>
+        </div>
+        <div class="stat-detail-box" id="hero-metric-detail">
+          <strong>45 Ayaat &amp; Numerical Symmetry:</strong> Surah Qaf contains 45 verses across 3 Rukus. Remarkably, the Arabic letter <em>Qaf</em> (<span class="arabic-inline">ق</span>) appears exactly 45 times throughout the chapter, matching its exact verse count.
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION STRIP -->
+    <nav class="framework-nav" aria-label="H-E-A-R-T Framework Sections">
+      <div class="nav-links">
+        <a class="nav-chip" href="#snapshot">Snapshot</a>
+        <a class="nav-chip" href="#section-h">H · Historical</a>
+        <a class="nav-chip" href="#section-e">E · Exegesis</a>
+        <a class="nav-chip" href="#scriptural-views">4 Scriptural Views</a>
+        <a class="nav-chip" href="#section-a">A · Application</a>
+        <a class="nav-chip" href="#section-r">R · Reflection</a>
+        <a class="nav-chip" href="#section-t">T · 7-Day Plan</a>
+        <a class="nav-chip" href="#assessment">Quiz</a>
+      </div>
+      <span class="label-mono" id="saved-status-pill">State Sync Ready</span>
+    </nav>
+
+    <!-- SURAH SNAPSHOT TABLE -->
+    <section id="snapshot" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="label-mono">Foundational Overview</span>
+          <h2>Surah Snapshot Table: Surah Qaf</h2>
+        </div>
+        <div class="pill-tabs" role="group" aria-label="Highlight Snapshot Categories">
+          <button type="button" class="pill-btn active" id="snap-filter-all" onclick="filterSnapshot('all')">Show All Rows</button>
+          <button type="button" class="pill-btn" id="snap-filter-metrics" onclick="filterSnapshot('metrics')">Metrics &amp; Order</button>
+          <button type="button" class="pill-btn" id="snap-filter-thematic" onclick="filterSnapshot('thematic')">Qalbi &amp; Themes</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Attribute / Metric</th>
+              <th>Source Lecture Details</th>
+            </tr>
+          </thead>
+          <tbody id="snapshot-tbody">
+            <tr data-cat="identity">
+              <td><strong>Surah Title</strong></td>
+              <td><strong>Surah Qaf</strong> (<span class="arabic-inline">سورة ق</span> — named after the opening disjointed letter <em>Qaf</em>).</td>
+            </tr>
+            <tr data-cat="identity">
+              <td><strong>Classification &amp; Revelation</strong></td>
+              <td><strong>Makki Surah</strong> (revealed in Makkah prior to the Migration / <em>Hijrah</em>).</td>
+            </tr>
+            <tr data-cat="metrics">
+              <td><strong>Metrics</strong></td>
+              <td><strong>45 Verses</strong> (<em>Ayaat</em>), <strong>3 Sections</strong> (<em>Rukus</em>), <strong>395 Words</strong> (<em>Kalimat</em>), <strong>1,490 Letters</strong> (<em>Huruf</em>).</td>
+            </tr>
+            <tr data-cat="metrics">
+              <td><strong>Mushaf &amp; Nuzooli Sequence</strong></td>
+              <td><strong>50th</strong> in Compilation Order (<em>Tawqeefi</em>); <strong>34th</strong> in Revelation Order (<em>Nuzooli</em>). Positioned in <strong>Juz 26</strong>.</td>
+            </tr>
+            <tr data-cat="thematic">
+              <td><strong>Qalbi Framework Role</strong></td>
+              <td><strong>Anchor Chapter</strong> for the letter <strong>Qaf (<span class="arabic-inline">ق</span>)</strong> in the 19-Surah <em>Qalbi</em> Framework (comprising 8 Surahs under Qaf).</td>
+            </tr>
+            <tr data-cat="thematic">
+              <td><strong>Primary Theme &amp; Focus</strong></td>
+              <td>Physical Resurrection (<em>Ba'ath ba'd al-Mawt</em>), Divine Omniscience (<em>Habl al-Wareed</em>), Accountability of Speech, Judgment Day court proceedings, and the contrast between Hell’s demand (<em>Hal min mazeed</em>) and Paradise rewards (<em>Mazeed / Deedar-e-Ilahi</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- H — TAREEKHI PAS-E-MANZAR -->
+    <section id="section-h" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">H · Historical Context</span>
+          <h2 style="margin-top: var(--space-sm);">Tareekhi Pas-e-Manzar: Historical Context, Revelation &amp; Framework</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 7 Manazil Fami Bi-Shawq Explorer -->
+      <div class="leaf-card leaf-gold">
+        <div class="section-header" style="border-bottom-color: var(--border-gold);">
+          <div>
+            <span class="label-mono">Weekly Quran Completion &amp; Mufassal</span>
+            <h3>The 7 Manazil (<span class="arabic-inline">فَمِي بِشَوْقٍ</span> — Fami Bi-Shawq) &amp; Recitation Reward</h3>
+          </div>
+          <span class="label-mono">Click any stage letter</span>
+        </div>
+
+        <p style="margin-top: var(--space-md);">
+          The Holy Quran is divided into <strong>7 Manazil (<span class="arabic-inline">منزلیں</span>)</strong> for weekly completion. Select each stage letter in the mnemonic acronym <strong>Fami Bi-Shawq (<span class="arabic-inline">فَمِي بِشَوْقٍ</span>)</strong> to inspect its starting Surah and structural significance:
+        </p>
+
+        <div class="pill-tabs" style="margin-bottom: var(--space-md);" id="manzil-pills">
+          <button type="button" class="pill-btn" data-manzil="0" onclick="selectManzil(0)">1. Fa (<span class="arabic-inline">ف</span>)</button>
+          <button type="button" class="pill-btn" data-manzil="1" onclick="selectManzil(1)">2. Mim (<span class="arabic-inline">م</span>)</button>
+          <button type="button" class="pill-btn" data-manzil="2" onclick="selectManzil(2)">3. Ya (<span class="arabic-inline">ي</span>)</button>
+          <button type="button" class="pill-btn" data-manzil="3" onclick="selectManzil(3)">4. Ba (<span class="arabic-inline">ب</span>)</button>
+          <button type="button" class="pill-btn" data-manzil="4" onclick="selectManzil(4)">5. Shin (<span class="arabic-inline">ش</span>)</button>
+          <button type="button" class="pill-btn" data-manzil="5" onclick="selectManzil(5)">6. Waw (<span class="arabic-inline">و</span>)</button>
+          <button type="button" class="pill-btn active" data-manzil="6" onclick="selectManzil(6)">7. Qaf (<span class="arabic-inline">ق</span>)</button>
+        </div>
+
+        <div class="nested-callout" id="manzil-detail">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive 2: Prophetic Practices & 19-Surah Qalbi Framework -->
+      <div class="two-col">
+        <div class="leaf-card">
+          <span class="label-mono">Prophetic Practices &amp; Congregational Recitation</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Public Assemblies &amp; Ummi Hisham (RA)</h3>
+          <div style="display: grid; gap: var(--space-sm);">
+            <button type="button" class="flip-card" id="h-flip-1" onclick="toggleFlip('h-flip-1')">
+              <div class="flip-card-head">
+                <strong>Three Major Congregational Assemblies</strong>
+                <span class="flip-status">Inspect</span>
+              </div>
+              <div class="flip-body" hidden>
+                <p>Prophet Muhammad (ﷺ) frequently recited Surah Qaf during major public assemblies:</p>
+                <ul>
+                  <li><strong>Friday (Jumu’ah) Prayers</strong> (specifically during Fajr prayer on Friday).</li>
+                  <li><strong>Eid Prayers</strong> (<em>Eidain</em>).</li>
+                  <li><strong>Friday Sermons</strong> (<em>Khutbah</em>) delivered directly from the pulpit (<em>Mimbar</em>).</li>
+                </ul>
+              </div>
+            </button>
+
+            <button type="button" class="flip-card" id="h-flip-2" onclick="toggleFlip('h-flip-2')">
+              <div class="flip-card-head">
+                <strong>Imam Ibn Kathir’s (RA) Rationale</strong>
+                <span class="flip-status">Inspect</span>
+              </div>
+              <div class="flip-body" hidden>
+                <p>The Prophet (ﷺ) selected Surah Qaf for large assemblies because it encapsulates human creation, the agony of death (<em>Sakrat al-Mawt</em>), Resurrection (<em>Hashr-o-Nashr</em>), Divine Accountability, Paradise (<em>Jannah</em>), and Hellfire (<em>Jahannam</em>).</p>
+              </div>
+            </button>
+
+            <button type="button" class="flip-card" id="h-flip-3" onclick="toggleFlip('h-flip-3')">
+              <div class="flip-card-head">
+                <strong>Ummi Hisham bint Harithah (RA) Narration</strong>
+                <span class="flip-status">Inspect</span>
+              </div>
+              <div class="flip-body" hidden>
+                <p><em>“I memorized Surah Qaf directly from the noble lips of Prophet Muhammad (ﷺ) because he recited it continuously on the Mimbar during Friday sermons!”</em></p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="leaf-card-mirror leaf-sage">
+          <span class="label-mono">Spiritual Shield Architecture</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Integration into the 19-Surah <em>Qalbi</em> Framework</h3>
+          <p>
+            Structured around the Arabic word <strong>“Qalbi” (<span class="arabic-inline">قَلْبِي</span> — My Heart)</strong>, formed by four letters. Click each letter below to inspect the structural composition:
+          </p>
+          <div class="pill-tabs" style="margin-bottom: var(--space-md);">
+            <button type="button" class="pill-btn navy-pill active" id="qalbi-btn-0" onclick="selectQalbiPart(0)">Qaf (<span class="arabic-inline">ق</span>)</button>
+            <button type="button" class="pill-btn navy-pill" id="qalbi-btn-1" onclick="selectQalbiPart(1)">Lam (<span class="arabic-inline">ل</span>)</button>
+            <button type="button" class="pill-btn navy-pill" id="qalbi-btn-2" onclick="selectQalbiPart(2)">Ba (<span class="arabic-inline">ب</span>)</button>
+            <button type="button" class="pill-btn navy-pill" id="qalbi-btn-3" onclick="selectQalbiPart(3)">Ya (<span class="arabic-inline">ي</span>)</button>
+            <button type="button" class="pill-btn navy-pill" id="qalbi-btn-4" onclick="selectQalbiPart(4)">+ Al-Fatihah (19)</button>
+          </div>
+          <div class="nested-callout" id="qalbi-detail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E — AYAAT KA MAFHOOM WA WAZAHAT -->
+    <section id="section-e" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">E · Exegesis &amp; Analysis</span>
+          <h2 style="margin-top: var(--space-sm);">Ayaat ka Mafhoom wa Wazahat: Exegesis, Linguistic Analysis &amp; Nature of Iman</h2>
+        </div>
+      </div>
+
+      <!-- Interactive 1: Ten Scholarly Interpretations of Qaf (Ayat 1) -->
+      <div class="leaf-card">
+        <div class="section-header">
+          <div>
+            <span class="label-mono">Ayat 1 · <span class="arabic-inline">قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ</span></span>
+            <h3>Ten Scholarly Interpretations of “Qaf” &amp; Waw-e-Qasmiyah</h3>
+          </div>
+          <span class="label-mono">Select Positions 1–10</span>
+        </div>
+
+        <div class="pill-tabs" style="margin-top: var(--space-md); margin-bottom: var(--space-md);" id="qaf-positions-tabs">
+          <!-- Buttons 1..10 rendered via JS -->
+        </div>
+
+        <div class="nested-callout" id="qaf-position-detail">
+          <!-- Populated via JS -->
+        </div>
+
+        <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-hairline);">
+          <strong>Waw-e-Qasmiyah &amp; Al-Majeed:</strong> Allah swears by the Glorious Quran (<em>Al-Majeed</em>). The answer to the oath (<em>Jawab-e-Qasam Mahzoof</em>) is omitted to highlight the disbelievers’ obstinate rejection.
+        </div>
+      </div>
+
+      <!-- Interactive 2: Verse-by-Verse Thematic Blocks (Ayats 2-45) -->
+      <div class="leaf-card-mirror leaf-gold">
+        <div class="section-header" style="border-bottom-color: var(--border-gold);">
+          <div>
+            <span class="label-mono">Ayats 2–45 Thematic Architecture</span>
+            <h3>Verse-by-Verse Linguistic &amp; Thematic Analysis</h3>
+          </div>
+          <span class="label-mono">Expand any block</span>
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-md);" id="exegesis-accordions">
+          <!-- Accordions for Ayats 2-5, 6-11, 12-15, 16, 17-18, 19-35, 36-45 -->
+        </div>
+      </div>
+
+      <!-- Interactive 3: 5 Stages of Inner Thoughts (Waswasa) Stepper -->
+      <div class="leaf-card">
+        <div class="section-header">
+          <div>
+            <span class="label-mono">Ayat 16 · <span class="arabic-inline">وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ</span></span>
+            <h3>Divine Proximity &amp; The Five Stages of Inner Thoughts (<em>Waswasa</em>)</h3>
+          </div>
+          <span class="label-mono">Click Stage 1–5</span>
+        </div>
+
+        <p style="margin-top: var(--space-md);">
+          <em>Aqrab</em> (<span class="arabic-inline">أَقْرَبُ</span>) is an <em>Ism-e-Tafdeel</em> (superlative form) meaning “much closer”. Step through the five stages of inner thoughts to observe where moral accountability begins:
+        </p>
+
+        <div class="stage-track" id="waswasa-track">
+          <button type="button" class="stage-node active" data-stage="0" onclick="selectWaswasaStage(0)">
+            <span class="label-mono">Stage 1</span>
+            <strong>Khādis <span class="arabic-inline">خادس</span></strong>
+            <span style="font-size: 0.85rem;">Unaccountable</span>
+          </button>
+          <button type="button" class="stage-node" data-stage="1" onclick="selectWaswasaStage(1)">
+            <span class="label-mono">Stage 2</span>
+            <strong>Khātir <span class="arabic-inline">خاطر</span></strong>
+            <span style="font-size: 0.85rem;">Unaccountable</span>
+          </button>
+          <button type="button" class="stage-node" data-stage="2" onclick="selectWaswasaStage(2)">
+            <span class="label-mono">Stage 3</span>
+            <strong>Hadith al-Nafs <span class="arabic-inline">حدیثِ نفس</span></strong>
+            <span style="font-size: 0.85rem;">Not punishable</span>
+          </button>
+          <button type="button" class="stage-node" data-stage="3" onclick="selectWaswasaStage(3)">
+            <span class="label-mono">Stage 4</span>
+            <strong>Hammam <span class="arabic-inline">ہَمّ</span></strong>
+            <span style="font-size: 0.85rem;">Low-level intent</span>
+          </button>
+          <button type="button" class="stage-node accountable" data-stage="4" onclick="selectWaswasaStage(4)">
+            <span class="label-mono">Stage 5</span>
+            <strong>‘Azm <span class="arabic-inline">عَزْم</span></strong>
+            <span style="font-size: 0.85rem;">Accountable (<em>Qabil-e-Mu’akhadhah</em>)</span>
+          </button>
+        </div>
+
+        <div class="nested-callout" id="waswasa-detail" style="margin-top: var(--space-md);">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Interactive 4: Nature of Iman (Qalb-e-Saleem vs Qalb-e-Muneeb) & 4 Levels of Quran Relationship -->
+      <div class="two-col">
+        <div class="leaf-card leaf-sage">
+          <span class="label-mono">2. Nature of Iman</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);"><em>Qalb-e-Saleem</em> vs. <em>Qalb-e-Muneeb</em></h3>
+          <div class="pill-tabs" style="margin-bottom: var(--space-md);">
+            <button type="button" class="pill-btn active" id="qalb-tab-saleem" onclick="selectQalbType('saleem')">Qalb-e-Saleem (<span class="arabic-inline">قَلْبٍ سَلِيمٍ</span>)</button>
+            <button type="button" class="pill-btn" id="qalb-tab-muneeb" onclick="selectQalbType('muneeb')">Qalb-e-Muneeb (<span class="arabic-inline">قَلْبٍ مُنِيبٍ</span>)</button>
+            <button type="button" class="pill-btn" id="qalb-tab-both" onclick="selectQalbType('both')">Side-by-Side &amp; Principle</button>
+          </div>
+          <div class="nested-callout" id="qalb-type-detail">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="leaf-card-mirror">
+          <span class="label-mono">3. Relationship Progression</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">The Four Levels of Relationship with the Quran</h3>
+          <div class="pill-tabs" style="margin-bottom: var(--space-md);">
+            <button type="button" class="pill-btn navy-pill active" id="qrel-0" onclick="selectQuranLevel(0)">1. Tilawat</button>
+            <button type="button" class="pill-btn navy-pill" id="qrel-1" onclick="selectQuranLevel(1)">2. Fahm</button>
+            <button type="button" class="pill-btn navy-pill" id="qrel-2" onclick="selectQuranLevel(2)">3. Tadabbur</button>
+            <button type="button" class="pill-btn navy-pill" id="qrel-3" onclick="selectQuranLevel(3)">4. ‘Amal</button>
+          </div>
+          <div class="nested-callout" id="qrel-detail">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SCRIPTURAL & NARRATIVE VIEWS -->
+    <section id="scriptural-views" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge navy-badge">Scriptural &amp; Narrative Archive</span>
+          <h2 style="margin-top: var(--space-sm);">Dedicated Interactive Views: Quranic Text, Grammar, Hadith &amp; Anecdotes</h2>
+        </div>
+        <div class="pill-tabs" role="tablist" aria-label="Scriptural Views">
+          <button type="button" class="pill-btn navy-pill active" role="tab" aria-selected="true" id="sv-tab-pure" onclick="selectScripturalView('pure')">1. Qurani Ayah Without Clarification</button>
+          <button type="button" class="pill-btn navy-pill" role="tab" aria-selected="false" id="sv-tab-grammar" onclick="selectScripturalView('grammar')">2. Ayah + Meaning &amp; Grammatical Breakdown</button>
+          <button type="button" class="pill-btn navy-pill" role="tab" aria-selected="false" id="sv-tab-hadith" onclick="selectScripturalView('hadith')">3. Hadith with Meaning</button>
+          <button type="button" class="pill-btn navy-pill" role="tab" aria-selected="false" id="sv-tab-stories" onclick="selectScripturalView('stories')">4. Stories &amp; Historical Anecdotes</button>
+        </div>
+      </div>
+
+      <div id="scriptural-subfilters" class="pill-tabs" aria-label="Sub-filter for current scriptural view">
+        <!-- Populated dynamically per view -->
+      </div>
+
+      <div id="scriptural-view-container" class="scripture-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- A — AMLI ITLAAQ -->
+    <section id="section-a" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">A · Actionable Application</span>
+          <h2 style="margin-top: var(--space-sm);">Amli Itlaaq: Actionable Application &amp; Domestic Etiquette</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Interactive 1: Pehle Tolo, Phir Bolo Speech Weigher -->
+        <div class="leaf-card leaf-gold">
+          <span class="label-mono">Ayat 18 · Guarding Speech &amp; Family Etiquette</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">“Pehle Tolo, Phir Bolo” Speech Weigher &amp; Domestic Conduct</h3>
+          <p>
+            Practice the golden rule: <strong>“Pehle tolo, phir bolo”</strong> (<em>Think and weigh before speaking</em>). Pause before speaking and ask: <em>“Will the right-hand angel write this or the left-hand angel?”</em> Select a speech or domestic scenario below to inspect the angelic record and prophetic household discipline:
+          </p>
+
+          <div class="pill-tabs" style="margin-bottom: var(--space-md);">
+            <button type="button" class="pill-btn active" id="speech-0" onclick="selectSpeechScenario(0)">Pause &amp; Weigh</button>
+            <button type="button" class="pill-btn" id="speech-1" onclick="selectSpeechScenario(1)">Gheebat &amp; Taunting</button>
+            <button type="button" class="pill-btn" id="speech-2" onclick="selectSpeechScenario(2)">Nameem (Gossip)</button>
+            <button type="button" class="pill-btn" id="speech-3" onclick="selectSpeechScenario(3)">20-Min Family Quran</button>
+          </div>
+
+          <div class="nested-callout" id="speech-detail">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Interactive 2: Worship Prescriptions & Adbar as-Sujood Tasbeeh Counter -->
+        <div class="leaf-card-mirror">
+          <span class="label-mono">Ayats 39–40 &amp; Sunnah Prescriptions</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Post-Salah <em>Adbar as-Sujood</em> Tracker &amp; Heart Awareness</h3>
+          <p>
+            Interactive counter for the post-obligatory prayer prescription (<em>Adbar as-sujood</em>): <strong>33× SubhanAllah</strong>, <strong>33× Alhamdulillah</strong>, <strong>33× Allahu Akbar</strong>, and <strong>1× 4th Kalima</strong>.
+          </p>
+
+          <div class="tasbeeh-grid" id="tasbeeh-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); align-items: center; justify-content: space-between;">
+            <button type="button" class="pill-btn" onclick="resetTasbeeh()">Reset Tasbeeh Counts</button>
+            <span class="label-mono" id="tasbeeh-total-label">Total: 0 / 100</span>
+          </div>
+
+          <div class="nested-callout" style="margin-top: var(--space-md);">
+            <p><strong>Sunnah Death Agony Prayer:</strong> Recite daily: <span class="arabic-inline">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</span></p>
+            <p><strong>Constant Heart Awareness (<em>Wuqoof-e-Qalbi</em>):</strong> Practice <em>“Dil ba-Yar, Dast ba-Kar”</em> (Heart attached to Allah while hands carry out daily duties) and repeat: <em>“Allah ma’ee, Allah naaziri, Allah shahidee”</em> (<em>Allah is with me, Allah is watching me, Allah is my witness</em>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- R — GHOR-O-FIKR WA QALBI JA'IZAH -->
+    <section id="section-r" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge navy-badge">R · Reflection &amp; Self-Audit</span>
+          <h2 style="margin-top: var(--space-sm);">Ghor-o-Fikr wa Qalbi Ja’izah: Heart Reflection &amp; Lifelong Islaah</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="leaf-card leaf-sage">
+          <span class="label-mono">1. The Lifetime Self-Audit Question &amp; 3. Core Maxim</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Habl al-Wareed Reflection &amp; Lifelong <em>Islaah-e-Qalb</em></h3>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <button type="button" class="flip-card flipped" id="r-flip-audit" onclick="toggleFlip('r-flip-audit')">
+              <div class="flip-card-head">
+                <strong>The Lifetime Self-Audit Question</strong>
+                <span class="flip-status">Toggle</span>
+              </div>
+              <div class="flip-body">
+                <p><em>“Since Allah is closer to me than my jugular vein (Habl al-Wareed), what subtle thoughts am I harboring in my heart? What harvest is my tongue reaping for my record of deeds?”</em></p>
+              </div>
+            </button>
+
+            <button type="button" class="flip-card" id="r-flip-maxim" onclick="toggleFlip('r-flip-maxim')">
+              <div class="flip-card-head">
+                <strong>Core Maxim on Lifelong <em>Islaah-e-Qalb</em></strong>
+                <span class="flip-status">Inspect</span>
+              </div>
+              <div class="flip-body" hidden>
+                <p><strong>Reformation of the heart (<em>Islaah-e-Qalb</em>) is a continuous lifelong journey</strong>, requiring unceasing daily effort until death.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="leaf-card-mirror">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="label-mono">2. Interactive Qalbi Ja’izah</span>
+              <h3>Heart-State Self-Audit Checklist</h3>
+            </div>
+            <span class="label-mono" id="audit-progress-text">0 / 5 Checked</span>
+          </div>
+
+          <div class="progress-bar-outer" style="margin-bottom: var(--space-md);">
+            <div class="progress-bar-inner" id="audit-progress-bar"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);" id="qalbi-checklist-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- T — MUSTAQIL TABDEELI KA 'AHAD -->
+    <section id="section-t" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">T · Transformative Commitment</span>
+          <h2 style="margin-top: var(--space-sm);">Mustaqil Tabdeeli ka ‘Ahad: 7-Day Action Plan &amp; Nightly Muhasabah</h2>
+        </div>
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" id="t-view-table" onclick="setPlanView('table')">Full 7-Day Table</button>
+          <button type="button" class="pill-btn" id="t-view-focus" onclick="setPlanView('focus')">Daily Focus Mode</button>
+        </div>
+      </div>
+
+      <!-- 1. 7-Day Action Plan -->
+      <div id="seven-day-table-view" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 11%;">Day</th>
+              <th style="width: 26%;">Focus Dimension</th>
+              <th>Specific Practical Resolve (<em>Amli ‘Ahad</em>)</th>
+              <th style="width: 16%;">Completion</th>
+            </tr>
+          </thead>
+          <tbody id="seven-day-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="seven-day-focus-view" class="leaf-card leaf-gold" hidden>
+        <div class="pill-tabs" style="margin-bottom: var(--space-md);" id="day-focus-pills">
+          <!-- Day 1-7 pills -->
+        </div>
+        <div class="nested-callout" id="day-focus-detail">
+          <!-- Active day details -->
+        </div>
+      </div>
+
+      <!-- 2. Daily Nightly Muhasabah Check & 3. Concluding Supplication -->
+      <div class="two-col">
+        <div class="leaf-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="label-mono">2. Before Sleep</span>
+              <h3>Daily Nightly <em>Muhasabah</em> Check</h3>
+            </div>
+            <span class="label-mono" id="muhasabah-count">0 / 3 Complete</span>
+          </div>
+          <div style="display: grid; gap: var(--space-sm);" id="muhasabah-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="leaf-card-mirror leaf-sage">
+          <span class="label-mono">3. Concluding Spiritual Resolve &amp; Supplication</span>
+          <h3 style="margin-top: var(--space-xs);">Prayer for Mercy, Guidance &amp; Quranic Proof</h3>
+          <p class="arabic-display" style="margin-top: var(--space-md);">
+            اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً ، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ
+          </p>
+          <div class="nested-callout" style="margin-top: var(--space-md);">
+            <p><em>“O Allah, have mercy upon us through the Quran, and make it for us a leader, light, guidance, and mercy! O Allah, remind us of what we have forgotten, teach us what we are ignorant of, grant us its recitation during hours of the night and ends of the day, and make it a decisive proof for us, O Lord of the Worlds!”</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL 5-QUESTION ASSESSMENT QUIZ -->
+    <section id="assessment" class="tafseer-section">
+      <div class="section-header">
+        <div>
+          <span class="section-badge navy-badge">Mastery Assessment</span>
+          <h2 style="margin-top: var(--space-sm);">Surah Qaf H-E-A-R-T Horizontal Assessment (5 Questions)</h2>
+        </div>
+        <span class="label-mono" id="quiz-live-score">Score: 0 / 5</span>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-stepper" id="quiz-stepper">
+          <!-- 5 step pills -->
+        </div>
+
+        <div id="quiz-question-area">
+          <!-- Question stem, 3 horizontal option buttons, per-option feedback -->
+        </div>
+
+        <div class="quiz-footer">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="pill-btn" id="quiz-reset-btn" onclick="handleQuizReset(this)">Reset Assessment</button>
+            <span class="label-mono" id="quiz-progress-note">Question 1 of 5</span>
+          </div>
+          <button type="button" class="pill-btn active" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="source-footer">
+      <div>
+        <strong>H-E-A-R-T Tafseer Framework — Surah Qaf (<span class="arabic-inline" style="color: var(--gold-foil);">سورة ق</span>)</strong><br>
+        <span>Strictly grounded in the provided notebook source · 45 Ayaat · 3 Rukus · 395 Kalimat · 1,490 Huruf · Juz 26</span>
+      </div>
+      <div style="display: flex; gap: var(--space-sm); align-items: center;">
+        <button type="button" class="pill-btn" id="reset-all-btn" onclick="handleResetAllState(this)">Reset Saved Progress</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       STRICTLY GROUNDED SOURCE DATA (Surah Qaf H-E-A-R-T Tafseer Framework)
+       ========================================================================= */
+
+    const HERO_METRICS = {
+      ayaat: {
+        html: `<strong>45 Ayaat &amp; Numerical Symmetry:</strong> Surah Qaf contains <strong>45 Verses</strong> (<em>Ayaat</em>) across <strong>3 Sections</strong> (<em>Rukus</em>). Under the 3rd scholarly interpretation of <em>Qaf</em>, the letter <span class="arabic-inline">ق</span> appears <strong>exactly 45 times</strong> throughout the chapter—matching its exact verse count.`
+      },
+      huruf: {
+        html: `<strong>1,490 Letters (Huruf) &amp; Recitation Reward:</strong> Every single letter recited yields <strong>10 good deeds (<em>Neki</em>)</strong>, with cumulative spiritual rewards grander than Mount Uhud (1,490 letters × 10 = 14,900 <em>Neki</em> per complete recitation).`
+      },
+      kalimat: {
+        html: `<strong>395 Words (Kalimat) &amp; Sequence:</strong> Revealed in Makkah prior to <em>Hijrah</em>, Surah Qaf is <strong>50th</strong> in Compilation Order (<em>Tawqeefi</em>), <strong>34th</strong> in Revelation Order (<em>Nuzooli</em>), and positioned in <strong>Juz 26</strong>.`
+      },
+      qalbi: {
+        html: `<strong>19-Surah Qalbi Shield:</strong> Structured around <em>Qalbi</em> (<span class="arabic-inline">قَلْبِي</span> — My Heart), 18 Surahs begin with Qaf, Lam, Ba, and Ya (with 8 Surahs under Qaf as Anchor Chapter), plus Surah Al-Fatihah = <strong>19 Surahs</strong> matching Bismillah’s 19 letters as a shield against the 19 <em>Zabaniyah</em>.`
+      }
+    };
+
+    const MANZIL_DATA = [
+      {
+        letter: `Fa (ف)`,
+        surah: `Surah Al-Fatihah`,
+        detail: `Stage 1 of the weekly 7-Manazil (<span class="arabic-inline">منزلیں</span>) division begins at <strong>Surah Al-Fatihah</strong>, represented by the first letter <strong>Fa (<span class="arabic-inline">ف</span>)</strong> of the mnemonic <em>Fami Bi-Shawq</em> (<span class="arabic-inline">فَمِي بِشَوْقٍ</span>).`
+      },
+      {
+        letter: `Mim (م)`,
+        surah: `Surah Al-Ma'idah`,
+        detail: `Stage 2 of the weekly 7-Manazil begins at <strong>Surah Al-Ma'idah</strong>, represented by <strong>Mim (<span class="arabic-inline">م</span>)</strong> in <em>Fami Bi-Shawq</em>.`
+      },
+      {
+        letter: `Ya (ي)`,
+        surah: `Surah Yunus`,
+        detail: `Stage 3 of the weekly 7-Manazil begins at <strong>Surah Yunus</strong>, represented by <strong>Ya (<span class="arabic-inline">ي</span>)</strong> in <em>Fami Bi-Shawq</em>.`
+      },
+      {
+        letter: `Ba (ب)`,
+        surah: `Surah Bani Isra'il (Al-Isra)`,
+        detail: `Stage 4 of the weekly 7-Manazil begins at <strong>Surah Bani Isra'il (Al-Isra)</strong>, represented by <strong>Ba (<span class="arabic-inline">ب</span>)</strong> in <em>Fami Bi-Shawq</em>.`
+      },
+      {
+        letter: `Shin (ش)`,
+        surah: `Surah Ash-Shu'ara`,
+        detail: `Stage 5 of the weekly 7-Manazil begins at <strong>Surah Ash-Shu'ara</strong>, represented by <strong>Shin (<span class="arabic-inline">ش</span>)</strong> in <em>Fami Bi-Shawq</em>.`
+      },
+      {
+        letter: `Waw (و)`,
+        surah: `Surah As-Saffat`,
+        detail: `Stage 6 of the weekly 7-Manazil begins at <strong>Surah As-Saffat</strong>, represented by <strong>Waw (<span class="arabic-inline">و</span>)</strong> in <em>Fami Bi-Shawq</em>.`
+      },
+      {
+        letter: `Qaf (ق)`,
+        surah: `Surah Qaf to Surah An-Nas (Mufassal)`,
+        detail: `Stage 7 begins at <strong>Surah Qaf</strong> and extends to <strong>Surah An-Nas</strong>. Surah Qaf marks the beginning of the <strong>7th Manzil</strong>, also designated as <strong>Mufassal (<span class="arabic-inline">مفصل</span>)</strong>, encompassing <strong>65 concise Surahs</strong>. Every single letter recited yields <strong>10 good deeds (<em>Neki</em>)</strong>, with cumulative spiritual rewards grander than Mount Uhud.`
+      }
+    ];
+
+    const QALBI_PARTS = [
+      {
+        title: `Qaf (ق) — 8 Surahs (Anchor: Surah Qaf)`,
+        body: `<strong>Surah Qaf</strong> serves as the <strong>Anchor Chapter</strong> for the letter <strong>Qaf (<span class="arabic-inline">ق</span>)</strong> in the 19-Surah <em>Qalbi</em> Framework, which comprises <strong>8 Surahs under Qaf</strong>.`
+      },
+      {
+        title: `Lam (ل) — Component Letter of Qalbi (قَلْبِي)`,
+        body: `<strong>Lam (<span class="arabic-inline">ل</span>)</strong> forms the second root letter of the Arabic word <strong>“Qalbi” (<span class="arabic-inline">قَلْبِي</span> — My Heart)</strong>, grouping Surahs across the Quran that open with this letter.`
+      },
+      {
+        title: `Ba (ب) — Component Letter of Qalbi (قَلْبِي)`,
+        body: `<strong>Ba (<span class="arabic-inline">ب</span>)</strong> forms the third letter of <strong>“Qalbi” (<span class="arabic-inline">قَلْبِي</span> — My Heart)</strong>, contributing to the 18 Surahs across the Quran beginning with these four letters.`
+      },
+      {
+        title: `Ya (ي) — Component Letter of Qalbi (قَلْبِي)`,
+        body: `<strong>Ya (<span class="arabic-inline">ي</span>)</strong> completes the four letters (Qaf, Lam, Ba, Ya) of <strong>“Qalbi” (<span class="arabic-inline">قَلْبِي</span> — My Heart)</strong> across the 18 letter-anchored Surahs.`
+      },
+      {
+        title: `+ Surah Al-Fatihah = 19 Surahs (Bismillah & Zabaniyah Shield)`,
+        body: `Adding <strong>Surah Al-Fatihah</strong> to the 18 Surahs yields the <strong>19 Surahs of the Heart Module</strong>. Matching the <strong>19 letters of Bismillah</strong>, internalizing these 19 Surahs serves as a spiritual shield against the <strong>19 recording/punishing angels of Hell (<em>Zabaniyah</em>)</strong>.`
+      }
+    ];
+
+    const QAF_INTERPRETATIONS = [
+      {
+        num: `1st Position`,
+        title: `Preferred / Sayuti: Allegorical Divine Secrets (Mutashabihat)`,
+        body: `Allegorical divine secrets (<em>Mutashabihat</em>) — <em>Allah-u A'lamu bi-muradihi bihi</em> (<em>“Allah knows best His intended meaning”</em>).`
+      },
+      {
+        num: `2nd Position`,
+        title: `Abbreviation for Al-Qadir (قَادِر)`,
+        body: `Abbreviation for Allah’s Divine Attribute <strong>Al-Qadir (<span class="arabic-inline">قَادِر</span>)</strong> — The All-Powerful who establishes justice.`
+      },
+      {
+        num: `3rd Position`,
+        title: `Indicator of Divine Attributes Containing Qaf & 45x Numerical Miracle`,
+        body: `Indicator of Divine Attributes containing Qaf (<em>Quddus, Khaliq, Qahhar, Qadeer, Qabid, Haqq, Qawiyy, Muqtadir, Muntaqim, Muqsit, Raqeeb, Razzaq</em>). <strong>Numerical Miracle:</strong> The letter <em>Qaf</em> appears <strong>exactly 45 times</strong> throughout Surah Qaf—matching the exact total number of verses (<strong>45 Ayats</strong>) in the Surah!`
+      },
+      {
+        num: `4th Position`,
+        title: `Abbreviation for Command Qif (قِفْ)`,
+        body: `Abbreviation for the Arabic command <strong>Qif (<span class="arabic-inline">قِفْ</span>)</strong>, meaning <em>“Stop / Stand Firm!”</em> on <em>Sirat al-Mustaqeem</em>.`
+      },
+      {
+        num: `5th Position`,
+        title: `Sirat al-Mustaqeem & Qiyamah`,
+        body: `Abbreviation representing both <strong>Sirat al-Mustaqeem</strong> and <strong>Qiyamah</strong> (Resurrection).`
+      },
+      {
+        num: `6th Position`,
+        title: `Divine Name of the Holy Quran`,
+        body: `Title among the divine names of the Holy Quran itself.`
+      },
+      {
+        num: `7th Position`,
+        title: `Imam Abu Laith Samarqandi (RA): Qiyam bil-Qist (قِیَام بِالْقِسْط)`,
+        body: `Refers to Allah’s <strong>Qiyam bil-Qist (<span class="arabic-inline">قِیَام بِالْقِسْط</span>)</strong> — establishing absolute justice based on: <em>“Kama tadeenu tudan”</em> (<em>As you sow, so shall you reap</em>).`
+      },
+      {
+        num: `8th Position`,
+        title: `Qudrat-e-Ilahi & Qurb-e-Ilahi`,
+        body: `Indication of <em>Qudrat-e-Ilahi</em> (Divine Power) and <em>Qurb-e-Ilahi</em> (Divine Proximity) (Verse 16: <em>Aqrabu ilayhi min habl il-wareed</em>).`
+      },
+      {
+        num: `9th Position`,
+        title: `Sheikh Ibn Arabi (RA): Jabal Qaf or Qalb-e-Muhammad (ﷺ)`,
+        body: `Refers to Jabal Qaf or the blessed Heart of Prophet Muhammad (ﷺ) (<em>Qalb-e-Muhammad</em>).`
+      },
+      {
+        num: `10th Position`,
+        title: `Imam Fakhruddin Razi (RA) in Tafseer Kabir: Ibadah Lisan`,
+        body: `Linguistic Worship (<em>Ibadah Lisan</em>) — reciting and trusting disjointed letters without full intellectual comprehension is itself an act of mandatory worship.`
+      }
+    ];
+
+    const EXEGESIS_BLOCKS = [
+      {
+        range: `Ayats 2–5`,
+        title: `Rejection of Resurrection & Amrin Mareej`,
+        content: `
+          <ul>
+            <li>Makkah pagans expressed shock at a human warner (<em>Mundhir</em>) and denied physical resurrection: <em>“When we die and become dust, shall we be raised again? That is a far-fetched return!”</em> (<em>A-idha mitna wa kunna turaba... Dhalika raj'un ba'eed</em>).</li>
+            <li><strong>Divine Omniscience (<em>Kitabun Hafeez</em> — Ayat 4):</strong> Allah knows precisely what the earth consumes of decaying human bodies, and with Him is a Preserved Record (<em>Kitabun Hafeez</em> / Lauh-e-Mahfouz).</li>
+            <li><strong>Confused Claims (<em>Amrin Mareej</em> — Ayat 5):</strong> Derived from <em>Maraj</em>, referring to a dense, tangled forest/pasture where plants are wildly intertwined. Rejecting the clear Truth cast disbelievers into complete mental confusion and contradictory claims.</li>
+          </ul>
+        `
+      },
+      {
+        range: `Ayats 6–11`,
+        title: `Cosmic Proofs & The Tailbone Particle ('Ajb ad-Dhanab)`,
+        content: `
+          <ul>
+            <li><strong>Flawless Sky (<em>Ma laha min furooj</em> — Ayat 6):</strong> The sky is perfectly built, adorned with stars, and completely free of cracks or rifts, contrasting with decaying human structures.</li>
+            <li><strong>Anchors (<em>Rawasiya</em> — Ayat 7):</strong> Mountain anchors stabilize the earth.</li>
+            <li><strong>Rain &amp; Re-creation Mechanics:</strong> Blessed rain bringing dead land to life symbolizes Resurrection. Re-creation mechanics center on the indestructible tailbone particle (<em>'Ajb ad-Dhanab</em>), which acts as a vital seed from which the body is re-assembled.</li>
+          </ul>
+        `
+      },
+      {
+        range: `Ayats 12–15`,
+        title: `The Eight Destroyed Nations & Proof of Re-creation`,
+        content: `
+          <ol>
+            <li>People of <strong>Nuh (AS)</strong> (<em>Qawmu Nuh</em>).</li>
+            <li><strong>Ashab al-Rass</strong> (People of the Well — Antioch or Hadhramaut, Yemen).</li>
+            <li><strong>Thamud</strong> (People of Prophet Salih AS).</li>
+            <li><strong>‘Aad</strong> (People of Prophet Hud AS).</li>
+            <li><strong>Pharaoh</strong> (<em>Fir'awn</em>).</li>
+            <li>Brethren of <strong>Lut (AS)</strong> (<em>Ikhwanu Lut</em>).</li>
+            <li><strong>Ashab al-Aykah</strong> (People of the Wood / Shu'ayb’s people).</li>
+            <li>People of <strong>Tubba’</strong> (<em>Qawmu Tubba'</em> — Himyarite king in Yemen).</li>
+          </ol>
+          <p><strong>Proof of Re-creation (Ayat 15):</strong> <em>“Were We exhausted by the first creation?”</em> (<em>A-fa-'ayeena bil-khalqi al-awwal</em>); creating from non-existence (<em>'Adam</em>) is harder than recreating.</p>
+        `
+      },
+      {
+        range: `Ayat 16`,
+        title: `Divine Proximity (Habl al-Wareed) & Inner Thoughts`,
+        content: `
+          <p class="arabic-display">وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ</p>
+          <p><em>Aqrab</em> is an <em>Ism-e-Tafdeel</em> (superlative form) meaning “much closer”. The five stages of inner thoughts (<em>Waswasa</em>) progress from fleeting <em>Khādis</em> to accountable firm resolve <em>‘Azm</em> (detailed in the interactive stepper below).</p>
+        `
+      },
+      {
+        range: `Ayats 17–18`,
+        title: `Recording Angels (Kiraman Katibeen) & Speech Accountability`,
+        content: `
+          <p><strong>Recording Angels (<em>Kiraman Katibeen</em>):</strong> Two angels (<em>Raqeeb ‘Ateed</em>) sit on the right and left.</p>
+          <p class="arabic-display">مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</p>
+          <p><strong>Harvest of the Tongue (Ayat 18):</strong> <em>“Not a word does he utter but there is a watcher by him, ready”</em>; every single word is recorded.</p>
+        `
+      },
+      {
+        range: `Ayats 19–35`,
+        title: `Death, Judgment Proceedings & Paradise Rewards`,
+        content: `
+          <ul>
+            <li><strong>Stupor of Death (<em>Sakrat al-Mawt</em> — Ayat 19):</strong> Death is an inescapable reality; Sunnah Dua: <span class="arabic-inline">اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ</span> (<em>“O Allah, help me endure the agonies of death”</em>).</li>
+            <li><strong>Trumpet Blasts &amp; Angel Escorts:</strong> Angel <em>Sā’iq</em> (escort) and Angel <em>Shaheed</em> (witness) bring the soul to court; worldly veils are removed (<em>Fakashafna ‘anka ghita’aka...</em>).</li>
+            <li><strong>Hell’s Demand (<em>Hal min mazeed</em> — Ayat 30):</strong> Allah asks Jahannam if it is full; it responds: <em>“Are there any more?”</em>.</li>
+            <li><strong>Four Qualities of the Muttaqeen (Ayats 31–33):</strong> (1) <em>Awwāb</em>: Constantly turning back to Allah in sincere repentance; (2) <em>Hafeez</em>: Guarding Allah’s boundaries, obligations, and personal conduct; (3) <em>Khashiya ar-Rahmana bil-Ghaib</em>: Fearing the Most Merciful in secret / unseen; (4) <em>Ja'a bi-qalbin muneeb</em>: Arriving with a heart devotedly turned to Allah.</li>
+            <li><strong>Reward of <em>Mazeed</em> (Ayat 35):</strong> Entry in peace (<em>Udhkhulooha bi-salam</em>), eternal life (<em>Yawm ul-khulood</em>), and the supreme reward of Divine Vision (<em>Deedar-e-Ilahi</em>).</li>
+          </ul>
+        `
+      },
+      {
+        range: `Ayats 36–45`,
+        title: `Reflection Prerequisites, Sabr/Tasbeeh & Mission Boundary`,
+        content: `
+          <ul>
+            <li><strong>Prerequisites for Admonition (Ayat 37):</strong> Requires a living heart (<em>Liman kana lahu qalb</em>), an attentive ear (<em>Alqa as-sam'a</em>), and a present mind (<em>Huwa shaheed</em>).</li>
+            <li><strong>Six Days Creation without Fatigue (<em>Lughoob</em> — Ayat 38).</strong></li>
+            <li><strong>Sabr &amp; Tasbeeh (Ayats 39–40):</strong> Command to exercise patience (<em>Sabr</em>) and glorify Allah (<em>Tasbeeh</em>) before sunrise (Fajr), before sunset (Asr), during the night, and after prostrations (<em>Adbar as-sujood</em>).</li>
+            <li><strong>Prophetic Mission Boundary (Ayat 45):</strong> The Prophet is not a dictator/compeller (<em>Bi-jabbar</em>); his mission is reminding through the Quran (<em>Fa-dhakkir bil-Qur'ani man yakhafu wa'eed</em>).</li>
+          </ul>
+        `
+      }
+    ];
+
+    const WASWASA_STAGES = [
+      {
+        title: `1. Khādis (خادس)`,
+        ruling: `Not Accountable`,
+        desc: `Fleeting, unintentional thought entering and leaving the mind instantly.`
+      },
+      {
+        title: `2. Khātir (خاطر)`,
+        ruling: `Not Accountable`,
+        desc: `Passing thought pausing briefly in the mind before disappearing.`
+      },
+      {
+        title: `3. Hadith al-Nafs (حدیثِ نفس)`,
+        ruling: `Not Punishable`,
+        desc: `Lingering negative thought in the soul; <strong>not</strong> punishable unless spoken or acted upon.`
+      },
+      {
+        title: `4. Hammam (ہَمّ)`,
+        ruling: `Low-Level Intent`,
+        desc: `Subtle mental pleasure or interest in a thought; low-level intent.`
+      },
+      {
+        title: `5. ‘Azm (عَزْم)`,
+        ruling: `Accountable (Qabil-e-Mu’akhadhah)`,
+        desc: `Firm, settled determination/resolve in the heart to execute an action; <strong>this stage is accountable (<em>qabil-e-mu'akhadhah</em>)</strong>.`
+      }
+    ];
+
+    const QALB_TYPES = {
+      saleem: `<strong>Qalb-e-Saleem (<span class="arabic-inline">قَلْبٍ سَلِيمٍ</span>):</strong> A sound, pure heart that is clean and free from corrupt beliefs (<em>Aqa'id-e-Fasidah</em>) and bad moral traits (<em>Akhlaq-e-Razeelah</em>).`,
+      muneeb: `<strong>Qalb-e-Muneeb (<span class="arabic-inline">قَلْبٍ مُنِيبٍ</span>):</strong> A heart that actively turns to Allah again and again in love, repentance, and devotion.`,
+      both: `
+        <p><strong>Qalb-e-Saleem (<span class="arabic-inline">قَلْبٍ سَلِيمٍ</span>):</strong> Clean and free from corrupt beliefs (<em>Aqa'id-e-Fasidah</em>) and bad moral traits (<em>Akhlaq-e-Razeelah</em>).</p>
+        <p><strong>Qalb-e-Muneeb (<span class="arabic-inline">قَلْبٍ مُنِيبٍ</span>):</strong> Actively turns to Allah again and again in love, repentance, and devotion.</p>
+        <p><strong>Core Principle:</strong> A person cannot reach the stage of <em>Qalb-e-Muneeb</em> without first purifying the heart to become <em>Qalb-e-Saleem</em>.</p>
+      `
+    };
+
+    const QURAN_LEVELS = [
+      { title: `1. Tilawat (Recitation)`, desc: `Correctly pronouncing verbatim Arabic words (<em>Nazm-e-Quran</em>).` },
+      { title: `2. Fahm (Understanding)`, desc: `Comprehending divine meanings (<em>Ma'ani</em>).` },
+      { title: `3. Tadabbur (Reflection)`, desc: `Deeply contemplating verse messages.` },
+      { title: `4. ‘Amal (Implementation)`, desc: `Enforcing guidance into choices and character.` }
+    ];
+
+    /* 4 Dedicated Scriptural & Narrative Views */
+    const SCRIPTURAL_PURE_AYAT = [
+      {
+        ref: `Ayat 1`,
+        cat: `opening`,
+        arabic: `قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ`,
+        translit: `Qaf. Wal-Qur'anil-Majeed`
+      },
+      {
+        ref: `Ayats 2–3`,
+        cat: `resurrection`,
+        arabic: `أَإِذَا مِتْنَا وَكُنَّا تُرَابًا ۖ ذَٰلِكَ رَجْعٌ بَعِيدٌ`,
+        translit: `A-idha mitna wa kunna turaba... Dhalika raj'un ba'eed`
+      },
+      {
+        ref: `Ayat 4–5`,
+        cat: `resurrection`,
+        arabic: `كِتَابٌ حَفِيظٌ • أَمْرٍ مَّرِيجٍ`,
+        translit: `Kitabun Hafeez · Amrin Mareej`
+      },
+      {
+        ref: `Ayats 6–7 & 15`,
+        cat: `cosmic`,
+        arabic: `مَا لَهَا مِن فُرُوجٍ • رَوَاسِيَ • أَفَعَيِينَا بِالْخَلْقِ الْأَوَّلِ`,
+        translit: `Ma laha min furooj · Rawasiya · A-fa-'ayeena bil-khalqi al-awwal`
+      },
+      {
+        ref: `Ayat 16`,
+        cat: `proximity`,
+        arabic: `وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ`,
+        translit: `Wa nahnu aqrabu ilayhi min habl il-wareed`
+      },
+      {
+        ref: `Ayat 18`,
+        cat: `proximity`,
+        arabic: `مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ`,
+        translit: `Ma yalfidhu min qawlin illa ladayhi raqeebun 'ateed`
+      },
+      {
+        ref: `Ayats 19–35`,
+        cat: `hereafter`,
+        arabic: `سَكْرَةُ الْمَوْتِ • هَلْ مِن مَّزِيدٍ • أَوَّابٍ حَفِيظٍ • قَلْبٍ مُّنِيبٍ • ادْخُلُوهَا بِسَلَامٍ`,
+        translit: `Sakrat al-Mawt · Hal min mazeed · Awwab Hafeez · Qalbin Muneeb · Udhkhulooha bi-salam`
+      },
+      {
+        ref: `Ayats 37–45`,
+        cat: `admonition`,
+        arabic: `لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ • فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ`,
+        translit: `Liman kana lahu qalb aw alqa as-sam'a wa huwa shaheed · Fa-dhakkir bil-Qur'ani man yakhafu wa'eed`
+      }
+    ];
+
+    const SCRIPTURAL_GRAMMAR = [
+      {
+        ref: `Ayat 1`,
+        cat: `syntax`,
+        arabic: `قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ`,
+        meaning: `Qaf. By the Glorious Quran.`,
+        tokens: [
+          { term: `قٓ (Qaf)`, role: `Disjointed letter (Mutashabihat / Huruf); 10 scholarly positions (Al-Qadir, Qif, Qiyam bil-Qist, Ibadah Lisan); occurs 45 times matching 45 Ayats.` },
+          { term: `وَالْقُرْآنِ (Waw-e-Qasmiyah)`, role: `Particle of Divine Oath (Waw-e-Qasmiyah) swearing by the Glorious Quran (Al-Majeed).` },
+          { term: `Omitted Jawab-e-Qasam`, role: `Rhetorical omission (Jawab-e-Qasam Mahzoof) highlighting the disbelievers' obstinate rejection.` }
+        ]
+      },
+      {
+        ref: `Ayat 5`,
+        cat: `morphology`,
+        arabic: `أَمْرٍ مَّرِيجٍ`,
+        meaning: `A confused, tangled state of claims.`,
+        tokens: [
+          { term: `مَّرِيجٍ (Mareej)`, role: `Morphologically derived from Maraj, denoting a dense, tangled forest/pasture where plants are wildly intertwined.` },
+          { term: `Rhetorical Force`, role: `Portrays how rejecting the clear Truth casts disbelievers into total mental confusion and contradictory claims.` }
+        ]
+      },
+      {
+        ref: `Ayat 15`,
+        cat: `rhetoric`,
+        arabic: `أَفَعَيِينَا بِالْخَلْقِ الْأَوَّلِ`,
+        meaning: `Were We exhausted by the first creation?`,
+        tokens: [
+          { term: `أَفَعَيِينَا (Interrogative)`, role: `Rhetorical question establishing that creating from non-existence ('Adam) is harder than re-creation.` }
+        ]
+      },
+      {
+        ref: `Ayat 16`,
+        cat: `morphology`,
+        arabic: `وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ`,
+        meaning: `And We are closer to him than his jugular vein.`,
+        tokens: [
+          { term: `أَقْرَبُ (Aqrab)`, role: `Morphology: Ism-e-Tafdeel (superlative noun-adjective form) meaning "much closer".` },
+          { term: `حَبْلِ الْوَرِيدِ (Habl al-Wareed)`, role: `Genitive construct denoting the jugular vein—signifying Qurb-e-Ilahi (Divine Proximity) and complete knowledge of inner thoughts.` }
+        ]
+      },
+      {
+        ref: `Ayat 18`,
+        cat: `syntax`,
+        arabic: `مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ`,
+        meaning: `Not a word does he utter but there is a watcher by him, ready.`,
+        tokens: [
+          { term: `مَّا ... إِلَّا (Ma... illa)`, role: `Comprehensive negative-exception syntax confirming every single uttered word is recorded without exception.` },
+          { term: `رَقِيبٌ عَتِيدٌ (Raqeeb 'Ateed)`, role: `Two watchers/recording angels (Kiraman Katibeen) positioned on the right and left.` }
+        ]
+      },
+      {
+        ref: `Ayats 30, 35 & 37`,
+        cat: `rhetoric`,
+        arabic: `هَلْ مِن مَّزِيدٍ • لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ`,
+        meaning: `Hell asks "Are there any more?" vs. Paradise's Mazeed; admonition is for one with a living heart, attentive ear, and present mind.`,
+        tokens: [
+          { term: `هَلْ مِن مَّزِيدٍ vs. مَّزِيدٍ`, role: `Rhetorical contrast between Jahannam's insatiable demand ("Hal min mazeed") and Jannah's supreme reward (Mazeed / Deedar-e-Ilahi).` },
+          { term: `3 Conditional Clauses (Ayat 37)`, role: `Admonition prerequisites: (1) Liman kana lahu qalb, (2) Alqa as-sam'a, (3) Huwa shaheed.` }
+        ]
+      },
+      {
+        ref: `Ayat 45`,
+        cat: `syntax`,
+        arabic: `بِجَبَّارٍ • فَذَكِّرْ بِالْقُرْآنِ مَن يَخَافُ وَعِيدِ`,
+        meaning: `Not a compeller over them; so remind by the Quran whoever fears My threat.`,
+        tokens: [
+          { term: `بِجَبَّارٍ (Bi-jabbar)`, role: `Negates coercive authority (dictator/compeller) in the Prophetic mission boundary.` },
+          { term: `فَذَكِّرْ (Fa-dhakkir)`, role: `Imperative command defining the prophetic duty as reminding through the Quran.` }
+        ]
+      }
+    ];
+
+    const HADITH_NARRATIONS = [
+      {
+        title: `Ummi Hisham bint Harithah (RA) Narration`,
+        cat: `narration`,
+        arabic: ``,
+        text: `<em>“I memorized Surah Qaf directly from the noble lips of Prophet Muhammad (ﷺ) because he recited it continuously on the Mimbar during Friday sermons!”</em>`,
+        context: `Demonstrates how continuous congregational recitation from the pulpit embedded Surah Qaf into the memory of the Companions.`
+      },
+      {
+        title: `Prophetic Practice in Major Public Assemblies (Imam Ibn Kathir RA)`,
+        cat: `practice`,
+        arabic: ``,
+        text: `Prophet Muhammad (ﷺ) frequently recited Surah Qaf during <strong>Friday (Jumu'ah) Prayers</strong> (specifically during Fajr prayer on Friday), <strong>Eid Prayers (Eidain)</strong>, and <strong>Friday Sermons (Khutbah)</strong> from the Mimbar.`,
+        context: `Imam Ibn Kathir's (RA) Rationale: Selected because it encapsulates human creation, agony of death (Sakrat al-Mawt), Resurrection (Hashr-o-Nashr), Divine Accountability, Paradise (Jannah), and Hellfire (Jahannam).`
+      },
+      {
+        title: `Recitation Reward of Letters (Neki)`,
+        cat: `practice`,
+        arabic: ``,
+        text: `Every single letter recited yields <strong>10 good deeds (<em>Neki</em>)</strong>, with cumulative spiritual rewards grander than <strong>Mount Uhud</strong>.`,
+        context: `Applied to Surah Qaf's 1,490 letters (Huruf).`
+      },
+      {
+        title: `Sunnah Death Agony Supplication (Sakrat al-Mawt)`,
+        cat: `dua`,
+        arabic: `اللَّهُمَّ أَعِنِّي عَلَى سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِ الْمَوْتِ`,
+        text: `<em>“O Allah, help me endure the agonies of death.”</em>`,
+        context: `Linked to Ayat 19 (Sakrat al-Mawt) and prescribed in Day 3 of the 7-Day Action Plan (3 times after Fajr and Maghrib).`
+      },
+      {
+        title: `Jannah & Safety Supplication`,
+        cat: `dua`,
+        arabic: ``,
+        text: `<em>Allahumma innee as'alukal jannata wa a'oodhu bika minan-nar</em>`,
+        context: `Prescribed 3 times daily on Day 5 of the 7-Day Action Plan.`
+      },
+      {
+        title: `Concluding Quranic Supplication`,
+        cat: `dua`,
+        arabic: `اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً ، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ`,
+        text: `<em>“O Allah, have mercy upon us through the Quran, and make it for us a leader, light, guidance, and mercy! O Allah, remind us of what we have forgotten, teach us what we are ignorant of, grant us its recitation during hours of the night and ends of the day, and make it a decisive proof for us, O Lord of the Worlds!”</em>`,
+        context: `Concluding spiritual resolve and supplication at the end of the H-E-A-R-T module.`
+      }
+    ];
+
+    const STORIES_ANECDOTES = [
+      {
+        title: `1. Makkah Pagans’ Shock & Denial of Resurrection (Ayats 2–5)`,
+        cat: `makkah`,
+        body: `Makkah pagans expressed shock at a human warner (<em>Mundhir</em>) and mocked physical resurrection: <em>“When we die and become dust, shall we be raised again? That is a far-fetched return!”</em> Rejecting the clear Truth plunged them into <em>Amrin Mareej</em>—mental confusion likened to a wildly tangled forest pasture—while Allah affirmed His Preserved Record (<em>Kitabun Hafeez</em>).`
+      },
+      {
+        title: `2. The Eight Destroyed Nations (Ayats 12–14)`,
+        cat: `nations`,
+        body: `Surah Qaf cites eight ancient communities who denied their messengers as historical warnings: (1) People of <strong>Nuh (AS)</strong> (<em>Qawmu Nuh</em>), (2) <strong>Ashab al-Rass</strong> (People of the Well — Antioch or Hadhramaut, Yemen), (3) <strong>Thamud</strong> (Salih AS), (4) <strong>‘Aad</strong> (Hud AS), (5) <strong>Pharaoh</strong> (<em>Fir'awn</em>), (6) Brethren of <strong>Lut (AS)</strong> (<em>Ikhwanu Lut</em>), (7) <strong>Ashab al-Aykah</strong> (People of the Wood / Shu'ayb’s people), and (8) People of <strong>Tubba’</strong> (<em>Qawmu Tubba'</em> — Himyarite king in Yemen).`
+      },
+      {
+        title: `3. Ummi Hisham bint Harithah (RA) at the Friday Mimbar`,
+        cat: `makkah`,
+        body: `Ummi Hisham bint Harithah (RA) narrated how she memorized Surah Qaf directly from the noble lips of Prophet Muhammad (ﷺ) because he recited it continuously on the <em>Mimbar</em> during Friday sermons—illustrating the central pedagogical place of this Surah in early community life.`
+      },
+      {
+        title: `4. The Judgment Day Court Scene (Ayats 19–35)`,
+        cat: `hereafter`,
+        body: `From the inescapable agony of <em>Sakrat al-Mawt</em> and the Trumpet blasts, Angel <em>Sā’iq</em> (escort) and Angel <em>Shaheed</em> (witness) bring the soul to the Divine Court as worldly veils lift (<em>Fakashafna ‘anka ghita’aka...</em>). Jahannam asks <em>“Hal min mazeed”</em> (Are there any more?), while the Muttaqeen—marked by <em>Awwāb</em>, <em>Hafeez</em>, <em>Khashiya ar-Rahmana bil-Ghaib</em>, and <em>Qalbin Muneeb</em>—enter in peace (<em>Udhkhulooha bi-salam</em>) to eternal life (<em>Yawm ul-khulood</em>) and <em>Deedar-e-Ilahi</em> (<em>Mazeed</em>).`
+      }
+    ];
+
+    const SPEECH_SCENARIOS = [
+      {
+        title: `The “Pehle Tolo, Phir Bolo” Pause`,
+        body: `Guard speech meticulously at home and in public (50:18: <em>Ma yalfidhu min qawlin...</em>). Pause before every sentence and ask: <strong>“Will the right-hand angel write this or the left-hand angel?”</strong>`
+      },
+      {
+        title: `Eliminating Backbiting (Gheebat) & Taunting`,
+        body: `In family life and domestic etiquette, eliminate <strong>backbiting (<em>Gheebat</em>)</strong> and <strong>taunting</strong>, remembering that <em>Raqeeb ‘Ateed</em> record every utterance without exception.`
+      },
+      {
+        title: `Stopping Malicious Gossip (Nameem)`,
+        body: `Reject spreading malicious gossip (<em>Nameem</em>) that destroys domestic peace, holding speech accountable before it reaches the left-hand angel’s record.`
+      },
+      {
+        title: `Daily 20-Minute Family Quran Time`,
+        body: `Establish a fixed <strong>daily 20-minute family time</strong> to read Quran verses with translation in your mother tongue, cultivating domestic tranquility and shared <em>Fahm</em>.`
+      }
+    ];
+
+    const QALBI_CHECKLIST_ITEMS = [
+      { id: `chk-1`, title: `Jugular Vein Awareness`, desc: `Am I consciously mindful that Allah is closer to me than my own jugular vein (<em>Habl al-Wareed</em>)?` },
+      { id: `chk-2`, title: `Harvest of the Tongue`, desc: `Do I weigh my words (<em>Pehle tolo, phir bolo</em>) before speaking at home or in public?` },
+      { id: `chk-3`, title: `Accountability of Thoughts`, desc: `Am I letting negative thoughts fester into firm resolve (<em>'Azm</em>), or nipping them at the <em>Khādis</em> / <em>Khātir</em> stage?` },
+      { id: `chk-4`, title: `Qalb-e-Saleem vs. Qalb-e-Muneeb`, desc: `Is my heart clean of corrupt beliefs and bad traits (<em>Qalb-e-Saleem</em>), enabling it to turn continuously to Allah (<em>Qalb-e-Muneeb</em>)?` },
+      { id: `chk-5`, title: `Presence in Worship`, desc: `Am I engaging in Salah with a living heart (<em>Liman kana lahu qalb</em>) and present mind (<em>Huwa shaheed</em>)?` }
+    ];
+
+    const SEVEN_DAY_PLAN = [
+      { day: `Day 1`, focus: `Tongue Guarding (“Pehle Tolo”)`, resolve: `Practice strict tongue control at home. Pause before every sentence to ask: <em>“Will the right-hand angel write this?”</em>.` },
+      { day: `Day 2`, focus: `Post-Salah <em>Adbar as-Sujood</em>`, resolve: `Recite 33× <em>SubhanAllah</em>, 33× <em>Alhamdulillah</em>, 33× <em>Allahu Akbar</em>, 1× 4th Kalima after every obligatory prayer.` },
+      { day: `Day 3`, focus: `Death Agony Preparation`, resolve: `Recite the Sunnah death agony Dua (<em>Allahumma a'innee 'ala sakaratil mawt...</em>) 3 times after Fajr and Maghrib.` },
+      { day: `Day 4`, focus: `Inner Thought Audit`, resolve: `Monitor inner thoughts (<em>Waswasa</em>). Stop negative thoughts before they reach firm resolve (<em>'Azm</em>).` },
+      { day: `Day 5`, focus: `Jannah &amp; Safety Supplication`, resolve: `Recite <em>Allahumma innee as'alukal jannata wa a'oodhu bika minan-nar</em> 3 times daily.` },
+      { day: `Day 6`, focus: `Constant Awareness (<em>Wuqoof-e-Qalbi</em>)`, resolve: `Repeat the silent affirmation: <em>“Allah ma'ee, Allah naaziri, Allah shahidee”</em> throughout daily chores.` },
+      { day: `Day 7`, focus: `Heart Purification &amp; <em>Muhasabah</em>`, resolve: `Conduct a quiet nightly <em>Muhasabah</em>, asking Allah for a <em>Qalb-e-Muneeb</em> and turning in <em>Taubah-e-Nasooh</em>.` }
+    ];
+
+    const MUHASABAH_QUESTIONS = [
+      `Did my tongue utter any backbiting, false oath, or harsh word recorded by the left-hand angel today?`,
+      `Did I remember that Allah is closer to me than my jugular vein during trials and quiet moments today?`,
+      `Before sleeping, have I turned to Allah in sincere repentance (<em>Awwāb</em>), cleansing my heart of malice toward all believers?`
+    ];
+
+    /* 5-Question Assessment Quiz (3 options each: 1 correct, 2 partially correct distractors) */
+    const QUIZ_QUESTIONS = [
+      {
+        stem: `Within the weekly 7-Manazil (Fami Bi-Shawq) and 19-Surah Qalbi Frameworks, what exact structural role does Surah Qaf occupy?`,
+        options: [
+          {
+            label: `A`,
+            text: `It initiates the 7th Manzil (Mufassal, 65 concise Surahs) and serves as the Anchor Chapter for Qaf (8 Surahs) within the 19-Surah Qalbi shield matching Bismillah's 19 letters.`,
+            isCorrect: true,
+            feedback: `Correct. Surah Qaf begins the 7th Manzil (Mufassal, 65 concise Surahs) and anchors the letter Qaf (8 Surahs) in the 18+1 = 19-Surah Qalbi shield against the 19 Zabaniyah.`
+          },
+          {
+            label: `B`,
+            text: `It initiates the 7th Manzil (Mufassal, 65 concise Surahs), though the Qalbi Framework contains 18 Surahs in total without adding Surah Al-Fatihah.`,
+            isCorrect: false,
+            feedback: `Partially correct: Surah Qaf does begin the 7th Manzil (Mufassal), but 18 Surahs begin with Qaf, Lam, Ba, and Ya—adding Surah Al-Fatihah completes the 19 Surahs matching Bismillah.`
+          },
+          {
+            label: `C`,
+            text: `It serves as the Anchor Chapter for Qaf in the 19-Surah Qalbi shield, while the 7th Manzil (Mufassal) begins at Surah As-Saffat under the letter Waw.`,
+            isCorrect: false,
+            feedback: `Partially correct: Surah Qaf is indeed the Qaf Anchor Chapter, but Surah As-Saffat begins the 6th Manzil (Waw in Fami Bi-Shawq), whereas Surah Qaf begins the 7th Manzil (Qaf).`
+          }
+        ]
+      },
+      {
+        stem: `In the exegesis of Ayat 1 (قٓ ۚ وَالْقُرْآنِ الْمَجِيدِ), what distinguishes the 3rd scholarly interpretation and the rhetorical feature of Waw-e-Qasmiyah?`,
+        options: [
+          {
+            label: `A`,
+            text: `The 3rd position links Qaf to Divine Attributes containing Qaf, noting the letter Qaf occurs 45 times—matching the 45 verses—while the Jawab-e-Qasam is explicitly stated in Ayat 2.`,
+            isCorrect: false,
+            feedback: `Partially correct: The 45-occurrence numerical miracle of Qaf is accurate, but the answer to the oath (Jawab-e-Qasam Mahzoof) is omitted—not explicitly stated—to highlight obstinate rejection.`
+          },
+          {
+            label: `B`,
+            text: `The 3rd position links Qaf to Divine Attributes containing Qaf with Qaf appearing exactly 45 times (matching 45 Ayats), while the Jawab-e-Qasam is Mahzoof (omitted) to highlight disbelievers' obstinate rejection.`,
+            isCorrect: true,
+            feedback: `Correct. Both the 45-occurrence numerical symmetry of Qaf across the 45 Ayats and the omitted Jawab-e-Qasam (Jawab-e-Qasam Mahzoof) are explicitly highlighted in the exegesis of Ayat 1.`
+          },
+          {
+            label: `C`,
+            text: `The Jawab-e-Qasam is Mahzoof (omitted), while the 3rd position attributes Qaf exclusively to Jabal Qaf and Qalb-e-Muhammad (ﷺ).`,
+            isCorrect: false,
+            feedback: `Partially correct: Jawab-e-Qasam Mahzoof is right, but Jabal Qaf / Qalb-e-Muhammad (ﷺ) belongs to the 9th position (Sheikh Ibn Arabi RA), not the 3rd position.`
+          }
+        ]
+      },
+      {
+        stem: `Concerning Ayat 16 (وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ), at which exact stage of inner thoughts (Waswasa) does moral accountability (qabil-e-mu'akhadhah) take effect?`,
+        options: [
+          {
+            label: `A`,
+            text: `At Stage 3 (Hadith al-Nafs), as soon as a negative thought lingers in the soul before any speech or action occurs.`,
+            isCorrect: false,
+            feedback: `Partially correct: Hadith al-Nafs is indeed a lingering negative thought in the soul, but the source explicitly states it is NOT punishable unless spoken or acted upon.`
+          },
+          {
+            label: `B`,
+            text: `At Stage 4 (Hammam), because subtle mental pleasure and low-level intent carry full moral accountability.`,
+            isCorrect: false,
+            feedback: `Partially correct: Hammam involves subtle mental pleasure and low-level intent, yet accountability (qabil-e-mu'akhadhah) applies at Stage 5 ('Azm), not Stage 4.`
+          },
+          {
+            label: `C`,
+            text: `At Stage 5 ('Azm), where firm, settled determination in the heart makes the thought accountable (qabil-e-mu'akhadhah).`,
+            isCorrect: true,
+            feedback: `Correct. While Khādis, Khātir, Hadith al-Nafs, and Hammam remain below the threshold of punishment, Stage 5 ('Azm — firm resolve to execute) is accountable (qabil-e-mu'akhadhah).`
+          }
+        ]
+      },
+      {
+        stem: `How do Qalb-e-Saleem and Qalb-e-Muneeb relate to each other and to the Four Qualities of the Muttaqeen in Ayats 31–33?`,
+        options: [
+          {
+            label: `A`,
+            text: `Qalb-e-Saleem cleans the heart of corrupt beliefs and bad traits, and one cannot reach Qalb-e-Muneeb (continuously turning to Allah) without first becoming Qalb-e-Saleem.`,
+            isCorrect: true,
+            feedback: `Correct. Purifying the heart of Aqa'id-e-Fasidah and Akhlaq-e-Razeelah (Qalb-e-Saleem) is the prerequisite for reaching Qalb-e-Muneeb, one of the four qualities of the Muttaqeen.`
+          },
+          {
+            label: `B`,
+            text: `One must first achieve Qalb-e-Muneeb through Awwāb and Hafeez before purifying the heart into Qalb-e-Saleem.`,
+            isCorrect: false,
+            feedback: `Partially correct: Awwāb and Hafeez are indeed qualities of the Muttaqeen, but the order is reversed—a person cannot reach Qalb-e-Muneeb without first becoming Qalb-e-Saleem.`
+          },
+          {
+            label: `C`,
+            text: `Qalb-e-Saleem is clean of corrupt beliefs and bad traits, though Qalb-e-Muneeb refers specifically to the eight destroyed nations rather than the Muttaqeen.`,
+            isCorrect: false,
+            feedback: `Partially correct: The definition of Qalb-e-Saleem is accurate, but Qalb-e-Muneeb belongs to the four qualities of the Muttaqeen (Ayats 31–33), not the destroyed nations.`
+          }
+        ]
+      },
+      {
+        stem: `In Ayats 37–40 and the Amli Itlaaq prescriptions, what are the three prerequisites for admonition and the post-Salah Adbar as-Sujood formula?`,
+        options: [
+          {
+            label: `A`,
+            text: `Living heart (Liman kana lahu qalb), attentive ear (Alqa as-sam'a), and present mind (Huwa shaheed), paired with 33× SubhanAllah, 33× Alhamdulillah, 33× Allahu Akbar, and 1× 4th Kalima.`,
+            isCorrect: true,
+            feedback: `Correct. Ayat 37 specifies those exact three prerequisites for admonition, and the Adbar as-Sujood prescription is 33× SubhanAllah, 33× Alhamdulillah, 33× Allahu Akbar, and 1× 4th Kalima.`
+          },
+          {
+            label: `B`,
+            text: `Living heart, attentive ear, and present mind, paired with reciting the Sunnah Death Agony Dua 33 times after each obligatory prayer.`,
+            isCorrect: false,
+            feedback: `Partially correct: The three prerequisites from Ayat 37 are exact, but the Sunnah Death Agony Dua is prescribed 3 times after Fajr and Maghrib (Day 3), whereas Adbar as-Sujood uses the 33-33-33-1 Tasbeeh formula.`
+          },
+          {
+            label: `C`,
+            text: `Tilawat, Fahm, and Tadabbur as the three prerequisites in Ayat 37, paired with 33× SubhanAllah, 33× Alhamdulillah, 33× Allahu Akbar, and 1× 4th Kalima.`,
+            isCorrect: false,
+            feedback: `Partially correct: The 33-33-33-1 Adbar as-Sujood Tasbeeh formula is exact, whereas Tilawat, Fahm, and Tadabbur are three of the Four Levels of Relationship with the Quran rather than the Ayat 37 triad.`
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (PERSISTED VIA notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      tasbeeh: { subhan: 0, hamd: 0, akbar: 0, kalima: 0 },
+      auditChecks: [false, false, false, false, false],
+      daysDone: [false, false, false, false, false, false, false],
+      muhasabahDone: [false, false, false],
+      quizIndex: 0,
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    let currentScripturalView = 'pure';
+    let currentScripturalSubfilter = 'all';
+    let currentFocusDay = 0;
+
+    async function persistState() {
+      const pill = document.getElementById('saved-status-pill');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (pill) pill.textContent = `Saved (${countTotalActions()} items)`;
+        }
+      } catch (e) {
+        if (pill) pill.textContent = `Session Active`;
+      }
+    }
+
+    function countTotalActions() {
+      const checks = appState.auditChecks.filter(Boolean).length;
+      const days = appState.daysDone.filter(Boolean).length;
+      const answered = appState.quizAnswers.filter(function(v) { return v !== null; }).length;
+      return checks + days + answered;
+    }
+
+    /* =========================================================================
+       HERO & SNAPSHOT HANDLERS
+       ========================================================================= */
+    function selectHeroMetric(key) {
+      const keys = ['ayaat', 'huruf', 'kalimat', 'qalbi'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById('stat-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+      });
+      const detail = document.getElementById('hero-metric-detail');
+      if (detail && HERO_METRICS[key]) {
+        detail.innerHTML = HERO_METRICS[key].html;
+      }
+    }
+
+    function filterSnapshot(cat) {
+      const ids = ['all', 'metrics', 'thematic'];
+      ids.forEach(function(id) {
+        const b = document.getElementById('snap-filter-' + id);
+        if (b) b.classList.toggle('active', id === cat);
+      });
+      const rows = document.querySelectorAll('#snapshot-tbody tr');
+      rows.forEach(function(row) {
+        const rcat = row.getAttribute('data-cat');
+        if (cat === 'all') {
+          row.classList.remove('row-highlight');
+          row.hidden = false;
+        } else {
+          const match = rcat === cat;
+          row.classList.toggle('row-highlight', match);
+          row.hidden = false;
+        }
+      });
+    }
+
+    /* =========================================================================
+       H — HISTORICAL CONTEXT HANDLERS
+       ========================================================================= */
+    function selectManzil(idx) {
+      const buttons = document.querySelectorAll('#manzil-pills .pill-btn');
+      buttons.forEach(function(btn, i) {
+        btn.classList.toggle('active', i === idx);
+      });
+      const box = document.getElementById('manzil-detail');
+      const item = MANZIL_DATA[idx];
+      if (box && item) {
+        box.innerHTML = `<span class="label-mono">${item.letter} · Starting Surah</span><h4 style="margin: var(--space-xs) 0;">${item.surah}</h4><p>${item.detail}</p>`;
+      }
+    }
+
+    function selectQalbiPart(idx) {
+      for (let i = 0; i < 5; i++) {
+        const b = document.getElementById('qalbi-btn-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('qalbi-detail');
+      const part = QALBI_PARTS[idx];
+      if (box && part) {
+        box.innerHTML = `<h4 style="margin-bottom: var(--space-xs);">${part.title}</h4><p>${part.body}</p>`;
+      }
+    }
+
+    function toggleFlip(id) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      const body = card.querySelector('.flip-body');
+      const status = card.querySelector('.flip-status');
+      const isFlipped = card.classList.toggle('flipped');
+      if (body) body.hidden = !isFlipped;
+      if (status) status.textContent = isFlipped ? 'Open' : 'Inspect';
+    }
+
+    /* =========================================================================
+       E — EXEGESIS HANDLERS
+       ========================================================================= */
+    function renderQafPositionsTabs() {
+      const container = document.getElementById('qaf-positions-tabs');
+      if (!container) return;
+      container.innerHTML = QAF_INTERPRETATIONS.map(function(pos, i) {
+        const activeClass = i === 0 ? 'active' : '';
+        return `<button type="button" class="pill-btn ${activeClass}" id="qaf-pos-btn-${i}" onclick="selectQafPosition(${i})">${i + 1}. ${pos.num}</button>`;
+      }).join('');
+      selectQafPosition(0);
+    }
+
+    function selectQafPosition(idx) {
+      for (let i = 0; i < QAF_INTERPRETATIONS.length; i++) {
+        const b = document.getElementById('qaf-pos-btn-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('qaf-position-detail');
+      const item = QAF_INTERPRETATIONS[idx];
+      if (box && item) {
+        box.innerHTML = `<span class="label-mono">${item.num}</span><h4 style="margin: var(--space-xs) 0;">${item.title}</h4><p>${item.body}</p>`;
+      }
+    }
+
+    function renderExegesisAccordions() {
+      const container = document.getElementById('exegesis-accordions');
+      if (!container) return;
+      container.innerHTML = EXEGESIS_BLOCKS.map(function(blk, i) {
+        const openFirst = i === 0;
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${openFirst}" onclick="toggleAccordion(${i})">
+              <span><span class="label-mono" style="margin-right: var(--space-sm);">${blk.range}</span> ${blk.title}</span>
+              <span class="label-mono" id="acc-ind-${i}">${openFirst ? 'Hide' : 'Read'}</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-${i}" ${openFirst ? '' : 'hidden'}>
+              <div style="padding-top: var(--space-md);">${blk.content}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAccordion(idx) {
+      const panel = document.getElementById('acc-panel-' + idx);
+      const ind = document.getElementById('acc-ind-' + idx);
+      if (!panel) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      const trigger = panel.previousElementSibling;
+      if (trigger) trigger.setAttribute('aria-expanded', String(isHidden));
+      if (ind) ind.textContent = isHidden ? 'Hide' : 'Read';
+    }
+
+    function selectWaswasaStage(idx) {
+      const nodes = document.querySelectorAll('#waswasa-track .stage-node');
+      nodes.forEach(function(n, i) {
+        n.classList.toggle('active', i === idx);
+      });
+      const box = document.getElementById('waswasa-detail');
+      const s = WASWASA_STAGES[idx];
+      if (box && s) {
+        box.innerHTML = `<span class="label-mono">${s.ruling}</span><h4 style="margin: var(--space-xs) 0;">${s.title}</h4><p>${s.desc}</p>`;
+      }
+    }
+
+    function selectQalbType(mode) {
+      ['saleem', 'muneeb', 'both'].forEach(function(m) {
+        const b = document.getElementById('qalb-tab-' + m);
+        if (b) b.classList.toggle('active', m === mode);
+      });
+      const box = document.getElementById('qalb-type-detail');
+      if (box && QALB_TYPES[mode]) {
+        box.innerHTML = QALB_TYPES[mode];
+      }
+    }
+
+    function selectQuranLevel(idx) {
+      for (let i = 0; i < QURAN_LEVELS.length; i++) {
+        const b = document.getElementById('qrel-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('qrel-detail');
+      const lvl = QURAN_LEVELS[idx];
+      if (box && lvl) {
+        box.innerHTML = `<h4 style="margin-bottom: var(--space-xs);">${lvl.title}</h4><p>${lvl.desc}</p>`;
+      }
+    }
+
+    /* =========================================================================
+       4 DEDICATED SCRIPTURAL & NARRATIVE VIEWS
+       ========================================================================= */
+    function selectScripturalView(view) {
+      currentScripturalView = view;
+      currentScripturalSubfilter = 'all';
+      const views = ['pure', 'grammar', 'hadith', 'stories'];
+      views.forEach(function(v) {
+        const tab = document.getElementById('sv-tab-' + v);
+        if (tab) {
+          tab.classList.toggle('active', v === view);
+          tab.setAttribute('aria-selected', String(v === view));
+        }
+      });
+      renderScripturalSubfilters();
+      renderScripturalCards();
+    }
+
+    function setScripturalSubfilter(cat) {
+      currentScripturalSubfilter = cat;
+      renderScripturalSubfilters();
+      renderScripturalCards();
+    }
+
+    function renderScripturalSubfilters() {
+      const container = document.getElementById('scriptural-subfilters');
+      if (!container) return;
+      let filters = [];
+      if (currentScripturalView === 'pure') {
+        filters = [
+          { id: 'all', label: 'All Ayats' },
+          { id: 'opening', label: 'Ayat 1' },
+          { id: 'resurrection', label: 'Resurrection (2–5)' },
+          { id: 'cosmic', label: 'Cosmic Proofs (6–15)' },
+          { id: 'proximity', label: 'Proximity & Speech (16–18)' },
+          { id: 'hereafter', label: 'Hereafter (19–35)' },
+          { id: 'admonition', label: 'Admonition (37–45)' }
+        ];
+      } else if (currentScripturalView === 'grammar') {
+        filters = [
+          { id: 'all', label: 'All Breakdowns' },
+          { id: 'syntax', label: 'Syntax & Particles' },
+          { id: 'morphology', label: 'Morphology (Ism-e-Tafdeel / Roots)' },
+          { id: 'rhetoric', label: 'Rhetoric & Contrasts' }
+        ];
+      } else if (currentScripturalView === 'hadith') {
+        filters = [
+          { id: 'all', label: 'All Hadith & Duas' },
+          { id: 'narration', label: 'Companion Narration' },
+          { id: 'practice', label: 'Prophetic Practice & Reward' },
+          { id: 'dua', label: 'Sunnah Duas' }
+        ];
+      } else {
+        filters = [
+          { id: 'all', label: 'All Historical Accounts' },
+          { id: 'makkah', label: 'Makkah & Madinah Mimbar' },
+          { id: 'nations', label: 'Eight Destroyed Nations' },
+          { id: 'hereafter', label: 'Judgment Court Scene' }
+        ];
+      }
+
+      container.innerHTML = filters.map(function(f) {
+        const active = f.id === currentScripturalSubfilter ? 'active' : '';
+        return `<button type="button" class="pill-btn ${active}" onclick="setScripturalSubfilter('${f.id}')">${f.label}</button>`;
+      }).join('');
+    }
+
+    function renderScripturalCards() {
+      const container = document.getElementById('scriptural-view-container');
+      if (!container) return;
+
+      if (currentScripturalView === 'pure') {
+        const items = SCRIPTURAL_PURE_AYAT.filter(function(x) {
+          return currentScripturalSubfilter === 'all' || x.cat === currentScripturalSubfilter;
+        });
+        container.innerHTML = `<div class="card-grid">${items.map(function(x, i) {
+          const cardClass = i % 2 === 0 ? 'leaf-card' : 'leaf-card-mirror leaf-gold';
+          return `
+            <div class="${cardClass}">
+              <span class="label-mono">${x.ref} · Pure Quranic Text</span>
+              <p class="arabic-display">${x.arabic}</p>
+              <p style="font-style: italic; color: var(--on-surface-variant); font-size: 0.92rem;">${x.translit}</p>
+            </div>
+          `;
+        }).join('')}</div>`;
+      } else if (currentScripturalView === 'grammar') {
+        const items = SCRIPTURAL_GRAMMAR.filter(function(x) {
+          return currentScripturalSubfilter === 'all' || x.cat === currentScripturalSubfilter;
+        });
+        container.innerHTML = items.map(function(x, i) {
+          const cardClass = i % 2 === 0 ? 'leaf-card' : 'leaf-card-mirror';
+          const tokensHtml = x.tokens.map(function(t) {
+            return `<div class="grammar-token"><strong>${t.term}</strong><p style="font-size: 0.9rem; margin-top: var(--space-xs);">${t.role}</p></div>`;
+          }).join('');
+          return `
+            <div class="${cardClass}">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+                <span class="label-mono">${x.ref} · Meaning &amp; Grammatical Breakdown</span>
+                <span class="label-mono">${x.cat}</span>
+              </div>
+              <p class="arabic-display">${x.arabic}</p>
+              <p><strong>Meaning:</strong> ${x.meaning}</p>
+              <div class="grammatical-tokens">${tokensHtml}</div>
+            </div>
+          `;
+        }).join('');
+      } else if (currentScripturalView === 'hadith') {
+        const items = HADITH_NARRATIONS.filter(function(x) {
+          return currentScripturalSubfilter === 'all' || x.cat === currentScripturalSubfilter;
+        });
+        container.innerHTML = `<div class="card-grid">${items.map(function(x, i) {
+          const cardClass = i % 2 === 0 ? 'leaf-card leaf-sage' : 'leaf-card-mirror';
+          const arBlock = x.arabic ? `<p class="arabic-display">${x.arabic}</p>` : '';
+          return `
+            <div class="${cardClass}">
+              <span class="label-mono">${x.cat}</span>
+              <h3 style="margin: var(--space-xs) 0;">${x.title}</h3>
+              ${arBlock}
+              <p>${x.text}</p>
+              <div class="nested-callout"><p style="font-size: 0.9rem;">${x.context}</p></div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      } else {
+        const items = STORIES_ANECDOTES.filter(function(x) {
+          return currentScripturalSubfilter === 'all' || x.cat === currentScripturalSubfilter;
+        });
+        container.innerHTML = `<div class="two-col">${items.map(function(x, i) {
+          const cardClass = i % 2 === 0 ? 'leaf-card leaf-gold' : 'leaf-card-mirror';
+          return `
+            <div class="${cardClass}">
+              <span class="label-mono">Historical &amp; Scriptural Account</span>
+              <h3 style="margin: var(--space-xs) 0 var(--space-sm);">${x.title}</h3>
+              <p>${x.body}</p>
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+    }
+
+    /* =========================================================================
+       A — AMLI ITLAAQ HANDLERS
+       ========================================================================= */
+    function selectSpeechScenario(idx) {
+      for (let i = 0; i < SPEECH_SCENARIOS.length; i++) {
+        const b = document.getElementById('speech-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('speech-detail');
+      const item = SPEECH_SCENARIOS[idx];
+      if (box && item) {
+        box.innerHTML = `<h4 style="margin-bottom: var(--space-xs);">${item.title}</h4><p>${item.body}</p>`;
+      }
+    }
+
+    const TASBEEH_DEFS = [
+      { key: 'subhan', label: `SubhanAllah`, target: 33 },
+      { key: 'hamd', label: `Alhamdulillah`, target: 33 },
+      { key: 'akbar', label: `Allahu Akbar`, target: 33 },
+      { key: 'kalima', label: `4th Kalima`, target: 1 }
+    ];
+
+    function renderTasbeeh() {
+      const grid = document.getElementById('tasbeeh-grid');
+      if (!grid) return;
+      let total = 0;
+      grid.innerHTML = TASBEEH_DEFS.map(function(t) {
+        const val = appState.tasbeeh[t.key] || 0;
+        total += val;
+        const done = val >= t.target;
+        return `
+          <div class="tasbeeh-card ${done ? 'completed' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>${t.label}</strong>
+              <span class="label-mono">${val} / ${t.target}</span>
+            </div>
+            <button type="button" class="pill-btn ${done ? 'active' : ''}" onclick="incrementTasbeeh('${t.key}', ${t.target})">
+              ${done ? 'Completed (' + val + ')' : '+1 Recite'}
+            </button>
+          </div>
+        `;
+      }).join('');
+      const lbl = document.getElementById('tasbeeh-total-label');
+      if (lbl) lbl.textContent = `Total: ${total} / 100`;
+    }
+
+    function incrementTasbeeh(key, target) {
+      const current = appState.tasbeeh[key] || 0;
+      appState.tasbeeh[key] = current < target ? current + 1 : target;
+      renderTasbeeh();
+      persistState();
+    }
+
+    function resetTasbeeh() {
+      appState.tasbeeh = { subhan: 0, hamd: 0, akbar: 0, kalima: 0 };
+      renderTasbeeh();
+      persistState();
+    }
+
+    /* =========================================================================
+       R — QALBI JA'IZAH CHECKLIST
+       ========================================================================= */
+    function renderQalbiChecklist() {
+      const container = document.getElementById('qalbi-checklist-container');
+      if (!container) return;
+      container.innerHTML = QALBI_CHECKLIST_ITEMS.map(function(item, i) {
+        const checked = Boolean(appState.auditChecks[i]);
+        return `
+          <label class="checklist-row ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAuditCheck(${i})">
+            <div>
+              <strong>${item.title}</strong>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">${item.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const count = appState.auditChecks.filter(Boolean).length;
+      const pct = Math.round((count / QALBI_CHECKLIST_ITEMS.length) * 100);
+      const txt = document.getElementById('audit-progress-text');
+      const bar = document.getElementById('audit-progress-bar');
+      if (txt) txt.textContent = `${count} / ${QALBI_CHECKLIST_ITEMS.length} Checked`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function toggleAuditCheck(idx) {
+      appState.auditChecks[idx] = !appState.auditChecks[idx];
+      renderQalbiChecklist();
+      persistState();
+    }
+
+    /* =========================================================================
+       T — 7-DAY PLAN & NIGHTLY MUHASABAH
+       ========================================================================= */
+    function setPlanView(mode) {
+      const tableEl = document.getElementById('seven-day-table-view');
+      const focusEl = document.getElementById('seven-day-focus-view');
+      const btnT = document.getElementById('t-view-table');
+      const btnF = document.getElementById('t-view-focus');
+      if (tableEl) tableEl.hidden = mode !== 'table';
+      if (focusEl) focusEl.hidden = mode !== 'focus';
+      if (btnT) btnT.classList.toggle('active', mode === 'table');
+      if (btnF) btnF.classList.toggle('active', mode === 'focus');
+    }
+
+    function renderSevenDayPlan() {
+      const tbody = document.getElementById('seven-day-tbody');
+      if (tbody) {
+        tbody.innerHTML = SEVEN_DAY_PLAN.map(function(row, i) {
+          const done = Boolean(appState.daysDone[i]);
+          return `
+            <tr class="${done ? 'row-highlight' : ''}">
+              <td><strong>${row.day}</strong></td>
+              <td>${row.focus}</td>
+              <td>${row.resolve}</td>
+              <td>
+                <button type="button" class="pill-btn ${done ? 'active' : ''}" onclick="toggleDayDone(${i})">
+                  ${done ? 'Completed' : 'Mark Done'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const pills = document.getElementById('day-focus-pills');
+      if (pills) {
+        pills.innerHTML = SEVEN_DAY_PLAN.map(function(row, i) {
+          const active = i === currentFocusDay ? 'active' : '';
+          return `<button type="button" class="pill-btn ${active}" onclick="selectFocusDay(${i})">${row.day}</button>`;
+        }).join('');
+      }
+
+      const detail = document.getElementById('day-focus-detail');
+      const d = SEVEN_DAY_PLAN[currentFocusDay];
+      if (detail && d) {
+        const done = Boolean(appState.daysDone[currentFocusDay]);
+        detail.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+            <div>
+              <span class="label-mono">${d.day} Focus Dimension</span>
+              <h4 style="margin: var(--space-xs) 0;">${d.focus}</h4>
+            </div>
+            <button type="button" class="pill-btn ${done ? 'active' : ''}" onclick="toggleDayDone(${currentFocusDay})">
+              ${done ? 'Completed' : 'Mark Day Complete'}
+            </button>
+          </div>
+          <p style="margin-top: var(--space-sm);">${d.resolve}</p>
+        `;
+      }
+    }
+
+    function selectFocusDay(idx) {
+      currentFocusDay = idx;
+      renderSevenDayPlan();
+    }
+
+    function toggleDayDone(idx) {
+      appState.daysDone[idx] = !appState.daysDone[idx];
+      renderSevenDayPlan();
+      persistState();
+    }
+
+    function renderMuhasabah() {
+      const container = document.getElementById('muhasabah-container');
+      if (!container) return;
+      container.innerHTML = MUHASABAH_QUESTIONS.map(function(q, i) {
+        const done = Boolean(appState.muhasabahDone[i]);
+        return `
+          <label class="checklist-row ${done ? 'checked' : ''}">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleMuhasabah(${i})">
+            <div>
+              <span class="label-mono">Check ${i + 1}</span>
+              <p style="font-size: 0.94rem; margin-top: var(--space-xs);">${q}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+      const count = appState.muhasabahDone.filter(Boolean).length;
+      const lbl = document.getElementById('muhasabah-count');
+      if (lbl) lbl.textContent = `${count} / 3 Complete`;
+    }
+
+    function toggleMuhasabah(idx) {
+      appState.muhasabahDone[idx] = !appState.muhasabahDone[idx];
+      renderMuhasabah();
+      persistState();
+    }
+
+    /* =========================================================================
+       HORIZONTAL 5-QUESTION ASSESSMENT QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const stepper = document.getElementById('quiz-stepper');
+      const area = document.getElementById('quiz-question-area');
+      const scoreEl = document.getElementById('quiz-live-score');
+      const noteEl = document.getElementById('quiz-progress-note');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        const ans = appState.quizAnswers[idx];
+        if (ans !== null && q.options[ans] && q.options[ans].isCorrect) {
+          score++;
+        }
+      });
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+
+      if (stepper) {
+        stepper.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+          const ans = appState.quizAnswers[idx];
+          let cls = 'quiz-step-pill';
+          if (idx === appState.quizIndex) cls += ' current';
+          else if (ans !== null) cls += q.options[ans].isCorrect ? ' done-right' : ' done-wrong';
+          return `<div class="${cls}">Q${idx + 1}</div>`;
+        }).join('');
+      }
+
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const selected = appState.quizAnswers[qIdx];
+
+      if (area && q) {
+        const optsHtml = q.options.map(function(opt, oi) {
+          let cls = 'quiz-opt-btn';
+          if (selected !== null) {
+            if (oi === selected) {
+              cls += opt.isCorrect ? ' opt-correct' : ' opt-distractor';
+            } else if (opt.isCorrect) {
+              cls += ' opt-correct';
+            }
+          }
+          const disabledAttr = selected !== null ? 'disabled' : '';
+          return `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="selectQuizOption(${oi})">
+              <span class="label-mono">Option ${opt.label}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (selected !== null && q.options[selected]) {
+          const chosen = q.options[selected];
+          feedbackHtml = `
+            <div class="quiz-feedback-box ${chosen.isCorrect ? 'is-correct' : ''}" style="margin-top: var(--space-md);">
+              <span class="label-mono">${chosen.isCorrect ? 'Verified Correct' : 'Partially Correct / Distractor Analysis'}</span>
+              <p style="margin-top: var(--space-xs);">${chosen.feedback}</p>
+            </div>
+          `;
+        }
+
+        let summaryHtml = '';
+        const allAnswered = appState.quizAnswers.every(function(a) { return a !== null; });
+        if (allAnswered && qIdx === QUIZ_QUESTIONS.length - 1) {
+          summaryHtml = `
+            <div class="nested-callout" style="margin-top: var(--space-md);">
+              <span class="label-mono">Assessment Complete</span>
+              <p style="margin-top: var(--space-xs);">You scored <strong>${score} out of ${QUIZ_QUESTIONS.length}</strong> across the H-E-A-R-T Surah Qaf mastery check.</p>
+            </div>
+          `;
+        }
+
+        area.innerHTML = `
+          <div>
+            <span class="label-mono">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-md);">${q.stem}</h3>
+            <div class="quiz-options-row">${optsHtml}</div>
+            ${feedbackHtml}
+            ${summaryHtml}
+          </div>
+        `;
+      }
+
+      if (noteEl) noteEl.textContent = `Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (nextBtn) {
+        const hasAnswered = selected !== null;
+        const isLast = qIdx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.disabled = !hasAnswered || isLast;
+        nextBtn.textContent = isLast ? 'Final Question' : 'Next Question';
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      if (appState.quizAnswers[appState.quizIndex] !== null) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function handleQuizReset(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirm Quiz Reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Assessment';
+      appState.quizIndex = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetAllState(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click Again to Clear All';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Saved Progress';
+      appState = {
+        tasbeeh: { subhan: 0, hamd: 0, akbar: 0, kalima: 0 },
+        auditChecks: [false, false, false, false, false],
+        daysDone: [false, false, false, false, false, false, false],
+        muhasabahDone: [false, false, false],
+        quizIndex: 0,
+        quizAnswers: [null, null, null, null, null]
+      };
+      renderTasbeeh();
+      renderQalbiChecklist();
+      renderSevenDayPlan();
+      renderMuhasabah();
+      renderQuiz();
+      persistState();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.tasbeeh) appState.tasbeeh = saved.tasbeeh;
+            if (Array.isArray(saved.auditChecks) && saved.auditChecks.length === 5) appState.auditChecks = saved.auditChecks;
+            if (Array.isArray(saved.daysDone) && saved.daysDone.length === 7) appState.daysDone = saved.daysDone;
+            if (Array.isArray(saved.muhasabahDone) && saved.muhasabahDone.length === 3) appState.muhasabahDone = saved.muhasabahDone;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Proceed with default initial state
+      }
+
+      selectManzil(6);
+      selectQalbiPart(0);
+      renderQafPositionsTabs();
+      renderExegesisAccordions();
+      selectWaswasaStage(0);
+      selectQalbType('saleem');
+      selectQuranLevel(0);
+      selectScripturalView('pure');
+      selectSpeechScenario(0);
+      renderTasbeeh();
+      renderQalbiChecklist();
+      renderSevenDayPlan();
+      renderMuhasabah();
+      renderQuiz();
+
+      const pill = document.getElementById('saved-status-pill');
+      if (pill) pill.textContent = `Saved (${countTotalActions()} items)`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

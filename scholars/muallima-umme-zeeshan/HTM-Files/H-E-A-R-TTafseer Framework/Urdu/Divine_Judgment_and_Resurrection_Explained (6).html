@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>تفسیرِ سورۃ القصص — ہارٹ (H-E-A-R-T) تفسیری فریم ورک</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Deep Emerald Green (#0F3329), Antique Gold (#C8A24A), Teal-Blue Accent (#1D4E78) */
+      --background: #F6F4EC;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EDE9DC;
+      --surface-container-high: #E2DDD0;
+
+      --emerald-deep: #0F3329;
+      --emerald-mid: #17493B;
+      --emerald-soft: #E5EEEA;
+
+      --gold-antique: #C8A24A;
+      --gold-text: #7A5C1A;
+      --gold-wash: #F8F1DF;
+      --gold-border-soft: rgba(200, 162, 74, 0.35);
+      --gold-border-mid: rgba(200, 162, 74, 0.45);
+
+      --teal-accent: #1D4E78;
+      --teal-mid: #153B5C;
+      --teal-wash: #E8F0F7;
+
+      /* Haven semantic mappings */
+      --on-surface: #0F3329;
+      --on-surface-variant: #465751;
+      --on-emerald: #F6F4EC;
+      --on-emerald-muted: #D5DFD9;
+
+      --outline: #B8AD94;
+      --outline-variant: #DDD6C4;
+
+      --primary: #0F3329;
+      --on-primary: #F6F4EC;
+      --primary-container: #E5EEEA;
+      --on-primary-container: #0F3329;
+      --secondary: #1D4E78;
+      --tertiary: #C8A24A;
+      --error: #9B2C2C;
+      --on-error: #FFFFFF;
+      --error-wash: #FCEAEA;
+
+      --positive: #165B42;
+      --positive-wash: #E5F3EC;
+      --warning: #8A5A12;
+      --warning-wash: #FCF3E1;
+      --focus: #1D4E78;
+
+      /* Data series */
+      --data-1: #0F3329;
+      --data-2: #1D4E78;
+      --data-3: #C8A24A;
+      --data-4: #465751;
+      --data-context: #DDD6C4;
+
+      /* Typography */
+      --font-headline: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
+      --font-body: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-quran: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Asymmetric & Geometric Radii */
+      --rounded-asym: 1.5rem 0.375rem 1.5rem 0.375rem;
+      --rounded-asym-mirror: 0.375rem 1.5rem 0.375rem 1.5rem;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects (Flat Vector, Zero Shadows) */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--gold-antique);
+      --hairline-teal: 1px solid var(--teal-accent);
+      --hairline-emerald: 1px solid var(--emerald-deep);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.85;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead (Deep Emerald + Antique Gold Hairlines) */
+    .hero-band {
+      background-color: var(--emerald-deep);
+      color: var(--on-emerald);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-xl) var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-antique);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-emerald);
+    }
+    .hero-title span {
+      color: var(--gold-antique);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-emerald-muted);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+      line-height: 1.75;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--gold-border-soft);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-emerald);
+      background-color: var(--emerald-mid);
+      border: 1px solid var(--gold-antique);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* H-E-A-R-T Interactive Compass Panel inside Hero */
+    .heart-compass {
+      background-color: var(--emerald-mid);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym-mirror);
+      padding: var(--space-lg);
+    }
+    .heart-compass-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-antique);
+      margin: 0 0 var(--space-md) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .heart-nav-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .heart-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      text-align: right;
+      background-color: var(--emerald-deep);
+      color: var(--on-emerald);
+      border: 1px solid var(--gold-border-mid);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .heart-nav-btn:hover {
+      background-color: var(--teal-accent);
+      border-color: var(--gold-antique);
+    }
+    .heart-letter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      background-color: var(--gold-antique);
+      color: var(--emerald-deep);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .heart-nav-text {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Quick Jump Strip */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .quick-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background-color: var(--teal-wash);
+      border-color: var(--teal-accent);
+      color: var(--teal-accent);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .section-block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--gold-antique);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--teal-accent);
+      background-color: var(--teal-wash);
+      border: var(--hairline-teal);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--emerald-deep);
+    }
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Asymmetric Cards & Flat Panels */
+    .asym-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+    .asym-card-mirror {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-asym-mirror);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+    .asym-card-gold {
+      background-color: var(--gold-wash);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-lg);
+    }
+    .asym-card-teal {
+      background-color: var(--teal-wash);
+      border: var(--hairline-teal);
+      border-radius: var(--rounded-asym-mirror);
+      padding: var(--space-lg);
+    }
+    .asym-card-emerald {
+      background-color: var(--emerald-deep);
+      color: var(--on-emerald);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Typography Helpers */
+    .quran-verse {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 2.1;
+      color: var(--emerald-deep);
+      background-color: var(--gold-wash);
+      border-right: 4px solid var(--gold-antique);
+      border-top: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-asym-mirror);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      direction: rtl;
+    }
+    .quran-verse-dark {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 2.1;
+      color: var(--gold-antique);
+      background-color: var(--emerald-mid);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      direction: rtl;
+    }
+    .translation-note {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      font-style: normal;
+    }
+
+    .card-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.45;
+    }
+    .card-heading-gold {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--gold-antique);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .prose-list li {
+      line-height: 1.8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .tag-teal {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--teal-accent);
+      background-color: var(--teal-wash);
+      border: var(--hairline-teal);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .tag-gold {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-text);
+      background-color: var(--gold-wash);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-asym);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th, td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.75;
+    }
+    th {
+      background-color: var(--surface-container);
+      color: var(--emerald-deep);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gold-antique);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td {
+      background-color: var(--gold-wash);
+    }
+    .td-key {
+      font-weight: 700;
+      color: var(--teal-accent);
+      width: 28%;
+    }
+
+    /* Interactive Tabs & Segmented Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--teal-wash);
+      border-color: var(--teal-accent);
+      color: var(--teal-accent);
+    }
+    .tab-btn.is-active {
+      background-color: var(--emerald-deep);
+      color: var(--on-emerald);
+      border-color: var(--gold-antique);
+    }
+
+    /* Verse 28:7 Interactive Grammar Breakdown */
+    .verse7-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-lg);
+      background-color: var(--gold-wash);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-asym);
+      direction: rtl;
+    }
+    .v7-token-btn {
+      font-family: var(--font-quran);
+      font-size: 1.45rem;
+      line-height: 1.9;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 48px;
+      background-color: var(--surface-container-low);
+      color: var(--emerald-deep);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .v7-token-btn:hover {
+      background-color: var(--teal-wash);
+      border-color: var(--teal-accent);
+    }
+    .v7-token-btn.is-active {
+      background-color: var(--teal-accent);
+      color: var(--on-primary);
+      border-color: var(--teal-accent);
+    }
+    .grammar-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .grammar-box {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .grammar-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--teal-accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Audit Checklists & 7-Day Plan */
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-item:hover {
+      background-color: var(--emerald-soft);
+      border-color: var(--emerald-deep);
+    }
+    .audit-item.is-checked {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+    }
+    .audit-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 4px;
+      accent-color: var(--emerald-deep);
+      cursor: pointer;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--teal-accent);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* 5-Question Horizontal MCQ Quiz */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-emerald);
+      border-radius: var(--rounded-asym);
+      padding: var(--space-xl);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .quiz-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--emerald-deep);
+      color: var(--gold-antique);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .quiz-options-horizontal {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-option-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: right;
+      min-height: 110px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded-asym-mirror);
+      cursor: pointer;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-card:hover:not(:disabled) {
+      background-color: var(--teal-wash);
+      border-color: var(--teal-accent);
+    }
+    .quiz-option-card:disabled {
+      cursor: default;
+    }
+    .quiz-option-card.is-correct {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+      color: var(--emerald-deep);
+    }
+    .quiz-option-card.is-partial {
+      background-color: var(--warning-wash);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .quiz-option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--emerald-deep);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .quiz-feedback-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-feedback-box.is-correct {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+    }
+    .quiz-feedback-box.is-partial {
+      background-color: var(--warning-wash);
+      border-color: var(--warning);
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--emerald-deep);
+      color: var(--on-emerald);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--teal-accent);
+    }
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container-low);
+      color: var(--teal-accent);
+      border: var(--hairline-teal);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--teal-wash);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Vector Diagrams */
+    .vector-frame {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-asym-mirror);
+      padding: var(--space-md);
+    }
+    .vector-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline-gold);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .asymmetric-split,
+      .asymmetric-split-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-options-horizontal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-band,
+      .asym-card,
+      .asym-card-mirror,
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+      th, td {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO MASTHEAD -->
+    <header class="hero-band">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.2 1 4 2.2C12.8 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/>
+            </svg>
+            <span>ہارٹ (H-E-A-R-T) تفسیری فریم ورک — معلمہ امِ ذیشان</span>
+          </div>
+          <h1 class="hero-title">تفسیرِ <span>سورۃ القصص</span></h1>
+          <p class="hero-subtitle">
+            ظلم کے خلاف الٰہی جوابی تدبیر، حضرت موسیٰ (علیہ السلام) اور فرعون کا مکمل قصہ (آیات 1 تا 44)، امِّ موسیٰ کا کردار، اور ہجرتِ مدینہ کے وقت رابغ کے مقام پر فتح و واپسی کی بشارت کا جامع، عملی اور قلبی مطالعہ۔
+          </p>
+          <div class="hero-meta-row">
+            <span class="hero-pill">مکی سورہ — نزول بمقام رابغ</span>
+            <span class="hero-pill">88 آیات · 9 رکوع</span>
+            <span class="hero-pill">ترتیبِ مصحف: 28 · ترتیبِ نزول: 49</span>
+            <span class="hero-pill">قلبی فریم ورک: حرف ق کی پہلی سورہ</span>
+          </div>
+        </div>
+
+        <aside class="heart-compass" aria-label="ہارٹ فریم ورک رہنمائی">
+          <div class="heart-compass-title">
+            <span>H-E-A-R-T فریم ورک کے 5 ستون</span>
+            <span id="overall-progress-label" style="font-family: var(--font-mono);">0% مکمل</span>
+          </div>
+          <div class="heart-nav-list">
+            <button type="button" class="heart-nav-btn" onclick="scrollToSection('sec-h')">
+              <span class="heart-letter-badge">H</span>
+              <span class="heart-nav-text">تاریخی پسِ منظر، شانِ نزول اور فریم ورک</span>
+            </button>
+            <button type="button" class="heart-nav-btn" onclick="scrollToSection('sec-e')">
+              <span class="heart-letter-badge">E</span>
+              <span class="heart-nav-text">آیات کا مفہوم و وضاحت اور لسانی تجزیہ</span>
+            </button>
+            <button type="button" class="heart-nav-btn" onclick="scrollToSection('sec-a')">
+              <span class="heart-letter-badge">A</span>
+              <span class="heart-nav-text">عملی اطلاق، گھریلو آداب اور مسنون وظائف</span>
+            </button>
+            <button type="button" class="heart-nav-btn" onclick="scrollToSection('sec-r')">
+              <span class="heart-letter-badge">R</span>
+              <span class="heart-nav-text">غور و فکر و قلبی جائزہ (خود احتسابی)</span>
+            </button>
+            <button type="button" class="heart-nav-btn" onclick="scrollToSection('sec-t')">
+              <span class="heart-letter-badge">T</span>
+              <span class="heart-nav-text">مستقل تبدیلی کا عہد اور 7 روزہ منصوبہ</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- QUICK NAVIGATION & STATE BAR -->
+    <nav class="quick-nav" aria-label="خصوصی تعلیمی حصے">
+      <div class="quick-nav-links">
+        <a class="nav-chip" href="#sec-snapshot">اجمالی جدول</a>
+        <a class="nav-chip" href="#sec-h">H: تاریخی پسِ منظر</a>
+        <a class="nav-chip" href="#sec-e">E: مفہوم و وضاحت</a>
+        <a class="nav-chip" href="#sec-a">A: عملی اطلاق</a>
+        <a class="nav-chip" href="#sec-r">R: قلبی جائزہ</a>
+        <a class="nav-chip" href="#sec-t">T: 7 روزہ عہد</a>
+        <a class="nav-chip" href="#sec-tadabbur">قرآنی آیت (بلا وضاحت)</a>
+        <a class="nav-chip" href="#sec-grammar">آیت 7 کا نحوی تجزیہ</a>
+        <a class="nav-chip" href="#sec-hadith">احادیث و مفہوم</a>
+        <a class="nav-chip" href="#sec-stories">قصص و حکایات</a>
+        <a class="nav-chip" href="#sec-quiz">5 سوالات کا کوئز</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-sm);">
+        <span id="save-status-msg" class="status-toast" aria-live="polite"></span>
+        <button type="button" class="btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">پیش رفت ری سیٹ کریں</button>
+      </div>
+    </nav>
+
+    <!-- 1. SURAH SNAPSHOT TABLE -->
+    <section id="sec-snapshot" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 1 · بنیادی شناخت</span>
+          <h2 class="section-title">سورۃ القصص کا اجمالی جائزہ (Surah Snapshot)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>صفت / پیمانہ</th>
+              <th>تفصیلاتِ درس (تفسیر فریم ورک)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">سورہ کا نام</td>
+              <td><strong>سورة القصص</strong> (سورۃ القصص — "بیان / قصے / کہانیاں")۔</td>
+            </tr>
+            <tr>
+              <td class="td-key">درجہ بندی اور نزول</td>
+              <td><strong>مکی سورہ</strong>۔ سفرِ ہجرت (Hijrah) کے دوران مکہ مکرمہ اور جحفہ کے درمیان <strong>رابغ (رابغ)</strong> کے قریب نازل ہوئی۔</td>
+            </tr>
+            <tr>
+              <td class="td-key">اعداد و شمار</td>
+              <td><strong>88 آیات</strong> (Ayaat)، <strong>9 رکوع</strong> (Rukus)۔</td>
+            </tr>
+            <tr>
+              <td class="td-key">ترتیبِ مصحف و ترتیبِ نزول</td>
+              <td>تدوینی/توقیفی ترتیب (Tawqeefi) میں <strong>28ویں</strong> سورہ؛ نزولی ترتیب (Nuzooli) میں <strong>49ویں</strong> سورہ۔</td>
+            </tr>
+            <tr>
+              <td class="td-key">قلبی فریم ورک میں مقام</td>
+              <td>19 سورتوں پر مشتمل <strong>قلبی (Qalbi)</strong> فریم ورک (جو حروف <strong>ق، ل، ب، ی</strong> سے ماخوذ ہے) میں حرف <strong>ق (قاف)</strong> کے تحت <strong>پہلی سورہ</strong>۔</td>
+            </tr>
+            <tr>
+              <td class="td-key">بنیادی موضوع و مرکزِ نگاہ</td>
+              <td>ظلم کے خلاف الٰہی جوابی تدبیر، حضرت موسیٰ (علیہ السلام) اور فرعون کا مکمل قصہ (آیات 1 تا 44)، والدہِ موسیٰ (امِّ موسیٰ) کا کردار، اور فتح و واپسی کی بشارت۔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. H — TAREEKHI PAS-E-MANZAR -->
+    <section id="sec-h" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 2 · H — Tareekhi Pas-e-Manzar</span>
+          <h2 class="section-title">تاریخی پسِ منظر، شانِ نزول اور قلبی فریم ورک</h2>
+          <p class="section-subtitle">ہجرتِ مدینہ کے رقت انگیز لمحے میں رابغ کے مقام پر نزول، "دو جوتوں" کی نبوی تمثیل اور فرعونی مصر کا سماجی ڈھانچہ۔</p>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <article class="asym-card">
+          <h3 class="card-heading">شانِ نزول: رابغ کا مقام اور سفرِ ہجرت کی تسلی</h3>
+          <ul class="prose-list">
+            <li>
+              مولانا شبیر احمد عثمانی (رحمۃ اللہ علیہ) کی <em>معارف القرآن</em> کے مطابق، سورۃ القصص نبی کریم ﷺ کی مکہ مکرمہ سے مدینہ منورہ کی طرف ہجرت کے ایک نہایت رقت انگیز لمحے میں <strong>رابغ</strong> کے قریب نازل ہوئی۔ مکہ کی طرف پلٹ کر دیکھتے ہوئے آپ ﷺ رو پڑے — دنیاوی آسائشوں کی خواہش سے نہیں، بلکہ اس لیے کہ وہاں اللہ کا مقدس گھر (<strong>بیت اللہ / کعبہ</strong>) موجود تھا۔
+            </li>
+            <li>
+              حضرت جبرائیل (علیہ السلام) رابغ کے مقام پر اترے اور عرض کیا: <em>"اے محمد (ﷺ)! کیا آپ کو اپنی جائے پیدائش یاد آ رہی ہے؟"</em> آپ ﷺ کے اثبات پر حضرت جبرائیل (علیہ السلام) نے یہ الٰہی وعدہ تلاوت فرمایا:
+            </li>
+          </ul>
+          <div class="quran-verse">«إِنَّ الَّذِي فَرَضَ عَلَيْكَ الْقُرْآنَ لَرَادُّكَ إِلَى مَعَادٍ»</div>
+          <p class="translation-note">
+            ("بے شک جس نے آپ پر قرآن فرض کیا ہے، وہ آپ کو ضرور لوٹنے کی جگہ [مکہ] کی طرف واپس لے کر آئے گا" — 28:85)، یوں فتحِ مکہ کی حتمی بشارت عطا فرمائی گئی۔
+          </p>
+        </article>
+
+        <!-- Flat Vector Schematic: Rabigh Journey & Egypt Stratification -->
+        <aside class="vector-frame">
+          <h4 class="card-heading" style="font-size:1rem; color:var(--teal-accent);">نقشہِ پسِ منظر: ہجرت تا رابغ اور مصر کی دو طبقاتی تقسیم</h4>
+          <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="4" width="412" height="282" rx="14" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Top Route Band -->
+            <text x="395" y="32" text-anchor="end" fill="var(--emerald-deep)" font-size="13" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">1. سفرِ ہجرت: مکہ مکرمہ ← رابغ ← مدینہ منورہ</text>
+            <line x1="55" y1="68" x2="365" y2="68" stroke="var(--gold-antique)" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="355" cy="68" r="10" fill="var(--emerald-deep)" stroke="var(--gold-antique)" stroke-width="2"/>
+            <text x="355" y="96" text-anchor="middle" fill="var(--emerald-deep)" font-size="12" font-weight="700">مکہ (بیت اللہ)</text>
+
+            <circle cx="210" cy="68" r="12" fill="var(--teal-accent)" stroke="var(--gold-antique)" stroke-width="2"/>
+            <text x="210" y="50" text-anchor="middle" fill="var(--teal-accent)" font-size="11" font-weight="700">نزولِ سورہ (28:85)</text>
+            <text x="210" y="96" text-anchor="middle" fill="var(--teal-accent)" font-size="12" font-weight="700">رابغ (جحفہ کے قریب)</text>
+
+            <circle cx="65" cy="68" r="10" fill="var(--emerald-mid)" stroke="var(--gold-antique)" stroke-width="2"/>
+            <text x="65" y="96" text-anchor="middle" fill="var(--emerald-deep)" font-size="12" font-weight="700">مدینہ منورہ</text>
+
+            <line x1="20" y1="122" x2="400" y2="122" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Bottom Social Stratification -->
+            <text x="395" y="148" text-anchor="end" fill="var(--emerald-deep)" font-size="13" font-weight="700">2. قدیم مصر میں فرعونی طبقاتی تقسیم (شِيَعًا)</text>
+            <rect x="24" y="164" width="372" height="44" rx="8" fill="var(--gold-wash)" stroke="var(--gold-antique)" stroke-width="1"/>
+            <text x="210" y="191" text-anchor="middle" fill="var(--emerald-deep)" font-size="12.5" font-weight="700">حکمران طبقہ: قبطی مصری (Qibti) — تکبر و اقتدار (عَلَا 28:4)</text>
+
+            <rect x="24" y="220" width="372" height="50" rx="8" fill="var(--teal-wash)" stroke="var(--teal-accent)" stroke-width="1"/>
+            <text x="210" y="242" text-anchor="middle" fill="var(--teal-accent)" font-size="12.5" font-weight="700">محکوم طبقہ: بنی اسرائیل — غلامی اور بچہ کشی</text>
+            <text x="210" y="260" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">ہارون (AS): محفوظ سال میں پیدائش | موسیٰ (AS): قتلِ عام والے سال میں پیدائش</text>
+          </svg>
+        </aside>
+      </div>
+
+      <div class="card-grid">
+        <article class="asym-card-mirror">
+          <h3 class="card-heading">قلبی فریم ورک اور "دو جوتوں" کی مثال (مثالیل)</h3>
+          <ul class="prose-list">
+            <li>لفظ <strong>"قَلْبِي" (میرا دل)</strong> سے ماخوذ 19 سورتوں کے فریم ورک میں سورۃ القصص حرف <strong>ق (قاف)</strong> کا بنیادی ستون (Anchor) ہے۔</li>
+            <li>اس کی 88 آیات میں سے آیات 1 تا 44 حضرت موسیٰ (علیہ السلام) کی حیاتِ مبارکہ کا احاطہ کرتی ہیں۔ قرآنِ مجید کے <strong>28 پاروں (Juz)</strong> میں حضرت موسیٰ (علیہ السلام) کا تذکرہ موجود ہے۔</li>
+            <li><strong>"دو جوتوں" کی مثال (Masaaleel):</strong> نبی کریم ﷺ نے وضاحت فرمائی کہ امتِ مسلمہ اور بنی اسرائیل ایک ہی جوڑی کے دو جوتوں (<em>Do joote ke do pair</em>) کی مانند ہیں — جو قدم بہ قدم بالکل ایک ہی تاریخی راستے پر چلتے ہیں۔ بنی اسرائیل کا مطالعہ مسلمانوں کے لیے اخلاقی زوال سے بچنے کا ایک ناگزیر آئینہ ہے۔</li>
+          </ul>
+        </article>
+
+        <article class="asym-card">
+          <h3 class="card-heading">قدیم مصر اور فرعون کا ظلم</h3>
+          <ul class="prose-list">
+            <li>بنی اسرائیل حضرت یوسف (علیہ السلام) کے دور میں مصر میں آباد ہوئے۔ صدیوں کے دوران فرعونوں نے دو طبقاتی سماجی تقسیم (<em>شِيَعًا</em>) قائم کر دی: حکمران قبطی مصری (<em>Qibti</em>) اور غلام بنائے گئے بنی اسرائیل۔</li>
+            <li>تکبر (<em>عَلَا</em> — 28:4) اور ایک پریشان کن خواب (بیت المقدس سے آنے والی آگ قبطی محلات کو تباہ کر رہی ہے) کے باعث فرعون نے منظم بچہ کشی کی پالیسی نافذ کی: ہر نومولود اسرائیلی لڑکے کو ماں کی گود سے لے کر ذبح کر دیا جاتا۔</li>
+            <li>اللہ تعالیٰ نے متبادل سال (Alternate-year) پیدائش کا نظام یوں چلایا کہ حضرت ہارون (علیہ السلام) محفوظ سال میں پیدا ہوئے، جبکہ حضرت موسیٰ (علیہ السلام) قتلِ عام والے سال میں پیدا ہوئے۔</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. E — AYAAT KA MAFHOOM WA WAZAHAT -->
+    <section id="sec-e" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 3 · E — Ayaat ka Mafhoom wa Wazahat</span>
+          <h2 class="section-title">آیات کا مفہوم و وضاحت، لسانی تجزیہ اور ایمان کی حقیقت</h2>
+          <p class="section-subtitle">آیات 1 تا 28 کا مرحلہ وار تفسیری مطالعہ، اہم اعتقادی امتیازات اور قرآن سے تعلق کے چار درجات۔</p>
+        </div>
+      </div>
+
+      <!-- 3.1 Verse-by-Verse Analysis -->
+      <div class="card-grid">
+        <article class="asym-card">
+          <div class="tag-row"><span class="tag-teal">آیات 1–3</span><span class="tag-gold">حروفِ مقطعات و تسلی</span></div>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">حروفِ مقطعات اور ہجرت میں قلبی تسلی</h3>
+          <div class="quran-verse">«طسم . تِلْكَ آيَاتُ الْكِتَابِ الْمُبِينِ»</div>
+          <p><strong>طٰسٓمّٓ (28:1–2):</strong> اہلِ ایمان کا مؤقف <strong>«اللهُ أَعْلَمُ بِمُرَادِهِ بِهِ»</strong> (<em>"اللہ ہی اپنی مراد کو سب سے بہتر جانتا ہے"</em>) ہوتا ہے، جو کلامِ الٰہی پر بلا تردد ایمان کی دلیل ہے۔</p>
+          <div class="quran-verse">«نَتْلُو عَلَيْكَ مِنْ نَبَإِ مُوسَى وَفِرْعَوْنَ بِالْحَقِّ لِقَوْمٍ يُؤْمِنُونَ»</div>
+          <p class="translation-note"><strong>آیت 28:3:</strong> اللہ تعالیٰ خود اپنے محبوب ﷺ کو ہجرت کے دوران ان کے غمگین دل کو تسلی دینے کے لیے موسیٰ (علیہ السلام) اور فرعون کا سچا قصہ سناتے ہیں۔</p>
+        </article>
+
+        <article class="asym-card-mirror">
+          <div class="tag-row"><span class="tag-teal">آیات 5–6</span><span class="tag-gold">عظیم الٰہی تدبیر</span></div>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">عظیم منصوبہِ الٰہی (Divine Counter-Plan)</h3>
+          <div class="quran-verse">«وَنُرِيدُ أَنْ نَمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِينَ»</div>
+          <p><strong>آیت 28:5:</strong> جب فرعون نسل کشی کی سازش کر رہا تھا، اللہ کی عظیم تدبیر کمزور و مظلوم طبقے (<em>مُسْتَضْعَفِین</em>) کو پیشوا (<em>أَئِمَّة</em>) اور وارث (<em>وَارِثِین</em>) بنانا تھی۔</p>
+          <p><strong>حیرت انگیز الٰہی ستم ظریفی:</strong> فرعون نے ایک بچے کو روکنے کے لیے <strong>12,000 بچے</strong> ذبح کروائے، مگر اللہ نے ایسا انتظام فرمایا کہ عین وہی شیرخوار بچہ (موسیٰ علیہ السلام) <strong>خود فرعون کے اپنے محل میں</strong> اور اسی کی گود میں پلا بڑھا!</p>
+        </article>
+
+        <article class="asym-card-gold">
+          <div class="tag-row"><span class="tag-teal">آیت 7</span><span class="tag-gold">2 احکام · 2 ممانعتیں · 2 وعدے</span></div>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">امِّ موسیٰ، الہامِ الٰہی اور دریائے نیل</h3>
+          <ul class="prose-list">
+            <li><strong>صحیفے میں گمنامی:</strong> قرآن میں موسیٰ (علیہ السلام) کی والدہ کا نام ذکر نہیں ہوا، جو سکھاتا ہے کہ اللہ کے ہاں دنیاوی شہرت کے بجائے کردار (<em>Kirdar</em>) کی قدر ہے۔</li>
+            <li><strong>الہام بمقابلہ وحی:</strong> «وَأَوْحَيْنَا» (28:7) سے مراد ایک نیک خاتون (<em>ولیّہ</em>) کو عطا کردہ قلبی الہام (<em>Ilham</em>) ہے۔</li>
+            <li><strong>2 احکام:</strong> دودھ پلاؤ («أَنْ أَرْضِعِيهِ»)؛ دریائے نیل میں ڈال دو («فَأَلْقِيهِ فِي الْيَمِّ»)۔</li>
+            <li><strong>2 ممانعتیں:</strong> خوف نہ کرو («لَا تَخَافِي» — مستقبل کا اندیشہ)؛ غم نہ کرو («لَا تَحْزَنِي» — حال کی جدائی)۔</li>
+            <li><strong>2 وعدے:</strong> ہم انہیں ضرور تمہاری طرف لوٹائیں گے («إِنَّا رَادُّوهُ إِلَيْكِ»)؛ اور انہیں رسولوں میں سے بنائیں گے («جَاعِلُوهُ مِنَ الْمُرْسَلِينَ»)۔</li>
+          </ul>
+        </article>
+
+        <article class="asym-card-mirror">
+          <div class="tag-row"><span class="tag-teal">آیات 8–13</span><span class="tag-gold">سیدہ آسیہ (رضی اللہ عنہا) و بہن</span></div>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">شاہی محل کی پناہ اور واپسی کی تدبیر</h3>
+          <ul class="prose-list">
+            <li><strong>محبتِ الٰہی کی چادر (مَحَبَّة):</strong> اللہ نے ننھے موسیٰ (علیہ السلام) پر محبت کا ایسا نورانی پردہ ڈال دیا کہ جو بھی انہیں دیکھتا فوراً محبت محسوس کرتا۔</li>
+            <li><strong>سیدہ آسیہ (رضی اللہ عنہا) کی سفارش:</strong> انہوں نے التجا کی: <span style="font-family:var(--font-quran); font-size:1.2rem; color:var(--emerald-deep);">«قُرَّتُ عَيْنٍ لِي وَلَكَ لَا تَقْتُلُوهُ»</span> (<em>"یہ میری اور تمہاری آنکھوں کی ٹھنڈک ہے، اسے قتل نہ کرو!"</em> — 28:9)۔ فرعون نے جھڑک کر کہا: <em>"تمہارے لیے ہو گا، میرے لیے نہیں!"</em> — یوں وہ ہدایت سے محروم رہا جبکہ سیدہ آسیہ نے اپنی پاکیزہ نیت (<em>حُسنِ نیت</em>) کی بدولت حقیقی ایمان پایا۔</li>
+            <li><strong>واپسی:</strong> اللہ نے امِّ موسیٰ کے دل کو مضبوط کر دیا («رَبَطْنَا عَلَى قَلْبِهَا» — 28:10)۔ ان کی بہن («قُصِّيهِ») نے اصل شناخت ظاہر کیے بغیر حکمت و سفارت کاری سے دودھ پلانے والی پیش کی اور موسیٰ (علیہ السلام) کو ان کی ماں کے پاس لوٹا دیا۔</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Verses 23-28 Full Highlight -->
+      <article class="asym-card-teal">
+        <div class="tag-row"><span class="tag-teal">آیات 23–28</span><span class="tag-gold">مدین میں 2 منٹ کا عمل</span></div>
+        <h3 class="card-heading" style="margin-top:var(--space-sm);">مدین کا کنواں، 4 بنیادی اوصاف اور 10 سالہ خدمت</h3>
+        <div class="asymmetric-split">
+          <div>
+            <ul class="prose-list">
+              <li><strong>2 منٹ کا عمل:</strong> تھکے ماندے مدین پہنچ کر موسیٰ (علیہ السلام) نے کنویں کا وہ بھاری پتھر اٹھایا جسے عموماً <strong>10 آدمی</strong> مل کر اٹھاتے تھے، تاکہ دو باحیا بہنوں کی بکریوں کو پانی پلائیں۔ پھر سائے میں جا کر دعا فرمائی:</li>
+            </ul>
+            <div class="quran-verse">«رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ»</div>
+            <p class="translation-note">("اے میرے رب! تو جو بھی بھلائی میری طرف اتارے، میں اس کا سخت محتاج ہوں" — 28:24)۔</p>
+            <ul class="prose-list" style="margin-top:var(--space-sm);">
+              <li><strong>الْقَوِيُّ الْأَمِينُ:</strong> بیٹی نے مشورہ دیا: <em>"انہیں ملازم رکھ لیجیے! بے شک بہترین شخص جسے آپ ملازم رکھیں وہ طاقتور اور امانت دار ہے"</em> (28:26)۔ ان کی امانت داری اس وقت ثابت ہوئی جب انہوں نے نگاہ نیچی رکھی اور خاتون کو اپنے پیچھے چلنے کی ہدایت فرمائی۔</li>
+              <li><strong>10 سالہ خدمت:</strong> سعید بن جبیر (رحمۃ اللہ علیہ) نے حضرت عبداللہ بن عباس (رضی اللہ عنہما) سے پوچھا کہ موسیٰ (علیہ السلام) نے 8 سال خدمت کی یا 10 سال؟ ابن عباس (رضی اللہ عنہما) نے تصدیق فرمائی کہ انہوں نے پورے <strong>10 سال</strong> مکمل کیے، کیونکہ انبیاء کرام ہمیشہ سب سے اعلیٰ اور مکرم اختیار کو پورا کرتے ہیں۔</li>
+            </ul>
+          </div>
+          <div class="asym-card" style="background-color:var(--surface-container-low);">
+            <h4 class="card-heading" style="font-size:1.05rem; color:var(--teal-accent);">مدین میں نمایاں 4 بنیادی اوصاف</h4>
+            <ol class="prose-list" style="padding-right:var(--space-lg);">
+              <li><strong>ہمدردی (Empathy):</strong> محض زبانی ترس (Sympathy) کے بجائے عملی مدد۔</li>
+              <li><strong>بہادری (Courage):</strong> 10 آدمیوں کا پتھر تنہا اٹھا کر حق کا ساتھ دینا۔</li>
+              <li><strong>اخلاص و اخلاق (Sincerity):</strong> بے لوث خدمت، نگاہوں کی حفاظت اور حیا۔</li>
+              <li><strong>توکل (رجوع الی اللہ):</strong> کارنامے کے بعد سائے میں جا کر صرف اللہ سے دعا کرنا۔</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3.2 Linguistic & Theological Distinctions + 4 Levels -->
+      <div class="asymmetric-split-reverse">
+        <article class="asym-card-emerald">
+          <h3 class="card-heading-gold">قرآن سے تعلق کے چار درجات</h3>
+          <p style="color:var(--on-emerald-muted); margin-top:0;">قرآنِ حکیم کے ساتھ ہر مومن کا تعلق ان چار بتدریج مراحل سے مکمل ہوتا ہے:</p>
+          <ol class="prose-list" style="color:var(--on-emerald);">
+            <li><strong>تلاوت (Recitation):</strong> عربی الفاظ (<em>نظمِ قرآن</em>) کو درست تلفظ و تجوید کے ساتھ پڑھنا۔</li>
+            <li><strong>فہم (Understanding):</strong> الٰہی کلام کے معانی (<em>مَعَانی</em>) کو سمجھنا۔</li>
+            <li><strong>تدبر (Reflection):</strong> ہر آیت میں پوشیدہ مخصوص پیغام پر غور و فکر کرنا۔</li>
+            <li><strong>عمل (Implementation):</strong> قرآنی ہدایت کو اپنے فیصلوں اور کردار میں نافذ کرنا۔</li>
+          </ol>
+        </article>
+
+        <article class="asym-card">
+          <h3 class="card-heading">اہم لسانی و اعتقادی امتیازات</h3>
+          <ul class="prose-list">
+            <li><strong>بصارت بمقابلہ بصیرت بمقابلہ بصائر (28:43):</strong> <em>بصارت</em> ظاہری آنکھ کی بینائی ہے؛ <em>بصیرت</em> دل کی اندرونی نظر ہے؛ اور <em>بصائر</em> (جمع) سے مراد قرآن و تورات بطور روحانی روشنی ہیں جو انسانی روح کو منور کرتی ہیں۔</li>
+            <li><strong>حاضر و ناظر کے عقیدے کی تردید (28:44–46):</strong> اللہ تعالیٰ صراحتاً نبی کریم ﷺ کو فرماتے ہیں کہ آپ نہ کوہِ طور پر جسمانی طور پر موجود تھے اور نہ مدین میں۔ ہر جگہ موجود ہونا (<em>حاضر</em>) اور سب احوال دیکھنا (<em>ناظر</em>) صرف اللہ کی صفت ہے؛ نبی ﷺ نے تاریخ محض وحیِ الٰہی (<em>وحی</em>) سے جانی۔</li>
+            <li><strong>1,500 سالہ نبوی وقفہ (28:46):</strong> حضرت اسماعیل (علیہ السلام) اور نبی کریم ﷺ کے درمیان <strong>1,500 سال</strong> (<em>ڈیڑھ ہزار سال</em>) کا وقفہ گزرا جس میں عرب قبائل میں کوئی براہِ راست ڈرانے والا نبی نہیں بھیجا گیا۔</li>
+            <li><strong>«سِحْرَانِ» کی دو تفسیریں (28:48):</strong> منکرین نے کہا "یہ دو جادو ہیں جو ایک دوسرے کی مدد کر رہے ہیں": اس سے مراد یا تو <strong>دو کتابیں</strong> (تورات اور قرآن) ہیں یا <strong>دو انبیاء</strong> (موسیٰ اور محمد علیہم السلام)۔</li>
+            <li><strong>جاننا بمقابلہ ماننا (Knowing vs. Accepting — 28:56):</strong> آیت <span style="font-family:var(--font-quran); font-size:1.15rem;">«إِنَّكَ لَا تَهْدِي مَنْ أَحْبَبْتَ»</span> ابو طالب (عبد مناف) کے بسترِ مرگ پر نازل ہوئی۔ محض علمی طور پر جاننا (<em>جاننا</em>) بیکار ہے جب تک دل سے تسلیم و اطاعت (<em>ماننا</em>) نہ ہو۔</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. A — AMLI ITLAAQ -->
+    <section id="sec-a" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 4 · A — Amli Itlaaq</span>
+          <h2 class="section-title">عملی اطلاق، گھریلو آداب اور مسنون وظائف</h2>
+          <p class="section-subtitle">گھر کے اندر "سلامتی والا رویہ"، سنت کے مطابق طعنوں کا 3 مرحلہ جواب اور روزمرہ مسنون دعائیں۔</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="asym-card">
+          <h3 class="card-heading">خاندانی زندگی اور گھریلو نرمی (سلامتی والا رویہ)</h3>
+          <ul class="prose-list">
+            <li><strong>حیا اور حدود:</strong> روزمرہ میل جول، گفتگو اور چال ڈھال میں حضرت موسیٰ (علیہ السلام) اور حضرت شعیب (علیہ السلام) کی بیٹیوں (28:25–26) کی حیا کو اپنائیں۔</li>
+            <li><strong>بچوں میں پختگی اور ذمہ داری پیدا کرنا:</strong> امِّ موسیٰ نے اپنی <strong>11 سے 13 سالہ بیٹی</strong> کو ایک نہایت اہم اور حکمت پر مبنی مشن («قُصِّيهِ») سونپا۔ والدین کو چاہیے کہ بچپن ہی سے بچوں میں ذمہ داری، سلیقہ مندی اور اخلاقی کردار کی تربیت کریں۔</li>
+            <li><strong>لَغو (Laghw) سے اجتناب:</strong> غیبت، طعنوں اور فضول بحثوں سے وقار کے ساتھ کنارہ کشی اختیار کرتے ہوئے اعلان کریں:
+              <div class="quran-verse" style="font-size:1.25rem; margin-top:var(--space-xs);">«لَنَا أَعْمَالُنَا وَلَكُمْ أَعْمَالُكُمْ سَلَامٌ عَلَيْكُمْ لَا نَبْتَغِي الْجَاهِلِينَ»</div>
+              <span class="translation-note">(آیت 28:55)</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="asym-card-mirror">
+          <h3 class="card-heading">گالی گلوچ اور طعنوں پر 3 مرحلہ سنت ردِعمل (28:54–55)</h3>
+          <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom:var(--space-sm);">
+            <rect x="4" y="4" width="372" height="177" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect x="260" y="28" width="98" height="126" rx="10" fill="var(--emerald-deep)" stroke="var(--gold-antique)" stroke-width="1"/>
+            <text x="309" y="56" text-anchor="middle" fill="var(--gold-antique)" font-size="12" font-weight="700">مرحلہ 1</text>
+            <text x="309" y="88" text-anchor="middle" fill="var(--on-emerald)" font-size="14" font-weight="700">خاموشی</text>
+            <text x="309" y="114" text-anchor="middle" fill="var(--on-emerald-muted)" font-size="10.5">اشتعال پر مکمل</text>
+            <text x="309" y="130" text-anchor="middle" fill="var(--on-emerald-muted)" font-size="10.5">ضبط و سکوت</text>
+
+            <path d="M256 91 L238 91" stroke="var(--gold-antique)" stroke-width="2"/>
+
+            <rect x="138" y="28" width="98" height="126" rx="10" fill="var(--teal-wash)" stroke="var(--teal-accent)" stroke-width="1"/>
+            <text x="187" y="56" text-anchor="middle" fill="var(--teal-accent)" font-size="12" font-weight="700">مرحلہ 2</text>
+            <text x="187" y="88" text-anchor="middle" fill="var(--emerald-deep)" font-size="14" font-weight="700">معاف کرنا</text>
+            <text x="187" y="114" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">اللہ کی رضا کے لیے</text>
+            <text x="187" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">دل سے درگزر</text>
+
+            <path d="M134 91 L116 91" stroke="var(--gold-antique)" stroke-width="2"/>
+
+            <rect x="16" y="28" width="98" height="126" rx="10" fill="var(--gold-wash)" stroke="var(--gold-antique)" stroke-width="1"/>
+            <text x="65" y="56" text-anchor="middle" fill="var(--gold-text)" font-size="12" font-weight="700">مرحلہ 3</text>
+            <text x="65" y="84" text-anchor="middle" fill="var(--emerald-deep)" font-size="13" font-weight="700">بھلائی اور</text>
+            <text x="65" y="102" text-anchor="middle" fill="var(--emerald-deep)" font-size="13" font-weight="700">ہدایت کی دعا</text>
+            <text x="65" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">احسان اور خیر خواہی</text>
+          </svg>
+          <ol class="prose-list">
+            <li><strong>خاموشی:</strong> اشتعال دلائے جانے پر مکمل خاموشی اختیار کرنا۔</li>
+            <li><strong>معاف کرنا:</strong> اللہ کی رضا کے لیے دل سے معاف کر دینا۔</li>
+            <li><strong>بھلائی اور ہدایت کی دعا:</strong> ان کے ساتھ بھلائی کرنا اور ان کی ہدایت کی دعا کرنا۔</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Prescriptions -->
+      <div class="card-grid">
+        <article class="asym-card-gold">
+          <span class="tag-gold">نسخہ 1 · حاجات کا وظیفہ</span>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">«رَبِّ إِنِّي لِمَا أَنْزَلْتَ...» کا وظیفہ</h3>
+          <div class="quran-verse" style="background-color:var(--surface-container-low);">«رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ»</div>
+          <p>روزگار کی ضرورت، مالی تنگی، تنہائی یا نیک ہمسفر کی تلاش کے وقت آیت 28:24 کثرت سے پڑھیں۔</p>
+        </article>
+
+        <article class="asym-card">
+          <span class="tag-teal">نسخہ 2 · 3 الٰہی ضمانتیں</span>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">روزانہ حفاظت کا مسنون نسخہ</h3>
+          <div class="quran-verse" style="background-color:var(--teal-wash); border-right-color:var(--teal-accent);">«بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ»</div>
+          <p>گھر سے نکلتے وقت پڑھیں تاکہ تین الٰہی ضمانتیں حاصل ہوں: <strong>ہدایت</strong> (Guidance)، <strong>کفایت</strong> (Sufficiency)، اور <strong>وقایت</strong> (Protection)۔</p>
+        </article>
+
+        <article class="asym-card-mirror">
+          <span class="tag-gold">نسخہ 3 · رَبَطْنَا عَلَى قَلْبِهَا</span>
+          <h3 class="card-heading" style="margin-top:var(--space-sm);">دل کی مضبوطی کا وظیفہ</h3>
+          <div class="quran-verse">«يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ»</div>
+          <p>شدید آزمائشوں میں دل کی استقامت (<em>رَبَطْنَا عَلَى قَلْبِهَا</em>) کے لیے روزانہ اس دعا کا ورد کریں۔</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. R — GHOR-O-FIKR WA QALBI JA'IZAH -->
+    <section id="sec-r" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 5 · R — Ghor-o-Fikr wa Qalbi Ja'izah</span>
+          <h2 class="section-title">غور و فکر و قلبی جائزہ (خود احتسابی)</h2>
+          <p class="section-subtitle">"فَأَلْقِيهِ" کا لمحہ، دل کی ہانڈی اور زبان کی ڈوئی کی مثال، اور قلبی حالت کے 5 احتسابی سوالات۔</p>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <article class="asym-card-emerald">
+            <h3 class="card-heading-gold">"فَأَلْقِيهِ" (فاَلْقِيهِ) کا لمحہ</h3>
+            <p style="color:var(--on-emerald); font-size:1.05rem; margin:0;">
+              "آپ کی زندگی میں آپ کا <strong>«فَأَلْقِيهِ»</strong> کا لمحہ کب آیا؟ وہ کون سا زہریلا تعلق، گناہ، بری عادت یا دنیاوی خوف تھا جسے آپ نے صرف اللہ کے احکام اور وعدوں پر بھروسہ کرتے ہوئے مضبوطی سے دریا میں ڈال دیا؟"
+            </p>
+          </article>
+
+          <article class="asym-card">
+            <h3 class="card-heading">ہانڈی اور ڈوئی (چمچے) کی مثال</h3>
+            <p>زبان ڈوئی (چمچہ) ہے اور دل ہانڈی ہے۔ ڈوئی وہی نکال کر پیش کرتی ہے جو ہانڈی کے اندر پک رہا ہو۔ اگر دل میں پاکیزگی اور تقویٰ ہو گا تو زبان سے سکون (<em>سکون</em>) اور حکمت نکلے گی۔</p>
+            <svg viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="4" width="372" height="112" rx="10" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Pot (Heart) -->
+              <rect x="225" y="34" width="120" height="62" rx="18" fill="var(--emerald-deep)" stroke="var(--gold-antique)" stroke-width="1.5"/>
+              <text x="285" y="61" text-anchor="middle" fill="var(--gold-antique)" font-size="13" font-weight="700">دل = ہانڈی</text>
+              <text x="285" y="81" text-anchor="middle" fill="var(--on-emerald)" font-size="11">پاکیزگی اور تقویٰ</text>
+
+              <!-- Arrow -->
+              <path d="M218 65 L172 65" stroke="var(--teal-accent)" stroke-width="2"/>
+              <polygon points="172,60 162,65 172,70" fill="var(--teal-accent)"/>
+
+              <!-- Ladle (Tongue) -->
+              <rect x="24" y="34" width="130" height="62" rx="10" fill="var(--gold-wash)" stroke="var(--gold-antique)" stroke-width="1.5"/>
+              <text x="89" y="61" text-anchor="middle" fill="var(--emerald-deep)" font-size="13" font-weight="700">زبان = ڈوئی</text>
+              <text x="89" y="81" text-anchor="middle" fill="var(--teal-accent)" font-size="11">خروج: سکون و حکمت</text>
+            </svg>
+          </article>
+        </div>
+
+        <!-- Interactive Heart-State Self-Audit Checklist -->
+        <aside class="asym-card-mirror">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="card-heading" style="margin:0;">قلبی جائزے کی فہرست (Qalbi Ja'izah)</h3>
+            <span id="audit-count-badge" class="tag-teal">0 / 5 مکمل</span>
+          </div>
+          <div class="progress-bar-track" style="margin-bottom:var(--space-md);">
+            <div id="audit-progress-fill" class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <div id="audit-checklist-container" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. T — MUSTAQIL TABDEELI KA 'AHAD -->
+    <section id="sec-t" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 6 · T — Mustaqil Tabdeeli ka 'Ahad</span>
+          <h2 class="section-title">مستقل تبدیلی کا عہد، 7 روزہ منصوبہ اور شبانہ محاسبہ</h2>
+          <p class="section-subtitle">ایک ہفتے کا عملی تفسیری لائحہ عمل، سونے سے پہلے 3 احتسابی سوالات اور اختتامی دعا۔</p>
+        </div>
+      </div>
+
+      <!-- 7-Day Action Plan Table with Interactive Tracking -->
+      <div class="asym-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="card-heading" style="margin:0;">1. سات روزہ عملی منصوبے کا جدول (7-Day Action Plan)</h3>
+          <span id="plan-count-badge" class="tag-gold">0 / 7 دن مکمل</span>
+        </div>
+        <div class="table-wrap" style="border-radius:var(--rounded);">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:8%;">تکمیل</th>
+                <th style="width:12%;">دن</th>
+                <th style="width:26%;">مرکزی پہلو</th>
+                <th>مخصوص عملی عہد (عملی عہد)</th>
+              </tr>
+            </thead>
+            <tbody id="seven-day-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <!-- Nightly Muhasabah -->
+        <article class="asym-card-mirror">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 class="card-heading" style="margin:0;">2. سونے سے قبل روزانہ کا محاسبہ</h3>
+            <span id="muhasabah-count-badge" class="tag-teal">0 / 3</span>
+          </div>
+          <div id="muhasabah-container" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </article>
+
+        <!-- Concluding Supplication -->
+        <article class="asym-card-emerald">
+          <h3 class="card-heading-gold">3. اختتامی روحانی عزم اور دعا</h3>
+          <div class="quran-verse-dark">«سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»</div>
+          <p style="color:var(--on-emerald); line-height:1.9; margin:var(--space-md) 0 0 0;">
+            "اے اللہ! ہمارے دلوں کو اس طرح مضبوط فرما جس طرح تو نے امِّ موسیٰ کے دل کو مضبوط فرمایا! ہمیں سچا توکل عطا فرما، ہماری روحوں کو خُلقِ حسن (اعلیٰ اخلاق) سے مزین فرما، قرآن کو ہمارے دلوں کی بہار بنا دے، اور آخری سانس تک ہمیں صراطِ مستقیم پر گامزن رکھ!"
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7A. DEDICATED SECTION: QURANI AYAH WITHOUT CLARIFICATION -->
+    <section id="sec-tadabbur" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">خصوصی تعاملی حصہ 1 · خالص تلاوت و تدبر</span>
+          <h2 class="section-title">قرآنی آیت بغیر وضاحت کے (Qurani Ayah Without Clarification)</h2>
+          <p class="section-subtitle">کلامِ الٰہی کے براہِ راست الفاظ پر توجہ مرکوز کرنے کے لیے کوئی ایک آیت منتخب کریں — بغیر کسی تشریح یا ترجمے کے خالص عربی متن۔</p>
+        </div>
+      </div>
+
+      <div class="asym-card">
+        <div class="control-bar" id="tadabbur-tabs" role="tablist" aria-label="آیات کا انتخاب"></div>
+        <div id="tadabbur-display" style="margin-top:var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- 7B. DEDICATED SECTION: VERSE 7 GRAMMATICAL BREAKDOWN -->
+    <section id="sec-grammar" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">خصوصی تعاملی حصہ 2 · نحو، صرف اور بلاغت</span>
+          <h2 class="section-title">آیت 28:7 مع ترجمہ و نحوی، صرفی و بلاغی تجزیہ</h2>
+          <p class="section-subtitle">آیت کے کسی بھی جزو پر کلک کریں اور اس کا ترجمہ، نحوی ترکیب (Syntax)، صرفی مادہ (Morphology) اور بلاغی نکتہ (Rhetoric) ملاحظہ کریں۔</p>
+        </div>
+      </div>
+
+      <div class="asym-card-mirror">
+        <p style="margin:0 0 var(--space-sm) 0; font-weight:700; color:var(--emerald-deep);">کلمہ یا جملہ منتخب کریں:</p>
+        <div class="verse7-tokens" id="v7-token-bar"></div>
+        <div id="v7-breakdown-panel" style="margin-top:var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- 7C. DEDICATED SECTION: HADITH WITH MEANING -->
+    <section id="sec-hadith" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">خصوصی تعاملی حصہ 3 · نبوی ارشادات</span>
+          <h2 class="section-title">احادیثِ مبارکہ مع مفہوم اور تفسیری ربط</h2>
+          <p class="section-subtitle">نیت کی خالصیت (سیدہ آسیہ رضی اللہ عنہا کے تناظر میں) اور امتِ مسلمہ و بنی اسرائیل کی مشابہت پر احادیث کا مطالعہ۔</p>
+        </div>
+      </div>
+
+      <div class="asym-card">
+        <div class="control-bar" id="hadith-tabs">
+          <button type="button" class="tab-btn is-active" onclick="selectHadith(0)">حدیث 1: اعمال کا دارومدار نیتوں پر ہے</button>
+          <button type="button" class="tab-btn" onclick="selectHadith(1)">حدیث 2: دو جوتوں کی مثال (مثالیل)</button>
+        </div>
+        <div id="hadith-panel" style="margin-top:var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- 7D. DEDICATED SECTION: STORIES & HISTORICAL ANECDOTES -->
+    <section id="sec-stories" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">خصوصی تعاملی حصہ 4 · قصص و تمثیلات</span>
+          <h2 class="section-title">قصص و تاریخی واقعات (Stories &amp; Historical Anecdotes)</h2>
+          <p class="section-subtitle">مدین میں حضرت موسیٰ (علیہ السلام) کے 2 منٹ کے فیصلہ کن عمل اور مثنوی کی تمثیل (چوروں اور صاحبِ خانہ) کا تعاملی جائزہ۔</p>
+        </div>
+      </div>
+
+      <div class="asym-card-gold">
+        <div class="control-bar" id="story-tabs">
+          <button type="button" class="tab-btn is-active" onclick="selectStory(0)">حکایت 1: مدین میں 2 منٹ کا عمل (آیات 23–28)</button>
+          <button type="button" class="tab-btn" onclick="selectStory(1)">حکایت 2: مثنوی سے چوروں اور صاحبِ خانہ کی تمثیل</button>
+        </div>
+        <div id="story-panel" style="margin-top:var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- 8. 5-QUESTION HORIZONTAL MCQ QUIZ -->
+    <section id="sec-quiz" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">حصہ 8 · فہمِ درس کا امتحان</span>
+          <h2 class="section-title">سورۃ القصص H-E-A-R-T کوئز (5 سوالات)</h2>
+          <p class="section-subtitle">ایک وقت میں ایک سوال، تین افقی اختیارات (1 مکمل درست اور 2 جزوی درست)، ہر انتخاب پر فوری وضاحتی تبصرہ اور لائیو اسکور۔</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-root">
+        <div class="quiz-topbar">
+          <div>
+            <span id="quiz-step-label" style="font-family:var(--font-label); font-weight:700; color:var(--teal-accent);">سوال 1 از 5</span>
+            <div class="progress-bar-track" style="width:220px; margin-top:var(--space-xs);">
+              <div id="quiz-progress-fill" class="progress-bar-fill" style="width:20%;"></div>
+            </div>
+          </div>
+          <div class="quiz-score-pill">
+            <span>لائیو اسکور:</span>
+            <span id="quiz-score-text" style="font-family:var(--font-mono);">0 / 5</span>
+          </div>
+        </div>
+
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>تفسیرِ سورۃ القصص — ہارٹ (H-E-A-R-T) تفسیری فریم ورک (معلمہ امِ ذیشان)</div>
+      <div>ماخذ: معارف القرآن و نوٹ بک تفسیری خلاصہ (تمام آیات و احادیث اصل عربی متن میں محفوظ)</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ====== DATA DEFINITIONS (Template Literals Only) ======
+    const AUDIT_ITEMS = [
+      {
+        title: `شخصیت بمقابلہ کردار (Personality vs. Character)`,
+        question: `کیا میں صرف ظاہری نمائش (شخصیت) پر توجہ دے رہا ہوں، یا اس کردار (کردار) کو سنوار رہا ہوں جو تنہائی میں ہوتا ہے جب کوئی نہیں دیکھ رہا؟`
+      },
+      {
+        title: `جاننا بمقابلہ ماننا (Knowing vs. Accepting)`,
+        question: `کیا اسلام کا میرا علم محض کتابی اور علمی (جاننا) ہے، یا میں نے اپنے دل کو اس کے احکام کے سامنے مکمل جھکا کر تسلیم (ماننا) کر لیا ہے؟`
+      },
+      {
+        title: `ہمدردی بمقابلہ محض ترس (Empathy vs. Sympathy)`,
+        question: `کیا میں صرف سطحی ترس کھاتا ہوں، یا واقعی دوسروں کا درد محسوس کر کے (ہمدردی) عملی مدد کے لیے آگے بڑھتا ہوں؟`
+      },
+      {
+        title: `طعنوں پر ردِعمل (Response to Insults)`,
+        question: `تنقید یا طعنوں کے وقت کیا میں غصے سے پلٹ کر جواب دیتا ہوں، یا سنت کے 3 مراحل (خاموشی، معافی، ہدایت کی دعا) پر عمل کرتا ہوں؟`
+      },
+      {
+        title: `خالص نیت (حُسنِ نیت)`,
+        question: `سیدہ آسیہ (رضی اللہ عنہا) کی طرح، کیا میرے روزمرہ خاندانی فرائض اللہ کی رضا کی خالص نیت کے ساتھ ادا ہو رہے ہیں؟`
+      }
+    ];
+
+    const SEVEN_DAY_PLAN = [
+      {
+        day: `دن 1`,
+        focus: `"فَأَلْقِيهِ" کی قربانی`,
+        resolve: `ایک مخصوص پوشیدہ گناہ یا بری عادت کی نشاندہی کریں اور اللہ کی خاطر اسے توبہ کے دریا میں ڈال دیں۔`
+      },
+      {
+        day: `دن 2`,
+        focus: `حاجات کی دعا (28:24)`,
+        resolve: `روحانی اور دنیاوی حاجات کے لیے ہر نماز کے بعد 7 مرتبہ «رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ» پڑھیں۔`
+      },
+      {
+        day: `دن 3`,
+        focus: `روزانہ حفاظت کا وظیفہ`,
+        resolve: `گھر سے نکلتے وقت یا کوئی بڑا فیصلہ کرتے ہوئے «بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ...» کو معمول کا حصہ بنائیں۔`
+      },
+      {
+        day: `دن 4`,
+        focus: `3 مرحلہ سنت ردِعمل`,
+        resolve: `طعنوں یا بدتمیزی کا سامنا ہونے پر مکمل خاموشی، دلی معافی اور خاموش دعا کی عملی مشق کریں۔`
+      },
+      {
+        day: `دن 5`,
+        focus: `صفر لَغو اور حیا`,
+        resolve: `غیبت، طنز اور فضول گفتگو سے سختی سے پرہیز کریں۔ عوامی معاملات میں نگاہ اور چال ڈھال کی حفاظت کریں۔`
+      },
+      {
+        day: `دن 6`,
+        focus: `خاندانی رابطے کا وقت`,
+        resolve: `اسکرین سے پاک 20 منٹ خاندان کے لیے مختص کریں اور مادری زبان میں ترجمے کے ساتھ قرآنی آیات پڑھیں۔`
+      },
+      {
+        day: `دن 7`,
+        focus: `قلبی جائزہ و محاسبہ`,
+        resolve: `تنہائی میں بیٹھ کر اپنا خود احتساب کریں اور کردار کی نشوونما، نیت کی صفائی اور روحانی پیش رفت کا جائزہ لیں۔`
+      }
+    ];
+
+    const MUHASABAH_ITEMS = [
+      `کیا آج میرے 2 منٹ کے فیصلوں میں بے لوث کردار (کردار) جھلکا یا خود غرض سہولت؟`,
+      `کیا میں نے گھریلو تلخیوں کا جواب نرمی (نرمی) اور سنتِ نبوی ﷺ کے ضبط سے دیا؟`,
+      `کیا آج رات آنکھیں بند کرنے سے قبل میرا دل بغض، حسد اور تکبر سے مکمل پاک ہے؟`
+    ];
+
+    const TADABBUR_AYAAT = [
+      {
+        ref: `28:1–2`,
+        arabic: `«طسم . تِلْكَ آيَاتُ الْكِتَابِ الْمُبِينِ»`
+      },
+      {
+        ref: `28:3`,
+        arabic: `«نَتْلُو عَلَيْكَ مِنْ نَبَإِ مُوسَى وَفِرْعَوْنَ بِالْحَقِّ لِقَوْمٍ يُؤْمِنُونَ»`
+      },
+      {
+        ref: `28:5`,
+        arabic: `«وَنُرِيدُ أَنْ نَمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِينَ»`
+      },
+      {
+        ref: `28:24`,
+        arabic: `«رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ»`
+      },
+      {
+        ref: `28:55`,
+        arabic: `«لَنَا أَعْمَالُنَا وَلَكُمْ أَعْمَالُكُمْ سَلَامٌ عَلَيْكُمْ لَا نَبْتَغِي الْجَاهِلِينَ»`
+      },
+      {
+        ref: `28:85`,
+        arabic: `«إِنَّ الَّذِي فَرَضَ عَلَيْكَ الْقُرْآنَ لَرَادُّكَ إِلَى مَعَادٍ»`
+      }
+    ];
+
+    const VERSE7_SEGMENTS = [
+      {
+        token: `وَأَوْحَيْنَا`,
+        category: `الہام بمقابلہ وحی`,
+        meaning: `اور ہم نے دل میں بات ڈالی (الہام فرمایا)`,
+        syntax: `واو عاطفہ + فعلِ ماضی مبنی بر سکون + ضمیرِ متکلم مع الغیر «نا» بطور فاعل۔`,
+        morphology: `بابِ افعال (أَوْحَى / يُوحِي)، مادہ «و-ح-ی»؛ جمع متکلم عظمت کے صیغے میں۔`,
+        rhetoric: `یہاں «وَحْي» سے مراد نبوت کی وحی نہیں بلکہ ایک نیک ولیّہ خاتون کو عطا کردہ قلبی الہام (Ilham) ہے، اور «نا» کا صیغہ الٰہی عظمت و حفاظت کو ظاہر کرتا ہے۔`
+      },
+      {
+        token: `إِلَى أُمِّ مُوسَى`,
+        category: `مقام و نسبت`,
+        meaning: `موسیٰ (علیہ السلام) کی والدہ کی طرف`,
+        syntax: `«إِلَى» حرفِ جر + «أُمِّ» مجرور و مضاف + «مُوسَى» مضاف الیہ (ممنوع من الصرف، تقدیراً مجرور)۔`,
+        morphology: `«أُمّ» اسمِ مفرد مؤنث؛ «مُوسَى» اسمِ عَلَم عجمی۔`,
+        rhetoric: `قرآن میں امِّ موسیٰ کا ذاتی نام مخفی رکھا گیا اور «أُمِّ مُوسَى» کی نسبت ذکر کی گئی، تاکہ واضح ہو کہ اللہ کے ہاں دنیاوی شہرت کے بجائے کردار (Kirdar) کی قدر ہے۔`
+      },
+      {
+        token: `أَنْ أَرْضِعِيهِ`,
+        category: `پہلا حکم (Command 1)`,
+        meaning: `کہ انہیں دودھ پلاؤ`,
+        syntax: `«أَنْ» تفسیریہ/مصدریہ + «أَرْضِعِي» فعلِ امر مبنی بر حذفِ نون + یائے مخاطبہ فاعل + ضمیر «هِ» مفعول بہ۔`,
+        morphology: `بابِ افعال (أَرْضَعَ / يُرْضِعُ) سے امر واحد مؤنث حاضر، مادہ «ر-ض-ع»۔`,
+        rhetoric: `امِّ موسیٰ کے لیے پہلا فوری اور فطری حکم — ماں کی مامتا کو تسلی دیتے ہوئے عملی آغاز کا تعین۔`
+      },
+      {
+        token: `فَأَلْقِيهِ فِي الْيَمِّ`,
+        category: `دوسرا حکم (Command 2)`,
+        meaning: `پھر جب خوف ہو تو انہیں دریائے نیل میں ڈال دو`,
+        syntax: `فاء جزائیہ (شرط «فَإِذَا خِفْتِ عَلَيْهِ» کا جواب) + «أَلْقِي» فعلِ امر + ضمیر «هِ» مفعول + «فِي الْيَمِّ» جار مجرور۔`,
+        morphology: `بابِ افعال (أَلْقَى / يُلْقِي) سے امر واحد مؤنث حاضر، مادہ «ل-ق-ی»۔ «الْيَمّ» بمعنی عظیم دریا (نیل)۔`,
+        rhetoric: `ظاہری اعتبار سے خوفناک مگر روحانی اعتبار سے توکل کی انتہا: جب فرعونی خطرے کا خوف ہو تو بچے کو خود دریا کے سپرد کر دینا۔`
+      },
+      {
+        token: `وَلَا تَخَافِي وَلَا تَحْزَنِي`,
+        category: `دو ممانعتیں (2 Prohibitions)`,
+        meaning: `اور نہ خوف کرو اور نہ غم کرو`,
+        syntax: `«لَا» ناہیہ جازمہ + مضارع مجزوم بحذفِ نون + یائے مخاطبہ فاعل (دونوں افعال میں)۔`,
+        morphology: `«تَخَافِي» از خاف/یخاف (مادہ خ-و-ف)؛ «تَحْزَنِي» از حزن/یحزن (مادہ ح-ز-ن)۔`,
+        rhetoric: `دو ممانعتوں میں نہایت دقیق فرق: «لَا تَخَافِي» مستقبل کے خطرات (ڈوبنے یا قتل ہونے) کے اندیشے سے روکتا ہے، اور «لَا تَحْزَنِي» حال کی جدائی کے غم سے تسلی دیتا ہے۔`
+      },
+      {
+        token: `إِنَّا رَادُّوهُ إِلَيْكِ وَجَاعِلُوهُ مِنَ الْمُرْسَلِينَ`,
+        category: `دو وعدے (2 Promises)`,
+        meaning: `بے شک ہم انہیں ضرور تمہاری طرف لوٹانے والے ہیں اور انہیں رسولوں میں سے بنانے والے ہیں`,
+        syntax: `«إِنَّ» حرفِ مشبہ بالفعل + «نا» اسمِ إِنَّ + «رَادُّوهُ» و «جَاعِلُوهُ» خبر (اسمِ فاعل مضاف بسوئے ضمیر، نونِ جمع اضافت سے محذوف) + «مِنَ الْمُرْسَلِينَ» جار مجرور۔`,
+        morphology: `«رَادُّونَ» (اسمِ فاعل، مادہ ر-د-د) اور «جَاعِلُونَ» (اسمِ فاعل، مادہ ج-ع-ل)؛ «الْمُرْسَلِينَ» اسمِ مفعول جمع مذکر سالم از بابِ افعال۔`,
+        rhetoric: `فعل کے بجائے «إِنَّ» کے ساتھ جملہ اسمیہ اور اسمِ فاعل کا استعمال دو قطعی الٰہی وعدوں (واپسی اور رسالت) کے حتمی وقوع اور ثبات کو بیان کرتا ہے۔`
+      }
+    ];
+
+    const HADITH_DATA = [
+      {
+        title: `حدیث 1: اعمال کا دارومدار نیتوں پر ہے (حُسنِ نیت)`,
+        arabic: `«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»`,
+        meaning: `بے شک تمام اعمال کا دارومدار نیتوں پر ہے، اور ہر شخص کو وہی کچھ ملے گا جس کی اس نے نیت کی۔`,
+        connection: `تفسیرِ سورۃ القصص میں اس کا براہِ راست اطلاق سیدہ آسیہ (رضی اللہ عنہا) اور فرعون کے ردِعمل میں نظر آتا ہے (آیت 28:9)۔ دونوں نے ایک ہی شیرخوار بچے موسیٰ (علیہ السلام) کو دیکھا، مگر سیدہ آسیہ نے اپنی پاکیزہ نیت (حُسنِ نیت) کے سبب ایمان کی دولت پائی اور فرعون اپنے تکبر کے باعث محروم رہا۔ قلبی جائزے میں بھی سکھایا گیا کہ روزمرہ گھریلو فرائض اگر اللہ کی رضا کی خالص نیت سے ہوں تو عبادت بن جاتے ہیں۔`
+      },
+      {
+        title: `حدیث 2: دو جوتوں کی مثال (مثالیل — Two Shoes Analogy)`,
+        arabic: `«لَتَتَّبِعُنَّ سَنَنَ مَنْ قَبْلَكُمْ شِبْرًا بِشِبْرٍ وَذِرَاعًا بِذِرَاعٍ» (حَذْوَ النَّعْلِ بِالنَّعْلِ — دو جوتوں کے دو پیر)`,
+        meaning: `تم لوگ ضرور بالضرور اپنے سے پہلی امتوں کے طریقوں کی پیروی کرو گے، بالشت بھر بالشت اور ہاتھ بھر ہاتھ (بالکل ایک جوڑی کے دو جوتوں کی طرح)۔`,
+        connection: `نبی کریم ﷺ نے وضاحت فرمائی کہ امتِ مسلمہ اور بنی اسرائیل ایک ہی جوڑی کے دو جوتوں (Do joote ke do pair) کی مانند ہیں — جو قدم بہ قدم بالکل ایک جیسے تاریخی راستے پر چلتے ہیں۔ اسی لیے سورۃ القصص میں بنی اسرائیل اور فرعون کے حالات کا مطالعہ مسلمانوں کے لیے اخلاقی زوال سے بچنے کا ایک ناگزیر آئینہ ہے۔`
+      }
+    ];
+
+    const STORY_DATA = [
+      {
+        title: `مدین میں 2 منٹ کا عمل (آیات 23 تا 28)`,
+        badge: `قرآنی واقعہ · کردار سازی`,
+        paragraphs: [
+          `مصر سے طویل سفر طے کر کے تھکے ماندے جب حضرت موسیٰ (علیہ السلام) مدین کے کنویں پر پہنچے تو دیکھا کہ مردوں کا ہجوم جانوروں کو پانی پلا رہا ہے اور دو باحیا بہنیں ایک طرف منتظر کھڑی ہیں۔ انہوں نے بغیر کسی اجرت کی توقع کے آگے بڑھ کر کنویں کا وہ بھاری پتھر اٹھایا جسے اٹھانے کے لیے عام طور پر 10 آدمی درکار ہوتے تھے، اور ان کی بکریوں کو پانی پلا دیا۔`,
+          `یہ 2 منٹ کا بے لوث عمل انجام دے کر وہ کسی صلے کے منتظر نہ ہوئے بلکہ سائے میں جا کر اللہ کے حضور عاجزی سے دعا کی: «رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ» (28:24)۔ اس مختصر لمحے نے ان کے 4 بنیادی اوصاف نمایاں کر دیے: عملی ہمدردی (Empathy)، بہادری (Courage)، اخلاص و اخلاق (Sincerity) اور توکل (رجوع الی اللہ)۔`,
+          `ان کی حیا اور امانت داری تب مزید عیاں ہوئی جب انہوں نے نگاہ نیچی رکھی اور راستہ بتانے والی بیٹی کو اپنے پیچھے چلنے کا کہا۔ بیٹی کی گواہی پر انہیں «الْقَوِيُّ الْأَمِينُ» قرار دیا گیا، اور حضرت عبداللہ بن عباس (رضی اللہ عنہما) نے سعید بن جبیر (رحمۃ اللہ علیہ) کے استفسار پر تصدیق فرمائی کہ موسیٰ (علیہ السلام) نے 8 کے بجائے پورے 10 سال خدمت مکمل کی، کیونکہ انبیاء کرام ہمیشہ سب سے اعلیٰ اختیار کو پورا کرتے ہیں۔`
+        ]
+      },
+      {
+        title: `مثنوی سے چوروں اور صاحبِ خانہ کی تمثیل (قلبی بیداری و مراقبہ)`,
+        badge: `مثنویِ معنوی · روحانی تمثیل`,
+        paragraphs: [
+          `درسِ تفسیر میں "عملی اطلاق (A)" اور "قلبی جائزے (R)" کے تناظر میں مثنوی سے چوروں اور صاحبِ خانہ (مکان مالک) کی تمثیل قلبی بیداری اور نفسانی چوروں سے دل کے گھر کی حفاظت کو سمجھانے کے لیے بیان کی گئی ہے۔`,
+          `جب گھر کا مالک غافل یا سطحی مشاغل میں الجھا رہتا ہے تو چور گھر کے قیمتی اثاثے چرا لے جاتے ہیں؛ اسی طرح اگر انسان اپنے دل کی ہانڈی اور وقت کی حفاظت نہ کرے تو غفلت، لَغو گفتگو، زہریلے تعلقات اور پوشیدہ گناہ ایمان و کردار کی دولت چرا لیتے ہیں۔`,
+          `اس کا عملی علاج سورۃ القصص کے دو رہنما اصول ہیں: پہلا، طعنوں اور لَغو باتوں سے وقار کے ساتھ کنارہ کشی («لَا نَبْتَغِي الْجَاهِلِينَ» — 28:55)، اور دوسرا، ہر پوشیدہ برائی کو «فَأَلْقِيهِ» کی نیت سے توبہ کے دریا میں ڈال کر اپنے قلب کا روزانہ محاسبہ کرنا۔`
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `سفرِ ہجرت کے دوران رابغ کے مقام پر سورۃ القصص کے نزول اور آیت «لَرَادُّكَ إِلَى مَعَادٍ» (28:85) کا بنیادی پسِ منظر اور مفہوم کیا تھا؟`,
+        options: [
+          {
+            text: `نبی کریم ﷺ مکہ مکرمہ میں بیت اللہ کی جدائی پر آبدیدہ ہوئے، تو جبرائیل (علیہ السلام) نے 28:85 کے ذریعے آپ ﷺ کو فتحِ مکہ اور واپسی کی قطعی بشارت دی۔`,
+            isCorrect: true,
+            feedback: `مکمل درست! معارف القرآن کے مطابق آپ ﷺ کا غم بیت اللہ کی جدائی پر تھا اور رابغ میں 28:85 کے ذریعے مکہ واپسی و فتح کی بشارت عطا ہوئی۔`
+          },
+          {
+            text: `آپ ﷺ رابغ کے مقام پر مدینہ منورہ پہنچنے کی جلدی میں تھے، تاہم مکہ واپسی کی بشارت کے بجائے صرف صبر کی تلقین کی گئی۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: رابغ کا مقام تو درست ہے، مگر اصل رنج بیت اللہ کی جدائی کا تھا اور 28:85 میں فتحِ مکہ و واپسی کی واضح بشارت دی گئی تھی۔`
+          },
+          {
+            text: `مکہ سے ہجرت کے وقت آپ ﷺ اپنی دنیاوی آسائشوں کی جدائی پر غمگین ہوئے، اور اللہ تعالیٰ نے صرف مدینہ میں قیام کی تسلی عطا فرمائی۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: غم کا پسِ منظر ہجرت ہی تھا، لیکن رنج دنیاوی آسائشوں کا نہیں بلکہ کعبہ (بیت اللہ) کا تھا اور وعدہ مکہ واپسی کا تھا۔`
+          }
+        ]
+      },
+      {
+        question: `آیت 28:7 («وَأَوْحَيْنَا إِلَى أُمِّ مُوسَى...») میں امِّ موسیٰ کو دی گئی ہدایات کی روحانی نوعیت اور ساخت کیا ہے؟`,
+        options: [
+          {
+            text: `یہ نبوت کی وحی تھی جس میں صرف دو احکام (دودھ پلانا اور دریا میں ڈالنا) شامل تھے، جبکہ مستقبل کا کوئی وعدہ نہیں کیا گیا۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: دونوں احکام تو درست ہیں، مگر «وَأَوْحَيْنَا» یہاں ولیّہ کو دیا گیا الہام ہے، نبوت کی وحی نہیں، اور اس میں دو ممانعتیں اور دو وعدے بھی شامل تھے۔`
+          },
+          {
+            text: `یہ ایک ولیّہ کو عطا کردہ الہام تھا جس میں 2 احکام (دودھ پلانا، دریا میں ڈالنا)، 2 ممانعتیں (خوف نہ کرنا، غم نہ کرنا) اور 2 وعدے (واپسی اور رسالت) شامل تھے۔`,
+            isCorrect: true,
+            feedback: `مکمل درست! آیت 28:7 میں الہام کے تحت مکمل 2-2-2 ساخت (2 احکام، 2 ممانعتیں اور 2 وعدے) بیان ہوئی ہے۔`
+          },
+          {
+            text: `اس میں خوف اور غم دونوں سے منع کیا گیا، مگر دریائے نیل میں ڈالنے کا حکم نہیں بلکہ خود محل میں پہنچانے کا حکم دیا گیا تھا۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: دو ممانعتیں («لَا تَخَافِي وَلَا تَحْزَنِي») درست ہیں، مگر حکم دریائے نیل میں ڈالنے («فَأَلْقِيهِ فِي الْيَمِّ») کا تھا۔`
+          }
+        ]
+      },
+      {
+        question: `آیات 23–28 میں حضرت موسیٰ (علیہ السلام) کے مدین میں "2 منٹ کے عمل" اور دعا «رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ» سے کون سے اوصاف نمایاں ہوتے ہیں؟`,
+        options: [
+          {
+            text: `محض زبانی ہمدردی (Sympathy) اور جسمانی طاقت، جس کے بدلے میں انہوں نے فوراً اجرت کا مطالبہ کیا اور 8 سال خدمت کی۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: جسمانی طاقت (10 آدمیوں کا پتھر اٹھانا) تو درست ہے، مگر ان کا وصف عملی ہمدردی (Empathy) تھا، اجرت کا مطالبہ نہیں کیا اور ابن عباس (رضی اللہ عنہما) کے مطابق 10 سال خدمت کی۔`
+          },
+          {
+            text: `بہادری اور توکل نمایاں ہوئے، اور انہوں نے 10 سال خدمت مکمل کی، لیکن پانی پلانے کا عمل انہوں نے خود پہل کر کے نہیں بلکہ مزدوری طے کر کے کیا۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: بہادری، توکل اور 10 سالہ خدمت درست ہیں، مگر انہوں نے پانی پلانے کا عمل بغیر کسی مزدوری طے کیے خالص اخلاص و ہمدردی سے کیا۔`
+          },
+          {
+            text: `عملی ہمدردی (Empathy)، بہادری، اخلاص و اخلاق اور توکل — جس کے نتیجے میں «الْقَوِيُّ الْأَمِينُ» قرار پائے اور 10 سالہ خدمت مکمل کی۔`,
+            isCorrect: true,
+            feedback: `مکمل درست! یہی چاروں اوصاف مدین کے واقعے کا خلاصہ ہیں اور انہوں نے انبیاء کی سنت کے مطابق پورے 10 سال مکمل کیے۔`
+          }
+        ]
+      },
+      {
+        question: `آیات 28:43 تا 28:56 میں بیان کردہ "بصائر"، "حاضر و ناظر" اور "جاننا بمقابلہ ماننا" کے بارے میں کون سا بیان مکمل درست ہے؟`,
+        options: [
+          {
+            text: `بصائر سے مراد قرآن و تورات بطور روحانی بصیرت ہیں؛ حاضر و ناظر صرف اللہ کی صفت ہے؛ اور محض علم (جاننا) دل کی تسلیم (ماننا) کے بغیر کافی نہیں۔`,
+            isCorrect: true,
+            feedback: `مکمل درست! آیات 28:43–56 ان تینوں لسانی و اعتقادی نکات کو نہایت وضاحت کے ساتھ بیان کرتی ہیں۔`
+          },
+          {
+            text: `بصارت اور بصیرت دونوں کا مطلب ظاہری آنکھ کی بینائی ہے، تاہم ابو طالب کے واقعے (28:56) سے جاننا اور ماننا کا فرق ثابت ہوتا ہے۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: ابو طالب (28:56) سے جاننا بمقابلہ ماننا کا فرق تو درست ہے، مگر بصارت ظاہری آنکھ کی بینائی ہے جبکہ بصیرت دل کی اندرونی نظر اور بصائر (جمع) قرآن و تورات کی روحانی روشنی ہے۔`
+          },
+          {
+            text: `نبی کریم ﷺ کوہِ طور اور مدین میں جسمانی طور پر موجود تھے، تاہم حضرت اسماعیل اور آپ ﷺ کے درمیان 1,500 سال کا نبوی وقفہ گزرا۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: 1,500 سال کا نبوی وقفہ (28:46) درست ہے، مگر آیات 28:44–46 صراحتاً بیان کرتی ہیں کہ آپ ﷺ طور اور مدین میں جسمانی طور پر موجود نہیں تھے بلکہ وحی سے علم عطا ہوا۔`
+          }
+        ]
+      },
+      {
+        question: `سورۃ القصص کے مطابق طعنوں پر ردِعمل اور "فَأَلْقِيهِ" و "ہانڈی اور ڈوئی" کی مثال کا درست عملی مفہوم کیا ہے؟`,
+        options: [
+          {
+            text: `طعنوں پر صرف خاموشی اختیار کرنا کافی ہے، اور ہانڈی و ڈوئی کی مثال میں زبان کو ہانڈی جبکہ دل کو ڈوئی قرار دیا گیا ہے۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: خاموشی پہلا مرحلہ ضرور ہے مگر اس کے بعد دلی معافی اور ہدایت کی دعا بھی شامل ہے؛ نیز دل ہانڈی ہے اور زبان ڈوئی ہے۔`
+          },
+          {
+            text: `طعنوں پر 3 مراحل (خاموشی، معافی، بھلائی و ہدایت کی دعا) اپنانا، برے عمل کو اللہ کی خاطر دریا میں ڈال دینا (فَأَلْقِيهِ) اور دل کی ہانڈی کو تقویٰ سے پاک رکھنا تاکہ زبان کی ڈوئی سے سکون نکلے۔`,
+            isCorrect: true,
+            feedback: `مکمل درست! یہی تینوں عملی اصول ہارٹ (H-E-A-R-T) فریم ورک کے عملی و قلبی اطلاق کا خلاصہ ہیں۔`
+          },
+          {
+            text: `دل کی ہانڈی کو پاک رکھنا اور «فَأَلْقِيهِ» کی نیت سے گناہ چھوڑنا درست ہے، تاہم لغو باتوں کے جواب میں فوراً علمی مناظرہ کرنا سنت طریقہ ہے۔`,
+            isCorrect: false,
+            feedback: `جزوی درست: ہانڈی کی مثال اور «فَأَلْقِيهِ» درست ہیں، مگر آیت 28:55 کے مطابق لغو سے کنارہ کشی («سَلَامٌ عَلَيْكُمْ لَا نَبْتَغِي الْجَاهِلِينَ») اختیار کی جاتی ہے۔`
+          }
+        ]
+      }
+    ];
+
+    // ====== APPLICATION STATE ======
+    let appState = {
+      audit: [false, false, false, false, false],
+      sevenDay: [false, false, false, false, false, false, false],
+      muhasabah: [false, false, false],
+      tadabburIdx: 0,
+      v7Idx: 0,
+      hadithIdx: 0,
+      storyIdx: 0,
+      quizIdx: 0,
+      quizAnswers: [null, null, null, null, null],
+      quizDone: false
+    };
+
+    // ====== PERSISTENCE HELPERS ======
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          const msg = document.getElementById('save-status-msg');
+          if (msg) {
+            msg.textContent = `پیش رفت محفوظ ہو گئی`;
+          }
+        }
+      } catch (err) {
+        // Ignore transient host errors cleanly
+      }
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const totalChecks = appState.audit.length + appState.sevenDay.length + appState.muhasabah.length + QUIZ_QUESTIONS.length;
+      const doneAudit = appState.audit.filter(Boolean).length;
+      const doneDays = appState.sevenDay.filter(Boolean).length;
+      const doneMuhasabah = appState.muhasabah.filter(Boolean).length;
+      const doneQuiz = appState.quizAnswers.filter((a) => a !== null).length;
+      const pct = Math.round(((doneAudit + doneDays + doneMuhasabah + doneQuiz) / totalChecks) * 100);
+      const label = document.getElementById('overall-progress-label');
+      if (label) label.textContent = `${pct}% مکمل`;
+    }
+
+    // ====== NAVIGATION & RESET ======
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `تصدیق کے لیے دوبارہ کلک کریں`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `پیش رفت ری سیٹ کریں`;
+      appState = {
+        audit: [false, false, false, false, false],
+        sevenDay: [false, false, false, false, false, false, false],
+        muhasabah: [false, false, false],
+        tadabburIdx: 0,
+        v7Idx: 0,
+        hadithIdx: 0,
+        storyIdx: 0,
+        quizIdx: 0,
+        quizAnswers: [null, null, null, null, null],
+        quizDone: false
+      };
+      renderAll();
+      saveAppState();
+      const msg = document.getElementById('save-status-msg');
+      if (msg) msg.textContent = `تمام پیش رفت صاف کر دی گئی`;
+    }
+
+    // ====== AUDIT CHECKLIST (R) ======
+    function toggleAuditItem(idx) {
+      appState.audit[idx] = !appState.audit[idx];
+      renderAuditChecklist();
+      saveAppState();
+    }
+
+    function renderAuditChecklist() {
+      const container = document.getElementById('audit-checklist-container');
+      const badge = document.getElementById('audit-count-badge');
+      const fill = document.getElementById('audit-progress-fill');
+      if (!container) return;
+
+      const doneCount = appState.audit.filter(Boolean).length;
+      if (badge) badge.textContent = `${doneCount} / ${AUDIT_ITEMS.length} مکمل`;
+      if (fill) fill.style.width = `${Math.round((doneCount / AUDIT_ITEMS.length) * 100)}%`;
+
+      container.innerHTML = AUDIT_ITEMS.map((item, idx) => {
+        const checked = appState.audit[idx];
+        return `
+          <label class="audit-item ${checked ? 'is-checked' : ''}">
+            <input type="checkbox" class="audit-checkbox" ${checked ? 'checked' : ''} onchange="toggleAuditItem(${idx})">
+            <div>
+              <div style="font-weight:700; color:var(--emerald-deep);">${item.title}</div>
+              <div style="font-size:0.92rem; color:var(--on-surface-variant);">${item.question}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ====== 7-DAY PLAN & NIGHTLY MUHASABAH (T) ======
+    function toggleSevenDay(idx) {
+      appState.sevenDay[idx] = !appState.sevenDay[idx];
+      renderSevenDayPlan();
+      saveAppState();
+    }
+
+    function renderSevenDayPlan() {
+      const tbody = document.getElementById('seven-day-tbody');
+      const badge = document.getElementById('plan-count-badge');
+      if (!tbody) return;
+
+      const done = appState.sevenDay.filter(Boolean).length;
+      if (badge) badge.textContent = `${done} / ${SEVEN_DAY_PLAN.length} دن مکمل`;
+
+      tbody.innerHTML = SEVEN_DAY_PLAN.map((row, idx) => {
+        const checked = appState.sevenDay[idx];
+        return `
+          <tr style="${checked ? 'background-color:var(--positive-wash);' : ''}">
+            <td>
+              <input type="checkbox" class="audit-checkbox" aria-label="${row.day} مکمل" ${checked ? 'checked' : ''} onchange="toggleSevenDay(${idx})">
+            </td>
+            <td class="td-key" style="width:12%;">${row.day}</td>
+            <td style="font-weight:700; color:var(--emerald-deep);">${row.focus}</td>
+            <td>${row.resolve}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleMuhasabah(idx) {
+      appState.muhasabah[idx] = !appState.muhasabah[idx];
+      renderMuhasabah();
+      saveAppState();
+    }
+
+    function renderMuhasabah() {
+      const container = document.getElementById('muhasabah-container');
+      const badge = document.getElementById('muhasabah-count-badge');
+      if (!container) return;
+
+      const done = appState.muhasabah.filter(Boolean).length;
+      if (badge) badge.textContent = `${done} / ${MUHASABAH_ITEMS.length}`;
+
+      container.innerHTML = MUHASABAH_ITEMS.map((text, idx) => {
+        const checked = appState.muhasabah[idx];
+        return `
+          <label class="audit-item ${checked ? 'is-checked' : ''}">
+            <input type="checkbox" class="audit-checkbox" ${checked ? 'checked' : ''} onchange="toggleMuhasabah(${idx})">
+            <span style="font-size:0.95rem;">${text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ====== DEDICATED SECTION: QURANI AYAH WITHOUT CLARIFICATION ======
+    function selectTadabbur(idx) {
+      appState.tadabburIdx = idx;
+      renderTadabbur();
+      saveAppState();
+    }
+
+    function renderTadabbur() {
+      const tabs = document.getElementById('tadabbur-tabs');
+      const display = document.getElementById('tadabbur-display');
+      if (!tabs || !display) return;
+
+      tabs.innerHTML = TADABBUR_AYAAT.map((item, idx) => `
+        <button type="button" class="tab-btn ${idx === appState.tadabburIdx ? 'is-active' : ''}" onclick="selectTadabbur(${idx})">
+          آیت ${item.ref}
+        </button>
+      `).join('');
+
+      const active = TADABBUR_AYAAT[appState.tadabburIdx] || TADABBUR_AYAAT[0];
+      display.innerHTML = `
+        <div class="quran-verse" style="font-size:clamp(1.6rem, 1.3rem + 1vw, 2.2rem); text-align:center; padding:var(--space-xl) var(--space-lg); margin:0;">
+          ${active.arabic}
+        </div>
+        <p style="margin:var(--space-sm) 0 0 0; font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant); text-align:center;">
+          سورۃ القصص — آیت ${active.ref} (خالص تلاوت و تدبر کے لیے بغیر وضاحت کے پیش کی گئی ہے)
+        </p>
+      `;
+    }
+
+    // ====== DEDICATED SECTION: VERSE 28:7 GRAMMATICAL BREAKDOWN ======
+    function selectVerse7Segment(idx) {
+      appState.v7Idx = idx;
+      renderVerse7Breakdown();
+      saveAppState();
+    }
+
+    function renderVerse7Breakdown() {
+      const bar = document.getElementById('v7-token-bar');
+      const panel = document.getElementById('v7-breakdown-panel');
+      if (!bar || !panel) return;
+
+      bar.innerHTML = VERSE7_SEGMENTS.map((seg, idx) => `
+        <button type="button" class="v7-token-btn ${idx === appState.v7Idx ? 'is-active' : ''}" onclick="selectVerse7Segment(${idx})">
+          ${seg.token}
+        </button>
+      `).join('');
+
+      const item = VERSE7_SEGMENTS[appState.v7Idx] || VERSE7_SEGMENTS[0];
+      panel.innerHTML = `
+        <div class="asym-card" style="background-color:var(--background);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span style="font-family:var(--font-quran); font-size:1.75rem; color:var(--emerald-deep); font-weight:700;">${item.token}</span>
+            <span class="tag-gold">${item.category}</span>
+          </div>
+          <p style="margin:0 0 var(--space-md) 0; font-size:1.05rem;"><strong>ترجمہ و مفہوم:</strong> ${item.meaning}</p>
+          <div class="grammar-detail-grid">
+            <div class="grammar-box">
+              <div class="grammar-box-label">نحوی ترکیب (Syntax)</div>
+              <div style="font-size:0.93rem;">${item.syntax}</div>
+            </div>
+            <div class="grammar-box">
+              <div class="grammar-box-label">صرفی ساخت (Morphology)</div>
+              <div style="font-size:0.93rem;">${item.morphology}</div>
+            </div>
+            <div class="grammar-box">
+              <div class="grammar-box-label">بلاغی و تفسیری نکتہ (Rhetoric)</div>
+              <div style="font-size:0.93rem;">${item.rhetoric}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ====== DEDICATED SECTION: HADITH WITH MEANING ======
+    function selectHadith(idx) {
+      appState.hadithIdx = idx;
+      renderHadith();
+      saveAppState();
+    }
+
+    function renderHadith() {
+      const tabs = document.querySelectorAll('#hadith-tabs .tab-btn');
+      const panel = document.getElementById('hadith-panel');
+      if (!panel) return;
+
+      tabs.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === appState.hadithIdx);
+      });
+
+      const h = HADITH_DATA[appState.hadithIdx] || HADITH_DATA[0];
+      panel.innerHTML = `
+        <h3 class="card-heading">${h.title}</h3>
+        <div class="quran-verse">${h.arabic}</div>
+        <p style="margin:var(--space-md) 0 var(--space-sm) 0;"><strong>مفہوم:</strong> ${h.meaning}</p>
+        <p style="margin:0; color:var(--on-surface-variant);"><strong>سورۃ القصص سے تفسیری ربط:</strong> ${h.connection}</p>
+      `;
+    }
+
+    // ====== DEDICATED SECTION: STORIES & HISTORICAL ANECDOTES ======
+    function selectStory(idx) {
+      appState.storyIdx = idx;
+      renderStory();
+      saveAppState();
+    }
+
+    function renderStory() {
+      const tabs = document.querySelectorAll('#story-tabs .tab-btn');
+      const panel = document.getElementById('story-panel');
+      if (!panel) return;
+
+      tabs.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === appState.storyIdx);
+      });
+
+      const s = STORY_DATA[appState.storyIdx] || STORY_DATA[0];
+      panel.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="card-heading" style="margin:0;">${s.title}</h3>
+          <span class="tag-teal">${s.badge}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:var(--space-md); background-color:var(--surface-container-low); padding:var(--space-lg); border:var(--hairline); border-radius:var(--rounded);">
+          ${s.paragraphs.map((p) => `<p style="margin:0;">${p}</p>`).join('')}
+        </div>
+      `;
+    }
+
+    // ====== 5-QUESTION HORIZONTAL MCQ QUIZ ======
+    function selectQuizOption(optIdx) {
+      const qIdx = appState.quizIdx;
+      if (appState.quizAnswers[qIdx] !== null) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIdx < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIdx += 1;
+      } else {
+        appState.quizDone = true;
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function restartQuiz() {
+      appState.quizIdx = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      appState.quizDone = false;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function computeQuizScore() {
+      return appState.quizAnswers.reduce((acc, ansIdx, qIdx) => {
+        if (ansIdx === null) return acc;
+        const q = QUIZ_QUESTIONS[qIdx];
+        if (q && q.options[ansIdx] && q.options[ansIdx].isCorrect) {
+          return acc + 1;
+        }
+        return acc;
+      }, 0);
+    }
+
+    function renderQuiz() {
+      const stepLabel = document.getElementById('quiz-step-label');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const scoreText = document.getElementById('quiz-score-text');
+      const body = document.getElementById('quiz-body');
+      if (!body) return;
+
+      const score = computeQuizScore();
+      if (scoreText) scoreText.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+
+      if (appState.quizDone) {
+        if (stepLabel) stepLabel.textContent = `کوئز مکمل ہو گیا`;
+        if (progressFill) progressFill.style.width = `100%`;
+
+        body.innerHTML = `
+          <div class="asym-card-emerald" style="text-align:center; padding:var(--space-xl);">
+            <h3 class="card-heading-gold" style="font-size:1.6rem;">آپ کا حتمی نتیجہ: ${score} از ${QUIZ_QUESTIONS.length}</h3>
+            <p style="color:var(--on-emerald); max-width:56ch; margin:0 auto var(--space-lg) auto;">
+              ${score === 5
+                ? `ماشاء اللہ! آپ نے سورۃ القصص کے H-E-A-R-T تفسیری فریم ورک کے تمام اہم نکات پر مکمل عبور حاصل کر لیا ہے۔`
+                : `بہترین کوشش! جن سوالات میں جزوی درست جوابات منتخب ہوئے، ان کی وضاحت کا دوبارہ مطالعہ کر کے فہم کو مزید پختہ کریں۔`}
+            </p>
+            <button type="button" class="btn-secondary" onclick="restartQuiz()">کوئز دوبارہ شروع کریں</button>
+          </div>
+        `;
+        return;
+      }
+
+      const qIdx = appState.quizIdx;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const selected = appState.quizAnswers[qIdx];
+      const letters = [`الف`, `ب`, `ج`];
+
+      if (stepLabel) stepLabel.textContent = `سوال ${qIdx + 1} از ${QUIZ_QUESTIONS.length}`;
+      if (progressFill) progressFill.style.width = `${Math.round(((qIdx + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+
+      const optionsHtml = q.options.map((opt, oIdx) => {
+        let stateClass = ``;
+        if (selected !== null) {
+          if (oIdx === selected) {
+            stateClass = opt.isCorrect ? `is-correct` : `is-partial`;
+          } else if (opt.isCorrect) {
+            stateClass = `is-correct`;
+          }
+        }
+        return `
+          <button type="button" class="quiz-option-card ${stateClass}" ${selected !== null ? 'disabled' : ''} onclick="selectQuizOption(${oIdx})">
+            <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+              <span class="quiz-option-letter">${letters[oIdx]}</span>
+              ${selected !== null && opt.isCorrect ? `<span class="tag-teal">درست جواب</span>` : ``}
+              ${selected === oIdx && !opt.isCorrect ? `<span class="tag-gold">جزوی درست</span>` : ``}
+            </div>
+            <div>${opt.text}</div>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = ``;
+      if (selected !== null) {
+        const chosenOpt = q.options[selected];
+        feedbackHtml = `
+          <div class="quiz-feedback-box ${chosenOpt.isCorrect ? 'is-correct' : 'is-partial'}" aria-live="polite">
+            <div style="font-weight:700; margin-bottom:var(--space-xs); color:var(--emerald-deep);">
+              ${chosenOpt.isCorrect ? `شاباش! مکمل درست انتخاب` : `جزوی درست انتخاب — وضاحت ملاحظہ کریں`}
+            </div>
+            <div>${chosenOpt.feedback}</div>
+          </div>
+        `;
+      }
+
+      const isLast = qIdx === QUIZ_QUESTIONS.length - 1;
+      body.innerHTML = `
+        <h3 class="card-heading" style="margin:0;">${q.question}</h3>
+        <div class="quiz-options-horizontal">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-primary" ${selected === null ? 'disabled' : ''} onclick="nextQuizQuestion()">
+            <span>${isLast ? `نتیجہ دیکھیں` : `اگلا سوال`}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    // ====== MASTER RENDER & STARTUP ======
+    function renderAll() {
+      renderAuditChecklist();
+      renderSevenDayPlan();
+      renderMuhasabah();
+      renderTadabbur();
+      renderVerse7Breakdown();
+      renderHadith();
+      renderStory();
+      renderQuiz();
+      updateOverallProgress();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              audit: Array.isArray(saved.audit) && saved.audit.length === 5 ? saved.audit : appState.audit,
+              sevenDay: Array.isArray(saved.sevenDay) && saved.sevenDay.length === 7 ? saved.sevenDay : appState.sevenDay,
+              muhasabah: Array.isArray(saved.muhasabah) && saved.muhasabah.length === 3 ? saved.muhasabah : appState.muhasabah,
+              tadabburIdx: typeof saved.tadabburIdx === 'number' ? saved.tadabburIdx : 0,
+              v7Idx: typeof saved.v7Idx === 'number' ? saved.v7Idx : 0,
+              hadithIdx: typeof saved.hadithIdx === 'number' ? saved.hadithIdx : 0,
+              storyIdx: typeof saved.storyIdx === 'number' ? saved.storyIdx : 0,
+              quizIdx: typeof saved.quizIdx === 'number' ? saved.quizIdx : 0,
+              quizAnswers: Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5 ? saved.quizAnswers : appState.quizAnswers,
+              quizDone: Boolean(saved.quizDone)
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default appState
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
